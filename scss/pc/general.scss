@@ -1,0 +1,302 @@
+/** TOP: screen header (top bar, main bar, nav bar) **/
+#pc-wrap {
+	#top {
+		.navbar {
+			width: 100%;
+			.top-bar {
+				height: 52px;
+				background: $secondary;
+				border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+				.container {
+					height: 100%;
+					align-items: center;
+					justify-content: space-between;
+					color: $white;
+					font-size: 14px;
+				}
+				.top-bar-right {
+					height: 100%;
+					display: flex;
+					align-items: center;
+					gap: 24px;
+					.follow {
+						display: flex;
+						align-items: center;
+						gap: 12px;
+						svg {
+							font-size: 16px;
+							cursor: pointer;
+						}
+					}
+					.divider {
+						margin: 12px 0;
+						border-color: rgba(255, 255, 255, 0.16);
+					}
+					.select {
+						display: flex;
+						align-items: center;
+						gap: 6px;
+						cursor: pointer;
+						svg {
+							font-size: 16px;
+						}
+					}
+				}
+			}
+
+			.main-bar {
+				height: 88px;
+				background: $secondary;
+				.container {
+					height: 100%;
+					align-items: center;
+					justify-content: space-between;
+				}
+				.logo-box img {
+					height: 48px;
+				}
+				.search-box {
+					width: 646px;
+					height: 48px;
+					padding: 0 20px;
+					display: flex;
+					align-items: center;
+					background: $white;
+					border-radius: 2px;
+					box-shadow: $dropdown-shadow;
+					input {
+						flex: 1;
+						height: 100%;
+						border: none;
+						outline: none;
+						font-size: 14px;
+						color: $gray-900;
+						&::placeholder {
+							color: $gray-500;
+						}
+					}
+					svg {
+						color: $gray-900;
+						cursor: pointer;
+					}
+				}
+				.icons {
+					display: flex;
+					align-items: center;
+					gap: 12px;
+					.icon {
+						color: $white;
+						svg {
+							font-size: 30px;
+						}
+					}
+					.cart-badge .MuiBadge-badge {
+						background: $white;
+						color: $secondary;
+						font-weight: 600;
+					}
+				}
+			}
+
+			.nav-bar {
+				height: 80px;
+				background: $white;
+				border-bottom: 1px solid $gray-100;
+				.container {
+					height: 100%;
+					align-items: center;
+					justify-content: space-between;
+				}
+				.nav-left {
+					display: flex;
+					align-items: center;
+					gap: 24px;
+				}
+				.category-btn {
+					height: 48px;
+					padding: 0 24px;
+					display: flex;
+					align-items: center;
+					gap: 8px;
+					background: $gray-50;
+					border-radius: 2px;
+					font-size: 14px;
+					font-weight: 500;
+					cursor: pointer;
+					transition: background 0.2s;
+					&:hover {
+						background: $primary;
+						color: $white;
+					}
+				}
+				.nav-link {
+					display: flex;
+					align-items: center;
+					gap: 6px;
+					color: $gray-600;
+					font-size: 14px;
+					svg {
+						font-size: 22px;
+					}
+					&:hover {
+						color: $gray-900;
+					}
+				}
+				.phone {
+					display: flex;
+					align-items: center;
+					gap: 8px;
+					font-size: 18px;
+					color: $gray-900;
+				}
+			}
+		}
+	}
+
+	/** BREADCRUMB **/
+	.breadcrumb {
+		height: 72px;
+		background: $gray-50;
+		.container {
+			height: 100%;
+			align-items: center;
+			gap: 8px;
+			font-size: 14px;
+		}
+		.crumb {
+			display: flex;
+			align-items: center;
+			gap: 6px;
+			color: $gray-600;
+			svg {
+				font-size: 20px;
+			}
+			&.active {
+				color: $secondary-500;
+				font-weight: 500;
+			}
+		}
+		.arrow {
+			font-size: 18px;
+			color: $gray-500;
+		}
+	}
+
+	/** FOOTER **/
+	#footer {
+		width: 100%;
+		background: $gray-900;
+		.footer-container {
+			width: 100%;
+			.main {
+				padding: 72px 0;
+				justify-content: space-between;
+			}
+			.footer-box {
+				display: flex;
+				flex-direction: column;
+				gap: 12px;
+				strong {
+					margin-bottom: 6px;
+					color: $white;
+					font-size: 16px;
+					font-weight: 500;
+					text-transform: uppercase;
+				}
+				a {
+					color: $gray-400;
+					font-size: 14px;
+					&:hover {
+						color: $white;
+					}
+				}
+				.browse {
+					display: flex;
+					align-items: center;
+					gap: 8px;
+					color: $warning;
+					svg {
+						font-size: 18px;
+					}
+				}
+				&.contact {
+					gap: 6px;
+					.logo {
+						height: 48px;
+						margin-bottom: 18px;
+					}
+					.label {
+						color: $gray-500;
+						font-size: 14px;
+					}
+					.phone {
+						color: $white;
+						font-size: 18px;
+						font-weight: 500;
+					}
+					.address {
+						margin-top: 6px;
+						color: $gray-300;
+						font-size: 16px;
+						line-height: 1.5;
+					}
+					.email {
+						margin-top: 6px;
+						color: $white;
+						font-size: 16px;
+						font-weight: 500;
+					}
+				}
+				.app-badge {
+					width: 176px;
+					padding: 16px 20px;
+					display: flex;
+					align-items: center;
+					gap: 16px;
+					background: $gray-800;
+					border-radius: 3px;
+					color: $white;
+					cursor: pointer;
+					svg {
+						font-size: 32px;
+					}
+					span {
+						font-size: 11px;
+					}
+					p {
+						font-size: 14px;
+						font-weight: 600;
+					}
+				}
+				&.tags {
+					width: 312px;
+				}
+				.tag-list {
+					display: flex;
+					flex-wrap: wrap;
+					gap: 8px;
+					.tag {
+						padding: 6px 12px;
+						border: 1px solid $gray-800;
+						border-radius: 2px;
+						color: $white;
+						&:hover {
+							border-color: $white;
+							background: $gray-800;
+						}
+					}
+				}
+			}
+			.second {
+				height: 72px;
+				align-items: center;
+				justify-content: center;
+				border-top: 1px solid $gray-800;
+				span {
+					color: $gray-300;
+					font-size: 14px;
+				}
+			}
+		}
+	}
+}

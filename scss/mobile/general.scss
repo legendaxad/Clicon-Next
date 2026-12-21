@@ -1,0 +1,66 @@
+/** MOBILE TREE (the full mobile layout is built in phase 8) **/
+#mobile-wrap {
+	#top {
+		.navbar-main {
+			height: 64px;
+			padding: 0 16px;
+			flex-direction: row;
+			align-items: center;
+			justify-content: space-between;
+			background: $secondary;
+			.logo-box img {
+				height: 32px;
+			}
+			.icons button {
+				color: $white;
+			}
+		}
+	}
+
+	.breadcrumb {
+		height: 48px;
+		background: $gray-50;
+		.container {
+			height: 100%;
+			align-items: center;
+			gap: 6px;
+			font-size: 13px;
+		}
+		.crumb {
+			display: flex;
+			align-items: center;
+			gap: 4px;
+			color: $gray-600;
+			&.active {
+				color: $secondary-500;
+			}
+		}
+		.arrow {
+			font-size: 16px;
+			color: $gray-500;
+		}
+	}
+
+	#footer {
+		background: $gray-900;
+		.footer-container {
+			padding: 32px 16px;
+			align-items: center;
+			gap: 12px;
+			color: $gray-300;
+			font-size: 13px;
+			.logo {
+				height: 36px;
+			}
+		}
+	}
+
+	.home-page {
+		padding: 48px 0;
+		.home-placeholder {
+			align-items: center;
+			gap: 12px;
+			text-align: center;
+		}
+	}
+}

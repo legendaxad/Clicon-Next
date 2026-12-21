@@ -1,0 +1,67 @@
+/** IMPORTS **/
+@import 'variables.scss';
+@import 'reset.scss';
+
+a {
+	white-space: nowrap;
+	text-decoration: none;
+	color: inherit;
+}
+button {
+	text-transform: none;
+	box-shadow: none;
+	padding: 0;
+}
+span,
+p {
+	line-height: 1.4;
+}
+body {
+	font-family: $font;
+	color: $gray-900;
+	&::-webkit-scrollbar {
+		width: 9px;
+	}
+	&::-webkit-scrollbar-thumb {
+		height: 30%;
+		background: $gray-300;
+		border-radius: 10px;
+	}
+	&::-webkit-scrollbar-track {
+		background: $gray-50;
+	}
+}
+hr {
+	border-width: 0;
+	border-bottom-width: thin;
+	border-color: $gray-100;
+	margin: auto;
+}
+
+/** VERSION: PC **/
+#pc-wrap {
+	width: 100%;
+	min-height: 100%;
+
+	.container {
+		position: relative;
+		width: $container;
+		margin: 0 auto;
+		display: flex;
+		flex-direction: row;
+	}
+}
+
+/** VERSION: MOBILE **/
+#mobile-wrap {
+	width: 100%;
+	min-height: 100%;
+
+	.container {
+		position: relative;
+		width: 100%;
+		padding: 0 16px;
+		display: flex;
+		flex-direction: row;
+	}
+}

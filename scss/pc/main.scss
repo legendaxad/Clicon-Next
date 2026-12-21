@@ -1,0 +1,64 @@
+/** IMPORTS **/
+@import '/scss/variables.scss';
+@import '/scss/pc/general.scss';
+
+@import '/scss/pc/account/join.scss';
+@import '/scss/pc/admin/admin.scss';
+
+body {
+	overflow-y: scroll;
+}
+
+#pc-wrap {
+	#main {
+		min-height: 480px;
+	}
+
+	.home-page {
+		padding: 120px 0;
+		.home-placeholder {
+			width: 100%;
+			align-items: center;
+			gap: 16px;
+			text-align: center;
+			h1 {
+				font-size: 32px;
+				font-weight: 600;
+			}
+			p {
+				color: $gray-600;
+			}
+		}
+	}
+}
+
+.MuiPaper-root.MuiMenu-paper {
+	padding: 8px;
+	box-shadow: $dropdown-shadow;
+	.user-menu-head {
+		padding: 8px 8px 12px 8px;
+		display: flex;
+		flex-direction: column;
+		min-width: 200px;
+		strong {
+			font-size: 14px;
+			font-weight: 600;
+		}
+		span {
+			font-size: 12px;
+			color: $gray-500;
+		}
+	}
+}
+
+.no-data {
+	padding: 30px 20px;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	p {
+		color: $gray-300;
+		text-align: center;
+	}
+}
