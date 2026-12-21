@@ -13,25 +13,40 @@ The backend lives in the separate `clicon` project (NestJS + GraphQL + MongoDB).
 
 ```bash
 cp .env.example .env.local   # points to clicon-api on http://localhost:3007
-yarn install                 # or npm install
-yarn dev                     # http://localhost:3000
+npm install
+npm run dev                  # http://localhost:3000
 ```
 
 ## Structure
 
-| Folder | Contents |
-| --- | --- |
-| `apollo/` | Apollo client, reactive vars, `user/` and `admin/` GraphQL documents |
-| `libs/auth` | login, signup, token storage, `userVar` |
-| `libs/components` | `Top`, `Footer`, layouts, `admin/`, `seller/`, `panel/`, `common/` |
-| `libs/enums`, `libs/types` | mirrors of the clicon-api enums and DTOs |
-| `pages/` | store pages, `/_admin` super admin panel, `/_seller` seller panel |
-| `scss/` | `MaterialTheme/`, `pc/`, `mobile/`, `variables.scss` (Figma colors) |
+| Folder                     | Contents                                                             |
+| -------------------------- | -------------------------------------------------------------------- |
+| `apollo/`                  | Apollo client, reactive vars, `user/` and `admin/` GraphQL documents |
+| `libs/auth`                | login, signup, token storage, `userVar`                              |
+| `libs/components`          | `Top`, `Footer`, layouts, `admin/`, `seller/`, `panel/`, `common/`   |
+| `libs/enums`, `libs/types` | mirrors of the clicon-api enums and DTOs                             |
+| `pages/`                   | store pages, `/_admin` super admin panel, `/_seller` seller panel    |
+| `scss/`                    | `MaterialTheme/`, `pc/`, `mobile/`, `variables.scss` (Figma colors)  |
+
+## Desktop and mobile
+
+`useDeviceDetect` reads the user agent. Layouts render `#pc-wrap` on desktop and `#mobile-wrap` on phones.
+Store page styles in `scss/pc` cover both trees, and `scss/mobile` (loaded after them) changes the layout for phones:
+a blue header with a menu drawer and search, a bottom tab bar, a filter drawer on `/shop` and stacked tables on cart, wishlist and my account.
+The admin and seller panels are desktop only and have a light and a dark theme (toggle in the panel header).
 
 ## Roles
 
-| Role | Home after sign in |
-| --- | --- |
-| USER (buyer) | `/` |
-| SELLER | `/_seller` (stays PENDING until a super admin approves the store) |
-| ADMIN (super admin) | `/_admin` |
+| Role                | Home after sign in                                                |
+| ------------------- | ----------------------------------------------------------------- |
+| USER (buyer)        | `/`                                                               |
+| SELLER              | `/_seller` (stays PENDING until a super admin approves the store) |
+| ADMIN (super admin) | `/_admin`                                                         |
+
+Demo logins come from `npm run seed` in the clicon project (see its README).
+
+## Live features
+
+- graphql-ws subscriptions: live activity toasts, stock changes on product pages, order status on the tracking page, new orders in the seller panel
+- Currency switch (USD, EUR, KRW, UZS) with prices stored in USD
+- Recently viewed products, search suggestions, compare (up to 4 products)
