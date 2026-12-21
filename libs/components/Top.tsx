@@ -25,6 +25,7 @@ import { Category } from '../types/category/category';
 import { CurrencyRate } from '../types/product/product';
 import { saveCurrency } from '../shop';
 import SearchBox from './common/SearchBox';
+import SignInPopup from './account/SignInPopup';
 import CartPopup from './cart/CartPopup';
 import { getJwtToken, logOut, updateUserInfo } from '../auth';
 import { MemberType } from '../enums/member.enum';
@@ -47,6 +48,7 @@ const Top = () => {
 	const [langAnchor, setLangAnchor] = useState<null | HTMLElement>(null);
 	const [currencyAnchor, setCurrencyAnchor] = useState<null | HTMLElement>(null);
 	const [userAnchor, setUserAnchor] = useState<null | HTMLElement>(null);
+	const [signInAnchor, setSignInAnchor] = useState<null | HTMLElement>(null);
 	const [fixed, setFixed] = useState<boolean>(false);
 	const [cartAnchor, setCartAnchor] = useState<null | HTMLElement>(null);
 
@@ -83,8 +85,14 @@ const Top = () => {
 	};
 
 	const userClickHandler = (event: React.MouseEvent<HTMLElement>) => {
-		if (!user?._id) router.push('/account/join').then();
-		else setUserAnchor(event.currentTarget);
+		if (user?._id) setUserAnchor(event.currentTarget);
+		else if (device === 'mobile') router.push('/account/join').then();
+		else setSignInAnchor(event.currentTarget);
+	};
+
+	const userMenuHandler = async (href: string) => {
+		setUserAnchor(null);
+		await router.push(href);
 	};
 
 	const logoutHandler = async () => {
@@ -186,6 +194,7 @@ const Top = () => {
 							) : (
 								<PersonOutlineRoundedIcon />
 							)}
+							{user?._id && !user.memberVerified && <span className={'unverified-dot'} />}
 						</IconButton>
 						<Menu
 							anchorEl={userAnchor}
@@ -199,15 +208,21 @@ const Top = () => {
 								<span>{user?.memberEmail}</span>
 							</Box>
 							<Divider />
-							<MenuItem onClick={() => router.push('/mypage')}>My Account</MenuItem>
+							{user?._id && !user.memberVerified && (
+								<MenuItem className={'verify-item'} onClick={() => userMenuHandler('/account/verify-email')}>
+									Verify your email <span className={'dot'} />
+								</MenuItem>
+							)}
+							<MenuItem onClick={() => userMenuHandler('/mypage')}>My Account</MenuItem>
 							{user?.memberType === MemberType.SELLER && (
-								<MenuItem onClick={() => router.push('/_seller')}>Seller Panel</MenuItem>
+								<MenuItem onClick={() => userMenuHandler('/_seller')}>Seller Panel</MenuItem>
 							)}
 							{user?.memberType === MemberType.ADMIN && (
-								<MenuItem onClick={() => router.push('/_admin')}>Admin Panel</MenuItem>
+								<MenuItem onClick={() => userMenuHandler('/_admin')}>Admin Panel</MenuItem>
 							)}
 							<MenuItem onClick={logoutHandler}>Log out</MenuItem>
 						</Menu>
+						<SignInPopup anchorEl={signInAnchor} onClose={() => setSignInAnchor(null)} />
 					</Box>
 				</Stack>
 			</Stack>
