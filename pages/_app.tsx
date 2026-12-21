@@ -8,6 +8,7 @@ import { appWithTranslation } from 'next-i18next';
 import { light, dark } from '../scss/MaterialTheme';
 import { useApollo } from '../apollo/client';
 import { themeVar } from '../apollo/store';
+import { restoreShopState } from '../libs/shop';
 import '../scss/app.scss';
 import '../scss/pc/main.scss';
 import '../scss/mobile/main.scss';
@@ -22,6 +23,7 @@ const App = ({ Component, pageProps }: AppProps) => {
 	useEffect(() => {
 		const saved = localStorage.getItem('panelTheme');
 		if (saved === 'dark' || saved === 'light') themeVar({ mode: saved });
+		restoreShopState();
 	}, []);
 
 	// dark mode is only for the admin and seller panels, the store always follows the Figma (light)

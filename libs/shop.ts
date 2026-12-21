@@ -1,0 +1,124 @@
+import { CartItem, cartVar, compareVar, currencyVar } from '../apollo/store';
+import { Product, ProductOption } from './types/product/product';
+import { ProductOptionGroup } from './enums/product.enum';
+import { sweetMixinErrorAlert, sweetTopSmallSuccessAlert } from './sweetAlert';
+
+const COMPARE_KEY = 'compareList';
+const CART_KEY = 'cartItems';
+const CURRENCY_KEY = 'currency';
+export const COMPARE_MAX = 4;
+
+/** called once in _app to bring back what the guest had before **/
+export const restoreShopState = () => {
+	if (typeof window === 'undefined') return;
+	try {
+		const compare = localStorage.getItem(COMPARE_KEY);
+		if (compare) compareVar(JSON.parse(compare));
+		const cart = localStorage.getItem(CART_KEY);
+		if (cart) cartVar(JSON.parse(cart));
+		const currency = localStorage.getItem(CURRENCY_KEY);
+		if (currency) currencyVar(JSON.parse(currency));
+	} catch (err) {
+		console.log('ERROR, restoreShopState:', err);
+	}
+};
+
+export const saveCurrency = (value: { currencyCode: string; currencySymbol: string; currencyRate: number }) => {
+	currencyVar(value);
+	localStorage.setItem(CURRENCY_KEY, JSON.stringify(value));
+};
+
+/** PRICE **/
+export const getFinalPrice = (product: { productPrice: number; productSalePrice?: number | null }): number => {
+	return product.productSalePrice ?? product.productPrice;
+};
+
+export const getDiscountPercent = (product: { productPrice: number; productSalePrice?: number | null }): number => {
+	if (!product.productSalePrice) return 0;
+	return Math.round(((product.productPrice - product.productSalePrice) / product.productPrice) * 100);
+};
+
+/** price and stock for the chosen variant: deltas add up, stock is the lowest of product and options **/
+export const getVariantState = (product: Product, selected: { [group: string]: string }) => {
+	const chosen: ProductOption[] = product.productOptions.filter(
+		(ele) => selected[ele.optionGroup] === ele.optionValue,
+	);
+	const delta = chosen.reduce((sum, ele) => sum + (ele.optionPriceDelta ?? 0), 0);
+	const stock = chosen.reduce((min, ele) => Math.min(min, ele.optionStock ?? 0), product.productStock);
+
+	return {
+		price: product.productPrice + delta,
+		salePrice: product.productSalePrice ? product.productSalePrice + delta : null,
+		stock: stock,
+	};
+};
+
+export const getOptionGroups = (product: Product): ProductOptionGroup[] => {
+	const groups: ProductOptionGroup[] = [];
+	product.productOptions.forEach((ele) => {
+		if (!groups.includes(ele.optionGroup)) groups.push(ele.optionGroup);
+	});
+	return groups;
+};
+
+export const getDefaultOptions = (product: Product): { [group: string]: string } => {
+	const selected: { [group: string]: string } = {};
+	getOptionGroups(product).forEach((group) => {
+		const first = product.productOptions.find((ele) => ele.optionGroup === group && ele.optionStock > 0);
+		const fallback = product.productOptions.find((ele) => ele.optionGroup === group);
+		selected[group] = (first ?? fallback)?.optionValue ?? '';
+	});
+	return selected;
+};
+
+/** COMPARE **/
+export const toggleCompare = async (productId: string) => {
+	const list = [...compareVar()];
+	const index = list.indexOf(productId);
+	if (index > -1) list.splice(index, 1);
+	else {
+		if (list.length >= COMPARE_MAX) {
+			await sweetMixinErrorAlert(`You can compare up to ${COMPARE_MAX} products`);
+			return;
+		}
+		list.push(productId);
+	}
+	compareVar(list);
+	localStorage.setItem(COMPARE_KEY, JSON.stringify(list));
+	if (index < 0) await sweetTopSmallSuccessAlert('Added to compare', 800);
+};
+
+/** CART **/
+export const addToCart = async (
+	product: Product,
+	quantity: number = 1,
+	selected: { [group: string]: string } = getDefaultOptions(product),
+) => {
+	const variant = getVariantState(product, selected);
+	if (variant.stock < 1) {
+		await sweetMixinErrorAlert('This product is out of stock');
+		return;
+	}
+
+	const itemOptions = Object.keys(selected).map((group) => ({ optionGroup: group, optionValue: selected[group] }));
+	const key = (item: { productId: string; itemOptions: { optionValue: string }[] }) =>
+		item.productId + item.itemOptions.map((ele) => ele.optionValue).join('|');
+
+	const list: CartItem[] = [...cartVar()];
+	const newItem: CartItem = {
+		productId: product._id,
+		itemTitle: product.productTitle,
+		itemImage: product.productImages[0],
+		itemPrice: variant.salePrice ?? variant.price,
+		itemQuantity: quantity,
+		itemOptions: itemOptions,
+		sellerId: product.memberId,
+	};
+	const exist = list.find((ele) => key(ele) === key(newItem));
+	if (exist) exist.itemQuantity = Math.min(exist.itemQuantity + quantity, variant.stock);
+	else list.push(newItem);
+
+	cartVar(list);
+	localStorage.setItem(CART_KEY, JSON.stringify(list));
+	await sweetTopSmallSuccessAlert('Added to cart', 800);
+};

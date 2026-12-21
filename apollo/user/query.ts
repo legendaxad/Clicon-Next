@@ -63,3 +63,229 @@ export const GET_MEMBER = gql`
 		}
 	}
 `;
+
+/**************************
+ *        CATEGORY        *
+ *************************/
+
+export const GET_CATEGORIES = gql`
+	query GetCategories {
+		getCategories {
+			_id
+			categoryName
+			categorySlug
+			categoryStatus
+			categoryImage
+			categoryParentId
+			categoryOrder
+			categoryProducts
+		}
+	}
+`;
+
+/**************************
+ *         PRODUCT        *
+ *************************/
+
+const PRODUCT_CARD_FIELDS = `
+	_id
+	productStatus
+	productTitle
+	productSlug
+	productSku
+	productBrand
+	productCategoryId
+	productPrice
+	productSalePrice
+	productStock
+	productImages
+	productTags
+	productLabel
+	productDealEndsAt
+	productViews
+	productLikes
+	productSold
+	productReviews
+	productRating
+	productRank
+	productOptions {
+		optionGroup
+		optionValue
+		optionHex
+		optionPriceDelta
+		optionStock
+	}
+	memberId
+	createdAt
+	updatedAt
+	memberData {
+		_id
+		memberFullName
+		memberStoreName
+		memberStoreLogo
+	}
+	categoryData {
+		_id
+		categoryName
+		categorySlug
+	}
+	meLiked {
+		memberId
+		likeRefId
+		myFavorite
+	}
+`;
+
+export const GET_PRODUCTS = gql`
+	query GetProducts($input: ProductsInquiry!) {
+		getProducts(input: $input) {
+			list {
+				${PRODUCT_CARD_FIELDS}
+			}
+			metaCounter {
+				total
+			}
+		}
+	}
+`;
+
+export const GET_PRODUCT = gql`
+	query GetProduct($input: String!) {
+		getProduct(productId: $input) {
+			${PRODUCT_CARD_FIELDS}
+			productDesc
+			productSpecs {
+				specName
+				specValue
+			}
+		}
+	}
+`;
+
+export const GET_PRODUCTS_BY_IDS = gql`
+	query GetProductsByIds($input: [String!]!) {
+		getProductsByIds(productIds: $input) {
+			${PRODUCT_CARD_FIELDS}
+			productSpecs {
+				specName
+				specValue
+			}
+		}
+	}
+`;
+
+export const GET_SEARCH_SUGGESTIONS = gql`
+	query GetSearchSuggestions($text: String!) {
+		getSearchSuggestions(text: $text) {
+			_id
+			productTitle
+			productBrand
+			productImage
+			productPrice
+			productSalePrice
+		}
+	}
+`;
+
+export const GET_CURRENCY_RATES = gql`
+	query GetCurrencyRates {
+		getCurrencyRates {
+			currencyCode
+			currencySymbol
+			currencyRate
+		}
+	}
+`;
+
+export const GET_FAVORITES = gql`
+	query GetFavorites($input: OrdinaryInquiry!) {
+		getFavorites(input: $input) {
+			list {
+				${PRODUCT_CARD_FIELDS}
+			}
+			metaCounter {
+				total
+			}
+		}
+	}
+`;
+
+export const GET_VISITED = gql`
+	query GetVisited($input: OrdinaryInquiry!) {
+		getVisited(input: $input) {
+			list {
+				${PRODUCT_CARD_FIELDS}
+			}
+			metaCounter {
+				total
+			}
+		}
+	}
+`;
+
+/**************************
+ *         SELLER         *
+ *************************/
+
+export const GET_SELLER_PRODUCTS = gql`
+	query GetSellerProducts($input: SellerProductsInquiry!) {
+		getSellerProducts(input: $input) {
+			list {
+				_id
+				productStatus
+				productTitle
+				productSku
+				productBrand
+				productPrice
+				productSalePrice
+				productStock
+				productImages
+				productLabel
+				productViews
+				productLikes
+				productSold
+				productRating
+				createdAt
+				categoryData {
+					_id
+					categoryName
+				}
+			}
+			metaCounter {
+				total
+			}
+		}
+	}
+`;
+
+export const GET_SELLER_PRODUCT = gql`
+	query GetSellerProduct($input: String!) {
+		getSellerProduct(productId: $input) {
+			_id
+			productStatus
+			productTitle
+			productSku
+			productBrand
+			productCategoryId
+			productPrice
+			productSalePrice
+			productStock
+			productImages
+			productDesc
+			productTags
+			productLabel
+			productDealEndsAt
+			productSpecs {
+				specName
+				specValue
+			}
+			productOptions {
+				optionGroup
+				optionValue
+				optionHex
+				optionPriceDelta
+				optionStock
+			}
+		}
+	}
+`;

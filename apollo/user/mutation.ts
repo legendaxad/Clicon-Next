@@ -121,3 +121,48 @@ export const IMAGES_UPLOADER = gql`
 		imagesUploader(files: $files, target: $target)
 	}
 `;
+
+/**************************
+ *         PRODUCT        *
+ *************************/
+
+export const LIKE_TARGET_PRODUCT = gql`
+	mutation LikeTargetProduct($input: String!) {
+		likeTargetProduct(productId: $input) {
+			_id
+			productLikes
+			meLiked {
+				memberId
+				likeRefId
+				myFavorite
+			}
+		}
+	}
+`;
+
+/**************************
+ *         SELLER         *
+ *************************/
+
+export const CREATE_PRODUCT = gql`
+	mutation CreateProduct($input: ProductInput!) {
+		createProduct(input: $input) {
+			_id
+			productTitle
+			productStatus
+		}
+	}
+`;
+
+export const UPDATE_PRODUCT = gql`
+	mutation UpdateProduct($input: ProductUpdate!) {
+		updateProduct(input: $input) {
+			_id
+			productTitle
+			productStatus
+			productStock
+			productPrice
+			productSalePrice
+		}
+	}
+`;
