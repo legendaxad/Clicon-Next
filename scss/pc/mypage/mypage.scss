@@ -1,5 +1,6 @@
 /** BUYER DASHBOARD /mypage (screens 27-34) **/
-#pc-wrap .mypage {
+#pc-wrap .mypage,
+#mobile-wrap .mypage {
 	padding: 40px 0 72px 0;
 	> .container {
 		flex-direction: row;

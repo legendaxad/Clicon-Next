@@ -2,7 +2,8 @@ import React, { ChangeEvent, useEffect, useState } from 'react';
 import { NextPage } from 'next';
 import { useRouter } from 'next/router';
 import { useQuery } from '@apollo/client';
-import { Box, MenuItem, Pagination, Select, Stack } from '@mui/material';
+import { Box, Button, Drawer, IconButton, MenuItem, Pagination, Select, Stack } from '@mui/material';
+import TuneRoundedIcon from '@mui/icons-material/TuneRounded';
 import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
@@ -18,6 +19,7 @@ import { Category } from '../../libs/types/category/category';
 import { Direction } from '../../libs/enums/common.enum';
 import { T } from '../../libs/types/common';
 import useLikeProduct from '../../libs/hooks/useLikeProduct';
+import useDeviceDetect from '../../libs/hooks/useDeviceDetect';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -58,6 +60,8 @@ const ShopList: NextPage = ({ initialInput, ...props }: any) => {
 	const [total, setTotal] = useState<number>(0);
 	const [searchText, setSearchText] = useState<string>('');
 	const [quickId, setQuickId] = useState<string>('');
+	const [filterOpen, setFilterOpen] = useState<boolean>(false);
+	const device = useDeviceDetect();
 
 	/** APOLLO REQUESTS **/
 	const { data: getCategoriesData } = useQuery(GET_CATEGORIES, { fetchPolicy: 'cache-first' });
@@ -141,7 +145,28 @@ const ShopList: NextPage = ({ initialInput, ...props }: any) => {
 	return (
 		<Stack className={'shop-page'}>
 			<Stack className={'container'}>
-				<ShopFilter searchFilter={searchFilter} setFilter={pushFilter} />
+				{device === 'mobile' ? (
+					<Drawer
+						anchor="left"
+						open={filterOpen}
+						disablePortal
+						onClose={() => setFilterOpen(false)}
+						PaperProps={{ className: 'shop-filter-drawer' }}
+					>
+						<Box className={'drawer-head'}>
+							<strong>Filters</strong>
+							<IconButton onClick={() => setFilterOpen(false)} aria-label="Close filters">
+								<CloseRoundedIcon />
+							</IconButton>
+						</Box>
+						<ShopFilter searchFilter={searchFilter} setFilter={pushFilter} />
+						<Button variant="contained" className={'drawer-done'} onClick={() => setFilterOpen(false)}>
+							Show {total.toLocaleString('en-US')} results
+						</Button>
+					</Drawer>
+				) : (
+					<ShopFilter searchFilter={searchFilter} setFilter={pushFilter} />
+				)}
 				<Stack className={'shop-main'}>
 					<Box className={'shop-toolbar'}>
 						<Box className={'shop-search'}>
@@ -156,6 +181,16 @@ const ShopList: NextPage = ({ initialInput, ...props }: any) => {
 							<SearchRoundedIcon onClick={textHandler} />
 						</Box>
 						<Box className={'sort-by'}>
+							{device === 'mobile' && (
+								<Button
+									variant="outlined"
+									startIcon={<TuneRoundedIcon />}
+									onClick={() => setFilterOpen(true)}
+									className={'filter-btn'}
+								>
+									Filters{chips.length ? ` (${chips.length})` : ''}
+								</Button>
+							)}
 							<span>Sort by:</span>
 							<Select size="small" value={sortIndex} onChange={(e) => sortHandler(Number(e.target.value))}>
 								{sortOptions.map((option, index) => (

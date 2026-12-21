@@ -248,7 +248,8 @@
 	}
 }
 
-#pc-wrap {
+#pc-wrap,
+#mobile-wrap {
 	.product-info.stock-flash .rating-line + * {
 		animation: flash 1.6s ease;
 	}

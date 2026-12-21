@@ -1,0 +1,258 @@
+/** MOBILE: cart, checkout, success, track order, wishlist, compare and my page **/
+#mobile-wrap {
+	.cart-page,
+	.checkout-page,
+	.success-page,
+	.track-page {
+		padding: 16px 0 40px;
+	}
+	.cart-page .container,
+	.checkout-page .container {
+		flex-direction: column;
+		gap: 16px;
+	}
+	.cart-page {
+		.cart-box {
+			width: 100%;
+		}
+		.cart-side {
+			width: 100%;
+		}
+		.cart-actions {
+			flex-wrap: wrap;
+			gap: 10px;
+			padding: 16px;
+			> * {
+				flex: 1 1 auto;
+			}
+		}
+	}
+
+	/** tables turn into stacked cards **/
+	.wish-table,
+	.cart-table {
+		thead {
+			display: none;
+		}
+		tbody,
+		tr,
+		td {
+			display: block;
+			width: 100%;
+		}
+		tr {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			align-items: center;
+			gap: 10px;
+			padding: 14px 16px;
+			border-bottom: 1px solid $gray-100;
+			td {
+				padding: 0 !important;
+				border: none !important;
+			}
+			td:first-child {
+				grid-column: 1 / -1;
+			}
+		}
+		.product-cell {
+			align-items: flex-start;
+			img {
+				width: 64px !important;
+				height: 64px !important;
+			}
+			.texts {
+				max-width: none !important;
+				min-width: 0;
+				white-space: normal;
+			}
+		}
+		.quantity {
+			width: 112px !important;
+			height: 40px;
+		}
+		.line-total {
+			text-align: right;
+			display: block;
+		}
+	}
+	.wish-table tr {
+		grid-template-columns: auto minmax(0, 1fr);
+		td:last-child {
+			grid-column: 1 / -1;
+			display: flex;
+			gap: 8px;
+			> * {
+				flex: 1;
+			}
+		}
+	}
+
+	/** checkout **/
+	.checkout-page {
+		.checkout-main {
+			width: 100%;
+			gap: 24px;
+		}
+		.field-row.name,
+		.field-row.four,
+		.field-row.two {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.payment-options {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			.payment-option {
+				border-left: none !important;
+				border-bottom: 1px solid $gray-100;
+				padding: 14px 4px 6px;
+				.label {
+					font-size: 12px;
+				}
+			}
+		}
+		.saved-cards {
+			padding: 0 16px;
+			.saved-card .muted {
+				display: none;
+			}
+		}
+		.card-fields {
+			padding: 0 16px;
+		}
+		.section.boxed h3 {
+			padding: 16px 16px 0;
+		}
+		.checkout-side {
+			width: 100%;
+		}
+	}
+
+	/** track order **/
+	.track-page {
+		.track-form {
+			width: 100%;
+			gap: 16px;
+			h2 {
+				font-size: 24px;
+			}
+			.fields {
+				grid-template-columns: minmax(0, 1fr);
+			}
+		}
+	}
+	.order-tracker {
+		.tracker-head {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 8px;
+		}
+		.steps {
+			margin: 28px 8px 16px;
+			.step {
+				width: 64px;
+				gap: 8px;
+				font-size: 11px;
+				text-align: center;
+				svg {
+					font-size: 22px;
+				}
+			}
+		}
+		.tracker-body {
+			grid-template-columns: minmax(0, 1fr);
+			padding: 16px;
+		}
+		.activity-row,
+		.timeline-row {
+			font-size: 13px;
+		}
+	}
+
+	/** my page: menu becomes a scrollable chip row **/
+	.mypage {
+		padding: 12px 0 40px;
+		.container {
+			flex-direction: column;
+			gap: 16px;
+		}
+		.mypage-menu {
+			width: 100%;
+			position: static;
+			display: flex;
+			flex-direction: row;
+			overflow-x: auto;
+			box-shadow: none;
+			border: none;
+			padding: 0;
+			gap: 8px;
+			.menu-item {
+				width: auto;
+				flex-shrink: 0;
+				white-space: nowrap;
+				padding: 8px 14px;
+				border: 1px solid $gray-100;
+				border-radius: 20px;
+			}
+		}
+		.mypage-content {
+			width: 100%;
+		}
+		.mypage-box {
+			.box-title {
+				padding: 14px 16px;
+			}
+			.box-body {
+				padding: 16px;
+			}
+		}
+		.mypage-dashboard {
+			.hello p {
+				max-width: none;
+			}
+			.dash-row {
+				grid-template-columns: minmax(0, 1fr);
+			}
+			.stat-boxes {
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: 8px;
+				.stat-box {
+					flex-direction: column;
+					align-items: flex-start;
+					padding: 12px;
+					gap: 8px;
+				}
+			}
+		}
+		.cards-row {
+			flex-wrap: nowrap;
+			overflow-x: auto;
+		}
+		.payment-card,
+		.add-card-tile {
+			width: 280px;
+			flex-shrink: 0;
+		}
+		.history-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.address-row,
+		.order-detail .detail-addresses,
+		.mypage-settings .account-form {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.status-tabs {
+			overflow-x: auto;
+			white-space: nowrap;
+		}
+		.order-table-wrap,
+		.order-table {
+			display: block;
+			overflow-x: auto;
+			white-space: nowrap;
+		}
+		.order-detail .item {
+			flex-wrap: wrap;
+		}
+	}
+}
