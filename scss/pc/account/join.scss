@@ -1,6 +1,7 @@
 /** SIGN IN, SIGN UP (screens 16, 19) **/
 #pc-wrap,
-#mobile-wrap {
+#mobile-wrap,
+.sign-in-popup {
 	.join-page {
 		padding: 72px 0 100px 0;
 		&.mobile {
@@ -139,6 +140,280 @@
 					border-color: $gray-300;
 				}
 			}
+
+			/** FORGET, RESET PASSWORD, EMAIL VERIFICATION (screens 17, 18, 20) **/
+			&.single .auth-body {
+				padding: 32px;
+				gap: 20px;
+			}
+			.auth-head {
+				display: flex;
+				flex-direction: column;
+				gap: 12px;
+				text-align: center;
+				h3 {
+					font-size: 20px;
+					font-weight: 600;
+					color: $gray-900;
+				}
+				p {
+					font-size: 14px;
+					line-height: 20px;
+					color: $gray-600;
+					strong {
+						color: $gray-900;
+						font-weight: 600;
+					}
+				}
+			}
+			.input-box {
+				.resend {
+					font-size: 14px;
+					font-weight: 500;
+					color: $secondary-500;
+					cursor: pointer;
+					&.wait {
+						color: $gray-400;
+						cursor: default;
+						font-variant-numeric: tabular-nums;
+					}
+				}
+				input.code-input {
+					font-size: 20px;
+					letter-spacing: 10px;
+					font-weight: 600;
+					text-align: center;
+					&::placeholder {
+						letter-spacing: 6px;
+						font-weight: 400;
+					}
+				}
+			}
+			.auth-links {
+				display: flex;
+				flex-direction: column;
+				gap: 8px;
+				p {
+					font-size: 14px;
+					color: $gray-600;
+				}
+				a {
+					color: $secondary-500;
+					font-weight: 500;
+				}
+			}
+			.auth-foot {
+				padding: 20px 32px;
+				border-top: 1px solid $gray-100;
+				font-size: 14px;
+				line-height: 20px;
+				color: $gray-600;
+				a {
+					color: $secondary-500;
+					font-weight: 500;
+				}
+			}
+			.verified {
+				align-items: center;
+				.verified-icon {
+					font-size: 56px;
+					color: $success;
+					animation: heartPop 0.5s ease;
+				}
+				.submit {
+					width: 100%;
+				}
+			}
+		}
+	}
+}
+
+/** HEADER SIGN IN POPUP (screen 03) **/
+.MuiPopover-paper.sign-in-popup {
+	margin-top: 12px;
+	border-radius: 4px;
+	box-shadow: $dropdown-shadow;
+	.join-page.popup {
+		padding: 0;
+		.auth-card {
+			width: 424px;
+			box-shadow: none;
+		}
+		.auth-body {
+			padding: 32px;
+			gap: 16px;
+		}
+		.popup-title {
+			font-size: 20px;
+			font-weight: 600;
+			text-align: center;
+			color: $gray-900;
+		}
+		.create {
+			height: 48px;
+			font-weight: 700;
+			border: 2px solid lighten($primary, 30%);
+			color: $primary;
+			&:hover {
+				border-color: $primary;
+				background: rgba($primary, 0.06);
+			}
+		}
+	}
+}
+
+/** user icon in the header shows a dot until the email is verified **/
+#pc-wrap .icons .icon {
+	position: relative;
+	.unverified-dot {
+		position: absolute;
+		top: 6px;
+		right: 6px;
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		background: $primary;
+		border: 2px solid $secondary;
+		animation: pulse 2s infinite;
+	}
+}
+.MuiMenu-paper .verify-item {
+	color: $primary;
+	font-weight: 600;
+	display: flex;
+	gap: 8px;
+	.dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: $primary;
+	}
+}
+
+/** NEWSLETTER POPUP (screen 05) **/
+.MuiDialog-paper.newsletter-popup {
+	position: relative;
+	display: flex;
+	flex-direction: row;
+	width: 872px;
+	max-width: calc(100% - 48px);
+	border-radius: 4px;
+	overflow: hidden;
+	animation: fadeUp 0.45s ease;
+	.close {
+		position: absolute;
+		top: 12px;
+		right: 12px;
+		z-index: 2;
+		background: $white;
+		color: $gray-900;
+		&:hover {
+			background: $gray-50;
+		}
+	}
+	.popup-image {
+		position: relative;
+		width: 360px;
+		flex-shrink: 0;
+		background: $gray-50;
+		img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+		}
+		.off-badge {
+			position: absolute;
+			top: 24px;
+			left: 24px;
+			padding: 8px 14px;
+			background: $warning;
+			color: $gray-900;
+			font-weight: 700;
+			font-size: 16px;
+			border-radius: 2px;
+			animation: float 3s ease-in-out infinite;
+		}
+	}
+	.popup-content {
+		flex: 1;
+		padding: 56px 48px 40px 48px;
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		.eyebrow {
+			font-size: 14px;
+			font-weight: 600;
+			color: $secondary-500;
+			text-transform: uppercase;
+			letter-spacing: 1px;
+		}
+		h3 {
+			font-size: 32px;
+			line-height: 40px;
+			font-weight: 600;
+			color: $gray-900;
+		}
+		p {
+			font-size: 16px;
+			line-height: 24px;
+			color: $gray-600;
+		}
+		.dont-show span {
+			font-size: 14px;
+			color: $gray-600;
+		}
+		.dont-show .MuiCheckbox-root {
+			color: $primary;
+		}
+	}
+}
+
+/** NEWSLETTER FORM (home section and popup) **/
+.newsletter-form {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px;
+	background: $white;
+	border-radius: 4px;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+	input {
+		flex: 1;
+		min-width: 0;
+		height: 48px;
+		padding: 0 16px;
+		border: none;
+		outline: none;
+		font-size: 16px;
+		color: $gray-900;
+		&::placeholder {
+			color: $gray-500;
+		}
+	}
+	.MuiButton-root {
+		height: 48px;
+		padding: 0 24px;
+		color: $white;
+		font-weight: 700;
+		white-space: nowrap;
+	}
+	&.stacked {
+		border: 1px solid $gray-100;
+		box-shadow: none;
+	}
+	&.done {
+		gap: 12px;
+		padding: 16px 20px;
+		color: $gray-700;
+		animation: fadeIn 0.4s ease;
+		svg {
+			color: $success;
+			font-size: 28px;
+			animation: heartPop 0.5s ease;
+		}
+		strong {
+			color: $primary;
+			font-weight: 700;
 		}
 	}
 }

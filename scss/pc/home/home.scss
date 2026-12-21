@@ -578,3 +578,62 @@
 		gap: 24px;
 	}
 }
+
+/** SUBSCRIBE TO OUR NEWSLETTER (01) **/
+#pc-wrap .home-page .newsletter-section {
+	margin-bottom: -72px;
+	padding: 72px 0;
+	background: $secondary;
+	.container {
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		gap: 12px;
+		h3 {
+			font-size: 32px;
+			line-height: 40px;
+			font-weight: 600;
+			color: $white;
+		}
+		p {
+			max-width: 536px;
+			font-size: 16px;
+			line-height: 24px;
+			color: rgba($white, 0.7);
+			margin-bottom: 20px;
+		}
+		.newsletter-form {
+			width: 624px;
+		}
+		.brands {
+			margin-top: 32px;
+			padding-top: 32px;
+			width: 424px;
+			border-top: 1px solid rgba($white, 0.16);
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			.brand {
+				color: rgba($white, 0.8);
+				font-weight: 700;
+				font-size: 18px;
+				transition: color 0.2s;
+				&:hover {
+					color: $white;
+				}
+				&.google {
+					font-weight: 500;
+				}
+				&.amazon {
+					text-transform: lowercase;
+				}
+				&.philips,
+				&.toshiba,
+				&.samsung {
+					letter-spacing: 1px;
+					font-size: 15px;
+				}
+			}
+		}
+	}
+}
