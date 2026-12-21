@@ -25,6 +25,22 @@ const withLayoutBasic = (Component: any) => {
 					title = router.query.tab === 'signup' ? 'Sign Up' : 'Sign In';
 					crumbs = [{ label: 'User Account' }, { label: title }];
 					break;
+				case '/account/forgot-password':
+					title = 'Forget Password';
+					crumbs = [{ label: 'User Account' }, { label: 'Sign In', href: '/account/join' }, { label: title }];
+					break;
+				case '/account/reset-password':
+					title = 'Reset Password';
+					crumbs = [{ label: 'User Account' }, { label: 'Sign In', href: '/account/join' }, { label: title }];
+					break;
+				case '/account/verify-email':
+					title = 'Email Verification';
+					crumbs = [
+						{ label: 'User Account' },
+						{ label: 'Sign Up', href: '/account/join?tab=signup' },
+						{ label: title },
+					];
+					break;
 				case '/shop':
 					title = 'Shop';
 					crumbs = [{ label: 'Shop', href: '/shop' }, { label: 'Shop Grid' }];
