@@ -31,9 +31,10 @@ const groupLabel: { [key: string]: string } = {
 interface ProductInfoProps {
 	product: Product;
 	likeProductHandler?: (user: T, id: string) => void;
+	className?: string;
 }
 
-const ProductInfo = ({ product, likeProductHandler }: ProductInfoProps) => {
+const ProductInfo = ({ product, likeProductHandler, className = '' }: ProductInfoProps) => {
 	const router = useRouter();
 	const user = useReactiveVar(userVar);
 	const compareList = useReactiveVar(compareVar);
@@ -75,7 +76,7 @@ const ProductInfo = ({ product, likeProductHandler }: ProductInfoProps) => {
 	};
 
 	return (
-		<Stack className={'product-info'}>
+		<Stack className={`product-info ${className}`}>
 			<Box className={'rating-line'}>
 				<RatingStars value={product.productRating} />
 				<strong>{product.productRating.toFixed(1)} Star Rating</strong>

@@ -11,6 +11,7 @@ import { themeVar } from '../apollo/store';
 import { restoreShopState } from '../libs/shop';
 import RouteProgress from '../libs/components/common/RouteProgress';
 import BackToTop from '../libs/components/common/BackToTop';
+import LiveActivityToast from '../libs/components/common/LiveActivityToast';
 import '../scss/app.scss';
 import '../scss/pc/main.scss';
 import '../scss/mobile/main.scss';
@@ -39,6 +40,7 @@ const App = ({ Component, pageProps }: AppProps) => {
 				<RouteProgress />
 				<Component {...pageProps} />
 				{!isPanel && <BackToTop />}
+				{!isPanel && <LiveActivityToast />}
 			</ThemeProvider>
 		</ApolloProvider>
 	);

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { NextPage } from 'next';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-import { useQuery } from '@apollo/client';
+import { useQuery, useSubscription } from '@apollo/client';
 import { Box, CircularProgress, Stack } from '@mui/material';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import withLayoutFull from '../../libs/components/layout/LayoutFull';
@@ -11,6 +11,7 @@ import ProductGallery from '../../libs/components/product/ProductGallery';
 import ProductInfo from '../../libs/components/product/ProductInfo';
 import ProductTabs from '../../libs/components/product/ProductTabs';
 import ProductRow from '../../libs/components/common/ProductRow';
+import { PRODUCT_STOCK_CHANGED } from '../../apollo/user/subscription';
 import { GET_PRODUCT, GET_PRODUCTS } from '../../apollo/user/query';
 import { Product } from '../../libs/types/product/product';
 import { Direction } from '../../libs/enums/common.enum';
@@ -62,6 +63,29 @@ const ProductDetail: NextPage = () => {
 	});
 	const likeProductHandler = useLikeProduct(() => getProductRefetch({ input: productId }));
 
+	/** live stock: another buyer's order or the seller's restock shows up without a reload **/
+	const [stockFlash, setStockFlash] = useState<boolean>(false);
+	useSubscription(PRODUCT_STOCK_CHANGED, {
+		variables: { input: productId },
+		skip: !productId,
+		onData: ({ data: event }: T) => {
+			const stock = event?.data?.productStockChanged;
+			if (!stock) return;
+			setProduct((prev) =>
+				prev
+					? {
+							...prev,
+							productStock: stock.productStock,
+							productSold: stock.productSold,
+							productOptions: stock.productOptions,
+						}
+					: prev,
+			);
+			setStockFlash(true);
+			setTimeout(() => setStockFlash(false), 1600);
+		},
+	});
+
 	if (loading && !product) {
 		return (
 			<Stack className={'detail-loading'}>
@@ -100,7 +124,11 @@ const ProductDetail: NextPage = () => {
 				<Stack className={'container'}>
 					<Stack className={'detail-top'}>
 						<ProductGallery images={product.productImages} title={product.productTitle} />
-						<ProductInfo product={product} likeProductHandler={likeProductHandler} />
+						<ProductInfo
+							product={product}
+							likeProductHandler={likeProductHandler}
+							className={stockFlash ? 'stock-flash' : ''}
+						/>
 					</Stack>
 					<ProductTabs product={product} />
 					<Stack className={'related'}>
