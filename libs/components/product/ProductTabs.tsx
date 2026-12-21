@@ -7,7 +7,7 @@ import HeadsetMicOutlinedIcon from '@mui/icons-material/HeadsetMicOutlined';
 import CreditCardOutlinedIcon from '@mui/icons-material/CreditCardOutlined';
 import { Product } from '../../types/product/product';
 import { ProductOptionGroup } from '../../enums/product.enum';
-import RatingStars from '../common/RatingStars';
+import ProductReviews from './ProductReviews';
 
 const tabs = ['DESCRIPTION', 'ADDITIONAL INFORMATION', 'SPECIFICATION', 'REVIEW'];
 const features = [
@@ -116,16 +116,7 @@ const ProductTabs = ({ product }: { product: Product }) => {
 						</tbody>
 					</table>
 				)}
-				{active === 3 && (
-					<Box className={'review-summary'}>
-						<Box className={'score'}>
-							<strong>{product.productRating.toFixed(1)}</strong>
-							<RatingStars value={product.productRating} size="medium" />
-							<span>{product.productReviews.toLocaleString('en-US')} ratings</span>
-						</Box>
-						<p>Written reviews from buyers who received this product appear here once ordering is live.</p>
-					</Box>
-				)}
+				{active === 3 && <ProductReviews product={product} />}
 			</Box>
 		</Stack>
 	);
