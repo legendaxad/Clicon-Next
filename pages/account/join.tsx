@@ -89,7 +89,10 @@ const Join: NextPage = () => {
 			if (userVar().memberStatus === MemberStatus.PENDING) {
 				await sweetBasicAlert('Your seller account was created. You can sell once the Clicon team approves it.');
 			}
-			await redirectAfterAuth();
+			// signup sends the first code, so the member goes straight to screen 20
+			const query: { [key: string]: string } = { sent: '1' };
+			if (router.query.referrer) query.referrer = `${router.query.referrer}`;
+			await router.push({ pathname: '/account/verify-email', query: query });
 		} catch (err: any) {
 			await sweetMixinErrorAlert(err.message);
 		}
