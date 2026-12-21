@@ -90,6 +90,28 @@ const withLayoutBasic = (Component: any) => {
 					if (title !== 'Dashboard') crumbs.push({ label: title });
 					break;
 				}
+				case '/blog':
+					title = 'Blog';
+					crumbs = [{ label: 'Pages' }, { label: 'Blog' }];
+					break;
+				case '/blog/detail':
+					title = 'Blog Details';
+					crumbs = [{ label: 'Pages' }, { label: 'Blog', href: '/blog' }, { label: 'Details' }];
+					break;
+				case '/cs':
+					title = 'Customer Support';
+					crumbs = [{ label: 'Pages' }, { label: 'Customer Support' }];
+					break;
+				case '/cs/faq':
+					title = 'FAQs';
+					crumbs = [{ label: 'Pages' }, { label: 'Customer Support', href: '/cs' }, { label: 'FAQs' }];
+					break;
+				case '/about':
+					title = 'About Us';
+					break;
+				case '/404':
+					title = 'Page Not Found';
+					break;
 				default:
 					break;
 			}

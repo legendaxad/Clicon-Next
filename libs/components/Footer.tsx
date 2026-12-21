@@ -15,6 +15,7 @@ const quickLinks = [
 	{ label: 'Track Order', href: '/track-order' },
 	{ label: 'Customer Help', href: '/cs' },
 	{ label: 'About Us', href: '/about' },
+	{ label: 'Blog', href: '/blog' },
 ];
 const popularTags = [
 	'Game',
