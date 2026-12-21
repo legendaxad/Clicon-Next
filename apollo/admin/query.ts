@@ -38,3 +38,70 @@ export const GET_ALL_MEMBERS_BY_ADMIN = gql`
 		}
 	}
 `;
+
+/**************************
+ *        STATISTIC        *
+ *************************/
+
+export const GET_ADMIN_DASHBOARD = gql`
+	query GetAdminDashboard($input: StatisticInput!) {
+		getAdminDashboard(input: $input) {
+			days
+			revenue
+			revenueChange
+			orders
+			ordersChange
+			averageOrder
+			products
+			lowStockProducts
+			reviews
+			averageRating
+			buyers
+			newBuyers
+			sellers
+			pendingSellers
+			newInquiries
+			notRepliedReviews
+			daily {
+				date
+				revenue
+				orders
+			}
+			statusCounts {
+				key
+				count
+				amount
+			}
+			paymentCounts {
+				key
+				count
+				amount
+			}
+			categoryShare {
+				key
+				count
+				amount
+			}
+			topProducts {
+				_id
+				productTitle
+				productImage
+				sold
+				revenue
+			}
+			lowStockList {
+				_id
+				productTitle
+				productImage
+				productStock
+			}
+			topSellers {
+				_id
+				memberStoreName
+				memberImage
+				orders
+				revenue
+			}
+		}
+	}
+`;

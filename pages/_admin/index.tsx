@@ -1,99 +1,90 @@
-import React from 'react';
+import React, { useState } from 'react';
 import type { NextPage } from 'next';
-import { useRouter } from 'next/router';
-import { useQuery, useReactiveVar } from '@apollo/client';
-import { Box, Button, Stack, Typography } from '@mui/material';
-import PeopleAltOutlinedIcon from '@mui/icons-material/PeopleAltOutlined';
-import StorefrontOutlinedIcon from '@mui/icons-material/StorefrontOutlined';
-import HourglassTopRoundedIcon from '@mui/icons-material/HourglassTopRounded';
-import BlockRoundedIcon from '@mui/icons-material/BlockRounded';
+import moment from 'moment';
+import { useQuery, useReactiveVar, useSubscription } from '@apollo/client';
+import { Box, Stack, Typography } from '@mui/material';
 import withAdminLayout from '../../libs/components/layout/LayoutAdmin';
-import StatCard from '../../libs/components/panel/StatCard';
-import { GET_ALL_MEMBERS_BY_ADMIN } from '../../apollo/admin/query';
-import { MemberStatus, MemberType } from '../../libs/enums/member.enum';
+import DashboardView from '../../libs/components/panel/DashboardView';
+import { GET_ADMIN_DASHBOARD } from '../../apollo/admin/query';
+import { LIVE_ACTIVITY } from '../../apollo/user/subscription';
 import { userVar } from '../../apollo/store';
+import { DashboardStats } from '../../libs/types/statistic/statistic';
 import { T } from '../../libs/types/common';
+import { getImageUrl } from '../../libs/utils';
 
-/** counts come from getAllMembersByAdmin metaCounter; the statistic module and charts arrive in phase 7 **/
-const countQuery = (search: T) => ({
-	fetchPolicy: 'network-only' as const,
-	variables: { input: { page: 1, limit: 1, search } },
-});
-const totalOf = (data: T) => data?.getAllMembersByAdmin?.metaCounter?.[0]?.total ?? 0;
+interface FeedItem {
+	id: string;
+	productTitle: string;
+	productImage?: string;
+	buyerName: string;
+	buyerCity?: string;
+	createdAt: Date;
+}
 
+/** super admin dashboard: statistic module + a live feed of new orders (graphql-ws) **/
 const AdminHome: NextPage = () => {
-	const router = useRouter();
 	const user = useReactiveVar(userVar);
+	const [days, setDays] = useState<number>(30);
+	const [feed, setFeed] = useState<FeedItem[]>([]);
 
 	/** APOLLO REQUESTS **/
-	const buyers = useQuery(GET_ALL_MEMBERS_BY_ADMIN, countQuery({ memberType: MemberType.USER }));
-	const sellers = useQuery(GET_ALL_MEMBERS_BY_ADMIN, countQuery({ memberType: MemberType.SELLER }));
-	const pending = useQuery(
-		GET_ALL_MEMBERS_BY_ADMIN,
-		countQuery({ memberType: MemberType.SELLER, memberStatus: MemberStatus.PENDING }),
-	);
-	const blocked = useQuery(GET_ALL_MEMBERS_BY_ADMIN, countQuery({ memberStatus: MemberStatus.BLOCK }));
+	const {
+		data,
+		loading,
+		refetch: getAdminDashboardRefetch,
+	} = useQuery(GET_ADMIN_DASHBOARD, {
+		fetchPolicy: 'cache-and-network',
+		variables: { input: { days } },
+		notifyOnNetworkStatusChange: true,
+	});
+	const stats: DashboardStats | undefined = data?.getAdminDashboard;
 
-	const pendingTotal = totalOf(pending.data);
+	useSubscription(LIVE_ACTIVITY, {
+		onData: async ({ data: live }: T) => {
+			const activity = live?.data?.liveActivity;
+			if (!activity) return;
+			const item: FeedItem = { ...activity, id: `${activity.productId}-${Date.now()}` };
+			setFeed((list) => [item, ...list].slice(0, 5));
+			await getAdminDashboardRefetch({ input: { days } });
+		},
+	});
 
 	return (
 		<Stack className={'panel-page'}>
 			<Box className={'panel-page-head'}>
 				<div>
 					<Typography variant="h4">Hello, {user?.memberFullName}</Typography>
-					<span>Here is what is happening on Clicon today.</span>
+					<span>
+						<i className={'live-dot'} /> Live: the numbers update as soon as a buyer places an order.
+					</span>
 				</div>
 			</Box>
 
-			<Box className={'stat-grid'}>
-				<StatCard
-					label="Buyers"
-					value={totalOf(buyers.data)}
-					loading={buyers.loading}
-					icon={<PeopleAltOutlinedIcon />}
-					tone="blue"
-				/>
-				<StatCard
-					label="Sellers"
-					value={totalOf(sellers.data)}
-					loading={sellers.loading}
-					icon={<StorefrontOutlinedIcon />}
-					tone="green"
-				/>
-				<StatCard
-					label="Waiting for approval"
-					value={pendingTotal}
-					loading={pending.loading}
-					icon={<HourglassTopRoundedIcon />}
-					tone="orange"
-				/>
-				<StatCard
-					label="Blocked accounts"
-					value={totalOf(blocked.data)}
-					loading={blocked.loading}
-					icon={<BlockRoundedIcon />}
-					tone="red"
-				/>
-			</Box>
-
-			{pendingTotal > 0 && (
-				<Stack className={'panel-card notice'}>
-					<div>
-						<strong>
-							{pendingTotal} seller{pendingTotal > 1 ? 's are' : ' is'} waiting for your approval
-						</strong>
-						<span>New sellers cannot list products until you approve them.</span>
-					</div>
-					<Button variant="contained" onClick={() => router.push('/_admin/sellers')}>
-						Review sellers
-					</Button>
-				</Stack>
-			)}
-
-			<Stack className={'panel-card placeholder'}>
-				<strong>Sales analytics</strong>
-				<span>Revenue, orders and top products charts appear here once orders exist (phase 7).</span>
-			</Stack>
+			<DashboardView
+				stats={stats}
+				loading={loading}
+				days={days}
+				daysHandler={setDays}
+				isAdmin
+				side={
+					<Box className={'live-feed'}>
+						<h4>Live orders</h4>
+						{feed.length === 0 && <p className={'chart-empty'}>Waiting for the next order…</p>}
+						{feed.map((ele) => (
+							<Box key={ele.id} className={'feed-item'}>
+								<img src={getImageUrl(ele.productImage)} alt={''} />
+								<div>
+									<strong>{ele.buyerName}</strong> bought <span>{ele.productTitle}</span>
+									<em>
+										{ele.buyerCity ? `${ele.buyerCity} · ` : ''}
+										{moment(ele.createdAt).fromNow()}
+									</em>
+								</div>
+							</Box>
+						))}
+					</Box>
+				}
+			/>
 		</Stack>
 	);
 };

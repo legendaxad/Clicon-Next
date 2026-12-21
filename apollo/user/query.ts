@@ -631,3 +631,59 @@ export const GET_COMMENTS = gql`
 		}
 	}
 `;
+
+export const GET_SELLER_DASHBOARD = gql`
+	query GetSellerDashboard($input: StatisticInput!) {
+		getSellerDashboard(input: $input) {
+			days
+			revenue
+			revenueChange
+			orders
+			ordersChange
+			averageOrder
+			products
+			lowStockProducts
+			reviews
+			averageRating
+			buyers
+			newBuyers
+			sellers
+			pendingSellers
+			newInquiries
+			notRepliedReviews
+			daily {
+				date
+				revenue
+				orders
+			}
+			statusCounts {
+				key
+				count
+				amount
+			}
+			paymentCounts {
+				key
+				count
+				amount
+			}
+			categoryShare {
+				key
+				count
+				amount
+			}
+			topProducts {
+				_id
+				productTitle
+				productImage
+				sold
+				revenue
+			}
+			lowStockList {
+				_id
+				productTitle
+				productImage
+				productStock
+			}
+		}
+	}
+`;

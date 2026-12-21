@@ -1,15 +1,15 @@
-import React from 'react';
+import React, { useState } from 'react';
 import type { NextPage } from 'next';
 import { useRouter } from 'next/router';
-import { useQuery, useReactiveVar } from '@apollo/client';
+import { useQuery, useReactiveVar, useSubscription } from '@apollo/client';
 import { Alert, Box, Button, Stack, Typography } from '@mui/material';
-import Inventory2OutlinedIcon from '@mui/icons-material/Inventory2Outlined';
-import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
-import StarOutlineRoundedIcon from '@mui/icons-material/StarOutlineRounded';
-import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
 import withSellerLayout from '../../libs/components/layout/LayoutSeller';
-import StatCard from '../../libs/components/panel/StatCard';
-import { GET_MY_PROFILE } from '../../apollo/user/query';
+import { GET_MY_PROFILE, GET_SELLER_DASHBOARD } from '../../apollo/user/query';
+import { SELLER_ORDER_ARRIVED } from '../../apollo/user/subscription';
+import DashboardView from '../../libs/components/panel/DashboardView';
+import { formatMoney } from '../../libs/components/panel/charts/chartUtils';
+import { DashboardStats } from '../../libs/types/statistic/statistic';
+import { T } from '../../libs/types/common';
 import { userVar } from '../../apollo/store';
 import { Member } from '../../libs/types/member/member';
 import { MemberStatus } from '../../libs/enums/member.enum';
@@ -22,6 +22,31 @@ const SellerHome: NextPage = () => {
 	const { data, loading } = useQuery(GET_MY_PROFILE, { fetchPolicy: 'network-only' });
 	const profile: Member | undefined = data?.getMyProfile;
 	const status = profile?.memberStatus ?? user.memberStatus;
+	const [days, setDays] = useState<number>(30);
+	const [arrived, setArrived] = useState<string>('');
+
+	const {
+		data: statsData,
+		loading: statsLoading,
+		refetch: getSellerDashboardRefetch,
+	} = useQuery(GET_SELLER_DASHBOARD, {
+		fetchPolicy: 'cache-and-network',
+		variables: { input: { days } },
+		skip: status !== MemberStatus.ACTIVE,
+		notifyOnNetworkStatusChange: true,
+	});
+	const stats: DashboardStats | undefined = statsData?.getSellerDashboard;
+
+	/** live: a new order refreshes the numbers **/
+	useSubscription(SELLER_ORDER_ARRIVED, {
+		skip: status !== MemberStatus.ACTIVE,
+		onData: async ({ data: live }: T) => {
+			const order = live?.data?.sellerOrderArrived;
+			if (!order) return;
+			setArrived(`New order #${order.orderCode} for ${formatMoney(order.orderTotal)}`);
+			await getSellerDashboardRefetch({ input: { days } });
+		},
+	});
 
 	return (
 		<Stack className={'panel-page'}>
@@ -47,41 +72,21 @@ const SellerHome: NextPage = () => {
 				</Alert>
 			)}
 
-			<Box className={'stat-grid'}>
-				<StatCard
-					label="Products"
-					value={profile?.memberProducts}
-					loading={loading}
-					icon={<Inventory2OutlinedIcon />}
-					tone="blue"
-				/>
-				<StatCard
-					label="Items sold"
-					value={profile?.memberSales}
-					loading={loading}
-					icon={<ShoppingBagOutlinedIcon />}
-					tone="green"
-				/>
-				<StatCard
-					label="Reviews"
-					value={profile?.memberReviews}
-					loading={loading}
-					icon={<StarOutlineRoundedIcon />}
-					tone="orange"
-				/>
-				<StatCard
-					label="Store views"
-					value={profile?.memberViews}
-					loading={loading}
-					icon={<VisibilityOutlinedIcon />}
-					tone="red"
-				/>
-			</Box>
-
-			<Stack className={'panel-card placeholder'}>
-				<strong>Sales overview</strong>
-				<span>Your revenue chart, latest orders and low stock alerts appear here once you start selling.</span>
-			</Stack>
+			<DashboardView
+				stats={stats}
+				loading={statsLoading}
+				days={days}
+				daysHandler={setDays}
+				isAdmin={false}
+				side={
+					arrived ? (
+						<Box className={'live-feed'}>
+							<h4>Just now</h4>
+							<p className={'arrived'}>{arrived}</p>
+						</Box>
+					) : null
+				}
+			/>
 		</Stack>
 	);
 };
