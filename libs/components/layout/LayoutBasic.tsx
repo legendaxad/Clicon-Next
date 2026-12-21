@@ -37,6 +37,26 @@ const withLayoutBasic = (Component: any) => {
 					title = 'Compare';
 					crumbs = [{ label: 'Compare' }];
 					break;
+				case '/cart':
+					title = 'Shopping Cart';
+					crumbs = [{ label: 'Shopping Cart' }];
+					break;
+				case '/checkout':
+					title = 'Checkout';
+					crumbs = [{ label: 'Shopping Cart', href: '/cart' }, { label: 'Checkout' }];
+					break;
+				case '/checkout/success':
+					title = 'Order Placed';
+					crumbs = [];
+					break;
+				case '/track-order':
+					title = 'Track Order';
+					crumbs = [{ label: 'Pages' }, { label: 'Track Order' }];
+					break;
+				case '/track-order/detail':
+					title = 'Track Order';
+					crumbs = [{ label: 'User Account' }, { label: 'Track Order', href: '/track-order' }, { label: 'Details' }];
+					break;
 				case '/mypage':
 					title = 'Dashboard';
 					crumbs = [{ label: 'User Account' }, { label: 'Dashboard' }];
