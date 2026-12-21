@@ -17,3 +17,6 @@ export const supportEmail = 'support@clicon.com';
 
 /** a new code can be asked for after this many seconds (same as clicon-api CODE_RESEND_SECONDS) **/
 export const CODE_RESEND_SECONDS = 60;
+
+/** same as clicon-api LOW_STOCK_LIMIT **/
+export const LOW_STOCK_LIMIT = 5;

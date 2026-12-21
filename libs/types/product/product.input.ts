@@ -75,3 +75,16 @@ export interface OrdinaryInquiry {
 	page: number;
 	limit: number;
 }
+
+export interface AllProductsInquiry {
+	page: number;
+	limit: number;
+	sort?: string;
+	direction?: Direction;
+	search: {
+		productStatus?: ProductStatus;
+		memberId?: string;
+		categoryId?: string;
+		text?: string;
+	};
+}

@@ -1,4 +1,5 @@
 import { gql } from '@apollo/client';
+import { ARTICLE_FIELDS, ORDER_FIELDS, REVIEW_FIELDS } from '../user/query';
 
 /**************************
  *         MEMBER         *
@@ -101,6 +102,217 @@ export const GET_ADMIN_DASHBOARD = gql`
 				memberImage
 				orders
 				revenue
+			}
+		}
+	}
+`;
+
+/**************************
+ *         PRODUCT        *
+ *************************/
+
+export const GET_ALL_PRODUCTS_BY_ADMIN = gql`
+	query GetAllProductsByAdmin($input: AllProductsInquiry!) {
+		getAllProductsByAdmin(input: $input) {
+			list {
+				_id
+				productStatus
+				productTitle
+				productSku
+				productBrand
+				productPrice
+				productSalePrice
+				productStock
+				productImages
+				productLabel
+				productViews
+				productLikes
+				productSold
+				productRating
+				productReviews
+				productRank
+				createdAt
+				memberData {
+					_id
+					memberFullName
+					memberStoreName
+					memberStoreLogo
+				}
+				categoryData {
+					_id
+					categoryName
+				}
+			}
+			metaCounter {
+				total
+			}
+		}
+	}
+`;
+
+/**************************
+ *          ORDER         *
+ *************************/
+
+export const GET_ALL_ORDERS_BY_ADMIN = gql`
+	query GetAllOrdersByAdmin($input: OrdersInquiry!) {
+		getAllOrdersByAdmin(input: $input) {
+			list {
+				${ORDER_FIELDS}
+				memberData {
+					_id
+					memberFullName
+					memberEmail
+					memberImage
+				}
+			}
+			metaCounter {
+				total
+			}
+		}
+	}
+`;
+
+/**************************
+ *        CATEGORY        *
+ *************************/
+
+export const GET_ALL_CATEGORIES_BY_ADMIN = gql`
+	query GetAllCategoriesByAdmin($input: CategoriesInquiry!) {
+		getAllCategoriesByAdmin(input: $input) {
+			_id
+			categoryName
+			categorySlug
+			categoryStatus
+			categoryImage
+			categoryDesc
+			categoryParentId
+			categoryOrder
+			categoryProducts
+			createdAt
+			updatedAt
+		}
+	}
+`;
+
+/**************************
+ *         COUPON         *
+ *************************/
+
+export const GET_ALL_COUPONS_BY_ADMIN = gql`
+	query GetAllCouponsByAdmin($input: CouponsInquiry!) {
+		getAllCouponsByAdmin(input: $input) {
+			list {
+				_id
+				couponCode
+				couponStatus
+				couponType
+				couponValue
+				couponMinAmount
+				couponMaxUses
+				couponUsed
+				couponDesc
+				couponExpiresAt
+				memberId
+				createdAt
+				updatedAt
+			}
+			metaCounter {
+				total
+			}
+		}
+	}
+`;
+
+/**************************
+ *         REVIEW         *
+ *************************/
+
+export const GET_ALL_REVIEWS_BY_ADMIN = gql`
+	query GetAllReviewsByAdmin($input: AllReviewsInquiry!) {
+		getAllReviewsByAdmin(input: $input) {
+			list {
+				${REVIEW_FIELDS}
+				memberData {
+					_id
+					memberFullName
+					memberImage
+				}
+				productData {
+					_id
+					productTitle
+					productImages
+				}
+				sellerData {
+					_id
+					memberStoreName
+				}
+			}
+			metaCounter {
+				total
+			}
+		}
+	}
+`;
+
+/**************************
+ *      BOARD-ARTICLE      *
+ *************************/
+
+export const GET_ALL_BOARD_ARTICLES_BY_ADMIN = gql`
+	query GetAllBoardArticlesByAdmin($input: AllBoardArticlesInquiry!) {
+		getAllBoardArticlesByAdmin(input: $input) {
+			list {
+				${ARTICLE_FIELDS}
+				articleContent
+			}
+			metaCounter {
+				total
+			}
+		}
+	}
+`;
+
+/**************************
+ *         INQUIRY        *
+ *************************/
+
+export const GET_ALL_INQUIRIES_BY_ADMIN = gql`
+	query GetAllInquiriesByAdmin($input: AllInquiriesInquiry!) {
+		getAllInquiriesByAdmin(input: $input) {
+			list {
+				_id
+				inquiryStatus
+				inquiryName
+				inquiryEmail
+				inquirySubject
+				inquiryMessage
+				memberId
+				createdAt
+			}
+			metaCounter {
+				total
+			}
+		}
+	}
+`;
+
+/**************************
+ *       NEWSLETTER       *
+ *************************/
+
+export const GET_ALL_NEWSLETTERS_BY_ADMIN = gql`
+	query GetAllNewslettersByAdmin($input: OrdinaryInquiry!) {
+		getAllNewslettersByAdmin(input: $input) {
+			list {
+				_id
+				newsletterEmail
+				couponCode
+				memberId
+				createdAt
+			}
+			metaCounter {
+				total
 			}
 		}
 	}

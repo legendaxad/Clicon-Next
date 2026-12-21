@@ -17,6 +17,7 @@ export interface Review {
 	updatedAt: Date;
 	memberData?: Member;
 	productData?: Product;
+	sellerData?: Member;
 }
 
 export interface RatingCount {

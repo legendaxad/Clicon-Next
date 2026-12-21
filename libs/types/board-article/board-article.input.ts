@@ -1,4 +1,4 @@
-import { BoardArticleCategory } from '../../enums/board-article.enum';
+import { BoardArticleCategory, BoardArticleStatus } from '../../enums/board-article.enum';
 import { Direction } from '../../enums/common.enum';
 
 interface BAISearch {
@@ -13,4 +13,24 @@ export interface BoardArticlesInquiry {
 	sort?: string;
 	direction?: Direction;
 	search: BAISearch;
+}
+
+export interface BoardArticleInput {
+	articleCategory: BoardArticleCategory;
+	articleTitle: string;
+	articleSummary: string;
+	articleContent: string;
+	articleImage: string;
+	articleTags: string[];
+}
+
+export interface AllBoardArticlesInquiry {
+	page: number;
+	limit: number;
+	sort?: string;
+	direction?: Direction;
+	search: {
+		articleStatus?: BoardArticleStatus;
+		articleCategory?: BoardArticleCategory;
+	};
 }

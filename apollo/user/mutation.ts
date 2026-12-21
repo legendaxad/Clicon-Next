@@ -397,3 +397,17 @@ export const CREATE_INQUIRY = gql`
 		}
 	}
 `;
+
+/**************************
+ *      SELLER REVIEW      *
+ *************************/
+
+export const REPLY_REVIEW_BY_SELLER = gql`
+	mutation ReplyReviewBySeller($input: ReviewReplyInput!) {
+		replyReviewBySeller(input: $input) {
+			_id
+			reviewReply
+			repliedAt
+		}
+	}
+`;

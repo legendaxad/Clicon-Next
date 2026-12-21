@@ -321,7 +321,7 @@ export const GET_SELLER_PRODUCT = gql`
  *          ORDER         *
  *************************/
 
-const ORDER_FIELDS = `
+export const ORDER_FIELDS = `
 	_id
 	orderCode
 	orderGroupCode
@@ -491,7 +491,7 @@ export const GET_ORDER = gql`
  *         REVIEW         *
  *************************/
 
-const REVIEW_FIELDS = `
+export const REVIEW_FIELDS = `
 	_id
 	reviewStatus
 	reviewRating
@@ -541,7 +541,7 @@ export const GET_MY_REVIEWS = gql`
  *      BOARD-ARTICLE      *
  *************************/
 
-const ARTICLE_FIELDS = `
+export const ARTICLE_FIELDS = `
 	_id
 	articleCategory
 	articleStatus
@@ -683,6 +683,33 @@ export const GET_SELLER_DASHBOARD = gql`
 				productTitle
 				productImage
 				productStock
+			}
+		}
+	}
+`;
+
+/**************************
+ *      SELLER REVIEW      *
+ *************************/
+
+export const GET_SELLER_REVIEWS = gql`
+	query GetSellerReviews($input: SellerReviewsInquiry!) {
+		getSellerReviews(input: $input) {
+			list {
+				${REVIEW_FIELDS}
+				memberData {
+					_id
+					memberFullName
+					memberImage
+				}
+				productData {
+					_id
+					productTitle
+					productImages
+				}
+			}
+			metaCounter {
+				total
 			}
 		}
 	}
