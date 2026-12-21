@@ -13,6 +13,7 @@ export const Messages = {
 };
 
 export const supportPhone = '+1-202-555-0104';
+export const supportEmail = 'support@clicon.com';
 
 /** a new code can be asked for after this many seconds (same as clicon-api CODE_RESEND_SECONDS) **/
 export const CODE_RESEND_SECONDS = 60;

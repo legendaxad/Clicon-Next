@@ -1,0 +1,98 @@
+import React, { useEffect, useState } from 'react';
+import { NextPage } from 'next';
+import { useRouter } from 'next/router';
+import { Accordion, AccordionDetails, AccordionSummary, Box, Stack } from '@mui/material';
+import AddRoundedIcon from '@mui/icons-material/AddRounded';
+import RemoveRoundedIcon from '@mui/icons-material/RemoveRounded';
+import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
+import { faqs, faqTopics } from '../../libs/content';
+import AskSupportForm from '../../libs/components/content/AskSupportForm';
+
+export const getStaticProps = async ({ locale }: any) => ({
+	props: {
+		...(await serverSideTranslations(locale, ['common'])),
+	},
+});
+
+/** screen 21 FAQs: ?topic= and ?search= come from the help center (24) **/
+const Faq: NextPage = () => {
+	const router = useRouter();
+	const [topic, setTopic] = useState<string>('');
+	const [text, setText] = useState<string>('');
+	const [expanded, setExpanded] = useState<string | false>(false);
+
+	/** LIFECYCLES **/
+	useEffect(() => {
+		if (!router.isReady) return;
+		const search = (router.query.search as string) ?? '';
+		setTopic((router.query.topic as string) ?? '');
+		setText(search);
+		const exact = faqs.find((faq) => faq.question === search);
+		setExpanded(exact ? exact.question : search ? false : faqs[0].question);
+	}, [router.isReady, router.query.topic, router.query.search]);
+
+	const keyword = text.trim().toLowerCase();
+	const list = faqs.filter(
+		(faq) =>
+			(!topic || faq.topic === topic) && (!keyword || `${faq.question} ${faq.answer}`.toLowerCase().includes(keyword)),
+	);
+
+	return (
+		<Stack className={'faq-page'}>
+			<Stack className={'container'}>
+				<Stack className={'faq-main'}>
+					<h1>Frequently Asked Questions</h1>
+					<Box className={'faq-tools'}>
+						<Box className={'faq-search'}>
+							<SearchRoundedIcon />
+							<input value={text} placeholder={'Search questions...'} onChange={(e) => setText(e.target.value)} />
+						</Box>
+						<Box className={'topic-chips'}>
+							<button className={!topic ? 'active' : ''} onClick={() => setTopic('')}>
+								All
+							</button>
+							{faqTopics.map((ele) => (
+								<button
+									key={ele.key}
+									className={topic === ele.key ? 'active' : ''}
+									onClick={() => setTopic(topic === ele.key ? '' : ele.key)}
+								>
+									{ele.label}
+								</button>
+							))}
+						</Box>
+					</Box>
+
+					<Box className={'faq-list'}>
+						{list.map((faq) => (
+							<Accordion
+								key={faq.question}
+								disableGutters
+								elevation={0}
+								expanded={expanded === faq.question}
+								onChange={(e, open) => setExpanded(open ? faq.question : false)}
+							>
+								<AccordionSummary expandIcon={expanded === faq.question ? <RemoveRoundedIcon /> : <AddRoundedIcon />}>
+									{faq.question}
+								</AccordionSummary>
+								<AccordionDetails>{faq.answer}</AccordionDetails>
+							</Accordion>
+						))}
+						{!list.length && (
+							<Box className={'no-data'}>
+								<img src={'/img/icons/empty.svg'} alt={''} />
+								<p>No question matches your search. Ask our support team on the right.</p>
+							</Box>
+						)}
+					</Box>
+				</Stack>
+
+				<AskSupportForm />
+			</Stack>
+		</Stack>
+	);
+};
+
+export default withLayoutBasic(Faq);
