@@ -1,0 +1,322 @@
+/** MOBILE: home page (01). Same markup as desktop, stacked into one column **/
+#mobile-wrap .home-page {
+	gap: 36px;
+	padding-bottom: 40px;
+
+	.section-head {
+		flex-wrap: wrap;
+		gap: 10px;
+		margin-bottom: 16px;
+		h2 {
+			font-size: 20px;
+		}
+		.left,
+		.right {
+			flex-wrap: wrap;
+			gap: 10px;
+		}
+		.ends {
+			margin-right: 0;
+		}
+	}
+	.center-title {
+		font-size: 20px;
+		margin-bottom: 16px;
+	}
+
+	/** banner **/
+	.home-banner {
+		padding-top: 16px;
+		.container {
+			gap: 16px;
+		}
+		.widgets {
+			flex-direction: column;
+			height: auto;
+			gap: 16px;
+		}
+		.main-widget {
+			height: 480px;
+			flex: none;
+			padding: 0;
+			.slide {
+				padding: 24px;
+				flex-direction: column;
+				align-items: flex-start;
+				justify-content: flex-start;
+			}
+			.content {
+				width: 100%;
+				gap: 10px;
+				h2 {
+					font-size: 28px;
+					line-height: 34px;
+				}
+				p {
+					font-size: 14px;
+				}
+				.MuiButton-contained {
+					height: 44px;
+					width: 160px;
+					margin-top: 4px;
+				}
+			}
+			img {
+				right: 16px;
+				bottom: 44px;
+				height: 150px;
+				max-width: 60%;
+				object-fit: contain;
+			}
+			.price-circle {
+				top: auto;
+				right: auto;
+				left: 24px;
+				bottom: 64px;
+				width: 72px;
+				height: 72px;
+				font-size: 16px;
+			}
+			.dots {
+				left: 24px;
+				bottom: 24px;
+			}
+		}
+		.small-widgets {
+			width: 100%;
+			gap: 16px;
+		}
+		.small-widget {
+			flex: none;
+			min-height: 180px;
+			padding: 24px;
+			.content {
+				max-width: 60%;
+				h3 {
+					font-size: 20px;
+					line-height: 26px;
+				}
+			}
+			&.dark img {
+				height: 80%;
+			}
+			&.light img {
+				width: 110px;
+			}
+		}
+		.features {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 16px;
+			padding: 16px;
+			.feature {
+				gap: 10px;
+				border: none !important;
+				padding: 0 !important;
+				svg {
+					font-size: 28px;
+				}
+				strong {
+					font-size: 12px;
+				}
+				span {
+					font-size: 12px;
+				}
+			}
+		}
+	}
+
+	/** best deals: big card on top, small cards two by two **/
+	.best-deals {
+		.deals-grid {
+			grid-template-columns: minmax(0, 1fr);
+			.product-card {
+				border-right: none;
+			}
+			> .product-card {
+				border-bottom: 1px solid $gray-100;
+			}
+		}
+		.small-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			.product-card {
+				border-right: 1px solid $gray-100;
+				border-bottom: 1px solid $gray-100 !important;
+				&:nth-child(2n) {
+					border-right: none;
+				}
+				.image-box {
+					height: 140px;
+				}
+			}
+		}
+	}
+
+	/** categories **/
+	.category-slider {
+		.category-item {
+			height: 150px;
+			padding: 12px 6px;
+			gap: 10px;
+			img {
+				width: 72px;
+				height: 72px;
+			}
+			span {
+				font-size: 12px;
+				text-align: center;
+				white-space: normal;
+			}
+		}
+		.slider-arrow {
+			display: none;
+		}
+	}
+
+	/** featured and accessories: promo on top, products two by two **/
+	.tabbed-products {
+		.container {
+			flex-direction: column !important;
+			gap: 16px;
+		}
+		.side {
+			width: 100%;
+			order: 2;
+		}
+		.products-box {
+			order: 1;
+			min-width: 0;
+		}
+		.tabs {
+			width: 100%;
+			overflow-x: auto;
+			.tab {
+				white-space: nowrap;
+			}
+		}
+		.products-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 10px;
+			min-height: 0;
+		}
+	}
+	.side-stack {
+		flex-direction: column;
+	}
+	.promo-tall {
+		height: auto;
+		min-height: 420px;
+		padding: 24px;
+	}
+
+	/** banners **/
+	.double-banner .container {
+		flex-direction: column;
+		gap: 16px;
+	}
+	.promo-wide {
+		flex: none;
+		height: auto;
+		min-height: 260px;
+		padding: 24px;
+		.content {
+			width: 58%;
+			z-index: 1;
+			h3,
+			h2 {
+				font-size: 22px;
+				line-height: 28px;
+			}
+			p {
+				font-size: 13px;
+			}
+		}
+		img {
+			position: absolute;
+			right: 0;
+			bottom: 0;
+			max-width: 45%;
+			max-height: 85%;
+			object-fit: contain;
+		}
+	}
+	.macbook-banner .container {
+		width: calc(100% - 32px);
+		margin: 0 16px;
+		height: auto;
+		padding: 28px 20px;
+		flex-direction: column;
+		gap: 24px;
+		.content {
+			width: 100%;
+			h2 {
+				font-size: 28px;
+			}
+			p {
+				font-size: 16px;
+				line-height: 24px;
+			}
+		}
+		.image img {
+			width: 100%;
+		}
+		.price-circle {
+			width: 72px;
+			height: 72px;
+			font-size: 16px;
+		}
+	}
+
+	/** four small lists stacked **/
+	.product-lists .container {
+		flex-direction: column;
+		gap: 28px;
+		.product-column {
+			width: 100%;
+		}
+	}
+
+	/** latest news one per row **/
+	.latest-news {
+		.news-head {
+			flex-direction: column;
+			align-items: center;
+			gap: 6px;
+			margin-bottom: 20px;
+			h2 {
+				font-size: 22px;
+			}
+			.browse {
+				position: static;
+				transform: none;
+			}
+		}
+		.news-grid {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 16px;
+		}
+	}
+}
+
+#mobile-wrap .home-page .newsletter-section {
+	margin-bottom: -40px;
+	padding: 40px 0;
+	.container {
+		h3 {
+			font-size: 24px;
+			line-height: 30px;
+		}
+		p {
+			font-size: 14px;
+		}
+		.newsletter-form {
+			width: 100%;
+		}
+		.brands {
+			width: 100%;
+			flex-wrap: wrap;
+			gap: 12px;
+			justify-content: center;
+		}
+	}
+}

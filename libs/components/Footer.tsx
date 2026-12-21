@@ -40,7 +40,23 @@ const Footer = () => {
 		return (
 			<Stack className={'footer-container'}>
 				<img src="/img/logo/logoFooter.svg" alt="Clicon" className={'logo'} />
-				<span>Clicon - eCommerce &copy; {new Date().getFullYear()}</span>
+				<p className={'phone'}>(629) 555-0129</p>
+				<p className={'address'}>4517 Washington Ave. Manchester, Kentucky 39495</p>
+				<Box className={'links'}>
+					{quickLinks.map((link) => (
+						<Link key={link.label} href={link.href}>
+							{link.label}
+						</Link>
+					))}
+				</Box>
+				<Box className={'tags'}>
+					{popularTags.slice(0, 8).map((tag) => (
+						<Link key={tag} href={`/shop?text=${encodeURIComponent(tag)}`} className={'tag'}>
+							{tag}
+						</Link>
+					))}
+				</Box>
+				<span className={'copyright'}>Clicon - eCommerce Template &copy; {new Date().getFullYear()}</span>
 			</Stack>
 		);
 	}

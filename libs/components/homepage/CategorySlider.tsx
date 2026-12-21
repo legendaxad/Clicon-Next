@@ -8,11 +8,13 @@ import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import { GET_CATEGORIES } from '../../../apollo/user/query';
 import { Category } from '../../types/category/category';
+import useDeviceDetect from '../../hooks/useDeviceDetect';
 import { getImageUrl } from '../../utils';
 
 /** "Shop with Categorys" slider on screen 01 **/
 const CategorySlider = () => {
 	const router = useRouter();
+	const device = useDeviceDetect();
 
 	/** APOLLO REQUESTS **/
 	const { data } = useQuery(GET_CATEGORIES, { fetchPolicy: 'cache-first' });
@@ -28,9 +30,10 @@ const CategorySlider = () => {
 						<ArrowBackRoundedIcon />
 					</button>
 					<Swiper
+						key={device}
 						modules={[Navigation]}
-						slidesPerView={6}
-						spaceBetween={18}
+						slidesPerView={device === 'mobile' ? 3 : 6}
+						spaceBetween={device === 'mobile' ? 10 : 18}
 						navigation={{ prevEl: '.cat-prev', nextEl: '.cat-next' }}
 						loop={categories.length > 6}
 					>

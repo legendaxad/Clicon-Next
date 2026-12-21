@@ -19,6 +19,9 @@ import SyncAltRoundedIcon from '@mui/icons-material/SyncAltRounded';
 import HeadsetMicOutlinedIcon from '@mui/icons-material/HeadsetMicOutlined';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import PhoneInTalkOutlinedIcon from '@mui/icons-material/PhoneInTalkOutlined';
+import MenuRoundedIcon from '@mui/icons-material/MenuRounded';
+import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
+import StorefrontOutlinedIcon from '@mui/icons-material/StorefrontOutlined';
 import { cartVar, compareVar, currencyVar, userVar } from '../../apollo/store';
 import { GET_CATEGORIES, GET_CURRENCY_RATES } from '../../apollo/user/query';
 import { Category } from '../types/category/category';
@@ -27,6 +30,7 @@ import { saveCurrency } from '../shop';
 import SearchBox from './common/SearchBox';
 import SignInPopup from './account/SignInPopup';
 import CartPopup from './cart/CartPopup';
+import MobileMenu from './common/MobileMenu';
 import { getJwtToken, logOut, updateUserInfo } from '../auth';
 import { MemberType } from '../enums/member.enum';
 import { supportPhone } from '../config';
@@ -51,6 +55,7 @@ const Top = () => {
 	const [signInAnchor, setSignInAnchor] = useState<null | HTMLElement>(null);
 	const [fixed, setFixed] = useState<boolean>(false);
 	const [cartAnchor, setCartAnchor] = useState<null | HTMLElement>(null);
+	const [menuOpen, setMenuOpen] = useState<boolean>(false);
 
 	/** APOLLO REQUESTS **/
 	const { data: getCurrencyRatesData } = useQuery(GET_CURRENCY_RATES, { fetchPolicy: 'cache-first' });
@@ -102,23 +107,54 @@ const Top = () => {
 	};
 
 	if (device === 'mobile') {
+		const tabs = [
+			{ label: 'Home', href: '/', icon: <HomeOutlinedIcon /> },
+			{ label: 'Shop', href: '/shop', icon: <StorefrontOutlinedIcon /> },
+			{ label: 'Wishlist', href: '/wishlist', icon: <FavoriteBorderRoundedIcon /> },
+			{ label: 'Cart', href: '/cart', icon: <ShoppingCartOutlinedIcon />, badge: cartCount },
+			{ label: 'Account', href: user?._id ? '/mypage' : '/account/join', icon: <PersonOutlineRoundedIcon /> },
+		];
 		return (
 			<Stack className={'navbar'}>
-				<Stack className={'navbar-main'}>
-					<Link href={'/'} className={'logo-box'}>
-						<img src="/img/logo/logo.svg" alt="Clicon" />
-					</Link>
-					<Box className={'icons'}>
-						<IconButton onClick={() => router.push('/cart')}>
-							<Badge badgeContent={cartCount} showZero color="default">
-								<ShoppingCartOutlinedIcon />
-							</Badge>
+				<Stack className={`navbar-main ${fixed ? 'fixed' : ''}`}>
+					<Box className={'bar-row'}>
+						<IconButton onClick={() => setMenuOpen(true)} aria-label="Open menu" className={'menu-btn'}>
+							<MenuRoundedIcon />
 						</IconButton>
-						<IconButton onClick={userClickHandler}>
-							<PersonOutlineRoundedIcon />
-						</IconButton>
+						<Link href={'/'} className={'logo-box'}>
+							<img src="/img/logo/logo.svg" alt="Clicon" />
+						</Link>
+						<Box className={'icons'}>
+							<IconButton onClick={() => router.push('/compare')} aria-label="Compare">
+								<Badge badgeContent={compareList.length} color="default" className={'cart-badge'}>
+									<SyncAltRoundedIcon />
+								</Badge>
+							</IconButton>
+							<IconButton onClick={() => router.push('/cart')} aria-label="Cart">
+								<Badge badgeContent={cartCount} showZero color="default" className={'cart-badge'}>
+									<ShoppingCartOutlinedIcon />
+								</Badge>
+							</IconButton>
+						</Box>
 					</Box>
+					<SearchBox />
 				</Stack>
+				<MobileMenu open={menuOpen} categories={categories} rates={rates} onClose={() => setMenuOpen(false)} />
+
+				{/* bottom tab bar, always in thumb reach */}
+				<Box className={'bottom-nav'}>
+					{tabs.map((tab) => {
+						const active = tab.href === '/' ? router.pathname === '/' : router.pathname.startsWith(tab.href);
+						return (
+							<Link key={tab.label} href={tab.href} className={`tab ${active ? 'active' : ''}`}>
+								<Badge badgeContent={tab.badge ?? 0} color="primary">
+									{tab.icon}
+								</Badge>
+								<span>{tab.label}</span>
+							</Link>
+						);
+					})}
+				</Box>
 			</Stack>
 		);
 	}
