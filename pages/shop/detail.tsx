@@ -1,0 +1,109 @@
+import React, { useState } from 'react';
+import { NextPage } from 'next';
+import Head from 'next/head';
+import { useRouter } from 'next/router';
+import { useQuery } from '@apollo/client';
+import { Box, CircularProgress, Stack } from '@mui/material';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import withLayoutFull from '../../libs/components/layout/LayoutFull';
+import Breadcrumb from '../../libs/components/common/Breadcrumb';
+import ProductGallery from '../../libs/components/product/ProductGallery';
+import ProductInfo from '../../libs/components/product/ProductInfo';
+import ProductTabs from '../../libs/components/product/ProductTabs';
+import ProductRow from '../../libs/components/common/ProductRow';
+import { GET_PRODUCT, GET_PRODUCTS } from '../../apollo/user/query';
+import { Product } from '../../libs/types/product/product';
+import { Direction } from '../../libs/enums/common.enum';
+import { T } from '../../libs/types/common';
+import useLikeProduct from '../../libs/hooks/useLikeProduct';
+
+export const getStaticProps = async ({ locale }: any) => ({
+	props: {
+		...(await serverSideTranslations(locale, ['common'])),
+	},
+});
+
+const RelatedColumn = ({ title, search, exclude }: { title: string; search: T; exclude: string }) => {
+	/** APOLLO REQUESTS **/
+	const { data } = useQuery(GET_PRODUCTS, {
+		fetchPolicy: 'cache-and-network',
+		variables: { input: { page: 1, limit: 4, sort: 'productRank', direction: Direction.DESC, search } },
+	});
+	const list: Product[] = (data?.getProducts?.list ?? []).filter((ele: Product) => ele._id !== exclude).slice(0, 3);
+
+	return (
+		<Box className={'product-column'}>
+			<h3>{title}</h3>
+			{list.map((product) => (
+				<ProductRow key={product._id} product={product} />
+			))}
+			{!list.length && <p className={'empty'}>Nothing here yet.</p>}
+		</Box>
+	);
+};
+
+/** screen 08 Product details **/
+const ProductDetail: NextPage = () => {
+	const router = useRouter();
+	const productId = router.query.id as string;
+	const [product, setProduct] = useState<Product | null>(null);
+
+	/** APOLLO REQUESTS **/
+	const { loading, error, refetch: getProductRefetch } = useQuery(GET_PRODUCT, {
+		fetchPolicy: 'network-only',
+		variables: { input: productId },
+		skip: !productId,
+		notifyOnNetworkStatusChange: true,
+		onCompleted: (data: T) => setProduct(data?.getProduct ?? null),
+	});
+	const likeProductHandler = useLikeProduct(() => getProductRefetch({ input: productId }));
+
+	if (loading && !product) {
+		return (
+			<Stack className={'detail-loading'}>
+				<CircularProgress />
+			</Stack>
+		);
+	}
+	if (error || !product) {
+		return (
+			<Stack className={'detail-page'}>
+				<div className={'no-data'}>
+					<p>This product is not available anymore.</p>
+				</div>
+			</Stack>
+		);
+	}
+
+	return (
+		<>
+			<Head>
+				<title>{`${product.productTitle} | Clicon`}</title>
+			</Head>
+			<Breadcrumb
+				items={[
+					{ label: 'Shop', href: '/shop' },
+					{ label: product.categoryData?.categoryName ?? 'Category', href: `/shop?category=${product.productCategoryId}` },
+					{ label: product.productTitle.length > 40 ? `${product.productTitle.slice(0, 40)}...` : product.productTitle },
+				]}
+			/>
+			<Stack className={'detail-page'}>
+				<Stack className={'container'}>
+					<Stack className={'detail-top'}>
+						<ProductGallery images={product.productImages} title={product.productTitle} />
+						<ProductInfo product={product} likeProductHandler={likeProductHandler} />
+					</Stack>
+					<ProductTabs product={product} />
+					<Stack className={'related'}>
+						<RelatedColumn title={'RELATED PRODUCT'} search={{ categoryId: product.productCategoryId }} exclude={product._id} />
+						<RelatedColumn title={'PRODUCT ACCESSORIES'} search={{ tagList: ['Keyboard', 'Webcam', 'Controller', 'Headphone'] }} exclude={product._id} />
+						<RelatedColumn title={`${product.productBrand.toUpperCase()} PRODUCT`} search={{ brandList: [product.productBrand] }} exclude={product._id} />
+						<RelatedColumn title={'FEATURED PRODUCTS'} search={{ memberId: product.memberId }} exclude={product._id} />
+					</Stack>
+				</Stack>
+			</Stack>
+		</>
+	);
+};
+
+export default withLayoutFull(ProductDetail);

@@ -1,0 +1,207 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { useRouter } from 'next/router';
+import { useReactiveVar } from '@apollo/client';
+import { Box, Button, Divider, IconButton, MenuItem, Select, Stack } from '@mui/material';
+import RemoveRoundedIcon from '@mui/icons-material/RemoveRounded';
+import AddRoundedIcon from '@mui/icons-material/AddRounded';
+import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
+import FavoriteBorderRoundedIcon from '@mui/icons-material/FavoriteBorderRounded';
+import FavoriteRoundedIcon from '@mui/icons-material/FavoriteRounded';
+import SyncAltRoundedIcon from '@mui/icons-material/SyncAltRounded';
+import ContentCopyRoundedIcon from '@mui/icons-material/ContentCopyRounded';
+import FacebookIcon from '@mui/icons-material/Facebook';
+import TwitterIcon from '@mui/icons-material/Twitter';
+import PinterestIcon from '@mui/icons-material/Pinterest';
+import { Product } from '../../types/product/product';
+import { ProductOptionGroup } from '../../enums/product.enum';
+import { compareVar, userVar } from '../../../apollo/store';
+import { addToCart, getDefaultOptions, getOptionGroups, getVariantState, toggleCompare } from '../../shop';
+import { T } from '../../types/common';
+import { sweetTopSmallSuccessAlert } from '../../sweetAlert';
+import RatingStars from '../common/RatingStars';
+import PriceTag from '../common/PriceTag';
+
+const groupLabel: { [key: string]: string } = {
+	[ProductOptionGroup.COLOR]: 'Color',
+	[ProductOptionGroup.SIZE]: 'Size',
+	[ProductOptionGroup.MEMORY]: 'Memory',
+	[ProductOptionGroup.STORAGE]: 'Storage',
+};
+
+interface ProductInfoProps {
+	product: Product;
+	likeProductHandler?: (user: T, id: string) => void;
+}
+
+const ProductInfo = ({ product, likeProductHandler }: ProductInfoProps) => {
+	const router = useRouter();
+	const user = useReactiveVar(userVar);
+	const compareList = useReactiveVar(compareVar);
+	const [selected, setSelected] = useState<{ [group: string]: string }>(getDefaultOptions(product));
+	const [quantity, setQuantity] = useState<number>(1);
+	const groups = getOptionGroups(product);
+	const variant = useMemo(() => getVariantState(product, selected), [product, selected]);
+	const liked = !!product?.meLiked?.[0]?.myFavorite;
+	const discount = variant.salePrice ? Math.round(((variant.price - variant.salePrice) / variant.price) * 100) : 0;
+
+	/** LIFECYCLES **/
+	useEffect(() => {
+		setSelected(getDefaultOptions(product));
+		setQuantity(1);
+	}, [product._id]);
+
+	useEffect(() => {
+		if (quantity > variant.stock) setQuantity(Math.max(variant.stock, 1));
+	}, [variant.stock]);
+
+	/** HANDLERS **/
+	const optionChangeHandler = (group: string, value: string) => {
+		setSelected({ ...selected, [group]: value });
+	};
+
+	const buyNowHandler = async () => {
+		await addToCart(product, quantity, selected);
+		await router.push('/cart');
+	};
+
+	const copyLinkHandler = async () => {
+		await navigator.clipboard.writeText(`${window.location.origin}/shop/detail?id=${product._id}`);
+		await sweetTopSmallSuccessAlert('Link copied', 800);
+	};
+
+	return (
+		<Stack className={'product-info'}>
+			<Box className={'rating-line'}>
+				<RatingStars value={product.productRating} />
+				<strong>{product.productRating.toFixed(1)} Star Rating</strong>
+				<span>({product.productReviews.toLocaleString('en-US')} User feedback)</span>
+			</Box>
+			<h1 className={'title'}>{product.productTitle}</h1>
+
+			<Box className={'meta-grid'}>
+				<p>
+					Sku: <strong>{product.productSku}</strong>
+				</p>
+				<p>
+					Availability:{' '}
+					<strong className={variant.stock > 0 ? 'in-stock' : 'out-stock'}>
+						{variant.stock > 0 ? `In Stock (${variant.stock})` : 'Out of Stock'}
+					</strong>
+				</p>
+				<p>
+					Brand: <strong>{product.productBrand}</strong>
+				</p>
+				<p>
+					Category: <strong>{product.categoryData?.categoryName ?? '-'}</strong>
+				</p>
+				<p>
+					Sold by: <strong>{product.memberData?.memberStoreName}</strong>
+				</p>
+			</Box>
+
+			<Box className={'price-line'}>
+				<PriceTag price={variant.price} salePrice={variant.salePrice} size="large" />
+				{discount > 0 && <span className={'discount'}>{discount}% OFF</span>}
+			</Box>
+
+			<Divider />
+
+			{groups.length > 0 && (
+				<Box className={'options-grid'}>
+					{groups.map((group) => {
+						const options = product.productOptions.filter((ele) => ele.optionGroup === group);
+						return (
+							<Box key={group} className={'option-box'}>
+								<span className={'option-label'}>{groupLabel[group]}</span>
+								{group === ProductOptionGroup.COLOR ? (
+									<Box className={'swatches'}>
+										{options.map((ele) => (
+											<button
+												key={ele.optionValue}
+												title={ele.optionValue}
+												className={`swatch ${selected[group] === ele.optionValue ? 'active' : ''}`}
+												disabled={ele.optionStock < 1}
+												onClick={() => optionChangeHandler(group, ele.optionValue)}
+											>
+												<span style={{ background: ele.optionHex ?? '#E4E7E9' }} />
+											</button>
+										))}
+									</Box>
+								) : (
+									<Select
+										size="small"
+										value={selected[group] ?? ''}
+										onChange={(e) => optionChangeHandler(group, e.target.value as string)}
+									>
+										{options.map((ele) => (
+											<MenuItem key={ele.optionValue} value={ele.optionValue} disabled={ele.optionStock < 1}>
+												{ele.optionValue}
+												{ele.optionPriceDelta ? ` (+$${ele.optionPriceDelta})` : ''}
+												{ele.optionStock < 1 ? ' - sold out' : ''}
+											</MenuItem>
+										))}
+									</Select>
+								)}
+							</Box>
+						);
+					})}
+				</Box>
+			)}
+
+			<Box className={'buy-line'}>
+				<Box className={'quantity'}>
+					<IconButton onClick={() => setQuantity(Math.max(quantity - 1, 1))} disabled={quantity <= 1}>
+						<RemoveRoundedIcon />
+					</IconButton>
+					<span>{String(quantity).padStart(2, '0')}</span>
+					<IconButton onClick={() => setQuantity(Math.min(quantity + 1, variant.stock))} disabled={quantity >= variant.stock}>
+						<AddRoundedIcon />
+					</IconButton>
+				</Box>
+				<Button
+					variant="contained"
+					className={'add-cart'}
+					endIcon={<ShoppingCartOutlinedIcon />}
+					disabled={variant.stock < 1}
+					onClick={() => addToCart(product, quantity, selected)}
+				>
+					ADD TO CART
+				</Button>
+				<Button variant="outlined" className={'buy-now'} disabled={variant.stock < 1} onClick={buyNowHandler}>
+					BUY NOW
+				</Button>
+			</Box>
+
+			<Box className={'action-line'}>
+				<Box className={'links'}>
+					<span className={'link'} onClick={() => likeProductHandler && likeProductHandler(user, product._id)}>
+						{liked ? <FavoriteRoundedIcon className={'liked'} /> : <FavoriteBorderRoundedIcon />}
+						{liked ? 'In Wishlist' : 'Add to Wishlist'}
+					</span>
+					<span className={'link'} onClick={() => toggleCompare(product._id)}>
+						<SyncAltRoundedIcon />
+						{compareList.includes(product._id) ? 'Remove from Compare' : 'Add to Compare'}
+					</span>
+				</Box>
+				<Box className={'share'}>
+					<span>Share product:</span>
+					<ContentCopyRoundedIcon onClick={copyLinkHandler} />
+					<FacebookIcon />
+					<TwitterIcon />
+					<PinterestIcon />
+				</Box>
+			</Box>
+
+			<Box className={'safe-checkout'}>
+				<p>100% Guarantee Safe Checkout</p>
+				<Box className={'cards'}>
+					{['VISA', 'Mastercard', 'PayPal', 'AMEX', 'Apple Pay'].map((name) => (
+						<span key={name}>{name}</span>
+					))}
+				</Box>
+			</Box>
+		</Stack>
+	);
+};
+
+export default ProductInfo;

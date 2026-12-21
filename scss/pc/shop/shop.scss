@@ -1,0 +1,271 @@
+#pc-wrap .shop-page {
+	padding: 40px 0 72px 0;
+	.container {
+		gap: 24px;
+		align-items: flex-start;
+	}
+
+	.shop-filter {
+		width: 312px;
+		flex-shrink: 0;
+		gap: 24px;
+		.filter-block {
+			display: flex;
+			flex-direction: column;
+			gap: 4px;
+			h4 {
+				font-size: 16px;
+				font-weight: 500;
+				margin-bottom: 12px;
+			}
+			.MuiFormControlLabel-label {
+				font-size: 14px;
+				color: $gray-700;
+			}
+			.MuiRadio-root.Mui-checked,
+			.MuiCheckbox-root.Mui-checked {
+				color: $primary;
+			}
+		}
+		.MuiSlider-root {
+			color: $primary;
+			margin: 0 8px 8px 8px;
+			width: calc(100% - 16px);
+		}
+		.price-inputs {
+			display: flex;
+			gap: 12px;
+			margin-bottom: 8px;
+			input {
+				width: 50%;
+				height: 40px;
+				padding: 0 12px;
+				border: 1px solid $gray-100;
+				border-radius: 3px;
+				outline: none;
+				font-size: 14px;
+				&:focus {
+					border-color: $primary;
+				}
+			}
+		}
+		.brand-grid {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+		}
+		.tag-list {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px;
+			.tag {
+				padding: 6px 12px;
+				border: 1px solid $gray-100;
+				border-radius: 2px;
+				font-size: 14px;
+				cursor: pointer;
+				&.active,
+				&:hover {
+					border-color: $primary;
+					color: $primary;
+					background: #fff3eb;
+				}
+			}
+		}
+		.filter-banner {
+			padding: 32px;
+			border: 4px solid #ffe7d6;
+			border-radius: 4px;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 12px;
+			text-align: center;
+			img {
+				width: 200px;
+			}
+			h3 {
+				font-size: 24px;
+				font-weight: 600;
+				line-height: 32px;
+			}
+			p {
+				font-size: 14px;
+				color: $gray-700;
+			}
+			.yellow {
+				background: $warning;
+				color: $gray-900;
+				padding: 6px 12px;
+				border-radius: 2px;
+				font-weight: 600;
+			}
+			a {
+				width: 100%;
+			}
+			.MuiButton-root {
+				height: 48px;
+				font-weight: 700;
+				border-radius: 2px;
+				border-width: 2px;
+				box-shadow: none;
+			}
+		}
+	}
+
+	.shop-main {
+		flex: 1;
+		gap: 16px;
+	}
+	.shop-toolbar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		.shop-search {
+			width: 424px;
+			height: 44px;
+			display: flex;
+			align-items: center;
+			padding: 0 16px;
+			border: 1px solid $gray-100;
+			border-radius: 2px;
+			input {
+				flex: 1;
+				border: none;
+				outline: none;
+				font-size: 14px;
+			}
+			svg {
+				cursor: pointer;
+			}
+		}
+		.sort-by {
+			display: flex;
+			align-items: center;
+			gap: 16px;
+			span {
+				font-size: 14px;
+				color: $gray-900;
+			}
+			.MuiSelect-select {
+				width: 140px;
+				font-size: 14px;
+			}
+		}
+	}
+	.active-filters {
+		height: 44px;
+		padding: 0 24px;
+		background: $gray-50;
+		border-radius: 4px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		.chips {
+			display: flex;
+			align-items: center;
+			gap: 16px;
+			font-size: 14px;
+			.label,
+			.none {
+				color: $gray-600;
+			}
+			.chip {
+				display: flex;
+				align-items: center;
+				gap: 4px;
+				svg {
+					font-size: 14px;
+					color: $gray-500;
+					cursor: pointer;
+				}
+			}
+		}
+		.results {
+			font-size: 14px;
+			color: $gray-600;
+			strong {
+				color: $gray-900;
+			}
+		}
+	}
+	.shop-grid {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 16px;
+		&.loading {
+			opacity: 0.5;
+		}
+	}
+}
+
+.pagination-box {
+	align-items: center;
+	margin-top: 24px;
+	.MuiPaginationItem-root {
+		border: 1px solid $gray-100;
+		&.Mui-selected {
+			color: $white;
+		}
+	}
+}
+
+.search-suggestions {
+	position: absolute;
+	top: 52px;
+	left: 0;
+	right: 0;
+	z-index: 20;
+	background: $white;
+	border-radius: 3px;
+	box-shadow: $dropdown-shadow;
+	padding: 8px;
+	.suggestion {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding: 8px;
+		border-radius: 3px;
+		cursor: pointer;
+		&.active {
+			background: $gray-50;
+		}
+		img {
+			width: 48px;
+			height: 48px;
+			object-fit: contain;
+		}
+		.text {
+			flex: 1;
+			min-width: 0;
+			p {
+				font-size: 14px;
+				color: $gray-900;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
+			span {
+				font-size: 12px;
+				color: $gray-500;
+			}
+		}
+		&.all {
+			justify-content: center;
+			font-size: 14px;
+			font-weight: 600;
+			color: $primary;
+		}
+	}
+}
+
+.category-menu .MuiPaper-root {
+	min-width: 240px;
+	.MuiMenuItem-root {
+		font-size: 14px;
+		color: $gray-700;
+		&:hover {
+			background: $gray-50;
+			color: $gray-900;
+		}
+	}
+}
