@@ -340,3 +340,60 @@ export const UPDATE_REVIEW = gql`
 		}
 	}
 `;
+
+/**************************
+ *      BOARD-ARTICLE      *
+ *************************/
+
+export const LIKE_TARGET_BOARD_ARTICLE = gql`
+	mutation LikeTargetBoardArticle($input: String!) {
+		likeTargetBoardArticle(articleId: $input) {
+			_id
+			articleLikes
+			meLiked {
+				memberId
+				likeRefId
+				myFavorite
+			}
+		}
+	}
+`;
+
+/**************************
+ *         COMMENT         *
+ *************************/
+
+export const CREATE_COMMENT = gql`
+	mutation CreateComment($input: CommentInput!) {
+		createComment(input: $input) {
+			_id
+			commentContent
+			commentRefId
+			createdAt
+		}
+	}
+`;
+
+export const UPDATE_COMMENT = gql`
+	mutation UpdateComment($input: CommentUpdate!) {
+		updateComment(input: $input) {
+			_id
+			commentStatus
+			commentContent
+		}
+	}
+`;
+
+/**************************
+ *         INQUIRY         *
+ *************************/
+
+export const CREATE_INQUIRY = gql`
+	mutation CreateInquiry($input: InquiryInput!) {
+		createInquiry(input: $input) {
+			_id
+			inquiryStatus
+			createdAt
+		}
+	}
+`;

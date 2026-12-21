@@ -536,3 +536,98 @@ export const GET_MY_REVIEWS = gql`
 		}
 	}
 `;
+
+/**************************
+ *      BOARD-ARTICLE      *
+ *************************/
+
+const ARTICLE_FIELDS = `
+	_id
+	articleCategory
+	articleStatus
+	articleTitle
+	articleSummary
+	articleImage
+	articleTags
+	articleViews
+	articleLikes
+	articleComments
+	memberId
+	createdAt
+	updatedAt
+	memberData {
+		_id
+		memberFullName
+		memberImage
+	}
+`;
+
+export const GET_BOARD_ARTICLES = gql`
+	query GetBoardArticles($input: BoardArticlesInquiry!) {
+		getBoardArticles(input: $input) {
+			list {
+				${ARTICLE_FIELDS}
+				meLiked {
+					memberId
+					likeRefId
+					myFavorite
+				}
+			}
+			metaCounter {
+				total
+			}
+		}
+	}
+`;
+
+export const GET_BOARD_ARTICLE = gql`
+	query GetBoardArticle($input: String!) {
+		getBoardArticle(articleId: $input) {
+			${ARTICLE_FIELDS}
+			articleContent
+			meLiked {
+				memberId
+				likeRefId
+				myFavorite
+			}
+		}
+	}
+`;
+
+export const GET_ARTICLE_CATEGORY_COUNTS = gql`
+	query GetArticleCategoryCounts {
+		getArticleCategoryCounts {
+			articleCategory
+			count
+		}
+	}
+`;
+
+/**************************
+ *         COMMENT         *
+ *************************/
+
+export const GET_COMMENTS = gql`
+	query GetComments($input: CommentsInquiry!) {
+		getComments(input: $input) {
+			list {
+				_id
+				commentStatus
+				commentGroup
+				commentContent
+				commentRefId
+				memberId
+				createdAt
+				updatedAt
+				memberData {
+					_id
+					memberFullName
+					memberImage
+				}
+			}
+			metaCounter {
+				total
+			}
+		}
+	}
+`;
