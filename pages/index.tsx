@@ -1,9 +1,17 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { NextPage } from 'next';
-import Link from 'next/link';
-import { Button, Stack } from '@mui/material';
+import { Stack } from '@mui/material';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import withLayoutMain from '../libs/components/layout/LayoutHome';
+import HomeBanner from '../libs/components/homepage/HomeBanner';
+import BestDeals from '../libs/components/homepage/BestDeals';
+import CategorySlider from '../libs/components/homepage/CategorySlider';
+import TabbedProducts, { ProductTab } from '../libs/components/homepage/TabbedProducts';
+import ProductLists from '../libs/components/homepage/ProductLists';
+import { AccessoriesSide, DoubleBanner, FeaturedSide, MacbookBanner } from '../libs/components/homepage/PromoBanners';
+import QuickView from '../libs/components/product/QuickView';
+import { Product } from '../libs/types/product/product';
+import useLikeProduct from '../libs/hooks/useLikeProduct';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -11,21 +19,50 @@ export const getStaticProps = async ({ locale }: any) => ({
 	},
 });
 
-/** homepage sections (screen 01) are built in phase 2 with products and categories **/
+const featuredTabs: ProductTab[] = [
+	{ label: 'All Product' },
+	{ label: 'Smart Phone', categorySlug: 'smartphone' },
+	{ label: 'Laptop', categorySlug: 'computer-laptop' },
+	{ label: 'Headphone', categorySlug: 'headphone' },
+	{ label: 'TV', categorySlug: 'tv-homes-appliances' },
+];
+
+const accessoriesTabs: ProductTab[] = [
+	{ label: 'All Product', tag: 'Monitor,Keyboard,Webcam,Printer' },
+	{ label: 'Monitor', tag: 'Monitor' },
+	{ label: 'Keyboard', tag: 'Keyboard' },
+	{ label: 'Webcam', tag: 'Webcam' },
+	{ label: 'Printer', tag: 'Printer' },
+];
+
+/** screen 01 Homepage **/
 const Home: NextPage = () => {
+	const [quickView, setQuickView] = useState<Product | null>(null);
+	const likeProductHandler = useLikeProduct(async () => setQuickView(null));
+
 	return (
 		<Stack className={'home-page'}>
-			<Stack className={'container'}>
-				<Stack className={'home-placeholder'}>
-					<h1>Clicon is getting ready</h1>
-					<p>The homepage, shop and product pages arrive in phase 2.</p>
-					<Link href={'/account/join'}>
-						<Button variant="contained" color="primary">
-							Sign In
-						</Button>
-					</Link>
-				</Stack>
-			</Stack>
+			<HomeBanner />
+			<BestDeals quickViewHandler={setQuickView} />
+			<CategorySlider />
+			<TabbedProducts
+				title={'Featured Products'}
+				tabs={featuredTabs}
+				side={<FeaturedSide />}
+				sidePosition={'left'}
+				quickViewHandler={setQuickView}
+			/>
+			<DoubleBanner />
+			<TabbedProducts
+				title={'Computer Accessories'}
+				tabs={accessoriesTabs}
+				side={<AccessoriesSide />}
+				sidePosition={'right'}
+				quickViewHandler={setQuickView}
+			/>
+			<MacbookBanner />
+			<ProductLists />
+			<QuickView product={quickView} onClose={() => setQuickView(null)} likeProductHandler={likeProductHandler} />
 		</Stack>
 	);
 };

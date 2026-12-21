@@ -2,6 +2,11 @@
 @import '/scss/variables.scss';
 @import '/scss/pc/general.scss';
 
+@import '/scss/pc/common/product.scss';
+@import '/scss/pc/home/home.scss';
+@import '/scss/pc/shop/shop.scss';
+@import '/scss/pc/shop/detail.scss';
+@import '/scss/pc/shop/wishlist.scss';
 @import '/scss/pc/account/join.scss';
 @import '/scss/pc/admin/admin.scss';
 
@@ -14,22 +19,6 @@ body {
 		min-height: 480px;
 	}
 
-	.home-page {
-		padding: 120px 0;
-		.home-placeholder {
-			width: 100%;
-			align-items: center;
-			gap: 16px;
-			text-align: center;
-			h1 {
-				font-size: 32px;
-				font-weight: 600;
-			}
-			p {
-				color: $gray-600;
-			}
-		}
-	}
 }
 
 .MuiPaper-root.MuiMenu-paper {

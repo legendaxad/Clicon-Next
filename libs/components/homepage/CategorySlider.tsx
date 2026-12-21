@@ -1,0 +1,55 @@
+import React from 'react';
+import { useRouter } from 'next/router';
+import { useQuery } from '@apollo/client';
+import { Stack } from '@mui/material';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Navigation } from 'swiper';
+import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded';
+import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
+import { GET_CATEGORIES } from '../../../apollo/user/query';
+import { Category } from '../../types/category/category';
+import { getImageUrl } from '../../utils';
+
+/** "Shop with Categorys" slider on screen 01 **/
+const CategorySlider = () => {
+	const router = useRouter();
+
+	/** APOLLO REQUESTS **/
+	const { data } = useQuery(GET_CATEGORIES, { fetchPolicy: 'cache-first' });
+	const categories: Category[] = data?.getCategories ?? [];
+
+	if (!categories.length) return null;
+	return (
+		<Stack className={'category-slider'}>
+			<Stack className={'container'}>
+				<h2 className={'center-title'}>Shop with Categorys</h2>
+				<div className={'slider-box'}>
+					<button className={'slider-arrow prev cat-prev'}>
+						<ArrowBackRoundedIcon />
+					</button>
+					<Swiper
+						modules={[Navigation]}
+						slidesPerView={6}
+						spaceBetween={18}
+						navigation={{ prevEl: '.cat-prev', nextEl: '.cat-next' }}
+						loop={categories.length > 6}
+					>
+						{categories.map((category) => (
+							<SwiperSlide key={category._id}>
+								<div className={'category-item'} onClick={() => router.push(`/shop?category=${category._id}`)}>
+									<img src={getImageUrl(category.categoryImage)} alt={category.categoryName} />
+									<span>{category.categoryName}</span>
+								</div>
+							</SwiperSlide>
+						))}
+					</Swiper>
+					<button className={'slider-arrow next cat-next'}>
+						<ArrowForwardRoundedIcon />
+					</button>
+				</div>
+			</Stack>
+		</Stack>
+	);
+};
+
+export default CategorySlider;
