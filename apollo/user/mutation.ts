@@ -1,0 +1,123 @@
+import { gql } from '@apollo/client';
+
+/**************************
+ *         MEMBER         *
+ *************************/
+
+export const SIGN_UP = gql`
+	mutation Signup($input: MemberInput!) {
+		signup(input: $input) {
+			_id
+			memberType
+			memberStatus
+			memberAuthType
+			memberEmail
+			memberFullName
+			memberPhone
+			memberImage
+			memberDesc
+			memberVerified
+			memberStoreName
+			memberStoreLogo
+			memberStoreDesc
+			memberProducts
+			memberSales
+			memberOrders
+			memberReviews
+			memberLikes
+			memberViews
+			approvedAt
+			deletedAt
+			createdAt
+			updatedAt
+			accessToken
+		}
+	}
+`;
+
+export const LOGIN = gql`
+	mutation Login($input: LoginInput!) {
+		login(input: $input) {
+			_id
+			memberType
+			memberStatus
+			memberAuthType
+			memberEmail
+			memberFullName
+			memberPhone
+			memberImage
+			memberDesc
+			memberVerified
+			memberStoreName
+			memberStoreLogo
+			memberStoreDesc
+			memberProducts
+			memberSales
+			memberOrders
+			memberReviews
+			memberLikes
+			memberViews
+			approvedAt
+			deletedAt
+			createdAt
+			updatedAt
+			accessToken
+		}
+	}
+`;
+
+export const UPDATE_MEMBER = gql`
+	mutation UpdateMember($input: MemberUpdate!) {
+		updateMember(input: $input) {
+			_id
+			memberType
+			memberStatus
+			memberAuthType
+			memberEmail
+			memberFullName
+			memberPhone
+			memberImage
+			memberDesc
+			memberVerified
+			memberStoreName
+			memberStoreLogo
+			memberStoreDesc
+			memberProducts
+			memberSales
+			memberOrders
+			memberReviews
+			memberLikes
+			memberViews
+			approvedAt
+			deletedAt
+			createdAt
+			updatedAt
+			accessToken
+		}
+	}
+`;
+
+export const CHANGE_PASSWORD = gql`
+	mutation ChangePassword($input: ChangePasswordInput!) {
+		changePassword(input: $input) {
+			_id
+			accessToken
+		}
+	}
+`;
+
+/**************************
+ *        UPLOADER        *
+ *************************/
+
+export const IMAGE_UPLOADER = gql`
+	mutation ImageUploader($file: Upload!, $target: String!) {
+		imageUploader(file: $file, target: $target)
+	}
+`;
+
+export const IMAGES_UPLOADER = gql`
+	mutation ImagesUploader($files: [Upload!]!, $target: String!) {
+		imagesUploader(files: $files, target: $target)
+	}
+`;
