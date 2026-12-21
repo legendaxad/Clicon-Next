@@ -1,6 +1,7 @@
 /** CONTENT PAGES (screens 21 FAQs, 22 404, 23 About Us, 24 Customer Support) **/
 
-#pc-wrap {
+#pc-wrap,
+#mobile-wrap {
 	.badge {
 		align-self: flex-start;
 		display: inline-block;
@@ -19,7 +20,8 @@
 }
 
 /** 24 Customer Support **/
-#pc-wrap .cs-page {
+#pc-wrap .cs-page,
+#mobile-wrap .cs-page {
 	padding-bottom: 0;
 	.cs-header {
 		padding: 72px 0;
@@ -274,7 +276,8 @@
 }
 
 /** 21 FAQs **/
-#pc-wrap .faq-page {
+#pc-wrap .faq-page,
+#mobile-wrap .faq-page {
 	padding: 72px 0;
 	.container {
 		align-items: flex-start;
@@ -448,7 +451,8 @@
 }
 
 /** 23 About Us **/
-#pc-wrap .about-page {
+#pc-wrap .about-page,
+#mobile-wrap .about-page {
 	.about-intro {
 		padding: 48px 0 0 0;
 		.container {
@@ -573,7 +577,8 @@
 }
 
 /** 22 404 Error Page **/
-#pc-wrap .not-found-page {
+#pc-wrap .not-found-page,
+#mobile-wrap .not-found-page {
 	padding: 72px 0 96px 0;
 	.container {
 		align-items: center;

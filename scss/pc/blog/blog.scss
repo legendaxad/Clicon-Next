@@ -1,10 +1,12 @@
 /** BLOG (screens 01 Latest News, 25 Blog List, 26 Blog Detail) **/
 
-#pc-wrap .container.column {
+#pc-wrap .container.column,
+#mobile-wrap .container.column {
 	flex-direction: column;
 }
 
-#pc-wrap {
+#pc-wrap,
+#mobile-wrap {
 	.article-meta {
 		display: flex;
 		flex-wrap: wrap;
@@ -275,7 +277,8 @@
 }
 
 /** 25 Blog List **/
-#pc-wrap .blog-page {
+#pc-wrap .blog-page,
+#mobile-wrap .blog-page {
 	padding: 72px 0;
 	.container {
 		align-items: flex-start;
@@ -363,7 +366,8 @@
 }
 
 /** 26 Blog Detail **/
-#pc-wrap .blog-detail-page {
+#pc-wrap .blog-detail-page,
+#mobile-wrap .blog-detail-page {
 	padding: 72px 0;
 	.hero-image {
 		width: 100%;
@@ -625,7 +629,8 @@
 }
 
 /** 01 Latest News **/
-#pc-wrap .home-page .latest-news {
+#pc-wrap .home-page .latest-news,
+#mobile-wrap .home-page .latest-news {
 	padding: 72px 0;
 	background: $gray-50;
 	.news-head {
