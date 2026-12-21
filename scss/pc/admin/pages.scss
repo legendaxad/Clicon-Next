@@ -1,0 +1,375 @@
+/** ADMIN LIST PAGES (/_admin products, orders, categories, coupons, reviews, blog, cs, newsletter) and seller reviews **/
+#pc-wrap.panel {
+	.panel-card-toolbar {
+		flex-wrap: wrap;
+		row-gap: 4px;
+		.toolbar-right {
+			margin-left: auto;
+		}
+	}
+
+	.panel-select {
+		min-width: 170px;
+		font-size: 14px;
+		background: var(--panel-card);
+	}
+
+	.panel-table {
+		.wrap-cell {
+			white-space: normal;
+			max-width: 360px;
+			font-size: 13px;
+			line-height: 1.5;
+		}
+		.product-col {
+			max-width: 300px;
+			.product-name {
+				max-width: 240px;
+			}
+		}
+		.article-thumb {
+			width: 72px;
+			height: 48px;
+			border: 1px solid var(--panel-border);
+			img {
+				object-fit: cover;
+			}
+		}
+		.rating-cell {
+			display: flex;
+			align-items: center;
+			gap: 4px;
+			span {
+				font-size: 12px;
+				color: var(--panel-muted);
+			}
+		}
+		.review-col {
+			max-width: 420px;
+			p {
+				margin: 4px 0 0;
+			}
+			.reply {
+				margin-top: 8px;
+				padding: 8px 10px;
+				border-left: 3px solid $primary;
+				border-radius: 4px;
+				background: rgba(250, 130, 50, 0.08);
+				color: var(--panel-muted);
+			}
+		}
+		.coupon-cell,
+		.usage-cell {
+			display: flex;
+			flex-direction: column;
+			gap: 4px;
+			strong {
+				font-family: monospace;
+				font-size: 14px;
+				letter-spacing: 0.5px;
+			}
+			span {
+				font-size: 12px;
+				color: var(--panel-muted);
+			}
+		}
+		.usage-cell {
+			min-width: 110px;
+			.MuiLinearProgress-root {
+				height: 4px;
+				border-radius: 2px;
+			}
+		}
+		.danger-text {
+			color: $danger;
+		}
+		tr.dimmed td {
+			opacity: 0.6;
+		}
+	}
+
+	.MuiMenuItem-root.danger {
+		color: $danger;
+	}
+
+	/** dialogs stay inside #pc-wrap (disablePortal) so the dark theme vars apply **/
+	.panel-dialog {
+		.MuiDialog-paper {
+			border-radius: 12px;
+			background: var(--panel-card);
+		}
+		.MuiDialogTitle-root {
+			font-weight: 600;
+		}
+		.MuiDialogActions-root {
+			padding: 12px 24px 20px;
+			.MuiButton-contained {
+				color: $white;
+				box-shadow: none;
+			}
+		}
+		.dialog-form {
+			display: flex;
+			flex-direction: column;
+			gap: 18px;
+			padding-top: 8px;
+			&.two {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 16px;
+				.full {
+					grid-column: 1 / -1;
+				}
+			}
+		}
+	}
+
+	.image-upload-field {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		.image-preview {
+			position: relative;
+			width: 96px;
+			height: 96px;
+			flex-shrink: 0;
+			border: 1px dashed var(--panel-border);
+			border-radius: 10px;
+			overflow: hidden;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			background: $white;
+			color: var(--panel-muted);
+			img {
+				width: 100%;
+				height: 100%;
+				object-fit: contain;
+			}
+			.uploading {
+				position: absolute;
+				inset: 0;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				background: rgba(255, 255, 255, 0.7);
+			}
+		}
+		&.wide .image-preview {
+			width: 220px;
+			height: 124px;
+			img {
+				object-fit: cover;
+			}
+		}
+		div:last-child {
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 4px;
+			span {
+				font-size: 12px;
+				color: var(--panel-muted);
+				margin-bottom: 4px;
+			}
+		}
+	}
+
+	/** support inbox: list on the left, the open message on the right **/
+	.inbox {
+		display: grid;
+		grid-template-columns: 380px minmax(0, 1fr);
+		min-height: 480px;
+		border-top: 1px solid var(--panel-border);
+		.inbox-list {
+			border-right: 1px solid var(--panel-border);
+			overflow-y: auto;
+			max-height: 640px;
+		}
+		.inbox-row {
+			display: flex;
+			gap: 12px;
+			padding: 14px 16px;
+			cursor: pointer;
+			border-bottom: 1px solid var(--panel-border);
+			border-left: 3px solid transparent;
+			transition: background 0.15s ease;
+			.row-text {
+				min-width: 0;
+				flex: 1;
+			}
+			.MuiAvatar-root {
+				flex-shrink: 0;
+				width: 36px;
+				height: 36px;
+				font-size: 15px;
+				background: $secondary;
+			}
+			.row-top {
+				display: flex;
+				justify-content: space-between;
+				gap: 8px;
+				strong {
+					font-size: 14px;
+					font-weight: 500;
+				}
+				span {
+					font-size: 12px;
+					color: var(--panel-muted);
+					white-space: nowrap;
+				}
+			}
+			p {
+				margin: 2px 0 0;
+				font-size: 13px;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
+			.preview {
+				color: var(--panel-muted);
+			}
+			&:hover {
+				background: rgba(127, 127, 127, 0.06);
+			}
+			&.active {
+				background: rgba(250, 130, 50, 0.08);
+				border-left-color: $primary;
+			}
+			&.unread .row-top strong,
+			&.unread .subject {
+				font-weight: 700;
+			}
+		}
+		.inbox-detail {
+			padding: 24px 28px;
+			display: flex;
+			flex-direction: column;
+			gap: 20px;
+			.detail-head {
+				display: flex;
+				justify-content: space-between;
+				align-items: flex-start;
+				gap: 16px;
+				span {
+					font-size: 13px;
+					color: var(--panel-muted);
+				}
+			}
+			.detail-message {
+				margin: 0;
+				font-size: 15px;
+				line-height: 1.7;
+				white-space: pre-wrap;
+			}
+			.detail-actions {
+				display: flex;
+				gap: 12px;
+				.MuiButton-contained {
+					color: $white;
+					box-shadow: none;
+				}
+			}
+		}
+	}
+	.inbox-empty {
+		height: 100%;
+		min-height: 200px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		color: var(--panel-muted);
+		font-size: 14px;
+		svg {
+			font-size: 40px;
+		}
+	}
+
+	/** seller reviews feed **/
+	.review-feed {
+		border-top: 1px solid var(--panel-border);
+		.review-item {
+			display: flex;
+			gap: 16px;
+			padding: 20px 24px;
+			border-bottom: 1px solid var(--panel-border);
+			.product-thumb {
+				width: 56px;
+				height: 56px;
+				background: $white;
+				border: 1px solid var(--panel-border);
+				img {
+					object-fit: contain;
+				}
+			}
+		}
+		.review-body {
+			flex: 1;
+			min-width: 0;
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 6px;
+			p {
+				margin: 0;
+				font-size: 14px;
+				line-height: 1.6;
+			}
+		}
+		.review-top {
+			width: 100%;
+			display: flex;
+			justify-content: space-between;
+			gap: 16px;
+			.product-name {
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
+			span {
+				font-size: 12px;
+				color: var(--panel-muted);
+				white-space: nowrap;
+			}
+		}
+		.review-meta {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			font-size: 13px;
+			color: var(--panel-muted);
+		}
+		.reply {
+			width: 100%;
+			margin-top: 6px;
+			padding: 10px 14px;
+			border-left: 3px solid $primary;
+			border-radius: 4px;
+			background: rgba(250, 130, 50, 0.08);
+			font-size: 13px;
+			span {
+				color: var(--panel-muted);
+			}
+			p {
+				margin: 4px 0;
+				font-size: 13px;
+			}
+		}
+		.reply-form {
+			width: 100%;
+			margin-top: 6px;
+			.reply-actions {
+				display: flex;
+				justify-content: flex-end;
+				gap: 8px;
+				margin-top: 8px;
+				.MuiButton-contained {
+					color: $white;
+					box-shadow: none;
+				}
+			}
+		}
+	}
+}
