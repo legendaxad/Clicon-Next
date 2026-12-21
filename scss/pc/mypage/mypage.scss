@@ -1,0 +1,681 @@
+/** BUYER DASHBOARD /mypage (screens 27-34) **/
+#pc-wrap .mypage {
+	padding: 40px 0 72px 0;
+	> .container {
+		flex-direction: row;
+		align-items: flex-start;
+		gap: 24px;
+	}
+
+	.mypage-menu {
+		width: 264px;
+		flex-shrink: 0;
+		position: sticky;
+		top: 112px;
+		padding: 16px 0;
+		background: $white;
+		border-radius: 4px;
+		box-shadow: $dropdown-shadow;
+		.menu-item {
+			width: 100%;
+			height: 40px;
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			padding: 0 24px;
+			border: none;
+			background: none;
+			color: $gray-600;
+			font-size: 14px;
+			cursor: pointer;
+			transition:
+				background 0.2s ease,
+				color 0.2s ease;
+			svg {
+				font-size: 20px;
+			}
+			&:hover {
+				background: $gray-50;
+				color: $gray-900;
+			}
+			&.active {
+				background: $primary;
+				color: $white;
+				font-weight: 600;
+			}
+		}
+	}
+
+	.mypage-content {
+		flex: 1;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+		animation: fadeUp 0.35s ease both;
+	}
+
+	.mypage-box {
+		background: $white;
+		border: 1px solid $gray-100;
+		border-radius: 4px;
+		&.loading-box {
+			height: 420px;
+			background: linear-gradient(90deg, $gray-50 25%, $white 50%, $gray-50 75%);
+			background-size: 200% 100%;
+			animation: shimmer 1.4s infinite;
+		}
+		.box-title {
+			padding: 16px 24px;
+			border-bottom: 1px solid $gray-100;
+			font-size: 14px;
+			font-weight: 500;
+			text-transform: uppercase;
+			color: $gray-900;
+			&.row {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 16px;
+				h4 {
+					font-size: 14px;
+					font-weight: 500;
+				}
+				a {
+					display: inline-flex;
+					align-items: center;
+					gap: 6px;
+					color: $primary;
+					font-size: 14px;
+					font-weight: 600;
+					text-transform: none;
+					cursor: pointer;
+					svg {
+						font-size: 18px;
+						transition: transform 0.2s ease;
+					}
+					&:hover svg {
+						transform: translateX(3px);
+					}
+				}
+				.back {
+					color: $gray-900;
+					text-transform: uppercase;
+					font-weight: 500;
+				}
+				.muted {
+					color: $gray-500;
+					font-size: 13px;
+					text-transform: none;
+				}
+			}
+		}
+		.box-body {
+			padding: 20px 24px 24px;
+			display: flex;
+			flex-direction: column;
+			gap: 10px;
+			font-size: 14px;
+			color: $gray-600;
+			strong {
+				color: $gray-900;
+				font-weight: 600;
+			}
+			span {
+				color: $gray-900;
+			}
+			.line {
+				line-height: 20px;
+			}
+			.empty {
+				color: $gray-400;
+			}
+			.outline-btn {
+				align-self: flex-start;
+				margin-top: 8px;
+				height: 44px;
+				padding: 0 24px;
+				border: 2px solid rgba($secondary-500, 0.3);
+				color: $secondary-500;
+				font-weight: 700;
+				&:hover {
+					border-color: $secondary-500;
+					background: rgba($secondary-500, 0.05);
+				}
+			}
+		}
+		.box-empty {
+			padding: 32px 24px;
+			text-align: center;
+			color: $gray-400;
+			font-size: 14px;
+			width: 100%;
+		}
+		.pagination-box {
+			display: flex;
+			justify-content: center;
+			padding: 20px 0 24px;
+		}
+	}
+
+	/** 27 DASHBOARD **/
+	.mypage-dashboard {
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+		.hello {
+			h2 {
+				font-size: 20px;
+				font-weight: 600;
+				margin-bottom: 12px;
+			}
+			p {
+				max-width: 424px;
+				font-size: 14px;
+				line-height: 20px;
+				color: $gray-700;
+				a {
+					color: $secondary-500;
+					font-weight: 500;
+					cursor: pointer;
+				}
+			}
+		}
+		.dash-row {
+			display: grid;
+			grid-template-columns: 1fr 1fr 312px;
+			gap: 24px;
+		}
+		.account-box .who {
+			display: flex;
+			align-items: center;
+			gap: 16px;
+			margin-bottom: 6px;
+			> div {
+				display: flex;
+				flex-direction: column;
+				gap: 4px;
+				span {
+					color: $gray-600;
+				}
+			}
+		}
+		.verify-link {
+			margin-left: 8px;
+			color: $primary;
+			font-weight: 600;
+		}
+		.stat-boxes {
+			display: flex;
+			flex-direction: column;
+			gap: 16px;
+			.stat-box {
+				flex: 1;
+				display: flex;
+				align-items: center;
+				gap: 16px;
+				padding: 16px;
+				border-radius: 4px;
+				transition: transform 0.2s ease;
+				&:hover {
+					transform: translateX(4px);
+				}
+				.stat-icon {
+					width: 56px;
+					height: 56px;
+					display: flex;
+					align-items: center;
+					justify-content: center;
+					background: $white;
+					border-radius: 2px;
+					svg {
+						font-size: 28px;
+					}
+				}
+				strong {
+					display: block;
+					font-size: 20px;
+					font-weight: 600;
+					color: $gray-900;
+				}
+				span {
+					font-size: 14px;
+					color: $gray-700;
+				}
+				&.total {
+					background: #eaf6fe;
+					svg {
+						color: $secondary-500;
+					}
+				}
+				&.pending {
+					background: #fff3eb;
+					svg {
+						color: $primary;
+					}
+				}
+				&.completed {
+					background: #eaf7e9;
+					svg {
+						color: $success;
+					}
+				}
+			}
+		}
+	}
+
+	.cards-row {
+		display: flex;
+		gap: 24px;
+		padding: 24px;
+		&.wrap {
+			flex-wrap: wrap;
+		}
+	}
+	.history-grid {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 16px;
+		padding: 24px;
+	}
+	.address-row {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 24px;
+	}
+	.cards-address {
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+	}
+
+	/** 27, 28 ORDER TABLE **/
+	.status-tabs {
+		display: flex;
+		gap: 8px;
+		padding: 16px 24px 0;
+		flex-wrap: wrap;
+		button {
+			height: 32px;
+			padding: 0 14px;
+			border: 1px solid $gray-100;
+			border-radius: 16px;
+			background: $white;
+			color: $gray-700;
+			font-size: 13px;
+			cursor: pointer;
+			transition: all 0.2s ease;
+			&:hover {
+				border-color: $primary;
+				color: $primary;
+			}
+			&.active {
+				background: $primary;
+				border-color: $primary;
+				color: $white;
+			}
+		}
+	}
+	.order-table {
+		width: 100%;
+		border-collapse: collapse;
+		margin-top: 8px;
+		th {
+			padding: 10px 24px;
+			background: $gray-50;
+			color: $gray-700;
+			font-size: 12px;
+			font-weight: 500;
+			text-align: left;
+		}
+		td {
+			padding: 12px 24px;
+			font-size: 14px;
+			color: $gray-700;
+			border-bottom: 1px solid $gray-50;
+		}
+		tbody tr {
+			cursor: pointer;
+			transition: background 0.2s ease;
+			&:hover {
+				background: rgba($primary, 0.04);
+			}
+		}
+		.code {
+			color: $gray-900;
+			font-weight: 500;
+		}
+		.status {
+			font-size: 14px;
+			font-weight: 600;
+			&.progress {
+				color: $primary;
+			}
+			&.completed {
+				color: $success;
+			}
+			&.canceled {
+				color: $danger;
+			}
+		}
+		.view {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			color: $secondary-500;
+			font-weight: 500;
+			white-space: nowrap;
+			svg {
+				font-size: 16px;
+				transition: transform 0.2s ease;
+			}
+		}
+		tr:hover .view svg {
+			transform: translateX(3px);
+		}
+	}
+
+	/** 29 ORDER DETAIL **/
+	.order-detail {
+		.order-tracker {
+			border: none;
+			border-radius: 0;
+		}
+		.item {
+			align-items: center;
+		}
+		.item-action {
+			margin-left: auto;
+			flex-shrink: 0;
+			button {
+				display: inline-flex;
+				align-items: center;
+				gap: 6px;
+				border: none;
+				background: none;
+				cursor: pointer;
+				font-size: 13px;
+				font-weight: 600;
+			}
+			.rate-btn {
+				color: $primary;
+				padding: 6px 10px;
+				border: 1px solid rgba($primary, 0.4);
+				border-radius: 2px;
+				transition: background 0.2s ease;
+				svg {
+					font-size: 18px;
+				}
+				&:hover {
+					background: rgba($primary, 0.06);
+				}
+			}
+			.rated span {
+				color: $secondary-500;
+			}
+		}
+		.detail-addresses {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			border-top: 1px solid $gray-100;
+			.address-col {
+				padding: 24px;
+				display: flex;
+				flex-direction: column;
+				gap: 8px;
+				font-size: 14px;
+				color: $gray-600;
+				line-height: 20px;
+				& + .address-col {
+					border-left: 1px solid $gray-100;
+				}
+				h4 {
+					font-size: 16px;
+					font-weight: 500;
+					color: $gray-900;
+					margin-bottom: 4px;
+				}
+				strong {
+					color: $gray-900;
+				}
+				span {
+					color: $gray-900;
+				}
+			}
+		}
+	}
+
+	/** 34 SETTINGS **/
+	.mypage-settings {
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+		@include clicon-form-fields;
+		.account-form {
+			flex-direction: row;
+			gap: 48px;
+			align-items: flex-start;
+			.avatar-col {
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				gap: 16px;
+			}
+			.grid {
+				flex: 1;
+			}
+		}
+		.address-row .field-row.name,
+		.address-row .field-row.four {
+			grid-template-columns: 1fr 1fr;
+		}
+		.password-form {
+			gap: 16px;
+			max-width: 100%;
+			@include auth-input-box;
+		}
+		.save-btn {
+			height: 44px;
+			padding: 0 24px;
+			color: $white;
+			font-weight: 700;
+		}
+	}
+}
+
+/** the colored card picture (27, 31) **/
+.payment-card {
+	position: relative;
+	width: 312px;
+	height: 184px;
+	padding: 24px;
+	border-radius: 6px;
+	color: $white;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	box-shadow: 0 12px 24px rgba(27, 99, 146, 0.2);
+	transition: transform 0.25s ease;
+	&:hover {
+		transform: translateY(-4px);
+	}
+	&::after {
+		content: '';
+		position: absolute;
+		right: -60px;
+		top: -60px;
+		width: 200px;
+		height: 200px;
+		border-radius: 50%;
+		background: rgba($white, 0.08);
+	}
+	&.visa,
+	&.other {
+		background: linear-gradient(135deg, #1b6392, #124261);
+	}
+	&.mastercard {
+		background: linear-gradient(135deg, #2db224, #1d7b17);
+	}
+	&.amex {
+		background: linear-gradient(135deg, #303639, #191c1f);
+	}
+	.card-top {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		strong {
+			font-size: 18px;
+			font-style: italic;
+			letter-spacing: 1px;
+		}
+		button {
+			color: rgba($white, 0.8);
+			z-index: 1;
+			&:hover {
+				color: $white;
+			}
+		}
+	}
+	.chip {
+		margin-top: 12px;
+		width: 36px;
+		height: 26px;
+		border-radius: 4px;
+		background: linear-gradient(135deg, #f0d77a, #c9a640);
+	}
+	.number {
+		margin-top: 16px;
+		font-size: 18px;
+		letter-spacing: 2px;
+		font-weight: 500;
+	}
+	.card-bottom {
+		margin-top: auto;
+		display: flex;
+		justify-content: space-between;
+		span {
+			font-size: 11px;
+			opacity: 0.7;
+		}
+		p {
+			font-size: 14px;
+			font-weight: 500;
+		}
+	}
+}
+.add-card-tile {
+	width: 312px;
+	height: 184px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	border: 2px dashed $gray-100;
+	border-radius: 6px;
+	background: $white;
+	color: $gray-500;
+	font-size: 14px;
+	cursor: pointer;
+	transition: all 0.2s ease;
+	svg {
+		font-size: 32px;
+	}
+	&:hover {
+		border-color: $primary;
+		color: $primary;
+	}
+}
+
+/** dialogs: review (30), add card (32), address **/
+.MuiDialog-paper.mypage-dialog {
+	width: 536px;
+	max-width: calc(100% - 32px);
+	border-radius: 4px;
+	animation: fadeUp 0.3s ease;
+	@include clicon-form-fields;
+	&.address-dialog {
+		width: 760px;
+	}
+	.dialog-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 12px 12px 12px 24px;
+		border-bottom: 1px solid $gray-100;
+		h3 {
+			font-size: 16px;
+			font-weight: 500;
+			text-transform: uppercase;
+		}
+	}
+	.dialog-body {
+		padding: 24px;
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+	.review-product {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding: 12px;
+		background: $gray-50;
+		border-radius: 4px;
+		img {
+			width: 56px;
+			height: 56px;
+			object-fit: contain;
+			background: $white;
+			border-radius: 2px;
+		}
+		p {
+			font-size: 14px;
+			color: $gray-900;
+		}
+	}
+	.rating-pick {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding: 8px 12px;
+		border: 1px solid $gray-100;
+		border-radius: 2px;
+		span {
+			font-size: 14px;
+			color: $gray-700;
+		}
+	}
+	textarea {
+		width: 100%;
+		padding: 12px 16px;
+		border: 1px solid $gray-100;
+		border-radius: 2px;
+		font-family: $font;
+		font-size: 14px;
+		resize: vertical;
+		outline: none;
+		&:focus {
+			border-color: $primary;
+		}
+	}
+	.counter {
+		align-self: flex-end;
+		font-size: 12px;
+		color: $gray-400;
+	}
+	.note {
+		font-size: 13px;
+		color: $gray-600;
+		background: rgba($secondary-500, 0.08);
+		padding: 10px 12px;
+		border-radius: 3px;
+	}
+	.submit {
+		align-self: flex-start;
+		height: 48px;
+		padding: 0 32px;
+		color: $white;
+		font-weight: 700;
+	}
+}

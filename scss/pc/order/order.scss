@@ -498,42 +498,7 @@
 				}
 			}
 		}
-		.grid {
-			display: flex;
-			flex-direction: column;
-			gap: 16px;
-		}
-		.field-row {
-			display: grid;
-			gap: 16px;
-			&.name {
-				grid-template-columns: 1fr 1fr 1.2fr;
-			}
-			&.four {
-				grid-template-columns: repeat(4, 1fr);
-			}
-			&.two {
-				grid-template-columns: 1fr 1fr;
-			}
-		}
-		.field {
-			display: flex;
-			flex-direction: column;
-			gap: 8px;
-			label {
-				font-size: 14px;
-				color: $gray-900;
-				.optional {
-					color: $gray-400;
-				}
-			}
-			.MuiOutlinedInput-root {
-				border-radius: 2px;
-			}
-			.MuiOutlinedInput-input:not(textarea) {
-				height: 28px;
-			}
-		}
+		@include clicon-form-fields;
 		.payment-options {
 			display: grid;
 			grid-template-columns: repeat(5, 1fr);
@@ -565,6 +530,36 @@
 				}
 				&.active {
 					background: rgba($primary, 0.05);
+				}
+			}
+		}
+		.saved-cards {
+			padding: 0 24px;
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
+			animation: fadeUp 0.35s ease both;
+			.saved-card {
+				display: flex;
+				align-items: center;
+				gap: 12px;
+				padding: 4px 12px 4px 4px;
+				border: 1px solid $gray-100;
+				border-radius: 3px;
+				font-size: 14px;
+				cursor: pointer;
+				transition: border-color 0.2s ease;
+				strong {
+					font-weight: 600;
+					color: $gray-900;
+				}
+				.muted {
+					margin-left: auto;
+					color: $gray-500;
+				}
+				&.active {
+					border-color: $primary;
+					background: rgba($primary, 0.04);
 				}
 			}
 		}

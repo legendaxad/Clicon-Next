@@ -102,6 +102,12 @@
 				}
 			}
 		}
+		.product-reviews {
+			display: flex;
+			flex-direction: column;
+			gap: 24px;
+			animation: fadeIn 0.3s ease;
+		}
 		.review-summary {
 			display: flex;
 			align-items: center;
@@ -118,15 +124,149 @@
 					font-size: 48px;
 					font-weight: 600;
 				}
-				span {
+				> span {
 					font-size: 14px;
 					color: $gray-600;
 				}
+				.MuiRating-root {
+					color: $primary;
+				}
 			}
-			p {
-				color: $gray-600;
+			.bars {
+				width: 424px;
+				display: flex;
+				flex-direction: column;
+				gap: 8px;
+			}
+			.bar-row {
+				display: grid;
+				grid-template-columns: 56px 1fr 40px;
+				align-items: center;
+				gap: 12px;
+				padding: 4px 8px;
+				border: none;
+				border-radius: 2px;
+				background: none;
+				cursor: pointer;
+				transition: background 0.2s ease;
+				.label {
+					font-size: 14px;
+					color: $gray-700;
+					text-align: left;
+				}
+				.count {
+					font-size: 14px;
+					color: $gray-600;
+					text-align: right;
+				}
+				.MuiLinearProgress-root {
+					height: 8px;
+					border-radius: 4px;
+					background: $gray-50;
+					.MuiLinearProgress-bar {
+						background: $primary;
+						border-radius: 4px;
+					}
+				}
+				&:hover:not(:disabled),
+				&.active {
+					background: rgba($primary, 0.06);
+				}
+				&:disabled {
+					cursor: default;
+				}
+			}
+			.how {
+				flex: 1;
+				color: $gray-500;
 				font-size: 14px;
 			}
+		}
+		.filter-note {
+			font-size: 14px;
+			color: $gray-600;
+			a {
+				color: $secondary-500;
+				cursor: pointer;
+			}
+		}
+		.review-list {
+			display: flex;
+			flex-direction: column;
+			.review-item {
+				display: flex;
+				gap: 16px;
+				padding: 20px 0;
+				border-top: 1px solid $gray-100;
+				animation: fadeUp 0.35s ease both;
+			}
+			.review-main {
+				flex: 1;
+				display: flex;
+				flex-direction: column;
+				gap: 6px;
+				> p {
+					font-size: 14px;
+					line-height: 22px;
+					color: $gray-700;
+				}
+				.MuiRating-root {
+					color: $primary;
+				}
+			}
+			.review-head {
+				display: flex;
+				align-items: center;
+				gap: 12px;
+				strong {
+					font-size: 14px;
+					font-weight: 600;
+				}
+				.verified {
+					font-size: 12px;
+					color: $success;
+					background: rgba($success, 0.08);
+					padding: 2px 8px;
+					border-radius: 10px;
+				}
+				.date {
+					margin-left: auto;
+					font-size: 13px;
+					color: $gray-500;
+				}
+			}
+			.seller-reply {
+				display: flex;
+				gap: 10px;
+				margin-top: 6px;
+				padding: 12px 16px;
+				background: $gray-50;
+				border-left: 3px solid $secondary-500;
+				border-radius: 2px;
+				svg {
+					color: $secondary-500;
+					font-size: 20px;
+				}
+				strong {
+					font-size: 13px;
+					color: $gray-900;
+				}
+				p {
+					font-size: 14px;
+					color: $gray-700;
+				}
+			}
+			.box-empty {
+				padding: 24px 0;
+				color: $gray-400;
+				font-size: 14px;
+			}
+		}
+		.more-btn {
+			align-self: center;
+			height: 44px;
+			padding: 0 24px;
+			font-weight: 600;
 		}
 	}
 }

@@ -2,6 +2,7 @@
 @import '/scss/variables.scss';
 @import '/scss/pc/general.scss';
 
+@import '/scss/pc/common/form.scss';
 @import '/scss/pc/common/product.scss';
 @import '/scss/pc/common/motion.scss';
 @import '/scss/pc/home/home.scss';
@@ -10,6 +11,7 @@
 @import '/scss/pc/shop/wishlist.scss';
 @import '/scss/pc/order/order.scss';
 @import '/scss/pc/account/join.scss';
+@import '/scss/pc/mypage/mypage.scss';
 @import '/scss/pc/admin/admin.scss';
 
 body {
