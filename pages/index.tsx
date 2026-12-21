@@ -10,6 +10,8 @@ import TabbedProducts, { ProductTab } from '../libs/components/homepage/TabbedPr
 import ProductLists from '../libs/components/homepage/ProductLists';
 import { AccessoriesSide, DoubleBanner, FeaturedSide, MacbookBanner } from '../libs/components/homepage/PromoBanners';
 import Reveal from '../libs/components/common/Reveal';
+import NewsletterSection from '../libs/components/homepage/NewsletterSection';
+import NewsletterPopup from '../libs/components/common/NewsletterPopup';
 import QuickView from '../libs/components/product/QuickView';
 import { Product } from '../libs/types/product/product';
 import useLikeProduct from '../libs/hooks/useLikeProduct';
@@ -77,6 +79,10 @@ const Home: NextPage = () => {
 			<Reveal>
 				<ProductLists />
 			</Reveal>
+			<Reveal>
+				<NewsletterSection />
+			</Reveal>
+			<NewsletterPopup />
 			<QuickView product={quickView} onClose={() => setQuickView(null)} likeProductHandler={likeProductHandler} />
 		</Stack>
 	);
