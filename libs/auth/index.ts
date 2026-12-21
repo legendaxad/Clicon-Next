@@ -1,5 +1,5 @@
 import decodeJWT from 'jwt-decode';
-import { initializeApollo } from '../../apollo/client';
+import { initializeApollo, restartWsClient } from '../../apollo/client';
 import { userVar } from '../../apollo/store';
 import { CustomJwtPayload } from '../types/customJwtPayload';
 import { LOGIN, SIGN_UP } from '../../apollo/user/mutation';
@@ -120,6 +120,7 @@ const requestSignUpJwtToken = async ({
 export const updateStorage = ({ jwtToken }: { jwtToken: any }) => {
 	setJwtToken(jwtToken);
 	window.localStorage.setItem('login', Date.now().toString());
+	restartWsClient();
 };
 
 export const updateUserInfo = (jwtToken: any) => {
@@ -144,6 +145,7 @@ export const updateUserInfo = (jwtToken: any) => {
 export const logOut = () => {
 	deleteStorage();
 	deleteUserInfo();
+	restartWsClient();
 };
 
 const deleteStorage = () => {

@@ -39,3 +39,6 @@ export interface CartItem {
 	sellerId: string;
 }
 export const cartVar = makeVar<CartItem[]>([]);
+
+/** COUPON: applied on the cart page, sent again with the order at checkout **/
+export const couponVar = makeVar<string>('');

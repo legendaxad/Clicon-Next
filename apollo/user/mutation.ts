@@ -166,3 +166,48 @@ export const UPDATE_PRODUCT = gql`
 		}
 	}
 `;
+
+/**************************
+ *          ORDER         *
+ *************************/
+
+export const CREATE_ORDER = gql`
+	mutation CreateOrder($input: OrderInput!) {
+		createOrder(input: $input) {
+			orderGroupCode
+			groupTotal
+			orders {
+				_id
+				orderCode
+				orderTotal
+			}
+		}
+	}
+`;
+
+export const CANCEL_ORDER = gql`
+	mutation CancelOrder($input: String!) {
+		cancelOrder(orderId: $input) {
+			_id
+			orderCode
+			orderStatus
+			paymentStatus
+		}
+	}
+`;
+
+export const UPDATE_ORDER_BY_SELLER = gql`
+	mutation UpdateOrderBySeller($input: OrderUpdate!) {
+		updateOrderBySeller(input: $input) {
+			_id
+			orderCode
+			orderStatus
+			paymentStatus
+			orderActivities {
+				activityStatus
+				activityText
+				createdAt
+			}
+		}
+	}
+`;

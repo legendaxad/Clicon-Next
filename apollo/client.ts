@@ -1,9 +1,13 @@
 import { useMemo } from 'react';
-import { ApolloClient, ApolloLink, InMemoryCache, from, NormalizedCacheObject } from '@apollo/client';
+import { ApolloClient, ApolloLink, InMemoryCache, from, split, NormalizedCacheObject } from '@apollo/client';
+import { GraphQLWsLink } from '@apollo/client/link/subscriptions';
+import { getMainDefinition } from '@apollo/client/utilities';
+import { Client, createClient } from 'graphql-ws';
 import createUploadLink from 'apollo-upload-client/public/createUploadLink.js';
 import { onError } from '@apollo/client/link/error';
 import { getJwtToken } from '../libs/auth';
 let apolloClient: ApolloClient<NormalizedCacheObject>;
+let wsClient: Client | null = null;
 
 function getHeaders() {
 	const headers = {} as HeadersInit;
@@ -42,9 +46,32 @@ function createIsomorphicLink() {
 		if (networkError) console.log(`[Network error]: ${networkError}`);
 	});
 
-	/* WEBSOCKET SUBSCRIPTION LINK => phase 3 (graphql-ws) */
+	/* WEBSOCKET SUBSCRIPTION LINK (graphql-ws): live stock, order status and store activity */
+	wsClient = createClient({
+		url: `${process.env.REACT_APP_API_WS ?? 'ws://127.0.0.1:3007'}/graphql`,
+		lazy: true,
+		retryAttempts: 10,
+		connectionParams: () => {
+			return { headers: getHeaders() };
+		},
+	});
+	const wsLink = new GraphQLWsLink(wsClient);
 
-	return from([errorLink, authLink, uploadLink]);
+	const splitLink = split(
+		({ query }) => {
+			const definition = getMainDefinition(query);
+			return definition.kind === 'OperationDefinition' && definition.operation === 'subscription';
+		},
+		wsLink,
+		from([authLink, uploadLink]),
+	);
+
+	return from([errorLink, splitLink]);
+}
+
+/** after login or logout the socket reconnects, so subscriptions use the new token **/
+export function restartWsClient() {
+	wsClient?.terminate();
 }
 
 function createApolloClient() {

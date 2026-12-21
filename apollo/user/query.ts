@@ -289,3 +289,154 @@ export const GET_SELLER_PRODUCT = gql`
 		}
 	}
 `;
+
+/**************************
+ *          ORDER         *
+ *************************/
+
+const ORDER_FIELDS = `
+	_id
+	orderCode
+	orderGroupCode
+	orderStatus
+	paymentMethod
+	paymentStatus
+	orderPaymentCard
+	orderSubtotal
+	orderDiscount
+	orderShipping
+	orderTotal
+	orderCoupon
+	orderNote
+	expectedAt
+	deliveredAt
+	cancelledAt
+	memberId
+	sellerId
+	createdAt
+	updatedAt
+	orderItems {
+		productId
+		itemTitle
+		itemImage
+		itemSku
+		itemPrice
+		itemQuantity
+		itemOptions {
+			optionGroup
+			optionValue
+		}
+	}
+	orderAddress {
+		firstName
+		lastName
+		companyName
+		address
+		country
+		region
+		city
+		zipCode
+		email
+		phone
+	}
+	orderActivities {
+		activityStatus
+		activityText
+		createdAt
+	}
+	sellerData {
+		_id
+		memberStoreName
+		memberStoreLogo
+		memberImage
+	}
+`;
+
+export const GET_CART_SUMMARY = gql`
+	query GetCartSummary($input: CartInput!) {
+		getCartSummary(input: $input) {
+			subtotal
+			discount
+			shipping
+			total
+			sellerCount
+			couponCode
+			couponProblem
+			lines {
+				productId
+				itemTitle
+				itemImage
+				itemPrice
+				itemRegularPrice
+				itemQuantity
+				itemStock
+				sellerId
+				sellerName
+				available
+				problem
+				itemOptions {
+					optionGroup
+					optionValue
+				}
+			}
+		}
+	}
+`;
+
+export const GET_ORDER_GROUP = gql`
+	query GetOrderGroup($input: String!) {
+		getOrderGroup(orderGroupCode: $input) {
+			orderGroupCode
+			groupTotal
+			createdAt
+			orders {
+				${ORDER_FIELDS}
+			}
+		}
+	}
+`;
+
+export const TRACK_ORDER = gql`
+	query TrackOrder($input: TrackOrderInput!) {
+		trackOrder(input: $input) {
+			orderGroupCode
+			groupTotal
+			createdAt
+			orders {
+				${ORDER_FIELDS}
+			}
+		}
+	}
+`;
+
+export const GET_MY_ORDERS = gql`
+	query GetMyOrders($input: OrdersInquiry!) {
+		getMyOrders(input: $input) {
+			list {
+				${ORDER_FIELDS}
+			}
+			metaCounter {
+				total
+			}
+		}
+	}
+`;
+
+export const GET_SELLER_ORDERS = gql`
+	query GetSellerOrders($input: OrdersInquiry!) {
+		getSellerOrders(input: $input) {
+			list {
+				${ORDER_FIELDS}
+				memberData {
+					_id
+					memberFullName
+					memberEmail
+					memberImage
+				}
+			}
+			metaCounter {
+				total
+			}
+		}
+	}
+`;
