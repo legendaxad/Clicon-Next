@@ -211,3 +211,55 @@ export const UPDATE_ORDER_BY_SELLER = gql`
 		}
 	}
 `;
+
+/**************************
+ *    ACCOUNT RECOVERY    *
+ *************************/
+
+export const FORGOT_PASSWORD = gql`
+	mutation ForgotPassword($input: ForgotPasswordInput!) {
+		forgotPassword(input: $input)
+	}
+`;
+
+export const RESET_PASSWORD = gql`
+	mutation ResetPassword($input: ResetPasswordInput!) {
+		resetPassword(input: $input) {
+			_id
+			memberEmail
+			memberVerified
+			accessToken
+		}
+	}
+`;
+
+export const SEND_VERIFY_EMAIL = gql`
+	mutation SendVerifyEmail {
+		sendVerifyEmail
+	}
+`;
+
+export const VERIFY_EMAIL = gql`
+	mutation VerifyEmail($input: VerifyEmailInput!) {
+		verifyEmail(input: $input) {
+			_id
+			memberVerified
+			accessToken
+		}
+	}
+`;
+
+/**************************
+ *       NEWSLETTER       *
+ *************************/
+
+export const SUBSCRIBE_NEWSLETTER = gql`
+	mutation SubscribeNewsletter($input: NewsletterInput!) {
+		subscribeNewsletter(input: $input) {
+			_id
+			newsletterEmail
+			couponCode
+			createdAt
+		}
+	}
+`;

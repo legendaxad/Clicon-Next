@@ -8,6 +8,11 @@ export const Messages = {
 	error5: 'Only images with jpeg, jpg, png, webp format allowed!',
 	error6: 'Passwords do not match!',
 	error7: 'Please accept the Terms of Condition and Privacy Policy.',
+	error8: 'Please enter the 6 digit code from the email.',
+	error9: 'Password must be 8 to 30 characters.',
 };
 
 export const supportPhone = '+1-202-555-0104';
+
+/** a new code can be asked for after this many seconds (same as clicon-api CODE_RESEND_SECONDS) **/
+export const CODE_RESEND_SECONDS = 60;

@@ -16,7 +16,7 @@ export function setJwtToken(token: string) {
 }
 
 /** the message clicon-api sent (Message enum), or a generic one **/
-const getErrorMessage = (err: any): string => {
+export const getErrorMessage = (err: any): string => {
 	return err?.graphQLErrors?.[0]?.message ?? err?.message ?? 'Something went wrong!';
 };
 
@@ -115,6 +115,13 @@ const requestSignUpJwtToken = async ({
 		console.log('request token err', err.graphQLErrors);
 		throw new Error(getErrorMessage(err));
 	}
+};
+
+/** resetPassword and verifyEmail answer with a fresh token, so the member is signed in with it **/
+export const acceptJwtToken = (jwtToken: string) => {
+	if (!jwtToken) return;
+	updateStorage({ jwtToken });
+	updateUserInfo(jwtToken);
 };
 
 export const updateStorage = ({ jwtToken }: { jwtToken: any }) => {
