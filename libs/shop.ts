@@ -168,3 +168,16 @@ export const addToCart = async (
 	saveCart(list);
 	if (!flyToCart(from)) await sweetTopSmallSuccessAlert('Added to cart', 800);
 };
+
+/** 4242424242424242 => "4242 4242 4242 4242" while typing **/
+export const formatCardNumber = (value: string) =>
+	value
+		.replace(/\D/g, '')
+		.slice(0, 19)
+		.replace(/(.{4})/g, '$1 ')
+		.trim();
+
+export const formatExpiry = (value: string) => {
+	const digits = value.replace(/\D/g, '').slice(0, 4);
+	return digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
+};

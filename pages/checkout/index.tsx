@@ -3,57 +3,37 @@ import { NextPage } from 'next';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useMutation, useQuery, useReactiveVar } from '@apollo/client';
-import { Box, Button, Checkbox, FormControlLabel, MenuItem, Stack, TextField } from '@mui/material';
+import { Box, Button, Checkbox, FormControlLabel, Radio, Stack, TextField } from '@mui/material';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
-import { GET_CART_SUMMARY } from '../../apollo/user/query';
-import { CREATE_ORDER } from '../../apollo/user/mutation';
+import { GET_CART_SUMMARY, GET_MY_PROFILE } from '../../apollo/user/query';
+import { CREATE_ORDER, UPDATE_MEMBER_ADDRESS } from '../../apollo/user/mutation';
 import { cartVar, couponVar, userVar } from '../../apollo/store';
 import { CartSummary, OrderAddress } from '../../libs/types/order/order';
 import { CardInput } from '../../libs/types/order/order.input';
 import { PaymentMethod } from '../../libs/enums/order.enum';
 import { T } from '../../libs/types/common';
 import { getImageUrl } from '../../libs/utils';
-import { clearCart, toCartItems } from '../../libs/shop';
+import { clearCart, formatCardNumber, formatExpiry, toCartItems } from '../../libs/shop';
 import { sweetErrorHandling, sweetMixinErrorAlert } from '../../libs/sweetAlert';
 import { useMoney } from '../../libs/components/common/PriceTag';
 import CartTotals from '../../libs/components/cart/CartTotals';
 import PaymentOptions from '../../libs/components/order/PaymentOptions';
+import AddressFields, {
+	cleanAddress,
+	emptyAddress,
+	isAddressComplete,
+} from '../../libs/components/order/AddressFields';
+import { Member } from '../../libs/types/member/member';
+import { AddressType } from '../../libs/enums/member.enum';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
 		...(await serverSideTranslations(locale, ['common'])),
 	},
 });
-
-const countries = ['United States', 'South Korea', 'Uzbekistan', 'United Kingdom', 'Germany', 'Japan', 'Canada'];
-
-const emptyAddress: OrderAddress = {
-	firstName: '',
-	lastName: '',
-	companyName: '',
-	address: '',
-	country: 'United States',
-	region: '',
-	city: '',
-	zipCode: '',
-	email: '',
-	phone: '',
-};
-
-/** 4242 4242 4242 4242 => "4242 4242 4242 4242" while typing **/
-const formatCardNumber = (value: string) =>
-	value
-		.replace(/\D/g, '')
-		.slice(0, 19)
-		.replace(/(.{4})/g, '$1 ')
-		.trim();
-const formatExpiry = (value: string) => {
-	const digits = value.replace(/\D/g, '').slice(0, 4);
-	return digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
-};
 
 /** screen 14 Checkout **/
 const Checkout: NextPage = () => {
@@ -68,10 +48,18 @@ const Checkout: NextPage = () => {
 	const [card, setCard] = useState<CardInput>({ cardName: '', cardNumber: '', cardExpiry: '', cardCvc: '' });
 	const [orderNote, setOrderNote] = useState<string>('');
 	const [saveAddress, setSaveAddress] = useState<boolean>(true);
+	const [savedCardId, setSavedCardId] = useState<string>('');
 	const [placing, setPlacing] = useState<boolean>(false);
 
 	/** APOLLO REQUESTS **/
 	const [createOrder] = useMutation(CREATE_ORDER);
+	const [updateMemberAddress] = useMutation(UPDATE_MEMBER_ADDRESS);
+	const { data: profileData } = useQuery(GET_MY_PROFILE, {
+		fetchPolicy: 'network-only',
+		skip: !user?._id,
+	});
+	const profile: Member | undefined = profileData?.getMyProfile;
+	const savedCards = profile?.memberCards ?? [];
 	const { loading, refetch: getCartSummaryRefetch } = useQuery(GET_CART_SUMMARY, {
 		fetchPolicy: 'network-only',
 		variables: { input: { items: toCartItems(cart), couponCode: couponCode || undefined } },
@@ -82,36 +70,35 @@ const Checkout: NextPage = () => {
 
 	/** LIFECYCLES **/
 	useEffect(() => {
-		// a saved address from the last order, otherwise the profile
-		const saved = localStorage.getItem('checkoutAddress');
+		if (!profile) return;
+		// the billing address saved on the account (screens 31, 34), otherwise the profile
+		const saved = profile.memberBillingAddress;
 		if (saved) {
-			setAddress({ ...emptyAddress, ...JSON.parse(saved) });
-			return;
+			const { __typename, ...rest } = saved as T;
+			setAddress({ ...emptyAddress, ...rest });
+		} else {
+			const [firstName, ...rest] = (profile.memberFullName ?? '').split(' ');
+			setAddress((prev) => ({
+				...prev,
+				firstName: firstName ?? '',
+				lastName: rest.join(' '),
+				email: profile.memberEmail ?? '',
+				phone: profile.memberPhone ?? '',
+			}));
 		}
-		if (!user?._id) return;
-		const [firstName, ...rest] = (user.memberFullName ?? '').split(' ');
-		setAddress((prev) => ({
-			...prev,
-			firstName: firstName ?? '',
-			lastName: rest.join(' '),
-			email: user.memberEmail ?? '',
-			phone: user.memberPhone ?? '',
-		}));
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [user?._id]);
+		if (profile.memberCards?.length) setSavedCardId(profile.memberCards[0]._id);
+	}, [profile]);
 
 	/** HANDLERS **/
-	const addressHandler = (key: keyof OrderAddress, value: string) => setAddress({ ...address, [key]: value });
-
 	const placeOrderHandler = async () => {
-		const required: (keyof OrderAddress)[] = ['firstName', 'lastName', 'address', 'country', 'city', 'email', 'phone'];
-		const missing = required.find((key) => !String(address[key] ?? '').trim());
-		if (missing) {
+		if (!isAddressComplete(address)) {
 			await sweetMixinErrorAlert('Please fill in all billing fields marked with *');
 			return;
 		}
+		const useSavedCard = paymentMethod === PaymentMethod.CARD && !!savedCardId;
 		if (
 			paymentMethod === PaymentMethod.CARD &&
+			!useSavedCard &&
 			(!card.cardName || !card.cardNumber || !card.cardExpiry || !card.cardCvc)
 		) {
 			await sweetMixinErrorAlert('Please enter your card details');
@@ -120,26 +107,26 @@ const Checkout: NextPage = () => {
 
 		try {
 			setPlacing(true);
-			const cleanAddress: T = { ...address };
-			Object.keys(cleanAddress).forEach((key) => {
-				cleanAddress[key] = String(cleanAddress[key] ?? '').trim();
-				if (!cleanAddress[key]) delete cleanAddress[key];
-			});
+			const orderAddress = cleanAddress(address);
 			const result = await createOrder({
 				variables: {
 					input: {
 						items: toCartItems(cart),
 						couponCode: couponCode || undefined,
 						paymentMethod: paymentMethod,
-						card: paymentMethod === PaymentMethod.CARD ? card : undefined,
-						orderAddress: cleanAddress,
+						card: paymentMethod === PaymentMethod.CARD && !useSavedCard ? card : undefined,
+						savedCardId: useSavedCard ? savedCardId : undefined,
+						orderAddress: orderAddress,
 						orderNote: orderNote.trim() || undefined,
 					},
 				},
 			});
 			const groupCode = result?.data?.createOrder?.orderGroupCode;
-			if (saveAddress) localStorage.setItem('checkoutAddress', JSON.stringify(address));
-			else localStorage.removeItem('checkoutAddress');
+			if (saveAddress) {
+				await updateMemberAddress({
+					variables: { input: { addressType: AddressType.BILLING, address: orderAddress } },
+				}).catch(() => null);
+			}
 			clearCart();
 			await router.push(`/checkout/success?group=${groupCode}`);
 		} catch (err: any) {
@@ -185,22 +172,6 @@ const Checkout: NextPage = () => {
 		);
 	}
 
-	const field = (key: keyof OrderAddress, label: string, required: boolean = true, props: T = {}) => (
-		<Box className={'field'} {...(props.box ?? {})}>
-			<label>
-				{label} {!required && <span className={'optional'}>(Optional)</span>}
-			</label>
-			<TextField
-				fullWidth
-				size="small"
-				value={address[key] ?? ''}
-				onChange={(e) => addressHandler(key, e.target.value)}
-				inputProps={{ 'aria-label': label }}
-				{...(props.input ?? {})}
-			/>
-		</Box>
-	);
-
 	return (
 		<Stack className={'checkout-page'}>
 			<Stack className={'container'}>
@@ -208,40 +179,10 @@ const Checkout: NextPage = () => {
 					<Box className={'section'}>
 						<h3>Billing Information</h3>
 						<Box className={'grid'}>
-							<Box className={'field-row name'}>
-								{field('firstName', 'First name')}
-								{field('lastName', 'Last name')}
-								{field('companyName', 'Company Name', false)}
-							</Box>
-							{field('address', 'Address')}
-							<Box className={'field-row four'}>
-								<Box className={'field'}>
-									<label>Country</label>
-									<TextField
-										select
-										fullWidth
-										size="small"
-										value={address.country}
-										onChange={(e) => addressHandler('country', e.target.value)}
-									>
-										{countries.map((country) => (
-											<MenuItem key={country} value={country}>
-												{country}
-											</MenuItem>
-										))}
-									</TextField>
-								</Box>
-								{field('region', 'Region/State', false)}
-								{field('city', 'City')}
-								{field('zipCode', 'Zip Code', false)}
-							</Box>
-							<Box className={'field-row two'}>
-								{field('email', 'Email', true, { input: { type: 'email' } })}
-								{field('phone', 'Phone Number')}
-							</Box>
+							<AddressFields address={address} onChange={setAddress} />
 							<FormControlLabel
 								control={<Checkbox checked={saveAddress} onChange={(e) => setSaveAddress(e.target.checked)} />}
-								label="Save this address for my next order"
+								label="Save this address to my account"
 							/>
 						</Box>
 					</Box>
@@ -249,7 +190,29 @@ const Checkout: NextPage = () => {
 					<Box className={'section boxed'}>
 						<h3>Payment Option</h3>
 						<PaymentOptions value={paymentMethod} onChange={setPaymentMethod} />
-						{paymentMethod === PaymentMethod.CARD && (
+						{paymentMethod === PaymentMethod.CARD && savedCards.length > 0 && (
+							<Box className={'saved-cards'}>
+								{savedCards.map((saved) => (
+									<label key={saved._id} className={`saved-card ${savedCardId === saved._id ? 'active' : ''}`}>
+										<Radio
+											size="small"
+											checked={savedCardId === saved._id}
+											onChange={() => setSavedCardId(saved._id)}
+										/>
+										<strong>{saved.cardBrand}</strong>
+										<span>•••• {saved.cardLast4}</span>
+										<span className={'muted'}>
+											{saved.cardName} · {saved.cardExpiry}
+										</span>
+									</label>
+								))}
+								<label className={`saved-card ${savedCardId === '' ? 'active' : ''}`}>
+									<Radio size="small" checked={savedCardId === ''} onChange={() => setSavedCardId('')} />
+									<strong>Use a new card</strong>
+								</label>
+							</Box>
+						)}
+						{paymentMethod === PaymentMethod.CARD && savedCardId === '' && (
 							<Box className={'card-fields'}>
 								<Box className={'field'}>
 									<label>Name on Card</label>
