@@ -83,7 +83,7 @@ export const light = {
 	palette: {
 		mode: 'light',
 		background: {
-			default: '#F2F4F5',
+			default: '#FFFFFF',
 			paper: common.white,
 		},
 		primary: {

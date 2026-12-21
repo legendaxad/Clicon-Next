@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { useTranslation } from 'next-i18next';
-import { useReactiveVar } from '@apollo/client';
+import { useQuery, useReactiveVar } from '@apollo/client';
 import { Avatar, Badge, Box, Divider, IconButton, Menu, MenuItem, Stack } from '@mui/material';
 import TwitterIcon from '@mui/icons-material/Twitter';
 import FacebookIcon from '@mui/icons-material/Facebook';
@@ -11,7 +11,6 @@ import RedditIcon from '@mui/icons-material/Reddit';
 import YouTubeIcon from '@mui/icons-material/YouTube';
 import InstagramIcon from '@mui/icons-material/Instagram';
 import KeyboardArrowDownRoundedIcon from '@mui/icons-material/KeyboardArrowDownRounded';
-import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
 import FavoriteBorderRoundedIcon from '@mui/icons-material/FavoriteBorderRounded';
 import PersonOutlineRoundedIcon from '@mui/icons-material/PersonOutlineRounded';
@@ -20,14 +19,18 @@ import SyncAltRoundedIcon from '@mui/icons-material/SyncAltRounded';
 import HeadsetMicOutlinedIcon from '@mui/icons-material/HeadsetMicOutlined';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import PhoneInTalkOutlinedIcon from '@mui/icons-material/PhoneInTalkOutlined';
-import { userVar } from '../../apollo/store';
+import { cartVar, compareVar, currencyVar, userVar } from '../../apollo/store';
+import { GET_CATEGORIES, GET_CURRENCY_RATES } from '../../apollo/user/query';
+import { Category } from '../types/category/category';
+import { CurrencyRate } from '../types/product/product';
+import { saveCurrency } from '../shop';
+import SearchBox from './common/SearchBox';
 import { getJwtToken, logOut, updateUserInfo } from '../auth';
 import { MemberType } from '../enums/member.enum';
 import { supportPhone } from '../config';
 import { getImageUrl } from '../utils';
 import useDeviceDetect from '../hooks/useDeviceDetect';
 
-const currencies = ['USD', 'EUR', 'KRW', 'UZS'];
 const languages = [{ code: 'en', label: 'Eng' }];
 
 const Top = () => {
@@ -35,11 +38,20 @@ const Top = () => {
 	const router = useRouter();
 	const { t } = useTranslation('common');
 	const user = useReactiveVar(userVar);
-	const [searchText, setSearchText] = useState<string>('');
-	const [currency, setCurrency] = useState<string>('USD');
+	const currency = useReactiveVar(currencyVar);
+	const cart = useReactiveVar(cartVar);
+	const compareList = useReactiveVar(compareVar);
+	const cartCount = cart.reduce((sum, ele) => sum + ele.itemQuantity, 0);
+	const [categoryAnchor, setCategoryAnchor] = useState<null | HTMLElement>(null);
 	const [langAnchor, setLangAnchor] = useState<null | HTMLElement>(null);
 	const [currencyAnchor, setCurrencyAnchor] = useState<null | HTMLElement>(null);
 	const [userAnchor, setUserAnchor] = useState<null | HTMLElement>(null);
+
+	/** APOLLO REQUESTS **/
+	const { data: getCurrencyRatesData } = useQuery(GET_CURRENCY_RATES, { fetchPolicy: 'cache-first' });
+	const { data: getCategoriesData } = useQuery(GET_CATEGORIES, { fetchPolicy: 'cache-first' });
+	const rates: CurrencyRate[] = getCurrencyRatesData?.getCurrencyRates ?? [];
+	const categories: Category[] = getCategoriesData?.getCategories ?? [];
 
 	/** LIFECYCLES **/
 	useEffect(() => {
@@ -48,15 +60,15 @@ const Top = () => {
 	}, []);
 
 	/** HANDLERS **/
-	const searchHandler = async () => {
-		const text = searchText.trim();
-		await router.push(text ? `/shop?text=${encodeURIComponent(text)}` : '/shop');
+	const changeCurrencyHandler = (value: CurrencyRate) => {
+		saveCurrency(value);
+		setCurrencyAnchor(null);
 	};
 
-	const changeCurrencyHandler = (value: string) => {
-		// working currency switch comes in phase 2 (currencyVar)
-		setCurrency(value);
-		setCurrencyAnchor(null);
+	const categoryClickHandler = async (category?: Category) => {
+		setCategoryAnchor(null);
+		if (!category) await router.push('/shop');
+		else await router.push(`/shop?category=${category._id}`);
 	};
 
 	const userClickHandler = (event: React.MouseEvent<HTMLElement>) => {
@@ -79,7 +91,7 @@ const Top = () => {
 					</Link>
 					<Box className={'icons'}>
 						<IconButton onClick={() => router.push('/cart')}>
-							<Badge badgeContent={0} showZero color="default">
+							<Badge badgeContent={cartCount} showZero color="default">
 								<ShoppingCartOutlinedIcon />
 							</Badge>
 						</IconButton>
@@ -121,13 +133,17 @@ const Top = () => {
 							))}
 						</Menu>
 						<Box className={'select'} onClick={(e) => setCurrencyAnchor(e.currentTarget)}>
-							<span>{currency}</span>
+							<span>{currency.currencyCode}</span>
 							<KeyboardArrowDownRoundedIcon />
 						</Box>
 						<Menu anchorEl={currencyAnchor} open={Boolean(currencyAnchor)} onClose={() => setCurrencyAnchor(null)}>
-							{currencies.map((value) => (
-								<MenuItem key={value} selected={value === currency} onClick={() => changeCurrencyHandler(value)}>
-									{value}
+							{rates.map((rate) => (
+								<MenuItem
+									key={rate.currencyCode}
+									selected={rate.currencyCode === currency.currencyCode}
+									onClick={() => changeCurrencyHandler(rate)}
+								>
+									{rate.currencyCode} ({rate.currencySymbol})
 								</MenuItem>
 							))}
 						</Menu>
@@ -141,21 +157,10 @@ const Top = () => {
 					<Link href={'/'} className={'logo-box'}>
 						<img src="/img/logo/logo.svg" alt="Clicon" />
 					</Link>
-					<Box className={'search-box'}>
-						<input
-							type="text"
-							value={searchText}
-							placeholder={t('Search for anything...') as string}
-							onChange={(e) => setSearchText(e.target.value)}
-							onKeyDown={(e) => {
-								if (e.key === 'Enter') searchHandler();
-							}}
-						/>
-						<SearchRoundedIcon onClick={searchHandler} />
-					</Box>
+					<SearchBox />
 					<Box className={'icons'}>
 						<IconButton className={'icon'} onClick={() => router.push('/cart')}>
-							<Badge badgeContent={0} showZero className={'cart-badge'}>
+							<Badge badgeContent={cartCount} showZero className={'cart-badge'}>
 								<ShoppingCartOutlinedIcon />
 							</Badge>
 						</IconButton>
@@ -198,10 +203,27 @@ const Top = () => {
 			<Stack className={'nav-bar'}>
 				<Stack className={'container'}>
 					<Box className={'nav-left'}>
-						<Box className={'category-btn'} onClick={() => router.push('/shop')}>
+						<Box
+							className={`category-btn ${categoryAnchor ? 'open' : ''}`}
+							onClick={(e) => setCategoryAnchor(e.currentTarget)}
+						>
 							<span>{t('All Category')}</span>
 							<KeyboardArrowDownRoundedIcon />
 						</Box>
+						<Menu
+							anchorEl={categoryAnchor}
+							open={Boolean(categoryAnchor)}
+							onClose={() => setCategoryAnchor(null)}
+							className={'category-menu'}
+						>
+							{categories.map((category) => (
+								<MenuItem key={category._id} onClick={() => categoryClickHandler(category)}>
+									{category.categoryName}
+								</MenuItem>
+							))}
+							<Divider />
+							<MenuItem onClick={() => categoryClickHandler()}>Browse All Product</MenuItem>
+						</Menu>
 						<Link href={'/track-order'} className={'nav-link'}>
 							<LocationOnOutlinedIcon />
 							<span>{t('Track Order')}</span>
@@ -209,6 +231,7 @@ const Top = () => {
 						<Link href={'/compare'} className={'nav-link'}>
 							<SyncAltRoundedIcon />
 							<span>{t('Compare')}</span>
+							{compareList.length > 0 && <span className={'nav-count'}>{compareList.length}</span>}
 						</Link>
 						<Link href={'/cs'} className={'nav-link'}>
 							<HeadsetMicOutlinedIcon />
