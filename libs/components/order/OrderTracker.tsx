@@ -7,7 +7,7 @@ import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined
 import HandshakeOutlinedIcon from '@mui/icons-material/HandshakeOutlined';
 import CheckCircleOutlineRoundedIcon from '@mui/icons-material/CheckCircleOutlineRounded';
 import CancelOutlinedIcon from '@mui/icons-material/CancelOutlined';
-import { Order } from '../../types/order/order';
+import { Order, OrderItem } from '../../types/order/order';
 import { OrderStatus } from '../../enums/order.enum';
 import { getImageUrl } from '../../utils';
 import { useMoney } from '../common/PriceTag';
@@ -27,7 +27,15 @@ const activityIcon = (status: OrderStatus) => {
 };
 
 /** screen 18 Track Order detail, one block per seller order **/
-const OrderTracker = ({ order, index, count }: { order: Order; index: number; count: number }) => {
+interface OrderTrackerProps {
+	order: Order;
+	index: number;
+	count: number;
+	/** /mypage order detail (29) adds "Leave a Rating" to each product **/
+	itemAction?: (item: OrderItem) => React.ReactNode;
+}
+
+const OrderTracker = ({ order, index, count, itemAction }: OrderTrackerProps) => {
 	const money = useMoney();
 	const cancelled = order.orderStatus === OrderStatus.CANCELLED;
 	const current = steps.findIndex((ele) => ele.status === order.orderStatus);
@@ -112,6 +120,7 @@ const OrderTracker = ({ order, index, count }: { order: Order; index: number; co
 									{item.itemQuantity} x {money(item.itemPrice)}
 								</span>
 							</Box>
+							{itemAction && <Box className={'item-action'}>{itemAction(item)}</Box>}
 						</Box>
 					))}
 					<Box className={'payment'}>
