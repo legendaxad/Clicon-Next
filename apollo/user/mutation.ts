@@ -1,4 +1,5 @@
 import { gql } from '@apollo/client';
+import { ADDRESS_FIELDS } from './query';
 
 /**************************
  *         MEMBER         *
@@ -260,6 +261,82 @@ export const SUBSCRIBE_NEWSLETTER = gql`
 			newsletterEmail
 			couponCode
 			createdAt
+		}
+	}
+`;
+
+/**************************
+ *   ADDRESS AND CARDS    *
+ *************************/
+
+const MEMBER_PRIVATE_FIELDS = `
+	_id
+	memberBillingAddress {
+		${ADDRESS_FIELDS}
+	}
+	memberShippingAddress {
+		${ADDRESS_FIELDS}
+	}
+	memberCards {
+		_id
+		cardBrand
+		cardLast4
+		cardName
+		cardExpiry
+		createdAt
+	}
+`;
+
+export const UPDATE_MEMBER_ADDRESS = gql`
+	mutation UpdateMemberAddress($input: MemberAddressInput!) {
+		updateMemberAddress(input: $input) {
+			${MEMBER_PRIVATE_FIELDS}
+		}
+	}
+`;
+
+export const ADD_MEMBER_CARD = gql`
+	mutation AddMemberCard($input: MemberCardInput!) {
+		addMemberCard(input: $input) {
+			${MEMBER_PRIVATE_FIELDS}
+		}
+	}
+`;
+
+export const REMOVE_MEMBER_CARD = gql`
+	mutation RemoveMemberCard($input: String!) {
+		removeMemberCard(cardId: $input) {
+			${MEMBER_PRIVATE_FIELDS}
+		}
+	}
+`;
+
+/**************************
+ *         REVIEW         *
+ *************************/
+
+export const CREATE_REVIEW = gql`
+	mutation CreateReview($input: ReviewInput!) {
+		createReview(input: $input) {
+			_id
+			reviewRating
+			reviewContent
+			productId
+			orderId
+			createdAt
+		}
+	}
+`;
+
+export const UPDATE_REVIEW = gql`
+	mutation UpdateReview($input: ReviewUpdate!) {
+		updateReview(input: $input) {
+			_id
+			reviewRating
+			reviewContent
+			productId
+			orderId
+			updatedAt
 		}
 	}
 `;

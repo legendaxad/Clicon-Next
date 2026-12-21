@@ -110,3 +110,10 @@ export interface LiveActivity {
 	buyerCity: string;
 	createdAt: Date;
 }
+
+export interface OrderStats {
+	totalOrders: number;
+	pendingOrders: number;
+	completedOrders: number;
+	cancelledOrders: number;
+}

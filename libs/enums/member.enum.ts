@@ -16,3 +16,15 @@ export enum MemberAuthType {
 	GOOGLE = 'GOOGLE',
 	APPLE = 'APPLE',
 }
+
+export enum AddressType {
+	BILLING = 'BILLING',
+	SHIPPING = 'SHIPPING',
+}
+
+export enum CardBrand {
+	VISA = 'VISA',
+	MASTERCARD = 'MASTERCARD',
+	AMEX = 'AMEX',
+	OTHER = 'OTHER',
+}

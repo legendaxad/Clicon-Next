@@ -4,6 +4,19 @@ import { gql } from '@apollo/client';
  *         MEMBER         *
  *************************/
 
+export const ADDRESS_FIELDS = `
+	firstName
+	lastName
+	companyName
+	address
+	country
+	region
+	city
+	zipCode
+	email
+	phone
+`;
+
 export const GET_MY_PROFILE = gql`
 	query GetMyProfile {
 		getMyProfile {
@@ -30,6 +43,20 @@ export const GET_MY_PROFILE = gql`
 			deletedAt
 			createdAt
 			updatedAt
+			memberBillingAddress {
+				${ADDRESS_FIELDS}
+			}
+			memberShippingAddress {
+				${ADDRESS_FIELDS}
+			}
+			memberCards {
+				_id
+				cardBrand
+				cardLast4
+				cardName
+				cardExpiry
+				createdAt
+			}
 		}
 	}
 `;
@@ -437,6 +464,75 @@ export const GET_SELLER_ORDERS = gql`
 			metaCounter {
 				total
 			}
+		}
+	}
+`;
+
+export const GET_MY_ORDER_STATS = gql`
+	query GetMyOrderStats {
+		getMyOrderStats {
+			totalOrders
+			pendingOrders
+			completedOrders
+			cancelledOrders
+		}
+	}
+`;
+
+export const GET_ORDER = gql`
+	query GetOrder($input: String!) {
+		getOrder(orderId: $input) {
+			${ORDER_FIELDS}
+		}
+	}
+`;
+
+/**************************
+ *         REVIEW         *
+ *************************/
+
+const REVIEW_FIELDS = `
+	_id
+	reviewStatus
+	reviewRating
+	reviewContent
+	reviewReply
+	repliedAt
+	productId
+	orderId
+	memberId
+	sellerId
+	createdAt
+	updatedAt
+`;
+
+export const GET_PRODUCT_REVIEWS = gql`
+	query GetProductReviews($input: ReviewsInquiry!) {
+		getProductReviews(input: $input) {
+			list {
+				${REVIEW_FIELDS}
+				memberData {
+					_id
+					memberFullName
+					memberImage
+				}
+			}
+			metaCounter {
+				total
+			}
+			averageRating
+			ratingCounts {
+				rating
+				count
+			}
+		}
+	}
+`;
+
+export const GET_MY_REVIEWS = gql`
+	query GetMyReviews($orderId: String) {
+		getMyReviews(orderId: $orderId) {
+			${REVIEW_FIELDS}
 		}
 	}
 `;
