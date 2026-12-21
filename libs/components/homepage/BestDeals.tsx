@@ -11,6 +11,7 @@ import { T } from '../../types/common';
 import useLikeProduct from '../../hooks/useLikeProduct';
 import ProductCard from '../common/ProductCard';
 import CountdownTimer from '../common/CountdownTimer';
+import ProductCardSkeleton, { SkeletonList } from '../common/ProductCardSkeleton';
 
 const BestDeals = ({ quickViewHandler }: { quickViewHandler: (product: Product) => void }) => {
 	const [input] = useState<ProductsInquiry>({
@@ -23,7 +24,7 @@ const BestDeals = ({ quickViewHandler }: { quickViewHandler: (product: Product) 
 	const [products, setProducts] = useState<Product[]>([]);
 
 	/** APOLLO REQUESTS **/
-	const { refetch: getProductsRefetch } = useQuery(GET_PRODUCTS, {
+	const { loading: getProductsLoading, refetch: getProductsRefetch } = useQuery(GET_PRODUCTS, {
 		fetchPolicy: 'cache-and-network',
 		variables: { input: input },
 		notifyOnNetworkStatusChange: true,
@@ -32,7 +33,7 @@ const BestDeals = ({ quickViewHandler }: { quickViewHandler: (product: Product) 
 	const likeProductHandler = useLikeProduct(() => getProductsRefetch({ input: input }));
 
 	const endsAt = products.find((ele) => ele.productDealEndsAt)?.productDealEndsAt;
-	if (!products.length) return null;
+	if (!products.length && !getProductsLoading) return null;
 
 	return (
 		<Stack className={'best-deals'}>
@@ -51,24 +52,33 @@ const BestDeals = ({ quickViewHandler }: { quickViewHandler: (product: Product) 
 						Browse All Product <ArrowForwardRoundedIcon />
 					</Link>
 				</Box>
-				<Box className={'deals-grid'}>
-					<ProductCard
-						product={products[0]}
-						big
-						likeProductHandler={likeProductHandler}
-						quickViewHandler={quickViewHandler}
-					/>
-					<Box className={'small-grid'}>
-						{products.slice(1, 9).map((product) => (
-							<ProductCard
-								key={product._id}
-								product={product}
-								likeProductHandler={likeProductHandler}
-								quickViewHandler={quickViewHandler}
-							/>
-						))}
+				{!products.length ? (
+					<Box className={'deals-grid'}>
+						<ProductCardSkeleton big />
+						<Box className={'small-grid'}>
+							<SkeletonList count={8} />
+						</Box>
 					</Box>
-				</Box>
+				) : (
+					<Box className={'deals-grid'}>
+						<ProductCard
+							product={products[0]}
+							big
+							likeProductHandler={likeProductHandler}
+							quickViewHandler={quickViewHandler}
+						/>
+						<Box className={'small-grid'}>
+							{products.slice(1, 9).map((product) => (
+								<ProductCard
+									key={product._id}
+									product={product}
+									likeProductHandler={likeProductHandler}
+									quickViewHandler={quickViewHandler}
+								/>
+							))}
+						</Box>
+					</Box>
+				)}
 			</Stack>
 		</Stack>
 	);

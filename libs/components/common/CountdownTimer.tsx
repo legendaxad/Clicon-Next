@@ -24,9 +24,24 @@ const CountdownTimer = ({ endsAt }: { endsAt?: Date | string }) => {
 	}, [endsAt]);
 
 	if (!left) return null;
+	const parts = [
+		{ value: String(left.days), unit: 'd' },
+		{ value: pad(left.hours), unit: 'h' },
+		{ value: pad(left.minutes), unit: 'm' },
+		{ value: pad(left.seconds), unit: 's' },
+	];
 	return (
 		<span className={'countdown'}>
-			{left.days}d : {pad(left.hours)}h : {pad(left.minutes)}m : {pad(left.seconds)}s
+			{parts.map((part, index) => (
+				<React.Fragment key={part.unit}>
+					{index > 0 && <span className={'sep'}> : </span>}
+					{/* the key changes with the value, so each change replays the tick animation */}
+					<span key={part.value} className={'tick'}>
+						{part.value}
+						{part.unit}
+					</span>
+				</React.Fragment>
+			))}
 		</span>
 	);
 };

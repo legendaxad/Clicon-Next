@@ -49,7 +49,11 @@ const ProductDetail: NextPage = () => {
 	const [product, setProduct] = useState<Product | null>(null);
 
 	/** APOLLO REQUESTS **/
-	const { loading, error, refetch: getProductRefetch } = useQuery(GET_PRODUCT, {
+	const {
+		loading,
+		error,
+		refetch: getProductRefetch,
+	} = useQuery(GET_PRODUCT, {
 		fetchPolicy: 'network-only',
 		variables: { input: productId },
 		skip: !productId,
@@ -83,8 +87,13 @@ const ProductDetail: NextPage = () => {
 			<Breadcrumb
 				items={[
 					{ label: 'Shop', href: '/shop' },
-					{ label: product.categoryData?.categoryName ?? 'Category', href: `/shop?category=${product.productCategoryId}` },
-					{ label: product.productTitle.length > 40 ? `${product.productTitle.slice(0, 40)}...` : product.productTitle },
+					{
+						label: product.categoryData?.categoryName ?? 'Category',
+						href: `/shop?category=${product.productCategoryId}`,
+					},
+					{
+						label: product.productTitle.length > 40 ? `${product.productTitle.slice(0, 40)}...` : product.productTitle,
+					},
 				]}
 			/>
 			<Stack className={'detail-page'}>
@@ -95,9 +104,21 @@ const ProductDetail: NextPage = () => {
 					</Stack>
 					<ProductTabs product={product} />
 					<Stack className={'related'}>
-						<RelatedColumn title={'RELATED PRODUCT'} search={{ categoryId: product.productCategoryId }} exclude={product._id} />
-						<RelatedColumn title={'PRODUCT ACCESSORIES'} search={{ tagList: ['Keyboard', 'Webcam', 'Controller', 'Headphone'] }} exclude={product._id} />
-						<RelatedColumn title={`${product.productBrand.toUpperCase()} PRODUCT`} search={{ brandList: [product.productBrand] }} exclude={product._id} />
+						<RelatedColumn
+							title={'RELATED PRODUCT'}
+							search={{ categoryId: product.productCategoryId }}
+							exclude={product._id}
+						/>
+						<RelatedColumn
+							title={'PRODUCT ACCESSORIES'}
+							search={{ tagList: ['Keyboard', 'Webcam', 'Controller', 'Headphone'] }}
+							exclude={product._id}
+						/>
+						<RelatedColumn
+							title={`${product.productBrand.toUpperCase()} PRODUCT`}
+							search={{ brandList: [product.productBrand] }}
+							exclude={product._id}
+						/>
 						<RelatedColumn title={'FEATURED PRODUCTS'} search={{ memberId: product.memberId }} exclude={product._id} />
 					</Stack>
 				</Stack>

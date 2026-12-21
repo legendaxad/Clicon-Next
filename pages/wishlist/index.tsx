@@ -101,7 +101,7 @@ const Wishlist: NextPage = ({ initialInput, ...props }: any) => {
 												variant="contained"
 												endIcon={<ShoppingCartOutlinedIcon />}
 												disabled={product.productStock < 1}
-												onClick={() => addToCart(product)}
+												onClick={(e) => addToCart(product, 1, undefined, e.currentTarget.closest('tr'))}
 											>
 												ADD TO CART
 											</Button>

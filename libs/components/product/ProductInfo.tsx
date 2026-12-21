@@ -55,6 +55,11 @@ const ProductInfo = ({ product, likeProductHandler }: ProductInfoProps) => {
 	}, [variant.stock]);
 
 	/** HANDLERS **/
+	const galleryOf = (e: React.MouseEvent<HTMLElement>) =>
+		e.currentTarget
+			.closest('.product-info')
+			?.parentElement?.querySelector('.product-gallery .main-image') as HTMLElement | null;
+
 	const optionChangeHandler = (group: string, value: string) => {
 		setSelected({ ...selected, [group]: value });
 	};
@@ -154,7 +159,10 @@ const ProductInfo = ({ product, likeProductHandler }: ProductInfoProps) => {
 						<RemoveRoundedIcon />
 					</IconButton>
 					<span>{String(quantity).padStart(2, '0')}</span>
-					<IconButton onClick={() => setQuantity(Math.min(quantity + 1, variant.stock))} disabled={quantity >= variant.stock}>
+					<IconButton
+						onClick={() => setQuantity(Math.min(quantity + 1, variant.stock))}
+						disabled={quantity >= variant.stock}
+					>
 						<AddRoundedIcon />
 					</IconButton>
 				</Box>
@@ -163,7 +171,7 @@ const ProductInfo = ({ product, likeProductHandler }: ProductInfoProps) => {
 					className={'add-cart'}
 					endIcon={<ShoppingCartOutlinedIcon />}
 					disabled={variant.stock < 1}
-					onClick={() => addToCart(product, quantity, selected)}
+					onClick={(e) => addToCart(product, quantity, selected, galleryOf(e))}
 				>
 					ADD TO CART
 				</Button>

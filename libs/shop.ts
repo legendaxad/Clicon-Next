@@ -2,6 +2,7 @@ import { CartItem, cartVar, compareVar, currencyVar } from '../apollo/store';
 import { Product, ProductOption } from './types/product/product';
 import { ProductOptionGroup } from './enums/product.enum';
 import { sweetMixinErrorAlert, sweetTopSmallSuccessAlert } from './sweetAlert';
+import { flyToCart } from './motion';
 
 const COMPARE_KEY = 'compareList';
 const CART_KEY = 'cartItems';
@@ -40,9 +41,7 @@ export const getDiscountPercent = (product: { productPrice: number; productSaleP
 
 /** price and stock for the chosen variant: deltas add up, stock is the lowest of product and options **/
 export const getVariantState = (product: Product, selected: { [group: string]: string }) => {
-	const chosen: ProductOption[] = product.productOptions.filter(
-		(ele) => selected[ele.optionGroup] === ele.optionValue,
-	);
+	const chosen: ProductOption[] = product.productOptions.filter((ele) => selected[ele.optionGroup] === ele.optionValue);
 	const delta = chosen.reduce((sum, ele) => sum + (ele.optionPriceDelta ?? 0), 0);
 	const stock = chosen.reduce((min, ele) => Math.min(min, ele.optionStock ?? 0), product.productStock);
 
@@ -93,6 +92,7 @@ export const addToCart = async (
 	product: Product,
 	quantity: number = 1,
 	selected: { [group: string]: string } = getDefaultOptions(product),
+	from?: Element | null,
 ) => {
 	const variant = getVariantState(product, selected);
 	if (variant.stock < 1) {
@@ -120,5 +120,5 @@ export const addToCart = async (
 
 	cartVar(list);
 	localStorage.setItem(CART_KEY, JSON.stringify(list));
-	await sweetTopSmallSuccessAlert('Added to cart', 800);
+	if (!flyToCart(from)) await sweetTopSmallSuccessAlert('Added to cart', 800);
 };

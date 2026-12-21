@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Box, Button, Stack } from '@mui/material';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
@@ -15,32 +15,79 @@ const features = [
 	{ icon: <HeadsetMicOutlinedIcon />, title: 'SUPPORT 24/7', text: 'Live contact/message' },
 ];
 
+const slides = [
+	{
+		eyebrow: 'THE BEST PLACE TO PLAY',
+		title: 'Xbox Consoles',
+		text: 'Save up to 50% on select Xbox games. Get 3 months of PC Game Pass for $2 USD.',
+		image: '/img/banner/xbox.png',
+		price: 299,
+		link: '/shop?text=xbox',
+	},
+	{
+		eyebrow: 'PLAY HAS NO LIMITS',
+		title: 'PlayStation 5',
+		text: 'Lightning fast loading, haptic feedback and 4K gaming with the DualSense controller.',
+		image: '/img/banner/ps5.jpg',
+		price: 599,
+		link: '/shop?text=playstation',
+	},
+	{
+		eyebrow: 'SEE THE WORLD FROM ABOVE',
+		title: 'DJI Camera Drones',
+		text: '4K video, 3-axis gimbal and up to 30 minutes of flight. Free shipping this week.',
+		image: '/img/banner/drone.jpg',
+		price: 499,
+		link: '/shop?text=drone',
+	},
+];
+const SLIDE_TIME = 6000;
+
 /** screen 01 header widgets: main slider, two small promos and the feature strip **/
 const HomeBanner = () => {
 	const money = useMoney();
+	const [active, setActive] = useState<number>(0);
+	const [paused, setPaused] = useState<boolean>(false);
+
+	/** LIFECYCLES **/
+	useEffect(() => {
+		if (paused) return;
+		const timer = setTimeout(() => setActive((active + 1) % slides.length), SLIDE_TIME);
+		return () => clearTimeout(timer);
+	}, [active, paused]);
 
 	return (
 		<Stack className={'home-banner'}>
 			<Stack className={'container'}>
 				<Stack className={'widgets'}>
-					<Box className={'main-widget'}>
-						<Box className={'content'}>
-							<span className={'eyebrow'}>THE BEST PLACE TO PLAY</span>
-							<h2>Xbox Consoles</h2>
-							<p>Save up to 50% on select Xbox games. Get 3 months of PC Game Pass for $2 USD.</p>
-							<Link href={'/shop?text=xbox'}>
-								<Button variant="contained" endIcon={<ArrowForwardRoundedIcon />}>
-									SHOP NOW
-								</Button>
-							</Link>
-							<Box className={'dots'}>
-								<span className={'active'} />
-								<span />
-								<span />
+					<Box className={'main-widget'} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+						{slides.map((slide, index) => (
+							<Box key={slide.title} className={`slide ${index === active ? 'active' : ''}`}>
+								<Box className={'content'}>
+									<span className={'eyebrow'}>{slide.eyebrow}</span>
+									<h2>{slide.title}</h2>
+									<p>{slide.text}</p>
+									<Link href={slide.link}>
+										<Button variant="contained" endIcon={<ArrowForwardRoundedIcon />}>
+											SHOP NOW
+										</Button>
+									</Link>
+								</Box>
+								<img src={slide.image} alt={slide.title} className={'slide-image'} />
+								<span className={'price-circle'}>{money(slide.price)}</span>
 							</Box>
+						))}
+						<Box className={'dots'}>
+							{slides.map((slide, index) => (
+								<span
+									key={slide.title}
+									className={index === active ? 'active' : ''}
+									onClick={() => setActive(index)}
+									aria-label={`Show ${slide.title}`}
+								/>
+							))}
 						</Box>
-						<img src="/img/banner/xbox.png" alt="Xbox Consoles" />
-						<span className={'price-circle'}>{money(299)}</span>
+						<span key={`${active}-${paused}`} className={`slide-timer ${paused ? 'paused' : ''}`} />
 					</Box>
 					<Stack className={'small-widgets'}>
 						<Box className={'small-widget dark'}>

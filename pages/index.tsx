@@ -9,6 +9,7 @@ import CategorySlider from '../libs/components/homepage/CategorySlider';
 import TabbedProducts, { ProductTab } from '../libs/components/homepage/TabbedProducts';
 import ProductLists from '../libs/components/homepage/ProductLists';
 import { AccessoriesSide, DoubleBanner, FeaturedSide, MacbookBanner } from '../libs/components/homepage/PromoBanners';
+import Reveal from '../libs/components/common/Reveal';
 import QuickView from '../libs/components/product/QuickView';
 import { Product } from '../libs/types/product/product';
 import useLikeProduct from '../libs/hooks/useLikeProduct';
@@ -43,25 +44,39 @@ const Home: NextPage = () => {
 	return (
 		<Stack className={'home-page'}>
 			<HomeBanner />
-			<BestDeals quickViewHandler={setQuickView} />
-			<CategorySlider />
-			<TabbedProducts
-				title={'Featured Products'}
-				tabs={featuredTabs}
-				side={<FeaturedSide />}
-				sidePosition={'left'}
-				quickViewHandler={setQuickView}
-			/>
-			<DoubleBanner />
-			<TabbedProducts
-				title={'Computer Accessories'}
-				tabs={accessoriesTabs}
-				side={<AccessoriesSide />}
-				sidePosition={'right'}
-				quickViewHandler={setQuickView}
-			/>
-			<MacbookBanner />
-			<ProductLists />
+			<Reveal>
+				<BestDeals quickViewHandler={setQuickView} />
+			</Reveal>
+			<Reveal>
+				<CategorySlider />
+			</Reveal>
+			<Reveal>
+				<TabbedProducts
+					title={'Featured Products'}
+					tabs={featuredTabs}
+					side={<FeaturedSide />}
+					sidePosition={'left'}
+					quickViewHandler={setQuickView}
+				/>
+			</Reveal>
+			<Reveal>
+				<DoubleBanner />
+			</Reveal>
+			<Reveal>
+				<TabbedProducts
+					title={'Computer Accessories'}
+					tabs={accessoriesTabs}
+					side={<AccessoriesSide />}
+					sidePosition={'right'}
+					quickViewHandler={setQuickView}
+				/>
+			</Reveal>
+			<Reveal>
+				<MacbookBanner />
+			</Reveal>
+			<Reveal>
+				<ProductLists />
+			</Reveal>
 			<QuickView product={quickView} onClose={() => setQuickView(null)} likeProductHandler={likeProductHandler} />
 		</Stack>
 	);

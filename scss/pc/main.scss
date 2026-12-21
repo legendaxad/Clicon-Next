@@ -3,6 +3,7 @@
 @import '/scss/pc/general.scss';
 
 @import '/scss/pc/common/product.scss';
+@import '/scss/pc/common/motion.scss';
 @import '/scss/pc/home/home.scss';
 @import '/scss/pc/shop/shop.scss';
 @import '/scss/pc/shop/detail.scss';
@@ -18,7 +19,6 @@ body {
 	#main {
 		min-height: 480px;
 	}
-
 }
 
 .MuiPaper-root.MuiMenu-paper {

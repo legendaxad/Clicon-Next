@@ -23,7 +23,10 @@ const ProductColumn = ({ title, input }: { title: string; input: ProductsInquiry
 };
 
 const columns: { title: string; input: ProductsInquiry }[] = [
-	{ title: 'FLASH SALE TODAY', input: { page: 1, limit: 3, sort: 'productSold', direction: Direction.DESC, search: { onSale: true } } },
+	{
+		title: 'FLASH SALE TODAY',
+		input: { page: 1, limit: 3, sort: 'productSold', direction: Direction.DESC, search: { onSale: true } },
+	},
 	{ title: 'BEST SELLERS', input: { page: 1, limit: 3, sort: 'productSold', direction: Direction.DESC, search: {} } },
 	{ title: 'TOP RATED', input: { page: 1, limit: 3, sort: 'productRating', direction: Direction.DESC, search: {} } },
 	{ title: 'NEW ARRIVAL', input: { page: 1, limit: 3, sort: 'createdAt', direction: Direction.DESC, search: {} } },

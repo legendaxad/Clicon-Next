@@ -9,6 +9,8 @@ import { light, dark } from '../scss/MaterialTheme';
 import { useApollo } from '../apollo/client';
 import { themeVar } from '../apollo/store';
 import { restoreShopState } from '../libs/shop';
+import RouteProgress from '../libs/components/common/RouteProgress';
+import BackToTop from '../libs/components/common/BackToTop';
 import '../scss/app.scss';
 import '../scss/pc/main.scss';
 import '../scss/mobile/main.scss';
@@ -34,7 +36,9 @@ const App = ({ Component, pageProps }: AppProps) => {
 		<ApolloProvider client={client}>
 			<ThemeProvider theme={theme}>
 				<CssBaseline />
+				<RouteProgress />
 				<Component {...pageProps} />
+				{!isPanel && <BackToTop />}
 			</ThemeProvider>
 		</ApolloProvider>
 	);

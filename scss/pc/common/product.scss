@@ -184,9 +184,13 @@
 			}
 			.add-btn {
 				flex: 1;
+				min-width: 0;
 				height: 48px;
+				padding: 0 12px;
 				border-radius: 2px;
+				font-size: 13px;
 				font-weight: 700;
+				white-space: nowrap;
 			}
 		}
 	}

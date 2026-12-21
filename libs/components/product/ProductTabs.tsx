@@ -81,7 +81,9 @@ const ProductTabs = ({ product }: { product: Product }) => {
 							</tr>
 							{groups.map((group) => (
 								<tr key={group}>
-									<td>{group === ProductOptionGroup.COLOR ? 'Colors' : group.charAt(0) + group.slice(1).toLowerCase()}</td>
+									<td>
+										{group === ProductOptionGroup.COLOR ? 'Colors' : group.charAt(0) + group.slice(1).toLowerCase()}
+									</td>
 									<td>
 										{product.productOptions
 											.filter((ele) => ele.optionGroup === group)

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useRouter } from 'next/router';
 import { useReactiveVar } from '@apollo/client';
 import { Button, IconButton, Stack, Tooltip } from '@mui/material';
@@ -27,6 +27,20 @@ const ProductCard = ({ product, likeProductHandler, quickViewHandler, big = fals
 	const user = useReactiveVar(userVar);
 	const liked = !!product?.meLiked?.[0]?.myFavorite;
 	const detailLink = `/shop/detail?id=${product._id}`;
+	const [loaded, setLoaded] = useState<boolean>(false);
+	const cardOf = (e: React.MouseEvent<HTMLElement>) => e.currentTarget.closest('.product-card') as HTMLElement | null;
+
+	const image = (
+		<img
+			src={getImageUrl(product.productImages[0])}
+			alt={product.productTitle}
+			className={loaded ? 'loaded' : ''}
+			onLoad={() => setLoaded(true)}
+			ref={(el) => {
+				if (el?.complete && !loaded) setLoaded(true);
+			}}
+		/>
+	);
 
 	const likeButton = (
 		<Tooltip title="Wishlist">
@@ -59,22 +73,24 @@ const ProductCard = ({ product, likeProductHandler, quickViewHandler, big = fals
 		return (
 			<Stack className={'product-card big'}>
 				<ProductBadge product={product} />
-				<div className={'image-box'} onClick={() => router.push(detailLink)}>
-					<img src={getImageUrl(product.productImages[0])} alt={product.productTitle} />
+				<div className={`image-box ${loaded ? '' : 'pending'}`} onClick={() => router.push(detailLink)}>
+					{image}
 				</div>
 				<RatingStars value={product.productRating} count={product.productReviews} />
 				<p className={'title big'} onClick={() => router.push(detailLink)}>
 					{product.productTitle}
 				</p>
 				<PriceTag price={product.productPrice} salePrice={product.productSalePrice} size="medium" />
-				<p className={'desc'}>{product.productTags.join(', ')} · Sold by {product.memberData?.memberStoreName}</p>
+				<p className={'desc'}>
+					{product.productTags.join(', ')} · Sold by {product.memberData?.memberStoreName}
+				</p>
 				<Stack className={'big-actions'}>
 					{likeButton}
 					<Button
 						variant="contained"
 						className={'add-btn'}
 						startIcon={<ShoppingCartOutlinedIcon />}
-						onClick={() => addToCart(product)}
+						onClick={(e) => addToCart(product, 1, undefined, cardOf(e))}
 						disabled={product.productStock < 1}
 					>
 						ADD TO CART
@@ -88,8 +104,8 @@ const ProductCard = ({ product, likeProductHandler, quickViewHandler, big = fals
 	return (
 		<Stack className={'product-card'} onClick={() => router.push(detailLink)}>
 			<ProductBadge product={product} />
-			<div className={'image-box'}>
-				<img src={getImageUrl(product.productImages[0])} alt={product.productTitle} />
+			<div className={`image-box ${loaded ? '' : 'pending'}`}>
+				{image}
 				<div className={'hover-actions'}>
 					{likeButton}
 					<Tooltip title="Add to cart">
@@ -97,7 +113,7 @@ const ProductCard = ({ product, likeProductHandler, quickViewHandler, big = fals
 							className={'card-action'}
 							onClick={(e) => {
 								e.stopPropagation();
-								addToCart(product);
+								addToCart(product, 1, undefined, cardOf(e));
 							}}
 						>
 							<ShoppingCartOutlinedIcon />

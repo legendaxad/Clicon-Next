@@ -8,6 +8,7 @@ import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
 import ShopFilter, { PRICE_MAX } from '../../libs/components/shop/ShopFilter';
+import { SkeletonList } from '../../libs/components/common/ProductCardSkeleton';
 import ProductCard from '../../libs/components/common/ProductCard';
 import QuickView from '../../libs/components/product/QuickView';
 import { GET_CATEGORIES, GET_PRODUCTS } from '../../apollo/user/query';
@@ -115,9 +116,17 @@ const ShopList: NextPage = ({ initialInput, ...props }: any) => {
 	/** active filter chips **/
 	const chips: { key: string; label: string }[] = [];
 	const s = searchFilter.search;
-	if (s.categoryId) chips.push({ key: 'categoryId', label: categories.find((ele) => ele._id === s.categoryId)?.categoryName ?? 'Category' });
+	if (s.categoryId)
+		chips.push({
+			key: 'categoryId',
+			label: categories.find((ele) => ele._id === s.categoryId)?.categoryName ?? 'Category',
+		});
 	if (s.text) chips.push({ key: 'text', label: `"${s.text}"` });
-	if (s.pricesRange) chips.push({ key: 'pricesRange', label: `$${s.pricesRange.start} - $${s.pricesRange.end >= PRICE_MAX ? '10,000+' : s.pricesRange.end}` });
+	if (s.pricesRange)
+		chips.push({
+			key: 'pricesRange',
+			label: `$${s.pricesRange.start} - $${s.pricesRange.end >= PRICE_MAX ? '10,000+' : s.pricesRange.end}`,
+		});
 	if (s.brandList?.length) chips.push({ key: 'brandList', label: s.brandList.join(', ') });
 	if (s.tagList?.length) chips.push({ key: 'tagList', label: s.tagList.join(', ') });
 	if (s.onSale) chips.push({ key: 'onSale', label: 'On sale' });
@@ -175,6 +184,7 @@ const ShopList: NextPage = ({ initialInput, ...props }: any) => {
 					</Box>
 
 					<Box className={`shop-grid ${getProductsLoading ? 'loading' : ''}`}>
+						{getProductsLoading && !products.length && <SkeletonList count={12} />}
 						{products.map((product) => (
 							<ProductCard
 								key={product._id}

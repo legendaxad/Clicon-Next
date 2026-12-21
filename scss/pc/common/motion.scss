@@ -1,0 +1,474 @@
+/** MOTION: small live touches for the store (reveal, hover, skeletons, fly to cart, slider) **/
+
+@keyframes fadeUp {
+	from {
+		opacity: 0;
+		transform: translateY(24px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+@keyframes slideDown {
+	from {
+		transform: translateY(-100%);
+	}
+	to {
+		transform: none;
+	}
+}
+@keyframes bump {
+	0% {
+		transform: scale(1);
+	}
+	30% {
+		transform: scale(1.35);
+	}
+	60% {
+		transform: scale(0.9);
+	}
+	100% {
+		transform: scale(1);
+	}
+}
+@keyframes heartPop {
+	0% {
+		transform: scale(1);
+	}
+	40% {
+		transform: scale(1.3);
+	}
+	100% {
+		transform: scale(1);
+	}
+}
+@keyframes tick {
+	from {
+		opacity: 0.2;
+		transform: translateY(-6px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+@keyframes float {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(-12px);
+	}
+}
+@keyframes pulse {
+	0% {
+		box-shadow: 0 0 0 0 rgba($secondary-500, 0.5);
+	}
+	70% {
+		box-shadow: 0 0 0 18px rgba($secondary-500, 0);
+	}
+	100% {
+		box-shadow: 0 0 0 0 rgba($secondary-500, 0);
+	}
+}
+@keyframes shimmer {
+	from {
+		background-position: -400px 0;
+	}
+	to {
+		background-position: 400px 0;
+	}
+}
+@keyframes timer {
+	from {
+		width: 0;
+	}
+	to {
+		width: 100%;
+	}
+}
+
+/** route progress bar and back to top **/
+.route-progress {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 3px;
+	z-index: 2000;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.3s ease;
+	&.active {
+		opacity: 1;
+	}
+	span {
+		display: block;
+		height: 100%;
+		background: $primary;
+		box-shadow: 0 0 8px rgba($primary, 0.7);
+		transition: width 0.2s ease;
+	}
+}
+
+.MuiIconButton-root.back-to-top {
+	position: fixed;
+	right: 32px;
+	bottom: 32px;
+	z-index: 1200;
+	width: 48px;
+	height: 48px;
+	background: $primary;
+	color: $white;
+	box-shadow: 0 8px 24px rgba($primary, 0.35);
+	opacity: 0;
+	transform: translateY(20px) scale(0.8);
+	pointer-events: none;
+	transition:
+		opacity 0.25s ease,
+		transform 0.25s ease;
+	&.show {
+		opacity: 1;
+		transform: none;
+		pointer-events: auto;
+	}
+	&:hover {
+		background: darken($primary, 6%);
+		transform: translateY(-3px);
+	}
+}
+
+.fly-to-cart {
+	position: fixed;
+	z-index: 2100;
+	object-fit: contain;
+	pointer-events: none;
+	border-radius: 50%;
+	background: $white;
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+	padding: 8px;
+}
+
+#pc-wrap {
+	#main {
+		animation: fadeIn 0.35s ease both;
+	}
+
+	/** sticky main bar **/
+	#top .navbar {
+		.main-bar-space {
+			height: 88px;
+		}
+		.main-bar.fixed {
+			position: fixed;
+			top: 0;
+			left: 0;
+			right: 0;
+			z-index: 1100;
+			box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+			animation: slideDown 0.3s ease both;
+		}
+		.cart-badge.bump {
+			animation: bump 0.5s ease;
+		}
+		.cart-badge .MuiBadge-badge {
+			transition: transform 0.2s ease;
+		}
+	}
+
+	/** reveal on scroll, cards inside follow one after another **/
+	.reveal {
+		opacity: 0;
+		transform: translateY(32px);
+		transition:
+			opacity 0.6s ease,
+			transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+		&.visible {
+			opacity: 1;
+			transform: none;
+			.product-card,
+			.category-item,
+			.product-row {
+				animation: fadeUp 0.5s ease both;
+			}
+			@for $i from 1 through 12 {
+				.product-card:nth-child(#{$i}),
+				.category-item:nth-child(#{$i}),
+				.product-row:nth-child(#{$i}) {
+					animation-delay: #{$i * 50}ms;
+				}
+			}
+		}
+	}
+
+	/** product card hover **/
+	.product-card {
+		transition:
+			box-shadow 0.25s ease,
+			transform 0.25s ease,
+			border-color 0.25s ease;
+		.image-box {
+			overflow: hidden;
+			&.pending {
+				border-radius: 3px;
+				background: linear-gradient(90deg, $gray-50 0%, $gray-100 50%, $gray-50 100%);
+				background-size: 800px 100%;
+				animation: shimmer 1.2s linear infinite;
+			}
+			img {
+				opacity: 0;
+				transform: scale(0.96);
+				transition:
+					opacity 0.4s ease,
+					transform 0.4s ease;
+				&.loaded {
+					opacity: 1;
+					transform: none;
+				}
+			}
+			.hover-actions .card-action {
+				transform: translateY(16px);
+				opacity: 0;
+				transition:
+					transform 0.25s ease,
+					opacity 0.25s ease,
+					background 0.2s ease,
+					color 0.2s ease;
+				@for $i from 1 through 3 {
+					&:nth-child(#{$i}) {
+						transition-delay: #{($i - 1) * 50}ms;
+					}
+				}
+			}
+		}
+		.card-action.liked svg {
+			animation: heartPop 0.35s ease;
+		}
+		&:hover {
+			transform: translateY(-4px);
+			border-color: transparent;
+			.image-box {
+				img.loaded {
+					transform: scale(1.06);
+				}
+				.hover-actions .card-action {
+					transform: none;
+					opacity: 1;
+				}
+			}
+			.title {
+				color: $secondary-500;
+			}
+		}
+		.title {
+			transition: color 0.2s ease;
+		}
+		&.big:hover {
+			transform: none;
+		}
+		&.skeleton {
+			cursor: default;
+			pointer-events: none;
+			.image-box {
+				width: 100%;
+				height: 172px;
+				border-radius: 3px;
+			}
+			&.big .image-box {
+				height: 268px;
+			}
+		}
+	}
+
+	.product-row {
+		transition:
+			box-shadow 0.25s ease,
+			transform 0.25s ease;
+		img {
+			transition: transform 0.3s ease;
+		}
+		&:hover {
+			transform: translateX(4px);
+			img {
+				transform: scale(1.08);
+			}
+		}
+	}
+
+	.countdown .tick {
+		display: inline-block;
+		animation: tick 0.35s ease;
+	}
+
+	.MuiButton-contained {
+		transition:
+			background 0.2s ease,
+			box-shadow 0.2s ease,
+			transform 0.2s ease;
+		&:hover:not(.Mui-disabled) {
+			box-shadow: 0 8px 20px rgba($primary, 0.3);
+		}
+		&:active:not(.Mui-disabled) {
+			transform: scale(0.98);
+		}
+		.MuiButton-endIcon {
+			transition: transform 0.2s ease;
+		}
+		&:hover .MuiButton-endIcon {
+			transform: translateX(4px);
+		}
+	}
+
+	/** home banner slider **/
+	.home-page .home-banner {
+		.main-widget {
+			animation: fadeUp 0.6s ease both;
+			.slide {
+				position: absolute;
+				inset: 0;
+				display: flex;
+				align-items: center;
+				padding: 0 56px;
+				opacity: 0;
+				visibility: hidden;
+				transition:
+					opacity 0.6s ease,
+					visibility 0.6s;
+				.content > * {
+					opacity: 0;
+					transform: translateY(20px);
+					transition:
+						opacity 0.5s ease,
+						transform 0.5s ease;
+				}
+				.slide-image {
+					opacity: 0;
+					transform: translateX(60px);
+					transition:
+						opacity 0.7s ease,
+						transform 0.7s ease;
+					&[src$='.jpg'] {
+						mix-blend-mode: multiply;
+					}
+				}
+				.price-circle {
+					transform: scale(0);
+					transition: transform 0.4s ease 0.5s;
+				}
+				&.active {
+					opacity: 1;
+					visibility: visible;
+					.content > * {
+						opacity: 1;
+						transform: none;
+						@for $i from 1 through 4 {
+							&:nth-child(#{$i}) {
+								transition-delay: #{100 + $i * 90}ms;
+							}
+						}
+					}
+					.slide-image {
+						opacity: 1;
+						transform: none;
+						animation: float 5s ease-in-out 0.8s infinite;
+					}
+					.price-circle {
+						transform: scale(1);
+						animation: pulse 2.4s ease-out 1s infinite;
+					}
+				}
+			}
+			.dots {
+				z-index: 2;
+				span {
+					cursor: pointer;
+					transition:
+						width 0.3s ease,
+						background 0.3s ease;
+					&.active {
+						width: 24px;
+						border-radius: 5px;
+					}
+				}
+			}
+			.slide-timer {
+				position: absolute;
+				left: 0;
+				bottom: 0;
+				height: 3px;
+				background: $primary;
+				animation: timer 6s linear both;
+				&.paused {
+					animation-play-state: paused;
+				}
+			}
+		}
+		.small-widget {
+			animation: fadeUp 0.6s ease both;
+			transition:
+				transform 0.3s ease,
+				box-shadow 0.3s ease;
+			&:nth-child(1) {
+				animation-delay: 0.12s;
+			}
+			&:nth-child(2) {
+				animation-delay: 0.24s;
+			}
+			img {
+				transition: transform 0.4s ease;
+			}
+			&:hover {
+				box-shadow: $dropdown-shadow;
+				img {
+					transform: scale(1.06) rotate(-2deg);
+				}
+			}
+		}
+		.features .feature svg {
+			transition: transform 0.3s ease;
+		}
+		.features .feature:hover svg {
+			transform: translateY(-4px);
+			color: $primary;
+		}
+	}
+
+	.home-page .category-item {
+		transition:
+			transform 0.25s ease,
+			box-shadow 0.25s ease;
+		img {
+			transition: transform 0.3s ease;
+		}
+		&:hover {
+			transform: translateY(-4px);
+			img {
+				transform: scale(1.08);
+			}
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#pc-wrap *,
+	#pc-wrap *::before,
+	#pc-wrap *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+	#pc-wrap .reveal {
+		opacity: 1;
+		transform: none;
+	}
+}

@@ -46,6 +46,7 @@ const Top = () => {
 	const [langAnchor, setLangAnchor] = useState<null | HTMLElement>(null);
 	const [currencyAnchor, setCurrencyAnchor] = useState<null | HTMLElement>(null);
 	const [userAnchor, setUserAnchor] = useState<null | HTMLElement>(null);
+	const [fixed, setFixed] = useState<boolean>(false);
 
 	/** APOLLO REQUESTS **/
 	const { data: getCurrencyRatesData } = useQuery(GET_CURRENCY_RATES, { fetchPolicy: 'cache-first' });
@@ -57,6 +58,14 @@ const Top = () => {
 	useEffect(() => {
 		const jwt = getJwtToken();
 		if (jwt) updateUserInfo(jwt);
+	}, []);
+
+	useEffect(() => {
+		// the main bar sticks to the top once the top bar has scrolled away
+		const scrollHandler = () => setFixed(window.scrollY > 140);
+		scrollHandler();
+		window.addEventListener('scroll', scrollHandler, { passive: true });
+		return () => window.removeEventListener('scroll', scrollHandler);
 	}, []);
 
 	/** HANDLERS **/
@@ -152,7 +161,8 @@ const Top = () => {
 			</Stack>
 
 			{/* MAIN BAR */}
-			<Stack className={'main-bar'}>
+			{fixed && <Box className={'main-bar-space'} />}
+			<Stack className={`main-bar ${fixed ? 'fixed' : ''}`}>
 				<Stack className={'container'}>
 					<Link href={'/'} className={'logo-box'}>
 						<img src="/img/logo/logo.svg" alt="Clicon" />

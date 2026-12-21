@@ -114,7 +114,11 @@ const SellerProducts: NextPage = ({ initialInquiry, ...props }: any) => {
 					<Typography variant="h4">My Products</Typography>
 					<span>Everything you sell on Clicon. Paused products stay here but are hidden from the store.</span>
 				</div>
-				<Button variant="contained" startIcon={<AddRoundedIcon />} onClick={() => router.push('/_seller/products/create')}>
+				<Button
+					variant="contained"
+					startIcon={<AddRoundedIcon />}
+					onClick={() => router.push('/_seller/products/create')}
+				>
 					Add Product
 				</Button>
 			</Box>

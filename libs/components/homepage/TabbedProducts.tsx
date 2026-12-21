@@ -11,6 +11,7 @@ import { Direction } from '../../enums/common.enum';
 import { T } from '../../types/common';
 import useLikeProduct from '../../hooks/useLikeProduct';
 import ProductCard from '../common/ProductCard';
+import { SkeletonList } from '../common/ProductCardSkeleton';
 
 export interface ProductTab {
 	label: string;
@@ -28,7 +29,14 @@ interface TabbedProductsProps {
 }
 
 /** "Featured Products" and "Computer Accessories" blocks: a banner column and 8 products with tabs **/
-const TabbedProducts = ({ title, tabs, baseSearch = {}, side, sidePosition, quickViewHandler }: TabbedProductsProps) => {
+const TabbedProducts = ({
+	title,
+	tabs,
+	baseSearch = {},
+	side,
+	sidePosition,
+	quickViewHandler,
+}: TabbedProductsProps) => {
 	const [activeTab, setActiveTab] = useState<number>(0);
 	const [products, setProducts] = useState<Product[]>([]);
 
@@ -45,7 +53,7 @@ const TabbedProducts = ({ title, tabs, baseSearch = {}, side, sidePosition, quic
 		return { page: 1, limit: 8, sort: 'productRank', direction: Direction.DESC, search };
 	}, [activeTab, categories]);
 
-	const { refetch: getProductsRefetch } = useQuery(GET_PRODUCTS, {
+	const { loading: getProductsLoading, refetch: getProductsRefetch } = useQuery(GET_PRODUCTS, {
 		fetchPolicy: 'cache-and-network',
 		variables: { input: input },
 		skip: !categories.length,
@@ -80,7 +88,8 @@ const TabbedProducts = ({ title, tabs, baseSearch = {}, side, sidePosition, quic
 							</Link>
 						</Box>
 					</Box>
-					<Box className={'products-grid'}>
+					<Box className={'products-grid'} key={activeTab}>
+						{(getProductsLoading || !categories.length) && !products.length && <SkeletonList count={8} />}
 						{products.map((product) => (
 							<ProductCard
 								key={product._id}
@@ -89,7 +98,7 @@ const TabbedProducts = ({ title, tabs, baseSearch = {}, side, sidePosition, quic
 								quickViewHandler={quickViewHandler}
 							/>
 						))}
-						{!products.length && (
+						{!getProductsLoading && !!categories.length && !products.length && (
 							<Box className={'no-data'}>
 								<p>No products in this tab yet.</p>
 							</Box>

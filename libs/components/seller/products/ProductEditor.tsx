@@ -248,7 +248,11 @@ const ProductEditor = ({ productId }: { productId?: string }) => {
 								className={'full'}
 								inputProps={{ maxLength: 150 }}
 							/>
-							<TextField label="SKU" value={form.productSku} onChange={(e) => changeHandler('productSku', e.target.value)} />
+							<TextField
+								label="SKU"
+								value={form.productSku}
+								onChange={(e) => changeHandler('productSku', e.target.value)}
+							/>
 							<Autocomplete
 								freeSolo
 								options={popularBrands}
@@ -304,7 +308,9 @@ const ProductEditor = ({ productId }: { productId?: string }) => {
 
 					<Stack className={'panel-card'}>
 						<h3 className={'card-title'}>Images</h3>
-						<span className={'card-hint'}>The first image is the cover. Up to {MAX_IMAGES} images, PNG, JPG or WEBP.</span>
+						<span className={'card-hint'}>
+							The first image is the cover. Up to {MAX_IMAGES} images, PNG, JPG or WEBP.
+						</span>
 						<Box
 							className={`drop-zone ${dragging ? 'dragging' : ''}`}
 							onDragOver={(e) => {
@@ -367,7 +373,13 @@ const ProductEditor = ({ productId }: { productId?: string }) => {
 								onClick={() =>
 									changeHandler('productOptions', [
 										...(form.productOptions ?? []),
-										{ optionGroup: ProductOptionGroup.COLOR, optionValue: '', optionHex: '#191C1F', optionPriceDelta: 0, optionStock: 0 },
+										{
+											optionGroup: ProductOptionGroup.COLOR,
+											optionValue: '',
+											optionHex: '#191C1F',
+											optionPriceDelta: 0,
+											optionStock: 0,
+										},
 									])
 								}
 							>
@@ -441,7 +453,9 @@ const ProductEditor = ({ productId }: { productId?: string }) => {
 							<h3 className={'card-title'}>Specification</h3>
 							<Button
 								startIcon={<AddRoundedIcon />}
-								onClick={() => changeHandler('productSpecs', [...(form.productSpecs ?? []), { specName: '', specValue: '' }])}
+								onClick={() =>
+									changeHandler('productSpecs', [...(form.productSpecs ?? []), { specName: '', specValue: '' }])
+								}
 							>
 								Add row
 							</Button>

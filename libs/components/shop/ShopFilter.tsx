@@ -10,8 +10,36 @@ import { ProductsInquiry } from '../../types/product/product.input';
 import { useMoney } from '../common/PriceTag';
 
 export const PRICE_MAX = 10000;
-export const popularBrands = ['Apple', 'Google', 'Microsoft', 'Samsung', 'Dell', 'HP', 'Symphony', 'Xiaomi', 'Sony', 'Panasonic', 'LG', 'Intel', 'One Plus'];
-export const popularTags = ['Game', 'iPhone', 'TV', 'Asus Laptops', 'Macbook', 'SSD', 'Graphics Card', 'Power Bank', 'Smart TV', 'Speaker', 'Tablet', 'Microwave', 'Samsung'];
+export const popularBrands = [
+	'Apple',
+	'Google',
+	'Microsoft',
+	'Samsung',
+	'Dell',
+	'HP',
+	'Symphony',
+	'Xiaomi',
+	'Sony',
+	'Panasonic',
+	'LG',
+	'Intel',
+	'One Plus',
+];
+export const popularTags = [
+	'Game',
+	'iPhone',
+	'TV',
+	'Asus Laptops',
+	'Macbook',
+	'SSD',
+	'Graphics Card',
+	'Power Bank',
+	'Smart TV',
+	'Speaker',
+	'Tablet',
+	'Microwave',
+	'Samsung',
+];
 const priceRanges = [
 	{ label: 'All Price', start: 0, end: PRICE_MAX },
 	{ label: 'Under $20', start: 0, end: 20 },

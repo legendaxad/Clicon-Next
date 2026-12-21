@@ -45,7 +45,9 @@ const Compare: NextPage = () => {
 	const products: Product[] = compareList.length ? (data?.getProductsByIds ?? []) : [];
 	const likeProductHandler = useLikeProduct(() => getProductsByIdsRefetch({ input: compareList }));
 
-	const specNames: string[] = Array.from(new Set(products.flatMap((ele) => ele.productSpecs.map((spec) => spec.specName))));
+	const specNames: string[] = Array.from(
+		new Set(products.flatMap((ele) => ele.productSpecs.map((spec) => spec.specName))),
+	);
 
 	const rows: { label: string; render: (product: Product) => React.ReactNode }[] = [
 		{ label: 'Customer feedback:', render: (p) => <RatingStars value={p.productRating} count={p.productReviews} /> },
@@ -56,7 +58,9 @@ const Compare: NextPage = () => {
 		{
 			label: 'Stock status:',
 			render: (p) => (
-				<span className={p.productStock > 0 ? 'in-stock' : 'out-stock'}>{p.productStock > 0 ? 'IN STOCK' : 'OUT OF STOCK'}</span>
+				<span className={p.productStock > 0 ? 'in-stock' : 'out-stock'}>
+					{p.productStock > 0 ? 'IN STOCK' : 'OUT OF STOCK'}
+				</span>
 			),
 		},
 		{ label: 'Category:', render: (p) => p.categoryData?.categoryName },
@@ -110,7 +114,7 @@ const Compare: NextPage = () => {
 														variant="contained"
 														endIcon={<ShoppingCartOutlinedIcon />}
 														disabled={product.productStock < 1}
-														onClick={() => addToCart(product)}
+														onClick={(e) => addToCart(product, 1, undefined, e.currentTarget.closest('td, th'))}
 													>
 														ADD TO CART
 													</Button>
