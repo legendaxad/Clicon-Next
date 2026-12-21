@@ -1,0 +1,75 @@
+import React, { useEffect, useMemo } from 'react';
+import { useRouter } from 'next/router';
+import Head from 'next/head';
+import { Stack } from '@mui/material';
+import useDeviceDetect from '../../hooks/useDeviceDetect';
+import Top from '../Top';
+import Footer from '../Footer';
+import Breadcrumb, { BreadcrumbItem } from '../common/Breadcrumb';
+import { getJwtToken, updateUserInfo } from '../../auth';
+import 'swiper/css';
+import 'swiper/css/pagination';
+import 'swiper/css/navigation';
+
+const withLayoutBasic = (Component: any) => {
+	return (props: any) => {
+		const router = useRouter();
+		const device = useDeviceDetect();
+
+		const memoizedValues = useMemo(() => {
+			let title = 'Clicon',
+				crumbs: BreadcrumbItem[] = [];
+
+			switch (router.pathname) {
+				case '/account/join':
+					title = router.query.tab === 'signup' ? 'Sign Up' : 'Sign In';
+					crumbs = [{ label: 'User Account' }, { label: title }];
+					break;
+				case '/shop':
+					title = 'Shop';
+					crumbs = [{ label: 'Shop' }];
+					break;
+				case '/mypage':
+					title = 'Dashboard';
+					crumbs = [{ label: 'User Account' }, { label: 'Dashboard' }];
+					break;
+				default:
+					break;
+			}
+
+			return { title, crumbs };
+		}, [router.pathname, router.query.tab]);
+
+		/** LIFECYCLES **/
+		useEffect(() => {
+			const jwt = getJwtToken();
+			if (jwt) updateUserInfo(jwt);
+		}, []);
+
+		return (
+			<>
+				<Head>
+					<title>{`${memoizedValues.title} | Clicon`}</title>
+					<meta name={'title'} content={`Clicon`} />
+				</Head>
+				<Stack id={device === 'mobile' ? 'mobile-wrap' : 'pc-wrap'}>
+					<Stack id={'top'}>
+						<Top />
+					</Stack>
+
+					{memoizedValues.crumbs.length > 0 && <Breadcrumb items={memoizedValues.crumbs} />}
+
+					<Stack id={'main'}>
+						<Component {...props} />
+					</Stack>
+
+					<Stack id={'footer'}>
+						<Footer />
+					</Stack>
+				</Stack>
+			</>
+		);
+	};
+};
+
+export default withLayoutBasic;

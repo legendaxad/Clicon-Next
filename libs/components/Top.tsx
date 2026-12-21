@@ -1,0 +1,232 @@
+import React, { useEffect, useState } from 'react';
+import { useRouter } from 'next/router';
+import Link from 'next/link';
+import { useTranslation } from 'next-i18next';
+import { useReactiveVar } from '@apollo/client';
+import { Avatar, Badge, Box, Divider, IconButton, Menu, MenuItem, Stack } from '@mui/material';
+import TwitterIcon from '@mui/icons-material/Twitter';
+import FacebookIcon from '@mui/icons-material/Facebook';
+import PinterestIcon from '@mui/icons-material/Pinterest';
+import RedditIcon from '@mui/icons-material/Reddit';
+import YouTubeIcon from '@mui/icons-material/YouTube';
+import InstagramIcon from '@mui/icons-material/Instagram';
+import KeyboardArrowDownRoundedIcon from '@mui/icons-material/KeyboardArrowDownRounded';
+import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
+import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
+import FavoriteBorderRoundedIcon from '@mui/icons-material/FavoriteBorderRounded';
+import PersonOutlineRoundedIcon from '@mui/icons-material/PersonOutlineRounded';
+import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
+import SyncAltRoundedIcon from '@mui/icons-material/SyncAltRounded';
+import HeadsetMicOutlinedIcon from '@mui/icons-material/HeadsetMicOutlined';
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
+import PhoneInTalkOutlinedIcon from '@mui/icons-material/PhoneInTalkOutlined';
+import { userVar } from '../../apollo/store';
+import { getJwtToken, logOut, updateUserInfo } from '../auth';
+import { MemberType } from '../enums/member.enum';
+import { supportPhone } from '../config';
+import { getImageUrl } from '../utils';
+import useDeviceDetect from '../hooks/useDeviceDetect';
+
+const currencies = ['USD', 'EUR', 'KRW', 'UZS'];
+const languages = [{ code: 'en', label: 'Eng' }];
+
+const Top = () => {
+	const device = useDeviceDetect();
+	const router = useRouter();
+	const { t } = useTranslation('common');
+	const user = useReactiveVar(userVar);
+	const [searchText, setSearchText] = useState<string>('');
+	const [currency, setCurrency] = useState<string>('USD');
+	const [langAnchor, setLangAnchor] = useState<null | HTMLElement>(null);
+	const [currencyAnchor, setCurrencyAnchor] = useState<null | HTMLElement>(null);
+	const [userAnchor, setUserAnchor] = useState<null | HTMLElement>(null);
+
+	/** LIFECYCLES **/
+	useEffect(() => {
+		const jwt = getJwtToken();
+		if (jwt) updateUserInfo(jwt);
+	}, []);
+
+	/** HANDLERS **/
+	const searchHandler = async () => {
+		const text = searchText.trim();
+		await router.push(text ? `/shop?text=${encodeURIComponent(text)}` : '/shop');
+	};
+
+	const changeCurrencyHandler = (value: string) => {
+		// working currency switch comes in phase 2 (currencyVar)
+		setCurrency(value);
+		setCurrencyAnchor(null);
+	};
+
+	const userClickHandler = (event: React.MouseEvent<HTMLElement>) => {
+		if (!user?._id) router.push('/account/join').then();
+		else setUserAnchor(event.currentTarget);
+	};
+
+	const logoutHandler = async () => {
+		setUserAnchor(null);
+		logOut();
+		await router.push('/');
+	};
+
+	if (device === 'mobile') {
+		return (
+			<Stack className={'navbar'}>
+				<Stack className={'navbar-main'}>
+					<Link href={'/'} className={'logo-box'}>
+						<img src="/img/logo/logo.svg" alt="Clicon" />
+					</Link>
+					<Box className={'icons'}>
+						<IconButton onClick={() => router.push('/cart')}>
+							<Badge badgeContent={0} showZero color="default">
+								<ShoppingCartOutlinedIcon />
+							</Badge>
+						</IconButton>
+						<IconButton onClick={userClickHandler}>
+							<PersonOutlineRoundedIcon />
+						</IconButton>
+					</Box>
+				</Stack>
+			</Stack>
+		);
+	}
+
+	return (
+		<Stack className={'navbar'}>
+			{/* TOP BAR */}
+			<Stack className={'top-bar'}>
+				<Stack className={'container'}>
+					<span className={'welcome'}>{t('Welcome to Clicon online eCommerce store.')}</span>
+					<Box className={'top-bar-right'}>
+						<Box className={'follow'}>
+							<span>{t('Follow us')}:</span>
+							<TwitterIcon />
+							<FacebookIcon />
+							<PinterestIcon />
+							<RedditIcon />
+							<YouTubeIcon />
+							<InstagramIcon />
+						</Box>
+						<Divider orientation="vertical" flexItem className={'divider'} />
+						<Box className={'select'} onClick={(e) => setLangAnchor(e.currentTarget)}>
+							<span>{languages[0].label}</span>
+							<KeyboardArrowDownRoundedIcon />
+						</Box>
+						<Menu anchorEl={langAnchor} open={Boolean(langAnchor)} onClose={() => setLangAnchor(null)}>
+							{languages.map((lang) => (
+								<MenuItem key={lang.code} onClick={() => setLangAnchor(null)}>
+									{lang.label}
+								</MenuItem>
+							))}
+						</Menu>
+						<Box className={'select'} onClick={(e) => setCurrencyAnchor(e.currentTarget)}>
+							<span>{currency}</span>
+							<KeyboardArrowDownRoundedIcon />
+						</Box>
+						<Menu anchorEl={currencyAnchor} open={Boolean(currencyAnchor)} onClose={() => setCurrencyAnchor(null)}>
+							{currencies.map((value) => (
+								<MenuItem key={value} selected={value === currency} onClick={() => changeCurrencyHandler(value)}>
+									{value}
+								</MenuItem>
+							))}
+						</Menu>
+					</Box>
+				</Stack>
+			</Stack>
+
+			{/* MAIN BAR */}
+			<Stack className={'main-bar'}>
+				<Stack className={'container'}>
+					<Link href={'/'} className={'logo-box'}>
+						<img src="/img/logo/logo.svg" alt="Clicon" />
+					</Link>
+					<Box className={'search-box'}>
+						<input
+							type="text"
+							value={searchText}
+							placeholder={t('Search for anything...') as string}
+							onChange={(e) => setSearchText(e.target.value)}
+							onKeyDown={(e) => {
+								if (e.key === 'Enter') searchHandler();
+							}}
+						/>
+						<SearchRoundedIcon onClick={searchHandler} />
+					</Box>
+					<Box className={'icons'}>
+						<IconButton className={'icon'} onClick={() => router.push('/cart')}>
+							<Badge badgeContent={0} showZero className={'cart-badge'}>
+								<ShoppingCartOutlinedIcon />
+							</Badge>
+						</IconButton>
+						<IconButton className={'icon'} onClick={() => router.push('/wishlist')}>
+							<FavoriteBorderRoundedIcon />
+						</IconButton>
+						<IconButton className={'icon'} onClick={userClickHandler}>
+							{user?._id ? (
+								<Avatar src={getImageUrl(user.memberImage)} sx={{ width: 32, height: 32 }} />
+							) : (
+								<PersonOutlineRoundedIcon />
+							)}
+						</IconButton>
+						<Menu
+							anchorEl={userAnchor}
+							open={Boolean(userAnchor)}
+							onClose={() => setUserAnchor(null)}
+							anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+							transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+						>
+							<Box className={'user-menu-head'}>
+								<strong>{user?.memberFullName}</strong>
+								<span>{user?.memberEmail}</span>
+							</Box>
+							<Divider />
+							<MenuItem onClick={() => router.push('/mypage')}>My Account</MenuItem>
+							{user?.memberType === MemberType.SELLER && (
+								<MenuItem onClick={() => router.push('/_seller')}>Seller Panel</MenuItem>
+							)}
+							{user?.memberType === MemberType.ADMIN && (
+								<MenuItem onClick={() => router.push('/_admin')}>Admin Panel</MenuItem>
+							)}
+							<MenuItem onClick={logoutHandler}>Log out</MenuItem>
+						</Menu>
+					</Box>
+				</Stack>
+			</Stack>
+
+			{/* NAV BAR */}
+			<Stack className={'nav-bar'}>
+				<Stack className={'container'}>
+					<Box className={'nav-left'}>
+						<Box className={'category-btn'} onClick={() => router.push('/shop')}>
+							<span>{t('All Category')}</span>
+							<KeyboardArrowDownRoundedIcon />
+						</Box>
+						<Link href={'/track-order'} className={'nav-link'}>
+							<LocationOnOutlinedIcon />
+							<span>{t('Track Order')}</span>
+						</Link>
+						<Link href={'/compare'} className={'nav-link'}>
+							<SyncAltRoundedIcon />
+							<span>{t('Compare')}</span>
+						</Link>
+						<Link href={'/cs'} className={'nav-link'}>
+							<HeadsetMicOutlinedIcon />
+							<span>{t('Customer Support')}</span>
+						</Link>
+						<Link href={'/cs/faq'} className={'nav-link'}>
+							<InfoOutlinedIcon />
+							<span>{t('Need Help')}</span>
+						</Link>
+					</Box>
+					<Box className={'phone'}>
+						<PhoneInTalkOutlinedIcon />
+						<span>{supportPhone}</span>
+					</Box>
+				</Stack>
+			</Stack>
+		</Stack>
+	);
+};
+
+export default Top;
