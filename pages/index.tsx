@@ -11,6 +11,7 @@ import ProductLists from '../libs/components/homepage/ProductLists';
 import { AccessoriesSide, DoubleBanner, FeaturedSide, MacbookBanner } from '../libs/components/homepage/PromoBanners';
 import Reveal from '../libs/components/common/Reveal';
 import NewsletterSection from '../libs/components/homepage/NewsletterSection';
+import LatestNews from '../libs/components/homepage/LatestNews';
 import NewsletterPopup from '../libs/components/common/NewsletterPopup';
 import QuickView from '../libs/components/product/QuickView';
 import { Product } from '../libs/types/product/product';
@@ -78,6 +79,9 @@ const Home: NextPage = () => {
 			</Reveal>
 			<Reveal>
 				<ProductLists />
+			</Reveal>
+			<Reveal>
+				<LatestNews />
 			</Reveal>
 			<Reveal>
 				<NewsletterSection />
