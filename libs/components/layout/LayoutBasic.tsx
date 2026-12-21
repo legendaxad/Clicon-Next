@@ -73,16 +73,29 @@ const withLayoutBasic = (Component: any) => {
 					title = 'Track Order';
 					crumbs = [{ label: 'User Account' }, { label: 'Track Order', href: '/track-order' }, { label: 'Details' }];
 					break;
-				case '/mypage':
-					title = 'Dashboard';
-					crumbs = [{ label: 'User Account' }, { label: 'Dashboard' }];
+				case '/mypage': {
+					const labels: { [key: string]: string } = {
+						dashboard: 'Dashboard',
+						orders: 'Order History',
+						order: 'Order Details',
+						cards: 'Cards & Address',
+						history: 'Browsing History',
+						settings: 'Setting',
+					};
+					title = labels[`${router.query.category ?? 'dashboard'}`] ?? 'Dashboard';
+					crumbs = [{ label: 'User Account' }, { label: 'Dashboard', href: '/mypage' }];
+					if (router.query.category === 'order') {
+						crumbs.push({ label: 'Order History', href: '/mypage?category=orders' });
+					}
+					if (title !== 'Dashboard') crumbs.push({ label: title });
 					break;
+				}
 				default:
 					break;
 			}
 
 			return { title, crumbs };
-		}, [router.pathname, router.query.tab]);
+		}, [router.pathname, router.query.tab, router.query.category]);
 
 		/** LIFECYCLES **/
 		useEffect(() => {
