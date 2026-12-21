@@ -1,4 +1,4 @@
-import { CartItem, cartVar, compareVar, currencyVar } from '../apollo/store';
+import { CartItem, cartVar, compareVar, couponVar, currencyVar } from '../apollo/store';
 import { Product, ProductOption } from './types/product/product';
 import { ProductOptionGroup } from './enums/product.enum';
 import { sweetMixinErrorAlert, sweetTopSmallSuccessAlert } from './sweetAlert';
@@ -7,6 +7,7 @@ import { flyToCart } from './motion';
 const COMPARE_KEY = 'compareList';
 const CART_KEY = 'cartItems';
 const CURRENCY_KEY = 'currency';
+const COUPON_KEY = 'couponCode';
 export const COMPARE_MAX = 4;
 
 /** called once in _app to bring back what the guest had before **/
@@ -19,6 +20,7 @@ export const restoreShopState = () => {
 		if (cart) cartVar(JSON.parse(cart));
 		const currency = localStorage.getItem(CURRENCY_KEY);
 		if (currency) currencyVar(JSON.parse(currency));
+		couponVar(localStorage.getItem(COUPON_KEY) ?? '');
 	} catch (err) {
 		console.log('ERROR, restoreShopState:', err);
 	}
@@ -88,6 +90,52 @@ export const toggleCompare = async (productId: string) => {
 };
 
 /** CART **/
+export const cartItemKey = (item: { productId: string; itemOptions: { optionValue: string }[] }): string =>
+	item.productId + '|' + item.itemOptions.map((ele) => ele.optionValue).join('|');
+
+const saveCart = (list: CartItem[]) => {
+	cartVar(list);
+	localStorage.setItem(CART_KEY, JSON.stringify(list));
+};
+
+export const updateCartQuantity = (key: string, quantity: number) => {
+	saveCart(cartVar().map((ele) => (cartItemKey(ele) === key ? { ...ele, itemQuantity: Math.max(1, quantity) } : ele)));
+};
+
+export const removeFromCart = (key: string) => {
+	saveCart(cartVar().filter((ele) => cartItemKey(ele) !== key));
+};
+
+export const saveCoupon = (code: string) => {
+	couponVar(code);
+	if (code) localStorage.setItem(COUPON_KEY, code);
+	else localStorage.removeItem(COUPON_KEY);
+};
+
+export const clearCart = () => {
+	saveCart([]);
+	saveCoupon('');
+};
+
+/** what getCartSummary and createOrder take **/
+export const toCartItems = (list: CartItem[]) =>
+	list.map((ele) => ({ productId: ele.productId, itemQuantity: ele.itemQuantity, itemOptions: ele.itemOptions }));
+
+/** the server price wins: keep the saved cart in line with getCartSummary **/
+export const syncCartPrices = (
+	lines: { productId: string; itemOptions: { optionValue: string }[]; itemPrice: number; available: boolean }[],
+) => {
+	let changed = false;
+	const list = cartVar().map((ele) => {
+		const line = lines.find((item) => item.available && cartItemKey(item) === cartItemKey(ele));
+		if (line && line.itemPrice !== ele.itemPrice) {
+			changed = true;
+			return { ...ele, itemPrice: line.itemPrice };
+		}
+		return ele;
+	});
+	if (changed) saveCart(list);
+};
 export const addToCart = async (
 	product: Product,
 	quantity: number = 1,
@@ -101,8 +149,7 @@ export const addToCart = async (
 	}
 
 	const itemOptions = Object.keys(selected).map((group) => ({ optionGroup: group, optionValue: selected[group] }));
-	const key = (item: { productId: string; itemOptions: { optionValue: string }[] }) =>
-		item.productId + item.itemOptions.map((ele) => ele.optionValue).join('|');
+	const key = cartItemKey;
 
 	const list: CartItem[] = [...cartVar()];
 	const newItem: CartItem = {
@@ -118,7 +165,6 @@ export const addToCart = async (
 	if (exist) exist.itemQuantity = Math.min(exist.itemQuantity + quantity, variant.stock);
 	else list.push(newItem);
 
-	cartVar(list);
-	localStorage.setItem(CART_KEY, JSON.stringify(list));
+	saveCart(list);
 	if (!flyToCart(from)) await sweetTopSmallSuccessAlert('Added to cart', 800);
 };

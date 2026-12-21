@@ -25,6 +25,7 @@ import { Category } from '../types/category/category';
 import { CurrencyRate } from '../types/product/product';
 import { saveCurrency } from '../shop';
 import SearchBox from './common/SearchBox';
+import CartPopup from './cart/CartPopup';
 import { getJwtToken, logOut, updateUserInfo } from '../auth';
 import { MemberType } from '../enums/member.enum';
 import { supportPhone } from '../config';
@@ -47,6 +48,7 @@ const Top = () => {
 	const [currencyAnchor, setCurrencyAnchor] = useState<null | HTMLElement>(null);
 	const [userAnchor, setUserAnchor] = useState<null | HTMLElement>(null);
 	const [fixed, setFixed] = useState<boolean>(false);
+	const [cartAnchor, setCartAnchor] = useState<null | HTMLElement>(null);
 
 	/** APOLLO REQUESTS **/
 	const { data: getCurrencyRatesData } = useQuery(GET_CURRENCY_RATES, { fetchPolicy: 'cache-first' });
@@ -169,11 +171,12 @@ const Top = () => {
 					</Link>
 					<SearchBox />
 					<Box className={'icons'}>
-						<IconButton className={'icon'} onClick={() => router.push('/cart')}>
+						<IconButton className={'icon'} onClick={(e) => setCartAnchor(e.currentTarget)}>
 							<Badge badgeContent={cartCount} showZero className={'cart-badge'}>
 								<ShoppingCartOutlinedIcon />
 							</Badge>
 						</IconButton>
+						<CartPopup anchorEl={cartAnchor} onClose={() => setCartAnchor(null)} />
 						<IconButton className={'icon'} onClick={() => router.push('/wishlist')}>
 							<FavoriteBorderRoundedIcon />
 						</IconButton>

@@ -1,0 +1,94 @@
+import React from 'react';
+import { useRouter } from 'next/router';
+import { useReactiveVar } from '@apollo/client';
+import { Box, Button, IconButton, Popover } from '@mui/material';
+import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
+import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
+import { cartVar } from '../../../apollo/store';
+import { cartItemKey, removeFromCart } from '../../shop';
+import { getImageUrl } from '../../utils';
+import { useMoney } from '../common/PriceTag';
+
+interface CartPopupProps {
+	anchorEl: HTMLElement | null;
+	onClose: () => void;
+}
+
+/** header cart dropdown: lines from the saved cart, the cart page re-checks prices with the server **/
+const CartPopup = ({ anchorEl, onClose }: CartPopupProps) => {
+	const router = useRouter();
+	const money = useMoney();
+	const cart = useReactiveVar(cartVar);
+	const count = cart.reduce((sum, ele) => sum + ele.itemQuantity, 0);
+	const subtotal = cart.reduce((sum, ele) => sum + ele.itemPrice * ele.itemQuantity, 0);
+
+	const goHandler = async (path: string) => {
+		onClose();
+		await router.push(path);
+	};
+
+	return (
+		<Popover
+			open={!!anchorEl}
+			anchorEl={anchorEl}
+			onClose={onClose}
+			anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+			transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+			PaperProps={{ className: 'cart-popup' }}
+			disableScrollLock
+		>
+			<Box className={'cart-popup-head'}>
+				Shopping Cart <span>({String(count).padStart(2, '0')})</span>
+			</Box>
+			{cart.length === 0 ? (
+				<Box className={'cart-popup-empty'}>
+					<img src="/img/icons/empty.svg" alt="" />
+					<p>Your cart is empty.</p>
+				</Box>
+			) : (
+				<Box className={'cart-popup-list'}>
+					{cart.map((item) => {
+						const key = cartItemKey(item);
+						return (
+							<Box key={key} className={'cart-popup-item'}>
+								<img src={getImageUrl(item.itemImage)} alt={item.itemTitle} />
+								<Box className={'info'}>
+									<p onClick={() => goHandler(`/shop/detail?id=${item.productId}`)}>{item.itemTitle}</p>
+									{item.itemOptions.length > 0 && (
+										<span className={'options'}>{item.itemOptions.map((ele) => ele.optionValue).join(' · ')}</span>
+									)}
+									<span className={'price'}>
+										{item.itemQuantity} x <strong>{money(item.itemPrice)}</strong>
+									</span>
+								</Box>
+								<IconButton className={'remove'} onClick={() => removeFromCart(key)} aria-label="Remove">
+									<CloseRoundedIcon />
+								</IconButton>
+							</Box>
+						);
+					})}
+				</Box>
+			)}
+			<Box className={'cart-popup-foot'}>
+				<Box className={'subtotal'}>
+					<span>Sub-Total:</span>
+					<strong>{money(subtotal)} USD</strong>
+				</Box>
+				<Button
+					variant="contained"
+					fullWidth
+					endIcon={<ArrowForwardRoundedIcon />}
+					disabled={cart.length === 0}
+					onClick={() => goHandler('/checkout')}
+				>
+					CHECKOUT NOW
+				</Button>
+				<Button variant="outlined" fullWidth onClick={() => goHandler('/cart')}>
+					VIEW CART
+				</Button>
+			</Box>
+		</Popover>
+	);
+};
+
+export default CartPopup;
