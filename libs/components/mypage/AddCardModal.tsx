@@ -6,11 +6,13 @@ import { ADD_MEMBER_CARD } from '../../../apollo/user/mutation';
 import { formatCardNumber, formatExpiry } from '../../shop';
 import { sweetMixinErrorAlert, sweetTopSmallSuccessAlert } from '../../sweetAlert';
 import { getErrorMessage } from '../../auth';
+import { useTranslation } from 'next-i18next';
 
 const emptyCard = { cardName: '', cardNumber: '', cardExpiry: '' };
 
 /** screen 32 "Add New Card": only the last 4 digits, name and expiry are kept **/
 const AddCardModal = ({ open, onClose, onSaved }: { open: boolean; onClose: () => void; onSaved: () => void }) => {
+	const { t } = useTranslation('common');
 	const [card, setCard] = useState(emptyCard);
 	const [saving, setSaving] = useState<boolean>(false);
 
@@ -44,14 +46,14 @@ const AddCardModal = ({ open, onClose, onSaved }: { open: boolean; onClose: () =
 	return (
 		<Dialog open={open} onClose={closeHandler} PaperProps={{ className: 'mypage-dialog card-dialog' }}>
 			<Box className={'dialog-head'}>
-				<h3>Add New Card</h3>
-				<IconButton onClick={closeHandler} aria-label="Close">
+				<h3>{t('Add New Card')}</h3>
+				<IconButton onClick={closeHandler} aria-label={t('Close')}>
 					<CloseRoundedIcon />
 				</IconButton>
 			</Box>
 			<Box className={'dialog-body grid'}>
 				<Box className={'field'}>
-					<label>Name on Card</label>
+					<label>{t('Name on Card')}</label>
 					<TextField
 						fullWidth
 						size="small"
@@ -61,7 +63,7 @@ const AddCardModal = ({ open, onClose, onSaved }: { open: boolean; onClose: () =
 					/>
 				</Box>
 				<Box className={'field'}>
-					<label>Card Number</label>
+					<label>{t('Card Number')}</label>
 					<TextField
 						fullWidth
 						size="small"
@@ -72,19 +74,19 @@ const AddCardModal = ({ open, onClose, onSaved }: { open: boolean; onClose: () =
 					/>
 				</Box>
 				<Box className={'field'}>
-					<label>Expire Date</label>
+					<label>{t('Expire Date')}</label>
 					<TextField
 						fullWidth
 						size="small"
-						placeholder="MM/YY"
+						placeholder={t('MM/YY')}
 						value={card.cardExpiry}
 						onChange={(e) => setCard({ ...card, cardExpiry: formatExpiry(e.target.value) })}
 						inputProps={{ inputMode: 'numeric', autoComplete: 'cc-exp' }}
 					/>
 				</Box>
-				<p className={'note'}>We never keep the full card number or the CVC, only the last 4 digits.</p>
+				<p className={'note'}>{t('We never keep the full card number or the CVC, only the last 4 digits.')}</p>
 				<Button variant="contained" className={'submit'} disabled={saving} onClick={saveHandler}>
-					{saving ? 'Saving...' : 'Add Card'}
+					{saving ? t('Saving...') : t('Add Card')}
 				</Button>
 			</Box>
 		</Dialog>

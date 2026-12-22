@@ -9,6 +9,7 @@ import { AddressType } from '../../enums/member.enum';
 import { T } from '../../types/common';
 import { sweetMixinErrorAlert, sweetTopSmallSuccessAlert } from '../../sweetAlert';
 import { getErrorMessage } from '../../auth';
+import { useTranslation } from 'next-i18next';
 
 interface AddressModalProps {
 	addressType: AddressType | null;
@@ -20,6 +21,7 @@ interface AddressModalProps {
 
 /** edit the billing or shipping address from screens 27 and 31 **/
 const AddressModal = ({ addressType, address, fallback, onClose, onSaved }: AddressModalProps) => {
+	const { t } = useTranslation('common');
 	const [form, setForm] = useState<OrderAddress>(emptyAddress);
 	const [saving, setSaving] = useState<boolean>(false);
 
@@ -60,15 +62,15 @@ const AddressModal = ({ addressType, address, fallback, onClose, onSaved }: Addr
 			PaperProps={{ className: 'mypage-dialog address-dialog' }}
 		>
 			<Box className={'dialog-head'}>
-				<h3>{addressType === AddressType.SHIPPING ? 'Shipping Address' : 'Billing Address'}</h3>
-				<IconButton onClick={onClose} aria-label="Close">
+				<h3>{addressType === AddressType.SHIPPING ? t('Shipping Address') : t('Billing Address')}</h3>
+				<IconButton onClick={onClose} aria-label={t('Close')}>
 					<CloseRoundedIcon />
 				</IconButton>
 			</Box>
 			<Box className={'dialog-body'}>
 				<AddressFields address={form} onChange={setForm} />
 				<Button variant="contained" className={'submit'} disabled={saving} onClick={saveHandler}>
-					{saving ? 'Saving...' : 'Save Changes'}
+					{saving ? t('Saving...') : t('Save Changes')}
 				</Button>
 			</Box>
 		</Dialog>

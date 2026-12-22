@@ -16,6 +16,7 @@ import { articleCategoryLabels, articleSortOptions } from '../../libs/content';
 import ArticleCard from '../../libs/components/blog/ArticleCard';
 import BlogSidebar from '../../libs/components/blog/BlogSidebar';
 import Reveal from '../../libs/components/common/Reveal';
+import { useTranslation } from 'next-i18next';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -41,6 +42,7 @@ const readFilter = (query: T, initialInput: BoardArticlesInquiry): BoardArticles
 
 /** screen 25 Blog List **/
 const BlogList: NextPage = ({ initialInput, ...props }: any) => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 	const [searchFilter, setSearchFilter] = useState<BoardArticlesInquiry>(readFilter(router.query, initialInput));
 	const [articles, setArticles] = useState<BoardArticle[]>([]);
@@ -117,13 +119,13 @@ const BlogList: NextPage = ({ initialInput, ...props }: any) => {
 								changeSearch('text', searchText.trim());
 							}}
 						>
-							<input value={searchText} placeholder={'Search...'} onChange={(e) => setSearchText(e.target.value)} />
-							<button type="submit" aria-label="search">
+							<input value={searchText} placeholder={t('Search...')} onChange={(e) => setSearchText(e.target.value)} />
+							<button type="submit" aria-label={t('search')}>
 								<SearchRoundedIcon />
 							</button>
 						</form>
 						<Box className={'sort-box'}>
-							<span>Sort by:</span>
+							<span>{t('Sort by:')}</span>
 							<Select
 								size="small"
 								value={searchFilter.sort ?? 'createdAt'}
@@ -131,7 +133,7 @@ const BlogList: NextPage = ({ initialInput, ...props }: any) => {
 							>
 								{articleSortOptions.map((option) => (
 									<MenuItem key={option.sort} value={option.sort}>
-										{option.label}
+										{t(option.label)}
 									</MenuItem>
 								))}
 							</Select>
@@ -141,9 +143,9 @@ const BlogList: NextPage = ({ initialInput, ...props }: any) => {
 					{heading && (
 						<Box className={'result-line'}>
 							<span>
-								<b>{total}</b> results for {heading}
+								<b>{total}</b> {t('results for')} {heading}
 							</span>
-							<button onClick={() => pushFilter({ ...searchFilter, page: 1, search: {} })}>Clear filters</button>
+							<button onClick={() => pushFilter({ ...searchFilter, page: 1, search: {} })}>{t('Clear filters')}</button>
 						</Box>
 					)}
 
@@ -168,7 +170,7 @@ const BlogList: NextPage = ({ initialInput, ...props }: any) => {
 					) : (
 						<Box className={'no-data'}>
 							<img src={'/img/icons/empty.svg'} alt={''} />
-							<p>No articles found. Try another word or category.</p>
+							<p>{t('No articles found. Try another word or category.')}</p>
 						</Box>
 					)}
 

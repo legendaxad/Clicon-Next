@@ -23,9 +23,11 @@ import PaymentCard from './PaymentCard';
 import AddressBox from './AddressBox';
 import AddressModal from './AddressModal';
 import AddCardModal from './AddCardModal';
+import { useTranslation } from 'next-i18next';
 
 /** screen 27 **/
 const Dashboard = ({ profile, refetchProfile }: { profile: Member; refetchProfile: () => void }) => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 	const [addressType, setAddressType] = useState<AddressType | null>(null);
 	const [addCard, setAddCard] = useState<boolean>(false);
@@ -66,18 +68,21 @@ const Dashboard = ({ profile, refetchProfile }: { profile: Member; refetchProfil
 	return (
 		<Box className={'mypage-dashboard'}>
 			<Box className={'hello'}>
-				<h2>Hello, {firstName}</h2>
+				<h2>
+					{t('Hello,')} {firstName}
+				</h2>
 				<p>
-					From your account dashboard. you can easily check &amp; view your{' '}
-					<a onClick={() => goTo('orders')}>Recent Orders</a>, manage your{' '}
-					<a onClick={() => goTo('cards')}>Shipping and Billing Addresses</a> and edit your{' '}
-					<a onClick={() => goTo('settings')}>Password</a> and <a onClick={() => goTo('settings')}>Account Details</a>.
+					{t('From your account dashboard. you can easily check & view your')}{' '}
+					<a onClick={() => goTo('orders')}>{t('Recent Orders')}</a>
+					{t(', manage your')} <a onClick={() => goTo('cards')}>{t('Shipping and Billing Addresses')}</a>{' '}
+					{t('and edit your')} <a onClick={() => goTo('settings')}>{t('Password')}</a> {t('and')}{' '}
+					<a onClick={() => goTo('settings')}>{t('Account Details')}</a>.
 				</p>
 			</Box>
 
 			<Box className={'dash-row'}>
 				<Box className={'mypage-box account-box'}>
-					<h4 className={'box-title'}>Account Info</h4>
+					<h4 className={'box-title'}>{t('Account Info')}</h4>
 					<Box className={'box-body'}>
 						<Box className={'who'}>
 							<Avatar src={getImageUrl(profile.memberImage)} sx={{ width: 48, height: 48 }} />
@@ -86,29 +91,29 @@ const Dashboard = ({ profile, refetchProfile }: { profile: Member; refetchProfil
 								<span>
 									{profile.memberBillingAddress
 										? `${profile.memberBillingAddress.city}, ${profile.memberBillingAddress.country}`
-										: 'Clicon member'}
+										: t('Clicon member')}
 								</span>
 							</Box>
 						</Box>
 						<p>
-							<span>Email:</span> {profile.memberEmail}
+							<span>{t('Email:')}</span> {profile.memberEmail}
 							{!profile.memberVerified && (
 								<Link href={'/account/verify-email'} className={'verify-link'}>
-									Verify
+									{t('Verify')}
 								</Link>
 							)}
 						</p>
 						<p>
-							<span>Phone:</span> {profile.memberPhone || '-'}
+							<span>{t('Phone:')}</span> {profile.memberPhone || '-'}
 						</p>
 						<Button variant="outlined" className={'outline-btn'} onClick={() => goTo('settings')}>
-							Edit Account
+							{t('Edit Account')}
 						</Button>
 					</Box>
 				</Box>
 
 				<AddressBox
-					title={'Billing Address'}
+					title={t('Billing Address')}
 					address={profile.memberBillingAddress}
 					onEdit={() => setAddressType(AddressType.BILLING)}
 				/>
@@ -119,7 +124,7 @@ const Dashboard = ({ profile, refetchProfile }: { profile: Member; refetchProfil
 							<span className={'stat-icon'}>{box.icon}</span>
 							<Box>
 								<strong>{box.value ?? '-'}</strong>
-								<span>{box.label}</span>
+								<span>{t(box.label)}</span>
 							</Box>
 						</Box>
 					))}
@@ -128,9 +133,9 @@ const Dashboard = ({ profile, refetchProfile }: { profile: Member; refetchProfil
 
 			<Box className={'mypage-box'}>
 				<Box className={'box-title row'}>
-					<h4>Payment Option</h4>
+					<h4>{t('Payment Option')}</h4>
 					<a onClick={() => setAddCard(true)}>
-						Add Card <ArrowForwardRoundedIcon />
+						{t('Add Card')} <ArrowForwardRoundedIcon />
 					</a>
 				</Box>
 				<Box className={'cards-row'}>
@@ -140,7 +145,7 @@ const Dashboard = ({ profile, refetchProfile }: { profile: Member; refetchProfil
 					{(profile.memberCards ?? []).length < 2 && (
 						<button className={'add-card-tile'} onClick={() => setAddCard(true)}>
 							<AddRoundedIcon />
-							<span>Add a card</span>
+							<span>{t('Add a card')}</span>
 						</button>
 					)}
 				</Box>
@@ -148,23 +153,23 @@ const Dashboard = ({ profile, refetchProfile }: { profile: Member; refetchProfil
 
 			<Box className={'mypage-box'}>
 				<Box className={'box-title row'}>
-					<h4>Recent Order</h4>
+					<h4>{t('Recent Order')}</h4>
 					<a onClick={() => goTo('orders')}>
-						View All <ArrowForwardRoundedIcon />
+						{t('View All')} <ArrowForwardRoundedIcon />
 					</a>
 				</Box>
 				{orders.length > 0 ? (
 					<OrderTable orders={orders} />
 				) : (
-					<p className={'box-empty'}>{ordersLoading ? 'Loading...' : 'You have no orders yet.'}</p>
+					<p className={'box-empty'}>{ordersLoading ? t('Loading...') : t('You have no orders yet.')}</p>
 				)}
 			</Box>
 
 			<Box className={'mypage-box'}>
 				<Box className={'box-title row'}>
-					<h4>Browsing History</h4>
+					<h4>{t('Browsing History')}</h4>
 					<a onClick={() => goTo('history')}>
-						View All <ArrowForwardRoundedIcon />
+						{t('View All')} <ArrowForwardRoundedIcon />
 					</a>
 				</Box>
 				<Box className={'history-grid'}>
@@ -175,7 +180,7 @@ const Dashboard = ({ profile, refetchProfile }: { profile: Member; refetchProfil
 							<ProductCard key={product._id} product={product} likeProductHandler={likeProductHandler} />
 						))
 					) : (
-						<p className={'box-empty'}>Products you look at will show up here.</p>
+						<p className={'box-empty'}>{t('Products you look at will show up here.')}</p>
 					)}
 				</Box>
 			</Box>

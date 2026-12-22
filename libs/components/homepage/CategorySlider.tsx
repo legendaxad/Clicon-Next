@@ -10,9 +10,11 @@ import { GET_CATEGORIES } from '../../../apollo/user/query';
 import { Category } from '../../types/category/category';
 import useDeviceDetect from '../../hooks/useDeviceDetect';
 import { getImageUrl } from '../../utils';
+import { useTranslation } from 'next-i18next';
 
 /** "Shop with Categorys" slider on screen 01 **/
 const CategorySlider = () => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 	const device = useDeviceDetect();
 
@@ -24,7 +26,7 @@ const CategorySlider = () => {
 	return (
 		<Stack className={'category-slider'}>
 			<Stack className={'container'}>
-				<h2 className={'center-title'}>Shop with Categorys</h2>
+				<h2 className={'center-title'}>{t('Shop with Categorys')}</h2>
 				<div className={'slider-box'}>
 					<button className={'slider-arrow prev cat-prev'}>
 						<ArrowBackRoundedIcon />
@@ -41,7 +43,7 @@ const CategorySlider = () => {
 							<SwiperSlide key={category._id}>
 								<div className={'category-item'} onClick={() => router.push(`/shop?category=${category._id}`)}>
 									<img src={getImageUrl(category.categoryImage)} alt={category.categoryName} />
-									<span>{category.categoryName}</span>
+									<span>{t(category.categoryName)}</span>
 								</div>
 							</SwiperSlide>
 						))}

@@ -13,6 +13,7 @@ import { GET_ORDER_GROUP } from '../../apollo/user/query';
 import { userVar } from '../../apollo/store';
 import { OrderGroup } from '../../libs/types/order/order';
 import { useMoney } from '../../libs/components/common/PriceTag';
+import { useTranslation } from 'next-i18next';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -22,6 +23,7 @@ export const getStaticProps = async ({ locale }: any) => ({
 
 /** screen 15 Checkout Success **/
 const CheckoutSuccess: NextPage = () => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 	const money = useMoney();
 	const user = useReactiveVar(userVar);
@@ -43,28 +45,33 @@ const CheckoutSuccess: NextPage = () => {
 					<span className={'check'}>
 						<CheckCircleOutlineRoundedIcon />
 					</span>
-					<h2>Your order is successfully placed</h2>
+					<h2>{t('Your order is successfully placed')}</h2>
 					<p>
-						Order <strong>#{groupCode}</strong>
-						{group && <> for {money(group.groupTotal)}</>}. We sent the details to your email and you can follow every
-						step live on the tracking page.
+						{t('Order')} <strong>#{groupCode}</strong>
+						{group && (
+							<>
+								{' '}
+								{t('for')} {money(group.groupTotal)}
+							</>
+						)}
+						{t('. We sent the details to your email and you can follow every step live on the tracking page.')}
 					</p>
 					{group && group.orders.length > 1 && (
 						<Box className={'split-list'}>
 							{group.orders.map((order) => (
 								<span key={order._id}>
-									<StorefrontOutlinedIcon /> #{order.orderCode} from {order.sellerData?.memberStoreName}
+									<StorefrontOutlinedIcon /> #{order.orderCode} {t('from')} {order.sellerData?.memberStoreName}
 								</span>
 							))}
 						</Box>
 					)}
 					<Box className={'buttons'}>
 						<Link href={'/'}>
-							<Button variant="outlined">GO TO HOME</Button>
+							<Button variant="outlined">{t('GO TO HOME')}</Button>
 						</Link>
 						<Link href={trackLink}>
 							<Button variant="contained" endIcon={<ArrowForwardRoundedIcon />}>
-								TRACK ORDER
+								{t('TRACK ORDER')}
 							</Button>
 						</Link>
 					</Box>

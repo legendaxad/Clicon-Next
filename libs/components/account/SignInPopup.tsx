@@ -8,6 +8,7 @@ import { logIn } from '../../auth';
 import { userVar } from '../../../apollo/store';
 import { MemberType } from '../../enums/member.enum';
 import { sweetMixinErrorAlert, sweetTopSmallSuccessAlert } from '../../sweetAlert';
+import { useTranslation } from 'next-i18next';
 
 interface SignInPopupProps {
 	anchorEl: HTMLElement | null;
@@ -16,6 +17,7 @@ interface SignInPopupProps {
 
 /** screen 03: the header sign in dropdown for guests **/
 const SignInPopup = (props: SignInPopupProps) => {
+	const { t } = useTranslation('common');
 	const { anchorEl, onClose } = props;
 	const router = useRouter();
 	const [email, setEmail] = useState<string>('');
@@ -31,7 +33,7 @@ const SignInPopup = (props: SignInPopupProps) => {
 			onClose();
 			setPassword('');
 			const user = userVar();
-			await sweetTopSmallSuccessAlert(`Welcome back, ${user.memberFullName.split(' ')[0]}!`, 1500);
+			await sweetTopSmallSuccessAlert(t('Welcome back, {{name}}!', { name: user.memberFullName.split(' ')[0] }), 1500);
 			// panels have their own home, buyers stay on the page they were reading
 			if (user.memberType === MemberType.ADMIN) await router.push('/_admin');
 			else if (user.memberType === MemberType.SELLER) await router.push('/_seller');
@@ -59,9 +61,9 @@ const SignInPopup = (props: SignInPopupProps) => {
 			<Box className={'join-page popup'}>
 				<Box className={'auth-card'}>
 					<Box className={'auth-body'}>
-						<h4 className={'popup-title'}>Sign in to your account</h4>
+						<h4 className={'popup-title'}>{t('Sign in to your account')}</h4>
 						<div className={'input-box'}>
-							<label>Email Address</label>
+							<label>{t('Email Address')}</label>
 							<input
 								type="email"
 								autoComplete="email"
@@ -71,10 +73,10 @@ const SignInPopup = (props: SignInPopupProps) => {
 							/>
 						</div>
 						<PasswordField
-							label={'Password'}
+							label={t('Password')}
 							labelExtra={
 								<Link href={'/account/forgot-password'} onClick={onClose}>
-									Forget Password
+									{t('Forget Password')}
 								</Link>
 							}
 							autoComplete={'current-password'}
@@ -89,11 +91,11 @@ const SignInPopup = (props: SignInPopupProps) => {
 							endIcon={<ArrowForwardRoundedIcon />}
 							onClick={loginHandler}
 						>
-							{loading ? 'Signing in...' : 'Login'}
+							{loading ? t('Signing in...') : t('Login')}
 						</Button>
-						<Divider className={'or'}>Don&apos;t have account</Divider>
+						<Divider className={'or'}>{t("Don't have account")}</Divider>
 						<Button variant="outlined" className={'create'} onClick={() => goTo('/account/join?tab=signup')}>
-							Create Account
+							{t('Create Account')}
 						</Button>
 					</Box>
 				</Box>

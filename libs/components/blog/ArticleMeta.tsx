@@ -7,6 +7,7 @@ import ChatBubbleOutlineRoundedIcon from '@mui/icons-material/ChatBubbleOutlineR
 import LayersOutlinedIcon from '@mui/icons-material/LayersOutlined';
 import { BoardArticle } from '../../types/board-article/board-article';
 import { articleCategoryLabels } from '../../content';
+import { useTranslation } from 'next-i18next';
 
 interface ArticleMetaProps {
 	article: BoardArticle;
@@ -14,17 +15,18 @@ interface ArticleMetaProps {
 }
 
 const ArticleMeta = ({ article, withCategory = false }: ArticleMetaProps) => {
+	const { t } = useTranslation('common');
 	return (
 		<Box className={'article-meta'}>
 			{withCategory && (
 				<span>
 					<LayersOutlinedIcon />
-					{articleCategoryLabels[article.articleCategory]}
+					{t(articleCategoryLabels[article.articleCategory])}
 				</span>
 			)}
 			<span>
 				<AccountCircleOutlinedIcon />
-				{article.memberData?.memberFullName ?? 'Clicon'}
+				{article.memberData?.memberFullName ?? t('Clicon')}
 			</span>
 			<span>
 				<CalendarTodayOutlinedIcon />

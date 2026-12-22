@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { IconButton } from '@mui/material';
 import KeyboardArrowUpRoundedIcon from '@mui/icons-material/KeyboardArrowUpRounded';
+import { useTranslation } from 'next-i18next';
 
 const BackToTop = () => {
+	const { t } = useTranslation('common');
 	const [show, setShow] = useState<boolean>(false);
 
 	/** LIFECYCLES **/
@@ -15,7 +17,7 @@ const BackToTop = () => {
 	return (
 		<IconButton
 			className={`back-to-top ${show ? 'show' : ''}`}
-			aria-label="Back to top"
+			aria-label={t('Back to top')}
 			onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
 		>
 			<KeyboardArrowUpRoundedIcon />

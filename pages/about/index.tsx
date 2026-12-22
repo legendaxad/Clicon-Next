@@ -10,6 +10,7 @@ import { aboutFeatures, teamMembers } from '../../libs/content';
 import Reveal from '../../libs/components/common/Reveal';
 import ProductLists from '../../libs/components/homepage/ProductLists';
 import NewsletterSection from '../../libs/components/homepage/NewsletterSection';
+import { useTranslation } from 'next-i18next';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -26,23 +27,24 @@ const initials = (name: string) =>
 
 /** screen 23 About Us **/
 const AboutUs: NextPage = () => {
+	const { t } = useTranslation('common');
 	return (
 		<Stack className={'home-page about-page'}>
 			<Stack className={'about-intro'}>
 				<Stack className={'container'}>
 					<Box className={'intro-text'}>
-						<span className={'badge'}>WHO WE ARE</span>
-						<h1>Clicon - largest electronics retail shop in the world.</h1>
+						<span className={'badge'}>{t('WHO WE ARE')}</span>
+						<h1>{t('Clicon - largest electronics retail shop in the world.')}</h1>
 						<p>
-							Clicon brings trusted sellers and smart shoppers together. Every store on Clicon is checked by our team
-							before it can sell, prices are clear, and you can follow each order live from the moment you pay until it
-							reaches your door.
+							{t(
+								'Clicon brings trusted sellers and smart shoppers together. Every store on Clicon is checked by our team before it can sell, prices are clear, and you can follow each order live from the moment you pay until it reaches your door.',
+							)}
 						</p>
 						<ul>
 							{aboutFeatures.map((feature) => (
 								<li key={feature}>
 									<DoneAllRoundedIcon />
-									{feature}
+									{t(feature)}
 								</li>
 							))}
 						</ul>
@@ -54,7 +56,7 @@ const AboutUs: NextPage = () => {
 			<Reveal>
 				<Stack className={'about-team'}>
 					<Stack className={'container column'}>
-						<h2>Our core team member</h2>
+						<h2>{t('Our core team member')}</h2>
 						<Box className={'team-grid'}>
 							{teamMembers.map((member) => (
 								<Box key={member.name} className={'team-card'}>
@@ -63,7 +65,7 @@ const AboutUs: NextPage = () => {
 									</span>
 									<div>
 										<strong>{member.name}</strong>
-										<span>{member.role}</span>
+										<span>{t(member.role)}</span>
 									</div>
 								</Box>
 							))}
@@ -76,12 +78,12 @@ const AboutUs: NextPage = () => {
 				<Stack className={'about-banner'}>
 					<Stack className={'container column'}>
 						<h2>
-							Your trusted and <br /> reliable retail shop
+							{t('Your trusted and')} <br /> {t('reliable retail shop')}
 						</h2>
-						<p>Thousands of products from approved sellers, safe payment and fast delivery to your door.</p>
+						<p>{t('Thousands of products from approved sellers, safe payment and fast delivery to your door.')}</p>
 						<Link href={'/shop'}>
 							<Button variant="contained" endIcon={<ArrowForwardRoundedIcon />}>
-								SHOP NOW
+								{t('SHOP NOW')}
 							</Button>
 						</Link>
 					</Stack>

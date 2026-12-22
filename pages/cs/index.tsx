@@ -21,6 +21,7 @@ import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
 import { faqs, supportTopics } from '../../libs/content';
 import { supportEmail, supportPhone } from '../../libs/config';
 import Reveal from '../../libs/components/common/Reveal';
+import { useTranslation } from 'next-i18next';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -41,6 +42,7 @@ const topicIcons: { [key: string]: React.ReactNode } = {
 
 /** screen 24 Customer Support (help center) **/
 const CustomerSupport: NextPage = () => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 	const [text, setText] = useState<string>('');
 
@@ -56,17 +58,17 @@ const CustomerSupport: NextPage = () => {
 			<Stack className={'cs-header'}>
 				<Stack className={'container'}>
 					<Box className={'cs-search'}>
-						<span className={'badge'}>HELP CENTER</span>
-						<h1>How we can help you!</h1>
+						<span className={'badge'}>{t('HELP CENTER')}</span>
+						<h1>{t('How we can help you!')}</h1>
 						<form onSubmit={searchHandler}>
 							<SearchRoundedIcon />
 							<input
 								value={text}
-								placeholder={'Enter your question or keyword'}
+								placeholder={t('Enter your question or keyword')}
 								onChange={(e) => setText(e.target.value)}
 							/>
 							<Button type="submit" variant="contained">
-								SEARCH
+								{t('SEARCH')}
 							</Button>
 						</form>
 					</Box>
@@ -84,23 +86,23 @@ const CustomerSupport: NextPage = () => {
 
 			<Stack className={'container column'}>
 				<Reveal className={'cs-section'}>
-					<h2>What can we assist you with today?</h2>
+					<h2>{t('What can we assist you with today?')}</h2>
 					<Box className={'topic-grid'}>
 						{supportTopics.map((topic) => (
 							<Link key={topic.key} href={topic.href} className={'topic-button'}>
 								{topicIcons[topic.key]}
-								<span>{topic.label}</span>
+								<span>{t(topic.label)}</span>
 							</Link>
 						))}
 					</Box>
 				</Reveal>
 
 				<Reveal className={'cs-section popular'}>
-					<h3>Popular Topics</h3>
+					<h3>{t('Popular Topics')}</h3>
 					<ul className={'popular-list'}>
 						{faqs.slice(0, 9).map((faq) => (
 							<li key={faq.question}>
-								<Link href={`/cs/faq?search=${encodeURIComponent(faq.question)}`}>{faq.question}</Link>
+								<Link href={`/cs/faq?search=${encodeURIComponent(faq.question)}`}>{t(faq.question)}</Link>
 							</li>
 						))}
 					</ul>
@@ -109,16 +111,16 @@ const CustomerSupport: NextPage = () => {
 
 			<Stack className={'cs-contact'}>
 				<Stack className={'container column'}>
-					<span className={'badge blue'}>CONTACT US</span>
-					<h2>Don’t find your answer. Contact with us</h2>
+					<span className={'badge blue'}>{t('CONTACT US')}</span>
+					<h2>{t('Don’t find your answer. Contact with us')}</h2>
 					<Box className={'contact-cards'}>
 						<Reveal className={'contact-card'}>
 							<span className={'icon blue'}>
 								<PhoneInTalkOutlinedIcon />
 							</span>
 							<div>
-								<h4>Call us now</h4>
-								<p>We are available online from 9:00 AM to 5:00 PM (GMT-5). Talk with us now.</p>
+								<h4>{t('Call us now')}</h4>
+								<p>{t('We are available online from 9:00 AM to 5:00 PM (GMT-5). Talk with us now.')}</p>
 								<strong>{supportPhone}</strong>
 								<Button
 									component="a"
@@ -127,7 +129,7 @@ const CustomerSupport: NextPage = () => {
 									className={'blue'}
 									endIcon={<ArrowForwardRoundedIcon />}
 								>
-									CALL NOW
+									{t('CALL NOW')}
 								</Button>
 							</div>
 						</Reveal>
@@ -136,12 +138,12 @@ const CustomerSupport: NextPage = () => {
 								<ChatOutlinedIcon />
 							</span>
 							<div>
-								<h4>Chat with us</h4>
-								<p>Send us a message and our support team will answer within one business day.</p>
+								<h4>{t('Chat with us')}</h4>
+								<p>{t('Send us a message and our support team will answer within one business day.')}</p>
 								<strong>{supportEmail}</strong>
 								<Link href={'/cs/faq#ask'}>
 									<Button variant="contained" className={'green'} endIcon={<ArrowForwardRoundedIcon />}>
-										CONTACT US
+										{t('CONTACT US')}
 									</Button>
 								</Link>
 							</div>

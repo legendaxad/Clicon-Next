@@ -11,9 +11,11 @@ import { getImageUrl } from '../../utils';
 import useLikeProduct from '../../hooks/useLikeProduct';
 import ProductCard from '../common/ProductCard';
 import FollowButton from '../common/FollowButton';
+import { useTranslation } from 'next-i18next';
 
 /** buyer: the stores they follow, each with its newest products **/
 const Following = () => {
+	const { t } = useTranslation('common');
 	const [searchFilter, setSearchFilter] = useState<FollowInquiry>({ page: 1, limit: 5 });
 
 	/** APOLLO REQUESTS **/
@@ -28,9 +30,9 @@ const Following = () => {
 	return (
 		<Box className={'mypage-box following-box'}>
 			<Box className={'box-title row'}>
-				<h4>Following</h4>
+				<h4>{t('Following')}</h4>
 				<span className={'muted'}>
-					{total} {total === 1 ? 'store' : 'stores'}
+					{total} {total === 1 ? t('store') : t('stores')}
 				</span>
 			</Box>
 
@@ -55,7 +57,8 @@ const Following = () => {
 										<span>
 											<strong>{store.memberStoreName}</strong>
 											<em>
-												{store.memberProducts} products · following since {moment(item.createdAt).format('D MMM YYYY')}
+												{store.memberProducts} {t('products · following since')}{' '}
+												{moment(item.createdAt).format('D MMM YYYY')}
 											</em>
 										</span>
 									</Link>
@@ -63,7 +66,7 @@ const Following = () => {
 										<FollowButton storeId={item.followingId} initialFollowers={store.memberFollowers} size="small" />
 										<Link href={storeLink}>
 											<Button size="small" className={'visit-btn'} endIcon={<ArrowForwardRoundedIcon />}>
-												Visit store
+												{t('Visit store')}
 											</Button>
 										</Link>
 									</Box>
@@ -75,17 +78,17 @@ const Following = () => {
 										))}
 									</Box>
 								) : (
-									<p className={'box-empty'}>No products for sale right now.</p>
+									<p className={'box-empty'}>{t('No products for sale right now.')}</p>
 								)}
 							</Box>
 						);
 					})
 				) : (
 					<Box className={'following-empty'}>
-						<p>You are not following any store yet.</p>
-						<span>Follow a store from its page, or with the Follow button next to "Sold by" on a product.</span>
+						<p>{t('You are not following any store yet.')}</p>
+						<span>{t('Follow a store from its page, or with the Follow button next to "Sold by" on a product.')}</span>
 						<Link href={'/shop'}>
-							<Button variant="contained">GO TO SHOP</Button>
+							<Button variant="contained">{t('GO TO SHOP')}</Button>
 						</Link>
 					</Box>
 				)}

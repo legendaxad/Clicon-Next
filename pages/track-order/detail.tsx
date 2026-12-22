@@ -12,6 +12,7 @@ import { userVar } from '../../apollo/store';
 import { OrderGroup } from '../../libs/types/order/order';
 import { T } from '../../libs/types/common';
 import OrderTracker from '../../libs/components/order/OrderTracker';
+import { useTranslation } from 'next-i18next';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -21,6 +22,7 @@ export const getStaticProps = async ({ locale }: any) => ({
 
 /** screen 18 Track Order detail: updates live while the seller moves the order **/
 const TrackOrderDetail: NextPage = () => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 	const user = useReactiveVar(userVar);
 	const code = router.query.code as string;
@@ -51,10 +53,10 @@ const TrackOrderDetail: NextPage = () => {
 				)}
 				{error && (
 					<Box className={'panel-box empty-box'}>
-						<h3>We could not find this order</h3>
-						<p>{error.graphQLErrors?.[0]?.message ?? 'Please check the order ID and email.'}</p>
+						<h3>{t('We could not find this order')}</h3>
+						<p>{error.graphQLErrors?.[0]?.message ?? t('Please check the order ID and email.')}</p>
 						<Link href={'/track-order'}>
-							<Button variant="contained">TRY AGAIN</Button>
+							<Button variant="contained">{t('TRY AGAIN')}</Button>
 						</Link>
 					</Box>
 				)}
@@ -62,7 +64,8 @@ const TrackOrderDetail: NextPage = () => {
 					<>
 						{user?._id && (
 							<p className={'live-note'}>
-								<span className={'live-dot'} /> Live: this page updates by itself when the seller moves your order.
+								<span className={'live-dot'} />{' '}
+								{t('Live: this page updates by itself when the seller moves your order.')}
 							</p>
 						)}
 						{group.orders.map((order, index) => (

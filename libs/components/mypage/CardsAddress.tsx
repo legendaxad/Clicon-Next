@@ -12,9 +12,11 @@ import PaymentCard from './PaymentCard';
 import AddressBox from './AddressBox';
 import AddressModal from './AddressModal';
 import AddCardModal from './AddCardModal';
+import { useTranslation } from 'next-i18next';
 
 /** screens 31 (cards and address) and 32 (add card) **/
 const CardsAddress = ({ profile, refetchProfile }: { profile: Member; refetchProfile: () => void }) => {
+	const { t } = useTranslation('common');
 	const [addressType, setAddressType] = useState<AddressType | null>(null);
 	const [addCard, setAddCard] = useState<boolean>(false);
 	const cards = profile.memberCards ?? [];
@@ -25,7 +27,7 @@ const CardsAddress = ({ profile, refetchProfile }: { profile: Member; refetchPro
 	/** HANDLERS **/
 	const removeHandler = async (card: MemberCard) => {
 		try {
-			if (!(await sweetConfirmAlert(`Remove the card ending in ${card.cardLast4}?`))) return;
+			if (!(await sweetConfirmAlert(t('Remove the card ending in {{last4}}?', { last4: card.cardLast4 })))) return;
 			await removeMemberCard({ variables: { input: card._id } });
 			refetchProfile();
 			await sweetTopSmallSuccessAlert('Card removed', 1000);
@@ -46,10 +48,10 @@ const CardsAddress = ({ profile, refetchProfile }: { profile: Member; refetchPro
 		<Box className={'cards-address'}>
 			<Box className={'mypage-box'}>
 				<Box className={'box-title row'}>
-					<h4>Payment Option</h4>
+					<h4>{t('Payment Option')}</h4>
 					{cards.length < 5 && (
 						<a onClick={() => setAddCard(true)}>
-							Add Card <ArrowForwardRoundedIcon />
+							{t('Add Card')} <ArrowForwardRoundedIcon />
 						</a>
 					)}
 				</Box>
@@ -60,7 +62,7 @@ const CardsAddress = ({ profile, refetchProfile }: { profile: Member; refetchPro
 					{cards.length < 5 && (
 						<button className={'add-card-tile'} onClick={() => setAddCard(true)}>
 							<AddRoundedIcon />
-							<span>Add a card</span>
+							<span>{t('Add a card')}</span>
 						</button>
 					)}
 				</Box>
@@ -68,12 +70,12 @@ const CardsAddress = ({ profile, refetchProfile }: { profile: Member; refetchPro
 
 			<Box className={'address-row'}>
 				<AddressBox
-					title={'Billing Address'}
+					title={t('Billing Address')}
 					address={profile.memberBillingAddress}
 					onEdit={() => setAddressType(AddressType.BILLING)}
 				/>
 				<AddressBox
-					title={'Shipping Address'}
+					title={t('Shipping Address')}
 					address={profile.memberShippingAddress}
 					onEdit={() => setAddressType(AddressType.SHIPPING)}
 				/>

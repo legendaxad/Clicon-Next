@@ -17,6 +17,7 @@ import { sweetMixinErrorAlert, sweetMixinSuccessAlert, sweetTopSmallSuccessAlert
 import { acceptJwtToken, getErrorMessage, getJwtToken } from '../../libs/auth';
 import { Messages } from '../../libs/config';
 import { MemberType } from '../../libs/enums/member.enum';
+import { useTranslation } from 'next-i18next';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -26,6 +27,7 @@ export const getStaticProps = async ({ locale }: any) => ({
 
 /** screen 20 **/
 const VerifyEmail: NextPage = () => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 	const device = useDeviceDetect();
 	const user = useReactiveVar(userVar);
@@ -87,8 +89,10 @@ const VerifyEmail: NextPage = () => {
 						<Box className={'auth-body verified'}>
 							<MarkEmailReadOutlinedIcon className={'verified-icon'} />
 							<Box className={'auth-head'}>
-								<h3>Your Email Is Verified</h3>
-								<p>{user.memberEmail} is confirmed. You are all set.</p>
+								<h3>{t('Your Email Is Verified')}</h3>
+								<p>
+									{user.memberEmail} {t('is confirmed. You are all set.')}
+								</p>
 							</Box>
 							<Button
 								variant="contained"
@@ -96,16 +100,16 @@ const VerifyEmail: NextPage = () => {
 								endIcon={<ArrowForwardRoundedIcon />}
 								onClick={() => router.push(nextPage())}
 							>
-								Continue
+								{t('Continue')}
 							</Button>
 						</Box>
 					) : (
 						<Box className={'auth-body'}>
 							<Box className={'auth-head'}>
-								<h3>Verify Your Email Address</h3>
+								<h3>{t('Verify Your Email Address')}</h3>
 								<p>
-									We sent a 6 digit code to <strong>{user.memberEmail || 'your email'}</strong>. Enter it below to
-									confirm your email address.
+									{t('We sent a 6 digit code to')} <strong>{user.memberEmail || t('your email')}</strong>
+									{t('. Enter it below to confirm your email address.')}
 								</p>
 							</Box>
 
@@ -124,12 +128,13 @@ const VerifyEmail: NextPage = () => {
 								endIcon={<ArrowForwardRoundedIcon />}
 								onClick={verifyHandler}
 							>
-								{loading ? 'Checking...' : 'Verify Me'}
+								{loading ? t('Checking...') : t('Verify Me')}
 							</Button>
 
 							<Box className={'auth-links'}>
 								<p>
-									<Link href={nextPage()}>Skip for now</Link>, you can verify later from your account menu.
+									<Link href={nextPage()}>{t('Skip for now')}</Link>
+									{t(', you can verify later from your account menu.')}
 								</p>
 							</Box>
 						</Box>

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Stack } from '@mui/material';
 import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
+import { useTranslation } from 'next-i18next';
 
 export interface BreadcrumbItem {
 	label: string;
@@ -10,12 +11,13 @@ export interface BreadcrumbItem {
 }
 
 const Breadcrumb = ({ items }: { items: BreadcrumbItem[] }) => {
+	const { t } = useTranslation('common');
 	return (
 		<Stack className={'breadcrumb'}>
 			<Stack className={'container'}>
 				<Link href={'/'} className={'crumb'}>
 					<HomeOutlinedIcon />
-					<span>Home</span>
+					<span>{t('Home')}</span>
 				</Link>
 				{items.map((item: BreadcrumbItem, index: number) => {
 					const isLast = index === items.length - 1;
@@ -24,10 +26,10 @@ const Breadcrumb = ({ items }: { items: BreadcrumbItem[] }) => {
 							<ChevronRightRoundedIcon className={'arrow'} />
 							{item.href && !isLast ? (
 								<Link href={item.href} className={'crumb'}>
-									<span>{item.label}</span>
+									<span>{t(item.label)}</span>
 								</Link>
 							) : (
-								<span className={`crumb ${isLast ? 'active' : ''}`}>{item.label}</span>
+								<span className={`crumb ${isLast ? 'active' : ''}`}>{t(item.label)}</span>
 							)}
 						</React.Fragment>
 					);

@@ -10,6 +10,7 @@ import { BoardArticleCategory } from '../../enums/board-article.enum';
 import { Direction } from '../../enums/common.enum';
 import { getImageUrl } from '../../utils';
 import { articleCategoryLabels } from '../../content';
+import { useTranslation } from 'next-i18next';
 
 interface BlogSidebarProps {
 	activeCategory?: BoardArticleCategory;
@@ -23,6 +24,7 @@ interface BlogSidebarProps {
 
 /** left column of screen 25 and right column of screen 26 **/
 const BlogSidebar = (props: BlogSidebarProps) => {
+	const { t } = useTranslation('common');
 	const { activeCategory, activeTag, searchText = '', withSearch, categoryHandler, tagHandler, searchHandler } = props;
 	const [text, setText] = useState<string>(searchText);
 
@@ -47,7 +49,7 @@ const BlogSidebar = (props: BlogSidebarProps) => {
 		<Box className={'blog-sidebar'}>
 			{withSearch && searchHandler && (
 				<Box className={'side-box'}>
-					<h4>SEARCH</h4>
+					<h4>{t('SEARCH')}</h4>
 					<form
 						className={'side-search'}
 						onSubmit={(e) => {
@@ -55,8 +57,8 @@ const BlogSidebar = (props: BlogSidebarProps) => {
 							searchHandler(text.trim());
 						}}
 					>
-						<input value={text} placeholder={'Search...'} onChange={(e) => setText(e.target.value)} />
-						<button type="submit" aria-label="search">
+						<input value={text} placeholder={t('Search...')} onChange={(e) => setText(e.target.value)} />
+						<button type="submit" aria-label={t('search')}>
 							<SearchRoundedIcon />
 						</button>
 					</form>
@@ -64,7 +66,7 @@ const BlogSidebar = (props: BlogSidebarProps) => {
 			)}
 
 			<Box className={'side-box'}>
-				<h4>CATEGORY</h4>
+				<h4>{t('CATEGORY')}</h4>
 				<RadioGroup
 					value={activeCategory ?? 'ALL'}
 					onChange={(e) =>
@@ -76,7 +78,7 @@ const BlogSidebar = (props: BlogSidebarProps) => {
 						control={<Radio size="small" />}
 						label={
 							<span className={'radio-label'}>
-								All <em>{total}</em>
+								{t('All')} <em>{total}</em>
 							</span>
 						}
 					/>
@@ -87,7 +89,7 @@ const BlogSidebar = (props: BlogSidebarProps) => {
 							control={<Radio size="small" />}
 							label={
 								<span className={'radio-label'}>
-									{articleCategoryLabels[category]}{' '}
+									{t(articleCategoryLabels[category])}{' '}
 									<em>{counts.find((ele) => ele.articleCategory === category)?.count ?? 0}</em>
 								</span>
 							}
@@ -97,7 +99,7 @@ const BlogSidebar = (props: BlogSidebarProps) => {
 			</Box>
 
 			<Box className={'side-box'}>
-				<h4>LATEST BLOG</h4>
+				<h4>{t('LATEST BLOG')}</h4>
 				<Box className={'latest-list'}>
 					{latest.slice(0, 3).map((article) => (
 						<Link key={article._id} href={`/blog/detail?id=${article._id}`} className={'latest-item'}>
@@ -112,7 +114,7 @@ const BlogSidebar = (props: BlogSidebarProps) => {
 			</Box>
 
 			<Box className={'side-box'}>
-				<h4>GALLERY</h4>
+				<h4>{t('GALLERY')}</h4>
 				<Box className={'gallery-grid'}>
 					{latest.map((article) => (
 						<Link key={article._id} href={`/blog/detail?id=${article._id}`} title={article.articleTitle}>
@@ -123,7 +125,7 @@ const BlogSidebar = (props: BlogSidebarProps) => {
 			</Box>
 
 			<Box className={'side-box'}>
-				<h4>POPULAR TAG</h4>
+				<h4>{t('POPULAR TAG')}</h4>
 				<Box className={'tag-list'}>
 					{tags.map((tag) => (
 						<button

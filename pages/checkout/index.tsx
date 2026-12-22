@@ -28,6 +28,7 @@ import AddressFields, {
 } from '../../libs/components/order/AddressFields';
 import { Member } from '../../libs/types/member/member';
 import { AddressType } from '../../libs/enums/member.enum';
+import { useTranslation } from 'next-i18next';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -37,6 +38,7 @@ export const getStaticProps = async ({ locale }: any) => ({
 
 /** screen 14 Checkout **/
 const Checkout: NextPage = () => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 	const money = useMoney();
 	const user = useReactiveVar(userVar);
@@ -142,11 +144,11 @@ const Checkout: NextPage = () => {
 				<Stack className={'container'}>
 					<Box className={'panel-box empty-box'}>
 						<LockOutlinedIcon className={'big-icon'} />
-						<h3>Sign in to check out</h3>
-						<p>Your cart is saved. Sign in or create an account and you will come right back here.</p>
+						<h3>{t('Sign in to check out')}</h3>
+						<p>{t('Your cart is saved. Sign in or create an account and you will come right back here.')}</p>
 						<Link href={'/account/join?referrer=/checkout'}>
 							<Button variant="contained" endIcon={<ArrowForwardRoundedIcon />}>
-								SIGN IN
+								{t('SIGN IN')}
 							</Button>
 						</Link>
 					</Box>
@@ -161,10 +163,10 @@ const Checkout: NextPage = () => {
 				<Stack className={'container'}>
 					<Box className={'panel-box empty-box'}>
 						<img src="/img/icons/empty.svg" alt="" />
-						<h3>Nothing to check out</h3>
-						<p>Your cart is empty.</p>
+						<h3>{t('Nothing to check out')}</h3>
+						<p>{t('Your cart is empty.')}</p>
 						<Link href={'/shop'}>
-							<Button variant="contained">GO TO SHOP</Button>
+							<Button variant="contained">{t('GO TO SHOP')}</Button>
 						</Link>
 					</Box>
 				</Stack>
@@ -177,18 +179,18 @@ const Checkout: NextPage = () => {
 			<Stack className={'container'}>
 				<Stack className={'checkout-main'}>
 					<Box className={'section'}>
-						<h3>Billing Information</h3>
+						<h3>{t('Billing Information')}</h3>
 						<Box className={'grid'}>
 							<AddressFields address={address} onChange={setAddress} />
 							<FormControlLabel
 								control={<Checkbox checked={saveAddress} onChange={(e) => setSaveAddress(e.target.checked)} />}
-								label="Save this address to my account"
+								label={t('Save this address to my account')}
 							/>
 						</Box>
 					</Box>
 
 					<Box className={'section boxed'}>
-						<h3>Payment Option</h3>
+						<h3>{t('Payment Option')}</h3>
 						<PaymentOptions value={paymentMethod} onChange={setPaymentMethod} />
 						{paymentMethod === PaymentMethod.CARD && savedCards.length > 0 && (
 							<Box className={'saved-cards'}>
@@ -208,14 +210,14 @@ const Checkout: NextPage = () => {
 								))}
 								<label className={`saved-card ${savedCardId === '' ? 'active' : ''}`}>
 									<Radio size="small" checked={savedCardId === ''} onChange={() => setSavedCardId('')} />
-									<strong>Use a new card</strong>
+									<strong>{t('Use a new card')}</strong>
 								</label>
 							</Box>
 						)}
 						{paymentMethod === PaymentMethod.CARD && savedCardId === '' && (
 							<Box className={'card-fields'}>
 								<Box className={'field'}>
-									<label>Name on Card</label>
+									<label>{t('Name on Card')}</label>
 									<TextField
 										fullWidth
 										size="small"
@@ -224,7 +226,7 @@ const Checkout: NextPage = () => {
 									/>
 								</Box>
 								<Box className={'field'}>
-									<label>Card Number</label>
+									<label>{t('Card Number')}</label>
 									<TextField
 										fullWidth
 										size="small"
@@ -236,18 +238,18 @@ const Checkout: NextPage = () => {
 								</Box>
 								<Box className={'field-row two'}>
 									<Box className={'field'}>
-										<label>Expire Date</label>
+										<label>{t('Expire Date')}</label>
 										<TextField
 											fullWidth
 											size="small"
-											placeholder="MM/YY"
+											placeholder={t('MM/YY')}
 											value={card.cardExpiry}
 											onChange={(e) => setCard({ ...card, cardExpiry: formatExpiry(e.target.value) })}
 											inputProps={{ inputMode: 'numeric', autoComplete: 'cc-exp' }}
 										/>
 									</Box>
 									<Box className={'field'}>
-										<label>CVC</label>
+										<label>{t('CVC')}</label>
 										<TextField
 											fullWidth
 											size="small"
@@ -258,27 +260,28 @@ const Checkout: NextPage = () => {
 									</Box>
 								</Box>
 								<p className={'test-note'}>
-									This store uses a simulated payment. Use 4242 4242 4242 4242 with any future date. 4000 0000 0000 0002
-									is always declined.
+									{t(
+										'This store uses a simulated payment. Use 4242 4242 4242 4242 with any future date. 4000 0000 0000 0002 is always declined.',
+									)}
 								</p>
 							</Box>
 						)}
 						{paymentMethod !== PaymentMethod.CARD && paymentMethod !== PaymentMethod.CASH && (
-							<p className={'test-note'}>Simulated payment: the order is marked as paid right away.</p>
+							<p className={'test-note'}>{t('Simulated payment: the order is marked as paid right away.')}</p>
 						)}
 					</Box>
 
 					<Box className={'section'}>
-						<h3>Additional Information</h3>
+						<h3>{t('Additional Information')}</h3>
 						<Box className={'field'}>
 							<label>
-								Order Notes <span className={'optional'}>(Optional)</span>
+								{t('Order Notes')} <span className={'optional'}>{t('(Optional)')}</span>
 							</label>
 							<TextField
 								fullWidth
 								multiline
 								minRows={4}
-								placeholder="Notes about your order, e.g. special notes for delivery"
+								placeholder={t('Notes about your order, e.g. special notes for delivery')}
 								value={orderNote}
 								onChange={(e) => setOrderNote(e.target.value.slice(0, 500))}
 							/>
@@ -287,7 +290,7 @@ const Checkout: NextPage = () => {
 				</Stack>
 
 				<Box className={'panel-box side-box checkout-side'}>
-					<h3>Order Summary</h3>
+					<h3>{t('Order Summary')}</h3>
 					<Box className={'summary-items'}>
 						{(summary?.lines ?? []).map((line, index) => (
 							<Box key={index} className={`summary-item ${line.available ? '' : 'problem'}`}>
@@ -295,7 +298,7 @@ const Checkout: NextPage = () => {
 								<Box className={'info'}>
 									<p>{line.itemTitle}</p>
 									<span>
-										{line.itemQuantity} x <strong>{money(line.itemPrice)}</strong>
+										{line.itemQuantity} {t('x')} <strong>{money(line.itemPrice)}</strong>
 									</span>
 									{line.problem && <span className={'problem-text'}>{line.problem}</span>}
 								</Box>
@@ -311,11 +314,11 @@ const Checkout: NextPage = () => {
 							disabled={placing || loading || !summary || summary.lines.some((ele) => !ele.available)}
 							onClick={placeOrderHandler}
 						>
-							{placing ? 'PLACING ORDER...' : 'PLACE ORDER'}
+							{placing ? t('PLACING ORDER...') : t('PLACE ORDER')}
 						</Button>
 						{summary?.lines.some((ele) => !ele.available) && (
 							<p className={'problem-text'}>
-								Some items changed. <Link href={'/cart'}>Check your cart</Link>.
+								{t('Some items changed.')} <Link href={'/cart'}>{t('Check your cart')}</Link>.
 							</p>
 						)}
 					</CartTotals>

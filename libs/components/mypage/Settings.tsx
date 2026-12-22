@@ -13,6 +13,7 @@ import { acceptJwtToken, getErrorMessage } from '../../auth';
 import { sweetMixinErrorAlert, sweetTopSmallSuccessAlert } from '../../sweetAlert';
 import AddressFields, { cleanAddress, emptyAddress, isAddressComplete } from '../order/AddressFields';
 import PasswordField from '../account/PasswordField';
+import { useTranslation } from 'next-i18next';
 
 const toForm = (address?: OrderAddress | null, fallback: Partial<OrderAddress> = {}): OrderAddress => {
 	if (!address) return { ...emptyAddress, ...fallback };
@@ -22,6 +23,7 @@ const toForm = (address?: OrderAddress | null, fallback: Partial<OrderAddress> =
 
 /** screen 34: account, billing / shipping address and password **/
 const Settings = ({ profile, refetchProfile }: { profile: Member; refetchProfile: () => void }) => {
+	const { t } = useTranslation('common');
 	const [account, setAccount] = useState({ memberFullName: '', memberPhone: '', memberImage: '', memberDesc: '' });
 	const [billing, setBilling] = useState<OrderAddress>(emptyAddress);
 	const [shipping, setShipping] = useState<OrderAddress>(emptyAddress);
@@ -113,19 +115,19 @@ const Settings = ({ profile, refetchProfile }: { profile: Member; refetchProfile
 	return (
 		<Box className={'mypage-settings'}>
 			<Box className={'mypage-box'}>
-				<h4 className={'box-title'}>Account Setting</h4>
+				<h4 className={'box-title'}>{t('Account Setting')}</h4>
 				<Box className={'box-body account-form'}>
 					<Box className={'avatar-col'}>
 						<Avatar src={getImageUrl(account.memberImage)} sx={{ width: 176, height: 176 }} />
 						<Button component="label" variant="outlined" startIcon={<CloudUploadOutlinedIcon />} disabled={uploading}>
-							{uploading ? 'Uploading...' : 'Change photo'}
+							{uploading ? t('Uploading...') : t('Change photo')}
 							<input hidden type="file" accept="image/png,image/jpeg,image/webp" onChange={uploadHandler} />
 						</Button>
 					</Box>
 					<Box className={'grid'}>
 						<Box className={'field-row two'}>
 							<Box className={'field'}>
-								<label>Full Name</label>
+								<label>{t('Full Name')}</label>
 								<TextField
 									size="small"
 									value={account.memberFullName}
@@ -133,13 +135,13 @@ const Settings = ({ profile, refetchProfile }: { profile: Member; refetchProfile
 								/>
 							</Box>
 							<Box className={'field'}>
-								<label>Email</label>
+								<label>{t('Email')}</label>
 								<TextField size="small" value={profile.memberEmail} disabled />
 							</Box>
 						</Box>
 						<Box className={'field-row two'}>
 							<Box className={'field'}>
-								<label>Phone Number</label>
+								<label>{t('Phone Number')}</label>
 								<TextField
 									size="small"
 									value={account.memberPhone}
@@ -148,7 +150,7 @@ const Settings = ({ profile, refetchProfile }: { profile: Member; refetchProfile
 							</Box>
 							<Box className={'field'}>
 								<label>
-									About me <span className={'optional'}>(Optional)</span>
+									{t('About me')} <span className={'optional'}>{t('(Optional)')}</span>
 								</label>
 								<TextField
 									size="small"
@@ -164,7 +166,7 @@ const Settings = ({ profile, refetchProfile }: { profile: Member; refetchProfile
 								disabled={saving === 'account' || account.memberFullName.trim().length < 2}
 								onClick={saveAccountHandler}
 							>
-								{saving === 'account' ? 'Saving...' : 'Save Changes'}
+								{saving === 'account' ? t('Saving...') : t('Save Changes')}
 							</Button>
 						</Box>
 					</Box>
@@ -177,7 +179,7 @@ const Settings = ({ profile, refetchProfile }: { profile: Member; refetchProfile
 					{ type: AddressType.SHIPPING, title: 'Shipping Address', value: shipping, set: setShipping },
 				].map((ele) => (
 					<Box key={ele.type} className={'mypage-box'}>
-						<h4 className={'box-title'}>{ele.title}</h4>
+						<h4 className={'box-title'}>{t(ele.title)}</h4>
 						<Box className={'box-body'}>
 							<AddressFields address={ele.value} onChange={ele.set} />
 							<Box>
@@ -187,7 +189,7 @@ const Settings = ({ profile, refetchProfile }: { profile: Member; refetchProfile
 									disabled={saving === ele.type}
 									onClick={() => saveAddressHandler(ele.type, ele.value)}
 								>
-									{saving === ele.type ? 'Saving...' : 'Save Changes'}
+									{saving === ele.type ? t('Saving...') : t('Save Changes')}
 								</Button>
 							</Box>
 						</Box>
@@ -196,23 +198,23 @@ const Settings = ({ profile, refetchProfile }: { profile: Member; refetchProfile
 			</Box>
 
 			<Box className={'mypage-box'}>
-				<h4 className={'box-title'}>Change Password</h4>
+				<h4 className={'box-title'}>{t('Change Password')}</h4>
 				<Box className={'box-body password-form'}>
 					<PasswordField
-						label={'Current Password'}
+						label={t('Current Password')}
 						autoComplete={'current-password'}
 						value={password.currentPassword}
 						onChange={(value) => setPassword({ ...password, currentPassword: value })}
 					/>
 					<PasswordField
-						label={'New Password'}
-						placeholder={'8+ characters'}
+						label={t('New Password')}
+						placeholder={t('8+ characters')}
 						autoComplete={'new-password'}
 						value={password.newPassword}
 						onChange={(value) => setPassword({ ...password, newPassword: value })}
 					/>
 					<PasswordField
-						label={'Confirm Password'}
+						label={t('Confirm Password')}
 						autoComplete={'new-password'}
 						value={password.confirmPassword}
 						onChange={(value) => setPassword({ ...password, confirmPassword: value })}
@@ -227,7 +229,7 @@ const Settings = ({ profile, refetchProfile }: { profile: Member; refetchProfile
 							}
 							onClick={changePasswordHandler}
 						>
-							{saving === 'password' ? 'Saving...' : 'Change Password'}
+							{saving === 'password' ? t('Saving...') : t('Change Password')}
 						</Button>
 					</Box>
 				</Box>

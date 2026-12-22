@@ -27,6 +27,7 @@ import {
 import { useMoney } from '../../libs/components/common/PriceTag';
 import CartTotals from '../../libs/components/cart/CartTotals';
 import LiveStockWatch from '../../libs/components/cart/LiveStockWatch';
+import { useTranslation } from 'next-i18next';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -36,6 +37,7 @@ export const getStaticProps = async ({ locale }: any) => ({
 
 /** screen 13 Shopping Cart **/
 const Cart: NextPage = () => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 	const money = useMoney();
 	const cart = useReactiveVar(cartVar);
@@ -79,11 +81,11 @@ const Cart: NextPage = () => {
 				<Stack className={'container'}>
 					<Box className={'panel-box empty-box'}>
 						<img src="/img/icons/empty.svg" alt="" />
-						<h3>Your cart is empty</h3>
-						<p>Find something you like in the shop and add it to your cart.</p>
+						<h3>{t('Your cart is empty')}</h3>
+						<p>{t('Find something you like in the shop and add it to your cart.')}</p>
 						<Link href={'/shop'}>
 							<Button variant="contained" endIcon={<ArrowForwardRoundedIcon />}>
-								GO TO SHOP
+								{t('GO TO SHOP')}
 							</Button>
 						</Link>
 					</Box>
@@ -100,16 +102,16 @@ const Cart: NextPage = () => {
 			<Stack className={'container'}>
 				<Box className={'panel-box cart-box'}>
 					<h3>
-						Shopping Card
+						{t('Shopping Card')}
 						{loading && <CircularProgress size={16} className={'loading'} />}
 					</h3>
 					<table className={'wish-table cart-table'}>
 						<thead>
 							<tr>
-								<th>PRODUCTS</th>
-								<th>PRICE</th>
-								<th>QUANTITY</th>
-								<th>SUB-TOTAL</th>
+								<th>{t('PRODUCTS')}</th>
+								<th>{t('PRICE')}</th>
+								<th>{t('QUANTITY')}</th>
+								<th>{t('SUB-TOTAL')}</th>
 							</tr>
 						</thead>
 						<tbody>
@@ -122,7 +124,7 @@ const Cart: NextPage = () => {
 									<tr key={key} className={line && !line.available ? 'problem' : ''}>
 										<td>
 											<Box className={'product-cell'}>
-												<IconButton className={'remove'} onClick={() => removeFromCart(key)} aria-label="Remove">
+												<IconButton className={'remove'} onClick={() => removeFromCart(key)} aria-label={t('Remove')}>
 													<HighlightOffRoundedIcon />
 												</IconButton>
 												<img src={getImageUrl(item.itemImage)} alt={item.itemTitle} />
@@ -133,7 +135,11 @@ const Cart: NextPage = () => {
 															{item.itemOptions.map((ele) => ele.optionValue).join(' · ')}
 														</span>
 													)}
-													{line?.sellerName && <span className={'seller'}>Sold by {line.sellerName}</span>}
+													{line?.sellerName && (
+														<span className={'seller'}>
+															{t('Sold by')} {line.sellerName}
+														</span>
+													)}
 													{line?.problem && <span className={'problem-text'}>{line.problem}</span>}
 												</Box>
 											</Box>
@@ -172,22 +178,23 @@ const Cart: NextPage = () => {
 					<Box className={'cart-actions'}>
 						<Link href={'/shop'}>
 							<Button variant="outlined" color="secondary" startIcon={<ArrowBackRoundedIcon />}>
-								RETURN TO SHOP
+								{t('RETURN TO SHOP')}
 							</Button>
 						</Link>
 						<Button variant="outlined" color="secondary" onClick={() => getCartSummaryRefetch()}>
-							UPDATE CART
+							{t('UPDATE CART')}
 						</Button>
 					</Box>
 				</Box>
 
 				<Stack className={'cart-side'}>
 					<Box className={'panel-box side-box'}>
-						<h3>Card Totals</h3>
+						<h3>{t('Card Totals')}</h3>
 						<CartTotals summary={summary}>
 							{summary && summary.sellerCount > 1 && (
 								<p className={'split-note'}>
-									Your items come from {summary.sellerCount} stores, so they ship as {summary.sellerCount} orders.
+									{t('Your items come from')} {summary.sellerCount} {t('stores, so they ship as')} {summary.sellerCount}{' '}
+									{t('orders.')}
 								</p>
 							)}
 							<Button
@@ -198,21 +205,21 @@ const Cart: NextPage = () => {
 								disabled={!summary || hasProblem || loading}
 								onClick={() => router.push('/checkout')}
 							>
-								PROCEED TO CHECKOUT
+								{t('PROCEED TO CHECKOUT')}
 							</Button>
-							{hasProblem && <p className={'problem-text'}>Remove or fix the items marked in red first.</p>}
+							{hasProblem && <p className={'problem-text'}>{t('Remove or fix the items marked in red first.')}</p>}
 						</CartTotals>
 					</Box>
 					<Box className={'panel-box side-box coupon-box'}>
-						<h3>Coupon Code</h3>
+						<h3>{t('Coupon Code')}</h3>
 						<Box className={'coupon-body'}>
 							{couponCode ? (
 								<Box className={'applied'}>
 									<span>
-										<strong>{couponCode}</strong> applied, you save {money(summary?.discount ?? 0)}
+										<strong>{couponCode}</strong> {t('applied, you save')} {money(summary?.discount ?? 0)}
 									</span>
 									<Button size="small" onClick={() => saveCoupon('')}>
-										REMOVE
+										{t('REMOVE')}
 									</Button>
 								</Box>
 							) : (
@@ -224,10 +231,10 @@ const Cart: NextPage = () => {
 										onKeyDown={(e) => e.key === 'Enter' && applyCouponHandler()}
 										inputProps={{ 'aria-label': 'Coupon code', placeholder: 'Coupon code' }}
 										error={!!couponMessage}
-										helperText={couponMessage || 'Try CLICON10 for 10% off orders over $100.'}
+										helperText={couponMessage || t('Try CLICON10 for 10% off orders over $100.')}
 									/>
 									<Button variant="contained" color="secondary" onClick={applyCouponHandler}>
-										APPLY COUPON
+										{t('APPLY COUPON')}
 									</Button>
 								</>
 							)}

@@ -6,12 +6,14 @@ import NewsletterForm, { NEWSLETTER_KEY } from './NewsletterForm';
 import useDeviceDetect from '../../hooks/useDeviceDetect';
 import { userVar } from '../../../apollo/store';
 import { MemberType } from '../../enums/member.enum';
+import { useTranslation } from 'next-i18next';
 
 const SHOW_AFTER = 7000;
 const HIDE_DAYS = 3;
 
 /** screen 05: shows once on the home page, then waits a few days after "close" **/
 const NewsletterPopup = () => {
+	const { t } = useTranslation('common');
 	const device = useDeviceDetect();
 	const user = useReactiveVar(userVar);
 	const [open, setOpen] = useState<boolean>(false);
@@ -38,22 +40,22 @@ const NewsletterPopup = () => {
 
 	return (
 		<Dialog open={open} onClose={closeHandler} maxWidth={false} PaperProps={{ className: 'newsletter-popup' }}>
-			<IconButton className={'close'} onClick={closeHandler} aria-label="Close">
+			<IconButton className={'close'} onClick={closeHandler} aria-label={t('Close')}>
 				<CloseRoundedIcon />
 			</IconButton>
 			<Box className={'popup-image'}>
 				<img src="/img/banner/headphone.jpg" alt="" />
-				<span className={'off-badge'}>5% OFF</span>
+				<span className={'off-badge'}>{t('5% OFF')}</span>
 			</Box>
 			<Box className={'popup-content'}>
-				<span className={'eyebrow'}>Newsletter</span>
-				<h3>Subscribe to our newsletter</h3>
-				<p>Be the first to hear about new arrivals and deals. Subscribe and get 5% off your first order.</p>
+				<span className={'eyebrow'}>{t('Newsletter')}</span>
+				<h3>{t('Subscribe to our newsletter')}</h3>
+				<p>{t('Be the first to hear about new arrivals and deals. Subscribe and get 5% off your first order.')}</p>
 				<NewsletterForm className={'stacked'} onSubscribed={() => setTimeout(() => setOpen(false), 2500)} />
 				<FormControlLabel
 					className={'dont-show'}
 					control={<Checkbox size="small" checked={dontShow} onChange={(e) => setDontShow(e.target.checked)} />}
-					label="Do not show this window again"
+					label={t('Do not show this window again')}
 				/>
 			</Box>
 		</Dialog>

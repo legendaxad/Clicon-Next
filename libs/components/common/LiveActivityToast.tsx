@@ -7,11 +7,13 @@ import { LIVE_ACTIVITY } from '../../../apollo/user/subscription';
 import { LiveActivity } from '../../types/order/order';
 import { T } from '../../types/common';
 import { getImageUrl } from '../../utils';
+import { useTranslation } from 'next-i18next';
 
 const SHOW_TIME = 6000;
 
 /** "Kevin G. from Seoul just bought ..." made from real orders over graphql-ws **/
 const LiveActivityToast = () => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 	const [queue, setQueue] = useState<LiveActivity[]>([]);
 	const [current, setCurrent] = useState<LiveActivity | null>(null);
@@ -47,15 +49,17 @@ const LiveActivityToast = () => {
 			<img src={getImageUrl(current.productImage)} alt="" />
 			<Box className={'texts'}>
 				<span className={'who'}>
-					<span className={'live-dot'} /> {current.buyerName} from {current.buyerCity}
+					<span className={'live-dot'} /> {current.buyerName} {t('from')} {current.buyerCity}
 				</span>
-				<p>just bought {current.productTitle}</p>
-				<span className={'when'}>a few seconds ago</span>
+				<p>
+					{t('just bought')} {current.productTitle}
+				</p>
+				<span className={'when'}>{t('a few seconds ago')}</span>
 			</Box>
 			<IconButton
 				className={'close'}
 				size="small"
-				aria-label="Close"
+				aria-label={t('Close')}
 				onClick={(e) => {
 					e.stopPropagation();
 					setCurrent(null);

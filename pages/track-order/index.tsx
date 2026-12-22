@@ -9,6 +9,7 @@ import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
 import { userVar } from '../../apollo/store';
 import { sweetMixinErrorAlert } from '../../libs/sweetAlert';
+import { useTranslation } from 'next-i18next';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -18,6 +19,7 @@ export const getStaticProps = async ({ locale }: any) => ({
 
 /** screen 17 Track Order **/
 const TrackOrder: NextPage = () => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 	const user = useReactiveVar(userVar);
 	const [orderCode, setOrderCode] = useState<string>('');
@@ -37,27 +39,27 @@ const TrackOrder: NextPage = () => {
 		<Stack className={'track-page'}>
 			<Stack className={'container'}>
 				<Box className={'track-form'}>
-					<h2>Track Order</h2>
+					<h2>{t('Track Order')}</h2>
 					<p>
-						To track your order please enter your order ID in the input field below and press the &quot;Track
-						Order&quot; button. This was given to you on your receipt and in the confirmation email you should have
-						received.
+						{t(
+							'To track your order please enter your order ID in the input field below and press the "Track Order" button. This was given to you on your receipt and in the confirmation email you should have received.',
+						)}
 					</p>
 					<Box className={'fields'}>
 						<Box className={'field'}>
-							<label>Order ID</label>
+							<label>{t('Order ID')}</label>
 							<TextField
 								fullWidth
-								placeholder="ID..."
+								placeholder={t('ID...')}
 								value={orderCode}
 								onChange={(e) => setOrderCode(e.target.value)}
 							/>
 						</Box>
 						<Box className={'field'}>
-							<label>Billing Email</label>
+							<label>{t('Billing Email')}</label>
 							<TextField
 								fullWidth
-								placeholder={user?.memberEmail || 'Email address'}
+								placeholder={user?.memberEmail || t('Email address')}
 								value={email}
 								onChange={(e) => setEmail(e.target.value)}
 								onKeyDown={(e) => e.key === 'Enter' && trackHandler()}
@@ -65,10 +67,10 @@ const TrackOrder: NextPage = () => {
 						</Box>
 					</Box>
 					<p className={'hint'}>
-						<InfoOutlinedIcon /> Order ID that we sended to your in your email address.
+						<InfoOutlinedIcon /> {t('Order ID that we sended to your in your email address.')}
 					</p>
 					<Button variant="contained" endIcon={<ArrowForwardRoundedIcon />} onClick={trackHandler}>
-						TRACK ORDER
+						{t('TRACK ORDER')}
 					</Button>
 				</Box>
 			</Stack>

@@ -7,6 +7,7 @@ import EmojiEventsOutlinedIcon from '@mui/icons-material/EmojiEventsOutlined';
 import CreditCardOutlinedIcon from '@mui/icons-material/CreditCardOutlined';
 import HeadsetMicOutlinedIcon from '@mui/icons-material/HeadsetMicOutlined';
 import { useMoney } from '../common/PriceTag';
+import { useTranslation } from 'next-i18next';
 
 const features = [
 	{ icon: <LocalShippingOutlinedIcon />, title: 'FASTED DELIVERY', text: 'Delivery in 24/H' },
@@ -45,6 +46,7 @@ const SLIDE_TIME = 6000;
 
 /** screen 01 header widgets: main slider, two small promos and the feature strip **/
 const HomeBanner = () => {
+	const { t } = useTranslation('common');
 	const money = useMoney();
 	const [active, setActive] = useState<number>(0);
 	const [paused, setPaused] = useState<boolean>(false);
@@ -64,12 +66,12 @@ const HomeBanner = () => {
 						{slides.map((slide, index) => (
 							<Box key={slide.title} className={`slide ${index === active ? 'active' : ''}`}>
 								<Box className={'content'}>
-									<span className={'eyebrow'}>{slide.eyebrow}</span>
-									<h2>{slide.title}</h2>
-									<p>{slide.text}</p>
+									<span className={'eyebrow'}>{t(slide.eyebrow)}</span>
+									<h2>{t(slide.title)}</h2>
+									<p>{t(slide.text)}</p>
 									<Link href={slide.link}>
 										<Button variant="contained" endIcon={<ArrowForwardRoundedIcon />}>
-											SHOP NOW
+											{t('SHOP NOW')}
 										</Button>
 									</Link>
 								</Box>
@@ -92,25 +94,27 @@ const HomeBanner = () => {
 					<Stack className={'small-widgets'}>
 						<Box className={'small-widget dark'}>
 							<Box className={'content'}>
-								<span className={'eyebrow'}>SUMMER SALES</span>
-								<h3>New Google Pixel 6 Pro</h3>
+								<span className={'eyebrow'}>{t('SUMMER SALES')}</span>
+								<h3>{t('New Google Pixel 6 Pro')}</h3>
 								<Link href={'/shop?text=pixel'}>
 									<Button variant="contained" endIcon={<ArrowForwardRoundedIcon />}>
-										SHOP NOW
+										{t('SHOP NOW')}
 									</Button>
 								</Link>
 							</Box>
 							<img src="/img/banner/pixel.png" alt="Google Pixel 6 Pro" />
-							<span className={'off-tag'}>29% OFF</span>
+							<span className={'off-tag'}>{t('29% OFF')}</span>
 						</Box>
 						<Box className={'small-widget light'}>
 							<img src="/img/banner/earbuds.png" alt="Xiaomi FlipBuds Pro" />
 							<Box className={'content'}>
-								<h3>Xiaomi FlipBuds Pro</h3>
-								<span className={'price'}>{money(299)} USD</span>
+								<h3>{t('Xiaomi FlipBuds Pro')}</h3>
+								<span className={'price'}>
+									{money(299)} {t('USD')}
+								</span>
 								<Link href={'/shop?text=flipbuds'}>
 									<Button variant="contained" endIcon={<ArrowForwardRoundedIcon />}>
-										SHOP NOW
+										{t('SHOP NOW')}
 									</Button>
 								</Link>
 							</Box>
@@ -122,8 +126,8 @@ const HomeBanner = () => {
 						<Box key={feature.title} className={'feature'}>
 							{feature.icon}
 							<Box>
-								<strong>{feature.title}</strong>
-								<span>{feature.text}</span>
+								<strong>{t(feature.title)}</strong>
+								<span>{t(feature.text)}</span>
 							</Box>
 						</Box>
 					))}

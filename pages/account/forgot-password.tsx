@@ -11,6 +11,7 @@ import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
 import { FORGOT_PASSWORD } from '../../apollo/user/mutation';
 import { sweetMixinErrorAlert } from '../../libs/sweetAlert';
 import { getErrorMessage } from '../../libs/auth';
+import { useTranslation } from 'next-i18next';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -20,6 +21,7 @@ export const getStaticProps = async ({ locale }: any) => ({
 
 /** screen 17 **/
 const ForgotPassword: NextPage = () => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 	const device = useDeviceDetect();
 	const [email, setEmail] = useState<string>('');
@@ -48,12 +50,12 @@ const ForgotPassword: NextPage = () => {
 				<Stack className={'auth-card single'}>
 					<Box className={'auth-body'}>
 						<Box className={'auth-head'}>
-							<h3>Forget Password</h3>
-							<p>Enter the email address associated with your Clicon account.</p>
+							<h3>{t('Forget Password')}</h3>
+							<p>{t('Enter the email address associated with your Clicon account.')}</p>
 						</Box>
 
 						<div className={'input-box'}>
-							<label>Email Address</label>
+							<label>{t('Email Address')}</label>
 							<input
 								type="email"
 								autoComplete="email"
@@ -70,20 +72,21 @@ const ForgotPassword: NextPage = () => {
 							endIcon={<ArrowForwardRoundedIcon />}
 							onClick={sendCodeHandler}
 						>
-							{loading ? 'Sending...' : 'Send Code'}
+							{loading ? t('Sending...') : t('Send Code')}
 						</Button>
 
 						<Box className={'auth-links'}>
 							<p>
-								Already have account? <Link href={'/account/join'}>Sign In</Link>
+								{t('Already have account?')} <Link href={'/account/join'}>{t('Sign In')}</Link>
 							</p>
 							<p>
-								Don&apos;t have account? <Link href={'/account/join?tab=signup'}>Sign Up</Link>
+								{t("Don't have account?")} <Link href={'/account/join?tab=signup'}>{t('Sign Up')}</Link>
 							</p>
 						</Box>
 					</Box>
 					<Box className={'auth-foot'}>
-						You may contact <Link href={'/cs'}>Customer Service</Link> for help restoring access to your account.
+						{t('You may contact')} <Link href={'/cs'}>{t('Customer Service')}</Link>{' '}
+						{t('for help restoring access to your account.')}
 					</Box>
 				</Stack>
 			</Stack>

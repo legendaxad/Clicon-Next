@@ -7,6 +7,7 @@ import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded';
 import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import withLayoutBasic from '../libs/components/layout/LayoutBasic';
+import { useTranslation } from 'next-i18next';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -16,6 +17,7 @@ export const getStaticProps = async ({ locale }: any) => ({
 
 /** screen 22 404 Error Page **/
 const NotFound: NextPage = () => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 
 	return (
@@ -58,18 +60,19 @@ const NotFound: NextPage = () => {
 						</g>
 					</svg>
 				</Box>
-				<h1>404, Page not founds</h1>
+				<h1>{t('404, Page not founds')}</h1>
 				<p>
-					Something went wrong. It’s look that your requested could not be found. It’s look like the link is broken or
-					the page is removed.
+					{t(
+						'Something went wrong. It’s look that your requested could not be found. It’s look like the link is broken or the page is removed.',
+					)}
 				</p>
 				<Box className={'actions'}>
 					<Button variant="contained" startIcon={<ArrowBackRoundedIcon />} onClick={() => router.back()}>
-						GO BACK
+						{t('GO BACK')}
 					</Button>
 					<Link href={'/'}>
 						<Button variant="outlined" startIcon={<HomeOutlinedIcon />}>
-							GO TO HOME
+							{t('GO TO HOME')}
 						</Button>
 					</Link>
 				</Box>

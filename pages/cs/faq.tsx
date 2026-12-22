@@ -9,6 +9,7 @@ import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
 import { faqs, faqTopics } from '../../libs/content';
 import AskSupportForm from '../../libs/components/content/AskSupportForm';
+import { useTranslation } from 'next-i18next';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -18,6 +19,7 @@ export const getStaticProps = async ({ locale }: any) => ({
 
 /** screen 21 FAQs: ?topic= and ?search= come from the help center (24) **/
 const Faq: NextPage = () => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 	const [topic, setTopic] = useState<string>('');
 	const [text, setText] = useState<string>('');
@@ -43,15 +45,15 @@ const Faq: NextPage = () => {
 		<Stack className={'faq-page'}>
 			<Stack className={'container'}>
 				<Stack className={'faq-main'}>
-					<h1>Frequently Asked Questions</h1>
+					<h1>{t('Frequently Asked Questions')}</h1>
 					<Box className={'faq-tools'}>
 						<Box className={'faq-search'}>
 							<SearchRoundedIcon />
-							<input value={text} placeholder={'Search questions...'} onChange={(e) => setText(e.target.value)} />
+							<input value={text} placeholder={t('Search questions...')} onChange={(e) => setText(e.target.value)} />
 						</Box>
 						<Box className={'topic-chips'}>
 							<button className={!topic ? 'active' : ''} onClick={() => setTopic('')}>
-								All
+								{t('All')}
 							</button>
 							{faqTopics.map((ele) => (
 								<button
@@ -59,7 +61,7 @@ const Faq: NextPage = () => {
 									className={topic === ele.key ? 'active' : ''}
 									onClick={() => setTopic(topic === ele.key ? '' : ele.key)}
 								>
-									{ele.label}
+									{t(ele.label)}
 								</button>
 							))}
 						</Box>
@@ -75,15 +77,15 @@ const Faq: NextPage = () => {
 								onChange={(e, open) => setExpanded(open ? faq.question : false)}
 							>
 								<AccordionSummary expandIcon={expanded === faq.question ? <RemoveRoundedIcon /> : <AddRoundedIcon />}>
-									{faq.question}
+									{t(faq.question)}
 								</AccordionSummary>
-								<AccordionDetails>{faq.answer}</AccordionDetails>
+								<AccordionDetails>{t(faq.answer)}</AccordionDetails>
 							</Accordion>
 						))}
 						{!list.length && (
 							<Box className={'no-data'}>
 								<img src={'/img/icons/empty.svg'} alt={''} />
-								<p>No question matches your search. Ask our support team on the right.</p>
+								<p>{t('No question matches your search. Ask our support team on the right.')}</p>
 							</Box>
 						)}
 					</Box>

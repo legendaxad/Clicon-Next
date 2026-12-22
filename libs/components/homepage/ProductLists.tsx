@@ -6,6 +6,7 @@ import { ProductsInquiry } from '../../types/product/product.input';
 import { Product } from '../../types/product/product';
 import { Direction } from '../../enums/common.enum';
 import ProductRow from '../common/ProductRow';
+import { useTranslation } from 'next-i18next';
 
 const ProductColumn = ({ title, input }: { title: string; input: ProductsInquiry }) => {
 	/** APOLLO REQUESTS **/
@@ -34,11 +35,12 @@ const columns: { title: string; input: ProductsInquiry }[] = [
 
 /** the four small lists above "Latest News" on screen 01 **/
 const ProductLists = () => {
+	const { t } = useTranslation('common');
 	return (
 		<Stack className={'product-lists'}>
 			<Stack className={'container'}>
 				{columns.map((column) => (
-					<ProductColumn key={column.title} title={column.title} input={column.input} />
+					<ProductColumn key={column.title} title={t(column.title)} input={column.input} />
 				))}
 			</Stack>
 		</Stack>

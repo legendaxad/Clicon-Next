@@ -5,6 +5,7 @@ import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import { Order } from '../../types/order/order';
 import { OrderStatus } from '../../enums/order.enum';
 import { useMoney } from '../common/PriceTag';
+import { useTranslation } from 'next-i18next';
 
 /** Figma shows three words: in progress, completed and canceled **/
 export const buyerStatus = (status: OrderStatus): { label: string; className: string } => {
@@ -16,6 +17,7 @@ export const buyerStatus = (status: OrderStatus): { label: string; className: st
 
 /** recent orders (27) and order history (28) **/
 const OrderTable = ({ orders }: { orders: Order[] }) => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 	const money = useMoney();
 
@@ -27,11 +29,11 @@ const OrderTable = ({ orders }: { orders: Order[] }) => {
 		<table className={'order-table'}>
 			<thead>
 				<tr>
-					<th>ORDER ID</th>
-					<th>STATUS</th>
-					<th>DATE</th>
-					<th>TOTAL</th>
-					<th>ACTION</th>
+					<th>{t('ORDER ID')}</th>
+					<th>{t('STATUS')}</th>
+					<th>{t('DATE')}</th>
+					<th>{t('TOTAL')}</th>
+					<th>{t('ACTION')}</th>
 				</tr>
 			</thead>
 			<tbody>
@@ -42,15 +44,15 @@ const OrderTable = ({ orders }: { orders: Order[] }) => {
 						<tr key={order._id} onClick={() => openHandler(order)}>
 							<td className={'code'}>#{order.orderCode}</td>
 							<td>
-								<span className={`status ${status.className}`}>{status.label}</span>
+								<span className={`status ${status.className}`}>{t(status.label)}</span>
 							</td>
 							<td className={'date'}>{moment(order.createdAt).format('MMM D, YYYY HH:mm')}</td>
 							<td className={'total'}>
-								{money(order.orderTotal)} ({count} {count > 1 ? 'Products' : 'Product'})
+								{money(order.orderTotal)} ({count} {count > 1 ? t('Products') : t('Product')})
 							</td>
 							<td>
 								<a className={'view'}>
-									View Details <ArrowForwardRoundedIcon />
+									{t('View Details')} <ArrowForwardRoundedIcon />
 								</a>
 							</td>
 						</tr>

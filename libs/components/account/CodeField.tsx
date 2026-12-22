@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'next-i18next';
 
 interface CodeFieldProps {
 	value: string;
@@ -10,17 +11,21 @@ interface CodeFieldProps {
 
 /** the 6 digit code from the email, with the "Resend Code" link (screens 18, 20) **/
 const CodeField = (props: CodeFieldProps) => {
+	const { t } = useTranslation('common');
 	const { value, onChange, onEnter, resendSeconds, onResend } = props;
 
 	return (
 		<div className={'input-box'}>
 			<div className={'label-row'}>
-				<label>Verification Code</label>
+				<label>{t('Verification Code')}</label>
 				{resendSeconds > 0 ? (
-					<span className={'resend wait'}>Resend Code in {resendSeconds}s</span>
+					<span className={'resend wait'}>
+						{t('Resend Code in')} {resendSeconds}
+						{t('s')}
+					</span>
 				) : (
 					<a className={'resend'} onClick={onResend}>
-						Resend Code
+						{t('Resend Code')}
 					</a>
 				)}
 			</div>

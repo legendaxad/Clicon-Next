@@ -8,11 +8,13 @@ import { userVar } from '../../../apollo/store';
 import { InquiryInput } from '../../types/inquiry/inquiry';
 import { getErrorMessage } from '../../auth';
 import { sweetMixinErrorAlert } from '../../sweetAlert';
+import { useTranslation } from 'next-i18next';
 
 const emptyInput: InquiryInput = { inquiryName: '', inquiryEmail: '', inquirySubject: '', inquiryMessage: '' };
 
 /** "Don’t find your answer, Ask for support." box on screen 21 **/
 const AskSupportForm = () => {
+	const { t } = useTranslation('common');
 	const user = useReactiveVar(userVar);
 	const [input, setInput] = useState<InquiryInput>(emptyInput);
 	const [sending, setSending] = useState<boolean>(false);
@@ -66,40 +68,42 @@ const AskSupportForm = () => {
 
 	return (
 		<Box className={'ask-support'} id={'ask'}>
-			<h3>Don’t find your answer, Ask for support.</h3>
-			<p>Send us your question and our support team will reply to your email within one business day.</p>
+			<h3>{t('Don’t find your answer, Ask for support.')}</h3>
+			<p>{t('Send us your question and our support team will reply to your email within one business day.')}</p>
 			{sent ? (
 				<Box className={'sent-box'}>
 					<CheckCircleOutlineRoundedIcon />
-					<strong>Thank you! Your message was sent.</strong>
-					<span>We will answer to {input.inquiryEmail} soon.</span>
+					<strong>{t('Thank you! Your message was sent.')}</strong>
+					<span>
+						{t('We will answer to')} {input.inquiryEmail} {t('soon.')}
+					</span>
 					<Button variant="text" onClick={() => setSent(false)}>
-						Send another message
+						{t('Send another message')}
 					</Button>
 				</Box>
 			) : (
 				<form onSubmit={submitHandler}>
 					<input
 						value={input.inquiryName}
-						placeholder={'Your name'}
+						placeholder={t('Your name')}
 						maxLength={50}
 						onChange={(e) => handleInput('inquiryName', e.target.value)}
 					/>
 					<input
 						type="email"
 						value={input.inquiryEmail}
-						placeholder={'Email address'}
+						placeholder={t('Email address')}
 						onChange={(e) => handleInput('inquiryEmail', e.target.value)}
 					/>
 					<input
 						value={input.inquirySubject}
-						placeholder={'Subject'}
+						placeholder={t('Subject')}
 						maxLength={100}
 						onChange={(e) => handleInput('inquirySubject', e.target.value)}
 					/>
 					<textarea
 						value={input.inquiryMessage}
-						placeholder={'How can we help? (at least 10 characters)'}
+						placeholder={t('How can we help? (at least 10 characters)')}
 						maxLength={2000}
 						onChange={(e) => handleInput('inquiryMessage', e.target.value)}
 					/>
@@ -109,7 +113,7 @@ const AskSupportForm = () => {
 						disabled={disabled}
 						endIcon={!sending && <ArrowForwardRoundedIcon />}
 					>
-						{sending ? <CircularProgress size={18} color="inherit" /> : 'SEND MESSAGE'}
+						{sending ? <CircularProgress size={18} color="inherit" /> : t('SEND MESSAGE')}
 					</Button>
 				</form>
 			)}

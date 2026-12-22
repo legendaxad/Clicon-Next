@@ -17,6 +17,7 @@ import { Product } from '../../libs/types/product/product';
 import { Direction } from '../../libs/enums/common.enum';
 import { T } from '../../libs/types/common';
 import useLikeProduct from '../../libs/hooks/useLikeProduct';
+import { useTranslation } from 'next-i18next';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -25,6 +26,7 @@ export const getStaticProps = async ({ locale }: any) => ({
 });
 
 const RelatedColumn = ({ title, search, exclude }: { title: string; search: T; exclude: string }) => {
+	const { t } = useTranslation('common');
 	/** APOLLO REQUESTS **/
 	const { data } = useQuery(GET_PRODUCTS, {
 		fetchPolicy: 'cache-and-network',
@@ -38,13 +40,14 @@ const RelatedColumn = ({ title, search, exclude }: { title: string; search: T; e
 			{list.map((product) => (
 				<ProductRow key={product._id} product={product} />
 			))}
-			{!list.length && <p className={'empty'}>Nothing here yet.</p>}
+			{!list.length && <p className={'empty'}>{t('Nothing here yet.')}</p>}
 		</Box>
 	);
 };
 
 /** screen 08 Product details **/
 const ProductDetail: NextPage = () => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 	const productId = router.query.id as string;
 	const [product, setProduct] = useState<Product | null>(null);
@@ -97,7 +100,7 @@ const ProductDetail: NextPage = () => {
 		return (
 			<Stack className={'detail-page'}>
 				<div className={'no-data'}>
-					<p>This product is not available anymore.</p>
+					<p>{t('This product is not available anymore.')}</p>
 				</div>
 			</Stack>
 		);
@@ -133,21 +136,25 @@ const ProductDetail: NextPage = () => {
 					<ProductTabs product={product} />
 					<Stack className={'related'}>
 						<RelatedColumn
-							title={'RELATED PRODUCT'}
+							title={t('RELATED PRODUCT')}
 							search={{ categoryId: product.productCategoryId }}
 							exclude={product._id}
 						/>
 						<RelatedColumn
-							title={'PRODUCT ACCESSORIES'}
+							title={t('PRODUCT ACCESSORIES')}
 							search={{ tagList: ['Keyboard', 'Webcam', 'Controller', 'Headphone'] }}
 							exclude={product._id}
 						/>
 						<RelatedColumn
-							title={`${product.productBrand.toUpperCase()} PRODUCT`}
+							title={`${product.productBrand.toUpperCase()} ${t('PRODUCT')}`}
 							search={{ brandList: [product.productBrand] }}
 							exclude={product._id}
 						/>
-						<RelatedColumn title={'FEATURED PRODUCTS'} search={{ memberId: product.memberId }} exclude={product._id} />
+						<RelatedColumn
+							title={t('FEATURED PRODUCTS')}
+							search={{ memberId: product.memberId }}
+							exclude={product._id}
+						/>
 					</Stack>
 				</Stack>
 			</Stack>

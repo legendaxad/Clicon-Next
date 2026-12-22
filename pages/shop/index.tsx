@@ -20,6 +20,7 @@ import { Direction } from '../../libs/enums/common.enum';
 import { T } from '../../libs/types/common';
 import useLikeProduct from '../../libs/hooks/useLikeProduct';
 import useDeviceDetect from '../../libs/hooks/useDeviceDetect';
+import { useTranslation } from 'next-i18next';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -54,6 +55,7 @@ const readFilter = (query: T, initialInput: ProductsInquiry): ProductsInquiry =>
 
 /** screen 07 Shop page **/
 const ShopList: NextPage = ({ initialInput, ...props }: any) => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 	const [searchFilter, setSearchFilter] = useState<ProductsInquiry>(readFilter(router.query, initialInput));
 	const [products, setProducts] = useState<Product[]>([]);
@@ -123,7 +125,7 @@ const ShopList: NextPage = ({ initialInput, ...props }: any) => {
 	if (s.categoryId)
 		chips.push({
 			key: 'categoryId',
-			label: categories.find((ele) => ele._id === s.categoryId)?.categoryName ?? 'Category',
+			label: categories.find((ele) => ele._id === s.categoryId)?.categoryName ?? t('Category'),
 		});
 	if (s.text) chips.push({ key: 'text', label: `"${s.text}"` });
 	if (s.pricesRange)
@@ -134,7 +136,7 @@ const ShopList: NextPage = ({ initialInput, ...props }: any) => {
 	if (s.brandList?.length) chips.push({ key: 'brandList', label: s.brandList.join(', ') });
 	if (s.tagList?.length) chips.push({ key: 'tagList', label: s.tagList.join(', ') });
 	if (s.onSale) chips.push({ key: 'onSale', label: 'On sale' });
-	if (s.minRating) chips.push({ key: 'minRating', label: `${s.minRating} Star Rating` });
+	if (s.minRating) chips.push({ key: 'minRating', label: t('{{n}} Star Rating', { n: s.minRating }) });
 
 	const sortIndex = Math.max(
 		sortOptions.findIndex((ele) => ele.sort === searchFilter.sort && ele.direction === searchFilter.direction),
@@ -154,14 +156,14 @@ const ShopList: NextPage = ({ initialInput, ...props }: any) => {
 						PaperProps={{ className: 'shop-filter-drawer' }}
 					>
 						<Box className={'drawer-head'}>
-							<strong>Filters</strong>
-							<IconButton onClick={() => setFilterOpen(false)} aria-label="Close filters">
+							<strong>{t('Filters')}</strong>
+							<IconButton onClick={() => setFilterOpen(false)} aria-label={t('Close filters')}>
 								<CloseRoundedIcon />
 							</IconButton>
 						</Box>
 						<ShopFilter searchFilter={searchFilter} setFilter={pushFilter} />
 						<Button variant="contained" className={'drawer-done'} onClick={() => setFilterOpen(false)}>
-							Show {total.toLocaleString('en-US')} results
+							{t('Show')} {total.toLocaleString('en-US')} {t('results')}
 						</Button>
 					</Drawer>
 				) : (
@@ -172,7 +174,7 @@ const ShopList: NextPage = ({ initialInput, ...props }: any) => {
 						<Box className={'shop-search'}>
 							<input
 								value={searchText}
-								placeholder="Search for anything..."
+								placeholder={t('Search for anything...')}
 								onChange={(e) => setSearchText(e.target.value)}
 								onKeyDown={(e) => {
 									if (e.key === 'Enter') textHandler();
@@ -188,14 +190,15 @@ const ShopList: NextPage = ({ initialInput, ...props }: any) => {
 									onClick={() => setFilterOpen(true)}
 									className={'filter-btn'}
 								>
-									Filters{chips.length ? ` (${chips.length})` : ''}
+									{t('Filters')}
+									{chips.length ? ` (${chips.length})` : ''}
 								</Button>
 							)}
-							<span>Sort by:</span>
+							<span>{t('Sort by:')}</span>
 							<Select size="small" value={sortIndex} onChange={(e) => sortHandler(Number(e.target.value))}>
 								{sortOptions.map((option, index) => (
 									<MenuItem key={option.label} value={index}>
-										{option.label}
+										{t(option.label)}
 									</MenuItem>
 								))}
 							</Select>
@@ -204,17 +207,17 @@ const ShopList: NextPage = ({ initialInput, ...props }: any) => {
 
 					<Box className={'active-filters'}>
 						<Box className={'chips'}>
-							<span className={'label'}>Active Filters:</span>
-							{chips.length === 0 && <span className={'none'}>None</span>}
+							<span className={'label'}>{t('Active Filters:')}</span>
+							{chips.length === 0 && <span className={'none'}>{t('None')}</span>}
 							{chips.map((chip) => (
 								<span key={chip.key} className={'chip'}>
-									{chip.label}
+									{t(chip.label)}
 									<CloseRoundedIcon onClick={() => removeFilter(chip.key)} />
 								</span>
 							))}
 						</Box>
 						<span className={'results'}>
-							<strong>{total.toLocaleString('en-US')}</strong> Results found.
+							<strong>{total.toLocaleString('en-US')}</strong> {t('Results found.')}
 						</span>
 					</Box>
 
@@ -232,7 +235,7 @@ const ShopList: NextPage = ({ initialInput, ...props }: any) => {
 					{!getProductsLoading && products.length === 0 && (
 						<div className={'no-data'}>
 							<img src="/img/icons/empty.svg" alt="" />
-							<p>No products match these filters.</p>
+							<p>{t('No products match these filters.')}</p>
 						</div>
 					)}
 

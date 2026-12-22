@@ -16,6 +16,7 @@ import { sweetBasicAlert, sweetMixinErrorAlert } from '../../libs/sweetAlert';
 import { MemberStatus, MemberType } from '../../libs/enums/member.enum';
 import { userVar } from '../../apollo/store';
 import { Messages } from '../../libs/config';
+import { useTranslation } from 'next-i18next';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -34,6 +35,7 @@ const initialInput = {
 };
 
 const Join: NextPage = () => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 	const device = useDeviceDetect();
 	const [input, setInput] = useState(initialInput);
@@ -124,17 +126,17 @@ const Join: NextPage = () => {
 				<Stack className={'auth-card'}>
 					<Box className={'auth-tabs'}>
 						<button className={loginView ? 'active' : ''} onClick={() => viewChangeHandler(true)}>
-							Sign In
+							{t('Sign In')}
 						</button>
 						<button className={!loginView ? 'active' : ''} onClick={() => viewChangeHandler(false)}>
-							Sign Up
+							{t('Sign Up')}
 						</button>
 					</Box>
 
 					<Box className={'auth-body'}>
 						{!loginView && (
 							<div className={'input-box'}>
-								<label>Name</label>
+								<label>{t('Name')}</label>
 								<input
 									type="text"
 									value={input.fullName}
@@ -145,7 +147,7 @@ const Join: NextPage = () => {
 						)}
 
 						<div className={'input-box'}>
-							<label>Email Address</label>
+							<label>{t('Email Address')}</label>
 							<input
 								type="email"
 								value={input.email}
@@ -156,14 +158,14 @@ const Join: NextPage = () => {
 
 						<div className={'input-box'}>
 							<div className={'label-row'}>
-								<label>Password</label>
-								{loginView && <Link href={'/account/forgot-password'}>Forget Password</Link>}
+								<label>{t('Password')}</label>
+								{loginView && <Link href={'/account/forgot-password'}>{t('Forget Password')}</Link>}
 							</div>
 							<div className={'password'}>
 								<input
 									type={showPassword ? 'text' : 'password'}
 									value={input.password}
-									placeholder={loginView ? '' : '8+ characters'}
+									placeholder={loginView ? '' : t('8+ characters')}
 									onChange={(e) => handleInput('password', e.target.value)}
 									onKeyDown={enterHandler}
 								/>
@@ -176,7 +178,7 @@ const Join: NextPage = () => {
 						{!loginView && (
 							<>
 								<div className={'input-box'}>
-									<label>Confirm Password</label>
+									<label>{t('Confirm Password')}</label>
 									<div className={'password'}>
 										<input
 											type={showConfirm ? 'text' : 'password'}
@@ -199,19 +201,21 @@ const Join: NextPage = () => {
 											onChange={(e) => handleInput('type', e.target.checked ? MemberType.SELLER : MemberType.USER)}
 										/>
 									}
-									label="I want to sell on Clicon"
+									label={t('I want to sell on Clicon')}
 								/>
 
 								{isSeller && (
 									<div className={'input-box'}>
-										<label>Store Name</label>
+										<label>{t('Store Name')}</label>
 										<input
 											type="text"
 											value={input.storeName}
 											onChange={(e) => handleInput('storeName', e.target.value)}
 											onKeyDown={enterHandler}
 										/>
-										<span className={'hint'}>Seller accounts are reviewed by the Clicon team before you can sell.</span>
+										<span className={'hint'}>
+											{t('Seller accounts are reviewed by the Clicon team before you can sell.')}
+										</span>
 									</div>
 								)}
 
@@ -226,7 +230,8 @@ const Join: NextPage = () => {
 									}
 									label={
 										<span>
-											Are you agree to Clicon <a>Terms of Condition</a> and <a>Privacy Policy</a>.
+											{t('Are you agree to Clicon')} <a>{t('Terms of Condition')}</a> {t('and')}{' '}
+											<a>{t('Privacy Policy')}</a>.
 										</span>
 									}
 								/>
@@ -240,18 +245,18 @@ const Join: NextPage = () => {
 							endIcon={<ArrowForwardRoundedIcon />}
 							onClick={loginView ? doLogin : doSignUp}
 						>
-							{loginView ? 'Sign In' : 'Sign Up'}
+							{loginView ? t('Sign In') : t('Sign Up')}
 						</Button>
 
-						<Divider className={'or'}>or</Divider>
+						<Divider className={'or'}>{t('or')}</Divider>
 
 						<button className={'social'} onClick={socialLoginHandler}>
 							<GoogleIcon className={'google'} />
-							<span>{loginView ? 'Login with Google' : 'Sign up with Google'}</span>
+							<span>{loginView ? t('Login with Google') : t('Sign up with Google')}</span>
 						</button>
 						<button className={'social'} onClick={socialLoginHandler}>
 							<AppleIcon />
-							<span>{loginView ? 'Login with Apple' : 'Sign up with Apple'}</span>
+							<span>{loginView ? t('Login with Apple') : t('Sign up with Apple')}</span>
 						</button>
 					</Box>
 				</Stack>

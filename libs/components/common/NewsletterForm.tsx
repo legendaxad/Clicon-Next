@@ -8,6 +8,7 @@ import { userVar } from '../../../apollo/store';
 import { getErrorMessage } from '../../auth';
 import { saveCoupon } from '../../shop';
 import { sweetMixinErrorAlert } from '../../sweetAlert';
+import { useTranslation } from 'next-i18next';
 
 export const NEWSLETTER_KEY = 'newsletterPopup';
 
@@ -18,6 +19,7 @@ interface NewsletterFormProps {
 
 /** email box + subscribe button, used by the home section (01) and the popup (05) **/
 const NewsletterForm = (props: NewsletterFormProps) => {
+	const { t } = useTranslation('common');
 	const { className, onSubscribed } = props;
 	const user = useReactiveVar(userVar);
 	const [email, setEmail] = useState<string>(user?.memberEmail ?? '');
@@ -51,11 +53,11 @@ const NewsletterForm = (props: NewsletterFormProps) => {
 			<Box className={`newsletter-form done ${className ?? ''}`}>
 				<CheckCircleRoundedIcon />
 				<span>
-					You are subscribed!
+					{t('You are subscribed!')}
 					{coupon !== 'OK' && (
 						<>
 							{' '}
-							Coupon <strong>{coupon}</strong> was added to your cart.
+							{t('Coupon')} <strong>{coupon}</strong> {t('was added to your cart.')}
 						</>
 					)}
 				</span>
@@ -67,7 +69,7 @@ const NewsletterForm = (props: NewsletterFormProps) => {
 		<Box className={`newsletter-form ${className ?? ''}`}>
 			<input
 				type="email"
-				placeholder="Email address"
+				placeholder={t('Email address')}
 				value={email}
 				onChange={(e) => setEmail(e.target.value)}
 				onKeyDown={(e) => e.key === 'Enter' && subscribeHandler()}
@@ -78,7 +80,7 @@ const NewsletterForm = (props: NewsletterFormProps) => {
 				endIcon={<ArrowForwardRoundedIcon />}
 				onClick={subscribeHandler}
 			>
-				{loading ? 'Wait...' : 'Subscribe'}
+				{loading ? t('Wait...') : t('Subscribe')}
 			</Button>
 		</Box>
 	);

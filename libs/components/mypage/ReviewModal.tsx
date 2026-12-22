@@ -8,6 +8,7 @@ import { Review } from '../../types/review/review';
 import { getImageUrl } from '../../utils';
 import { sweetMixinErrorAlert, sweetTopSmallSuccessAlert } from '../../sweetAlert';
 import { getErrorMessage } from '../../auth';
+import { useTranslation } from 'next-i18next';
 
 const ratingWords = ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'];
 
@@ -21,6 +22,7 @@ interface ReviewModalProps {
 
 /** screen 30 "Leave a Rating" (also edits an earlier rating) **/
 const ReviewModal = ({ orderId, item, review, onClose, onSaved }: ReviewModalProps) => {
+	const { t } = useTranslation('common');
 	const [rating, setRating] = useState<number>(5);
 	const [content, setContent] = useState<string>('');
 	const [saving, setSaving] = useState<boolean>(false);
@@ -65,8 +67,8 @@ const ReviewModal = ({ orderId, item, review, onClose, onSaved }: ReviewModalPro
 	return (
 		<Dialog open={Boolean(item)} onClose={onClose} PaperProps={{ className: 'mypage-dialog review-dialog' }}>
 			<Box className={'dialog-head'}>
-				<h3>{review ? 'Edit Your Rating' : 'Leave a Rating'}</h3>
-				<IconButton onClick={onClose} aria-label="Close">
+				<h3>{review ? t('Edit Your Rating') : t('Leave a Rating')}</h3>
+				<IconButton onClick={onClose} aria-label={t('Close')}>
 					<CloseRoundedIcon />
 				</IconButton>
 			</Box>
@@ -77,19 +79,19 @@ const ReviewModal = ({ orderId, item, review, onClose, onSaved }: ReviewModalPro
 						<p>{item.itemTitle}</p>
 					</Box>
 					<Box className={'field'}>
-						<label>Rating</label>
+						<label>{t('Rating')}</label>
 						<Box className={'rating-pick'}>
 							<Rating value={rating} onChange={(_, value) => setRating(value ?? 1)} size="large" />
 							<span>
-								{rating} Star Rating · {ratingWords[rating]}
+								{rating} {t('Star Rating ·')} {ratingWords[rating]}
 							</span>
 						</Box>
 					</Box>
 					<Box className={'field'}>
-						<label>Feedback</label>
+						<label>{t('Feedback')}</label>
 						<textarea
 							rows={5}
-							placeholder="Write down your feedback about our product & services"
+							placeholder={t('Write down your feedback about our product & services')}
 							value={content}
 							maxLength={1000}
 							onChange={(e) => setContent(e.target.value)}
@@ -97,7 +99,7 @@ const ReviewModal = ({ orderId, item, review, onClose, onSaved }: ReviewModalPro
 						<span className={'counter'}>{content.length}/1000</span>
 					</Box>
 					<Button variant="contained" className={'submit'} disabled={saving} onClick={publishHandler}>
-						{saving ? 'Publishing...' : review ? 'Update Review' : 'Publish Review'}
+						{saving ? t('Publishing...') : review ? t('Update Review') : t('Publish Review')}
 					</Button>
 				</Box>
 			)}

@@ -12,6 +12,7 @@ import { OrderStatus } from '../../enums/order.enum';
 import { getImageUrl } from '../../utils';
 import { useMoney } from '../common/PriceTag';
 import { paymentLabel } from './PaymentOptions';
+import { useTranslation } from 'next-i18next';
 
 const steps = [
 	{ status: OrderStatus.PLACED, label: 'Order Placed', icon: <ReceiptLongOutlinedIcon /> },
@@ -36,6 +37,7 @@ interface OrderTrackerProps {
 }
 
 const OrderTracker = ({ order, index, count, itemAction }: OrderTrackerProps) => {
+	const { t } = useTranslation('common');
 	const money = useMoney();
 	const cancelled = order.orderStatus === OrderStatus.CANCELLED;
 	const current = steps.findIndex((ele) => ele.status === order.orderStatus);
@@ -46,14 +48,15 @@ const OrderTracker = ({ order, index, count, itemAction }: OrderTrackerProps) =>
 		<Box className={`order-tracker ${cancelled ? 'cancelled' : ''}`}>
 			{count > 1 && (
 				<p className={'package-label'}>
-					Package {index + 1} of {count} · sold by <strong>{order.sellerData?.memberStoreName}</strong>
+					{t('Package')} {index + 1} {t('of')} {count} {t('· sold by')}{' '}
+					<strong>{order.sellerData?.memberStoreName}</strong>
 				</p>
 			)}
 			<Box className={'tracker-head'}>
 				<Box>
 					<h3>#{order.orderCode}</h3>
 					<p>
-						{itemCount} Products • Order Placed in {moment(order.createdAt).format('D MMM, YYYY [at] h:mm A')}
+						{itemCount} {t('Products • Order Placed in')} {moment(order.createdAt).format('D MMM, YYYY [at] h:mm A')}
 					</p>
 				</Box>
 				<strong className={'total'}>{money(order.orderTotal)}</strong>
@@ -61,14 +64,16 @@ const OrderTracker = ({ order, index, count, itemAction }: OrderTrackerProps) =>
 
 			<p className={'expected'}>
 				{cancelled ? (
-					<>This order was cancelled {order.cancelledAt && moment(order.cancelledAt).format('D MMM, YYYY')}.</>
+					<>
+						{t('This order was cancelled')} {order.cancelledAt && moment(order.cancelledAt).format('D MMM, YYYY')}.
+					</>
 				) : order.orderStatus === OrderStatus.DELIVERED ? (
 					<>
-						Delivered on <strong>{moment(order.deliveredAt).format('D MMM, YYYY')}</strong>
+						{t('Delivered on')} <strong>{moment(order.deliveredAt).format('D MMM, YYYY')}</strong>
 					</>
 				) : (
 					<>
-						Order expected arrival <strong>{moment(order.expectedAt).format('D MMM, YYYY')}</strong>
+						{t('Order expected arrival')} <strong>{moment(order.expectedAt).format('D MMM, YYYY')}</strong>
 					</>
 				)}
 			</p>
@@ -85,7 +90,7 @@ const OrderTracker = ({ order, index, count, itemAction }: OrderTrackerProps) =>
 						>
 							<span className={'dot'} />
 							<span className={'icon'}>{step.icon}</span>
-							<span className={'label'}>{step.label}</span>
+							<span className={'label'}>{t(step.label)}</span>
 						</Box>
 					))}
 				</Box>
@@ -93,7 +98,7 @@ const OrderTracker = ({ order, index, count, itemAction }: OrderTrackerProps) =>
 
 			<Box className={'tracker-body'}>
 				<Box className={'activity'}>
-					<h4>Order Activity</h4>
+					<h4>{t('Order Activity')}</h4>
 					{[...order.orderActivities].reverse().map((activity, activityIndex) => (
 						<Box key={activityIndex} className={`activity-row ${activity.activityStatus.toLowerCase()}`}>
 							<span className={'icon'}>{activityIcon(activity.activityStatus)}</span>
@@ -106,7 +111,7 @@ const OrderTracker = ({ order, index, count, itemAction }: OrderTrackerProps) =>
 				</Box>
 				<Box className={'items'}>
 					<h4>
-						Product <span>({String(order.orderItems.length).padStart(2, '0')})</span>
+						{t('Product')} <span>({String(order.orderItems.length).padStart(2, '0')})</span>
 					</h4>
 					{order.orderItems.map((item, itemIndex) => (
 						<Box key={itemIndex} className={'item'}>
@@ -117,7 +122,7 @@ const OrderTracker = ({ order, index, count, itemAction }: OrderTrackerProps) =>
 									<span className={'options'}>{item.itemOptions.map((ele) => ele.optionValue).join(' · ')}</span>
 								)}
 								<span>
-									{item.itemQuantity} x {money(item.itemPrice)}
+									{item.itemQuantity} {t('x')} {money(item.itemPrice)}
 								</span>
 							</Box>
 							{itemAction && <Box className={'item-action'}>{itemAction(item)}</Box>}
@@ -125,10 +130,10 @@ const OrderTracker = ({ order, index, count, itemAction }: OrderTrackerProps) =>
 					))}
 					<Box className={'payment'}>
 						<span>
-							{paymentLabel(order.paymentMethod)}
+							{t(paymentLabel(order.paymentMethod))}
 							{order.orderPaymentCard ? ` ${order.orderPaymentCard}` : ''}
 						</span>
-						<span className={`pay-status ${order.paymentStatus.toLowerCase()}`}>{order.paymentStatus}</span>
+						<span className={`pay-status ${order.paymentStatus.toLowerCase()}`}>{t(order.paymentStatus)}</span>
 					</Box>
 				</Box>
 			</Box>

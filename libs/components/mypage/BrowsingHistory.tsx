@@ -6,9 +6,11 @@ import { Product } from '../../types/product/product';
 import useLikeProduct from '../../hooks/useLikeProduct';
 import ProductCard from '../common/ProductCard';
 import { SkeletonList } from '../common/ProductCardSkeleton';
+import { useTranslation } from 'next-i18next';
 
 /** screen 33: products the member opened, newest first (View module) **/
 const BrowsingHistory = () => {
+	const { t } = useTranslation('common');
 	const [searchFilter, setSearchFilter] = useState({ page: 1, limit: 12 });
 
 	/** APOLLO REQUESTS **/
@@ -23,8 +25,10 @@ const BrowsingHistory = () => {
 	return (
 		<Box className={'mypage-box'}>
 			<Box className={'box-title row'}>
-				<h4>Browsing History</h4>
-				<span className={'muted'}>{total} products</span>
+				<h4>{t('Browsing History')}</h4>
+				<span className={'muted'}>
+					{total} {t('products')}
+				</span>
 			</Box>
 			<Box className={'history-grid'}>
 				{loading && !products.length ? (
@@ -34,7 +38,7 @@ const BrowsingHistory = () => {
 						<ProductCard key={product._id} product={product} likeProductHandler={likeProductHandler} />
 					))
 				) : (
-					<p className={'box-empty'}>Products you look at will show up here.</p>
+					<p className={'box-empty'}>{t('Products you look at will show up here.')}</p>
 				)}
 			</Box>
 			{total > searchFilter.limit && (

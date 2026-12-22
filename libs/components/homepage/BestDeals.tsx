@@ -12,8 +12,10 @@ import useLikeProduct from '../../hooks/useLikeProduct';
 import ProductCard from '../common/ProductCard';
 import CountdownTimer from '../common/CountdownTimer';
 import ProductCardSkeleton, { SkeletonList } from '../common/ProductCardSkeleton';
+import { useTranslation } from 'next-i18next';
 
 const BestDeals = ({ quickViewHandler }: { quickViewHandler: (product: Product) => void }) => {
+	const { t } = useTranslation('common');
 	const [input] = useState<ProductsInquiry>({
 		page: 1,
 		limit: 9,
@@ -40,16 +42,16 @@ const BestDeals = ({ quickViewHandler }: { quickViewHandler: (product: Product) 
 			<Stack className={'container'}>
 				<Box className={'section-head'}>
 					<Box className={'left'}>
-						<h2>Best Deals</h2>
+						<h2>{t('Best Deals')}</h2>
 						{endsAt && (
 							<>
-								<span className={'ends'}>Deals ends in</span>
+								<span className={'ends'}>{t('Deals ends in')}</span>
 								<CountdownTimer endsAt={endsAt} />
 							</>
 						)}
 					</Box>
 					<Link href={'/shop?sale=true'} className={'browse-link'}>
-						Browse All Product <ArrowForwardRoundedIcon />
+						{t('Browse All Product')} <ArrowForwardRoundedIcon />
 					</Link>
 				</Box>
 				{!products.length ? (

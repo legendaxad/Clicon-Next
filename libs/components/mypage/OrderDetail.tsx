@@ -14,9 +14,11 @@ import { T } from '../../types/common';
 import { sweetConfirmAlert, sweetErrorHandling, sweetTopSmallSuccessAlert } from '../../sweetAlert';
 import OrderTracker from '../order/OrderTracker';
 import ReviewModal from './ReviewModal';
+import { useTranslation } from 'next-i18next';
 
 /** screen 29 order detail with screen 30 "Leave a Rating" **/
 const OrderDetail = ({ orderId }: { orderId: string }) => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 	const [rateItem, setRateItem] = useState<OrderItem | null>(null);
 
@@ -63,15 +65,15 @@ const OrderDetail = ({ orderId }: { orderId: string }) => {
 		const review = reviewOf(item);
 		if (review) {
 			return (
-				<button className={'rated'} onClick={() => setRateItem(item)} title="Edit your rating">
+				<button className={'rated'} onClick={() => setRateItem(item)} title={t('Edit your rating')}>
 					<Rating value={review.reviewRating} readOnly size="small" />
-					<span>Edit</span>
+					<span>{t('Edit')}</span>
 				</button>
 			);
 		}
 		return (
 			<button className={'rate-btn'} onClick={() => setRateItem(item)}>
-				<StarOutlineRoundedIcon /> Leave a Rating
+				<StarOutlineRoundedIcon /> {t('Leave a Rating')}
 			</button>
 		);
 	};
@@ -80,25 +82,25 @@ const OrderDetail = ({ orderId }: { orderId: string }) => {
 		<Box className={'mypage-box order-detail'}>
 			<Box className={'box-title row'}>
 				<a className={'back'} onClick={() => router.push({ pathname: '/mypage', query: { category: 'orders' } })}>
-					<ArrowBackRoundedIcon /> Order Details
+					<ArrowBackRoundedIcon /> {t('Order Details')}
 				</a>
 				{order?.orderStatus === OrderStatus.DELIVERED && (
-					<span className={'muted'}>Tell other buyers what you think, rate the products below.</span>
+					<span className={'muted'}>{t('Tell other buyers what you think, rate the products below.')}</span>
 				)}
 				{order?.orderStatus === OrderStatus.PLACED && (
 					<Button variant="outlined" color="error" size="small" onClick={cancelHandler}>
-						Cancel Order
+						{t('Cancel Order')}
 					</Button>
 				)}
 			</Box>
-			{loading && !order && <p className={'box-empty'}>Loading...</p>}
-			{error && <p className={'box-empty'}>We could not find this order.</p>}
+			{loading && !order && <p className={'box-empty'}>{t('Loading...')}</p>}
+			{error && <p className={'box-empty'}>{t('We could not find this order.')}</p>}
 			{order && (
 				<>
 					<OrderTracker order={order} index={0} count={1} itemAction={itemAction} />
 					<Box className={'detail-addresses'}>
 						<Box className={'address-col'}>
-							<h4>Shipping Address</h4>
+							<h4>{t('Shipping Address')}</h4>
 							<strong>
 								{order.orderAddress.firstName} {order.orderAddress.lastName}
 							</strong>
@@ -107,25 +109,28 @@ const OrderDetail = ({ orderId }: { orderId: string }) => {
 								{order.orderAddress.region ? `, ${order.orderAddress.region}` : ''}, {order.orderAddress.country}
 							</p>
 							<p>
-								<span>Phone:</span> {order.orderAddress.phone}
+								<span>{t('Phone:')}</span> {order.orderAddress.phone}
 							</p>
 							<p>
-								<span>Email:</span> {order.orderAddress.email}
+								<span>{t('Email:')}</span> {order.orderAddress.email}
 							</p>
 						</Box>
 						<Box className={'address-col'}>
-							<h4>Sold By</h4>
+							<h4>{t('Sold By')}</h4>
 							<strong>{order.sellerData?.memberStoreName}</strong>
-							<p>Order #{order.orderCode}</p>
+							<p>
+								{t('Order #')}
+								{order.orderCode}
+							</p>
 							{order.orderCoupon && (
 								<p>
-									<span>Coupon:</span> {order.orderCoupon}
+									<span>{t('Coupon:')}</span> {order.orderCoupon}
 								</p>
 							)}
 						</Box>
 						<Box className={'address-col'}>
-							<h4>Order Notes</h4>
-							<p>{order.orderNote || 'No notes for this order.'}</p>
+							<h4>{t('Order Notes')}</h4>
+							<p>{order.orderNote || t('No notes for this order.')}</p>
 						</Box>
 					</Box>
 				</>

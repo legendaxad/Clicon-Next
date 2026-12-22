@@ -97,7 +97,9 @@ const SearchBox = () => {
 							</Box>
 						))}
 						<Box className={'suggestion all'} onClick={searchHandler}>
-							See all results for &quot;{text.trim()}&quot;
+							{t('See all results for "')}
+							{text.trim()}
+							{t('"')}
 						</Box>
 					</Box>
 				)}

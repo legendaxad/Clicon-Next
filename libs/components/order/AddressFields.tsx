@@ -2,6 +2,7 @@ import React from 'react';
 import { Box, MenuItem, TextField } from '@mui/material';
 import { OrderAddress } from '../../types/order/order';
 import { T } from '../../types/common';
+import { useTranslation } from 'next-i18next';
 
 export const countries = ['United States', 'South Korea', 'Uzbekistan', 'United Kingdom', 'Germany', 'Japan', 'Canada'];
 
@@ -48,12 +49,13 @@ interface AddressFieldsProps {
 
 /** the billing form of checkout (14), also used by settings (34) and the address dialog (31) **/
 const AddressFields = ({ address, onChange }: AddressFieldsProps) => {
+	const { t } = useTranslation('common');
 	const changeHandler = (key: keyof OrderAddress, value: string) => onChange({ ...address, [key]: value });
 
 	const field = (key: keyof OrderAddress, label: string, required: boolean = true, type: string = 'text') => (
 		<Box className={'field'}>
 			<label>
-				{label} {!required && <span className={'optional'}>(Optional)</span>}
+				{t(label)} {!required && <span className={'optional'}>{t('(Optional)')}</span>}
 			</label>
 			<TextField
 				fullWidth
@@ -76,7 +78,7 @@ const AddressFields = ({ address, onChange }: AddressFieldsProps) => {
 			{field('address', 'Address')}
 			<Box className={'field-row four'}>
 				<Box className={'field'}>
-					<label>Country</label>
+					<label>{t('Country')}</label>
 					<TextField
 						select
 						fullWidth

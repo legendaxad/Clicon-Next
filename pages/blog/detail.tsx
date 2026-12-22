@@ -27,6 +27,7 @@ import { sweetMixinErrorAlert, sweetTopSmallSuccessAlert } from '../../libs/swee
 import ArticleMeta from '../../libs/components/blog/ArticleMeta';
 import BlogSidebar from '../../libs/components/blog/BlogSidebar';
 import CommentSection from '../../libs/components/blog/CommentSection';
+import { useTranslation } from 'next-i18next';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -36,6 +37,7 @@ export const getStaticProps = async ({ locale }: any) => ({
 
 /** screen 26 Blog Detail **/
 const BlogDetail: NextPage = () => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 	const user = useReactiveVar(userVar);
 	const articleId = router.query.id as string;
@@ -84,9 +86,9 @@ const BlogDetail: NextPage = () => {
 				<Stack className={'container'}>
 					<Box className={'no-data'}>
 						<img src={'/img/icons/empty.svg'} alt={''} />
-						<p>This article was removed or does not exist.</p>
+						<p>{t('This article was removed or does not exist.')}</p>
 						<Link href={'/blog'}>
-							<Button variant="contained">BACK TO BLOG</Button>
+							<Button variant="contained">{t('BACK TO BLOG')}</Button>
 						</Link>
 					</Box>
 				</Stack>
@@ -117,13 +119,13 @@ const BlogDetail: NextPage = () => {
 								<Box className={'author-row'}>
 									<Box className={'author'}>
 										<img src={getImageUrl(article.memberData?.memberImage)} alt={''} />
-										<strong>{article.memberData?.memberFullName ?? 'Clicon'}</strong>
+										<strong>{article.memberData?.memberFullName ?? t('Clicon')}</strong>
 										<span className={'views'}>
 											<VisibilityOutlinedIcon /> {article.articleViews}
 										</span>
 									</Box>
 									<Box className={'share'}>
-										<Tooltip title={liked ? 'Unlike' : 'Like'}>
+										<Tooltip title={liked ? t('Unlike') : t('Like')}>
 											<Button
 												className={`like-button ${liked ? 'liked' : ''}`}
 												startIcon={liked ? <FavoriteRoundedIcon /> : <FavoriteBorderRoundedIcon />}
@@ -156,7 +158,7 @@ const BlogDetail: NextPage = () => {
 										>
 											<LinkedInIcon />
 										</IconButton>
-										<Tooltip title={'Copy link'}>
+										<Tooltip title={t('Copy link')}>
 											<IconButton onClick={copyLinkHandler}>
 												<LinkRoundedIcon />
 											</IconButton>
@@ -180,7 +182,7 @@ const BlogDetail: NextPage = () => {
 
 								{article.articleTags.length > 0 && (
 									<Box className={'tag-row'}>
-										<span>Tags:</span>
+										<span>{t('Tags:')}</span>
 										{article.articleTags.map((tag) => (
 											<Link key={tag} href={`/blog?tag=${encodeURIComponent(tag)}`} className={'tag'}>
 												{tag}

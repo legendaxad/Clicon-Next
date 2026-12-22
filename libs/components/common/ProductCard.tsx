@@ -14,6 +14,7 @@ import { T } from '../../types/common';
 import PriceTag from './PriceTag';
 import RatingStars from './RatingStars';
 import ProductBadge from './ProductBadge';
+import { useTranslation } from 'next-i18next';
 
 interface ProductCardProps {
 	product: Product;
@@ -23,6 +24,7 @@ interface ProductCardProps {
 }
 
 const ProductCard = ({ product, likeProductHandler, quickViewHandler, big = false }: ProductCardProps) => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 	const user = useReactiveVar(userVar);
 	const liked = !!product?.meLiked?.[0]?.myFavorite;
@@ -43,7 +45,7 @@ const ProductCard = ({ product, likeProductHandler, quickViewHandler, big = fals
 	);
 
 	const likeButton = (
-		<Tooltip title="Wishlist">
+		<Tooltip title={t('Wishlist')}>
 			<IconButton
 				className={`card-action ${liked ? 'liked' : ''}`}
 				onClick={(e) => {
@@ -56,7 +58,7 @@ const ProductCard = ({ product, likeProductHandler, quickViewHandler, big = fals
 		</Tooltip>
 	);
 	const quickButton = (
-		<Tooltip title="Quick view">
+		<Tooltip title={t('Quick view')}>
 			<IconButton
 				className={'card-action'}
 				onClick={(e) => {
@@ -82,7 +84,7 @@ const ProductCard = ({ product, likeProductHandler, quickViewHandler, big = fals
 				</p>
 				<PriceTag price={product.productPrice} salePrice={product.productSalePrice} size="medium" />
 				<p className={'desc'}>
-					{product.productTags.join(', ')} · Sold by {product.memberData?.memberStoreName}
+					{product.productTags.join(', ')} {t('· Sold by')} {product.memberData?.memberStoreName}
 				</p>
 				<Stack className={'big-actions'}>
 					{likeButton}
@@ -93,7 +95,7 @@ const ProductCard = ({ product, likeProductHandler, quickViewHandler, big = fals
 						onClick={(e) => addToCart(product, 1, undefined, cardOf(e))}
 						disabled={product.productStock < 1}
 					>
-						ADD TO CART
+						{t('ADD TO CART')}
 					</Button>
 					{quickButton}
 				</Stack>
@@ -108,7 +110,7 @@ const ProductCard = ({ product, likeProductHandler, quickViewHandler, big = fals
 				{image}
 				<div className={'hover-actions'}>
 					{likeButton}
-					<Tooltip title="Add to cart">
+					<Tooltip title={t('Add to cart')}>
 						<IconButton
 							className={'card-action'}
 							onClick={(e) => {

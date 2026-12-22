@@ -8,6 +8,7 @@ import { GET_CATEGORIES } from '../../../apollo/user/query';
 import { Category } from '../../types/category/category';
 import { ProductsInquiry } from '../../types/product/product.input';
 import { useMoney } from '../common/PriceTag';
+import { useTranslation } from 'next-i18next';
 
 export const PRICE_MAX = 10000;
 export const popularBrands = [
@@ -57,6 +58,7 @@ interface ShopFilterProps {
 
 /** left column of screen 07 **/
 const ShopFilter = ({ searchFilter, setFilter }: ShopFilterProps) => {
+	const { t } = useTranslation('common');
 	const money = useMoney();
 	const search = searchFilter.search;
 	const range = search.pricesRange ?? { start: 0, end: PRICE_MAX };
@@ -96,17 +98,17 @@ const ShopFilter = ({ searchFilter, setFilter }: ShopFilterProps) => {
 	return (
 		<Stack className={'shop-filter'}>
 			<Box className={'filter-block'}>
-				<h4>CATEGORY</h4>
+				<h4>{t('CATEGORY')}</h4>
 				<FormControlLabel
 					control={<Radio size="small" checked={!search.categoryId} />}
-					label={'All Category'}
+					label={t('All Category')}
 					onChange={() => changeSearch({ categoryId: undefined })}
 				/>
 				{categories.map((category) => (
 					<FormControlLabel
 						key={category._id}
 						control={<Radio size="small" checked={search.categoryId === category._id} />}
-						label={category.categoryName}
+						label={t(category.categoryName)}
 						onChange={() => changeSearch({ categoryId: category._id })}
 					/>
 				))}
@@ -114,7 +116,7 @@ const ShopFilter = ({ searchFilter, setFilter }: ShopFilterProps) => {
 			<Divider />
 
 			<Box className={'filter-block'}>
-				<h4>PRICE RANGE</h4>
+				<h4>{t('PRICE RANGE')}</h4>
 				<Slider
 					value={sliderValue}
 					min={0}
@@ -126,13 +128,13 @@ const ShopFilter = ({ searchFilter, setFilter }: ShopFilterProps) => {
 				<Box className={'price-inputs'}>
 					<input
 						type="number"
-						placeholder="Min price"
+						placeholder={t('Min price')}
 						value={range.start || ''}
 						onChange={(e) => priceHandler(Number(e.target.value) || 0, range.end)}
 					/>
 					<input
 						type="number"
-						placeholder="Max price"
+						placeholder={t('Max price')}
 						value={range.end >= PRICE_MAX ? '' : range.end}
 						onChange={(e) => priceHandler(range.start, Number(e.target.value) || PRICE_MAX)}
 					/>
@@ -141,7 +143,7 @@ const ShopFilter = ({ searchFilter, setFilter }: ShopFilterProps) => {
 					<FormControlLabel
 						key={ele.label}
 						control={<Radio size="small" checked={range.start === ele.start && range.end === ele.end} />}
-						label={ele.label}
+						label={t(ele.label)}
 						onChange={() => priceHandler(ele.start, ele.end)}
 					/>
 				))}
@@ -149,7 +151,7 @@ const ShopFilter = ({ searchFilter, setFilter }: ShopFilterProps) => {
 			<Divider />
 
 			<Box className={'filter-block'}>
-				<h4>POPULAR BRANDS</h4>
+				<h4>{t('POPULAR BRANDS')}</h4>
 				<Box className={'brand-grid'}>
 					{popularBrands.map((brand) => (
 						<FormControlLabel
@@ -164,7 +166,7 @@ const ShopFilter = ({ searchFilter, setFilter }: ShopFilterProps) => {
 			<Divider />
 
 			<Box className={'filter-block'}>
-				<h4>POPULAR TAG</h4>
+				<h4>{t('POPULAR TAG')}</h4>
 				<Box className={'tag-list'}>
 					{popularTags.map((tag) => (
 						<span
@@ -180,18 +182,21 @@ const ShopFilter = ({ searchFilter, setFilter }: ShopFilterProps) => {
 
 			<Box className={'filter-banner'}>
 				<img src="/img/banner/macbook.jpg" alt="Macbook" />
-				<h3>Heavy on Features. Light on Price.</h3>
+				<h3>{t('Heavy on Features. Light on Price.')}</h3>
 				<p>
-					Only for: <span className={'yellow'}>{money(1999)} USD</span>
+					{t('Only for:')}{' '}
+					<span className={'yellow'}>
+						{money(1999)} {t('USD')}
+					</span>
 				</p>
 				<Link href={'/shop?text=macbook'}>
 					<Button variant="contained" fullWidth startIcon={<ShoppingCartOutlinedIcon />}>
-						ADD TO CART
+						{t('ADD TO CART')}
 					</Button>
 				</Link>
 				<Link href={'/shop?text=macbook'}>
 					<Button variant="outlined" fullWidth endIcon={<ArrowForwardRoundedIcon />}>
-						VIEW DETAILS
+						{t('VIEW DETAILS')}
 					</Button>
 				</Link>
 			</Box>

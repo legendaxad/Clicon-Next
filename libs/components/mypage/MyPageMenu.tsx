@@ -14,6 +14,7 @@ import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
 import LogoutRoundedIcon from '@mui/icons-material/LogoutRounded';
 import { logOut } from '../../auth';
 import { sweetConfirmAlert } from '../../sweetAlert';
+import { useTranslation } from 'next-i18next';
 
 export const myPageMenu = [
 	{ label: 'Dashboard', category: 'dashboard', icon: <StorefrontOutlinedIcon /> },
@@ -30,6 +31,7 @@ export const myPageMenu = [
 
 /** left menu of every /mypage screen (27-34) **/
 const MyPageMenu = ({ category }: { category: string }) => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 	// the order detail screen belongs to Order History
 	const active = category === 'order' ? 'orders' : category;
@@ -53,12 +55,12 @@ const MyPageMenu = ({ category }: { category: string }) => {
 					}
 				>
 					{item.icon}
-					<span>{item.label}</span>
+					<span>{t(item.label)}</span>
 				</button>
 			))}
 			<button className={'menu-item'} onClick={logoutHandler}>
 				<LogoutRoundedIcon />
-				<span>Log-out</span>
+				<span>{t('Log-out')}</span>
 			</button>
 		</Box>
 	);

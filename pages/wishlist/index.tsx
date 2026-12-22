@@ -16,6 +16,7 @@ import { getImageUrl } from '../../libs/utils';
 import { addToCart } from '../../libs/shop';
 import useLikeProduct from '../../libs/hooks/useLikeProduct';
 import PriceTag from '../../libs/components/common/PriceTag';
+import { useTranslation } from 'next-i18next';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -25,6 +26,7 @@ export const getStaticProps = async ({ locale }: any) => ({
 
 /** screen 12 Wishlist **/
 const Wishlist: NextPage = ({ initialInput, ...props }: any) => {
+	const { t } = useTranslation('common');
 	const user = useReactiveVar(userVar);
 	const [searchFilter, setSearchFilter] = useState<OrdinaryInquiry>(initialInput);
 	const [products, setProducts] = useState<Product[]>([]);
@@ -53,10 +55,10 @@ const Wishlist: NextPage = ({ initialInput, ...props }: any) => {
 			<Stack className={'wishlist-page'}>
 				<Stack className={'container'}>
 					<Box className={'panel-box empty-box'}>
-						<h3>Wishlist</h3>
-						<p>Sign in to save products and find them here later.</p>
+						<h3>{t('Wishlist')}</h3>
+						<p>{t('Sign in to save products and find them here later.')}</p>
 						<Link href={'/account/join'}>
-							<Button variant="contained">SIGN IN</Button>
+							<Button variant="contained">{t('SIGN IN')}</Button>
 						</Link>
 					</Box>
 				</Stack>
@@ -68,14 +70,14 @@ const Wishlist: NextPage = ({ initialInput, ...props }: any) => {
 		<Stack className={'wishlist-page'}>
 			<Stack className={'container'}>
 				<Box className={'panel-box'}>
-					<h3>Wishlist</h3>
+					<h3>{t('Wishlist')}</h3>
 					<table className={'wish-table'}>
 						<thead>
 							<tr>
-								<th>PRODUCTS</th>
-								<th>PRICE</th>
-								<th>STOCK STATUS</th>
-								<th>ACTIONS</th>
+								<th>{t('PRODUCTS')}</th>
+								<th>{t('PRICE')}</th>
+								<th>{t('STOCK STATUS')}</th>
+								<th>{t('ACTIONS')}</th>
 							</tr>
 						</thead>
 						<tbody>
@@ -92,7 +94,7 @@ const Wishlist: NextPage = ({ initialInput, ...props }: any) => {
 									</td>
 									<td>
 										<span className={product.productStock > 0 ? 'in-stock' : 'out-stock'}>
-											{product.productStock > 0 ? 'IN STOCK' : 'OUT OF STOCK'}
+											{product.productStock > 0 ? t('IN STOCK') : t('OUT OF STOCK')}
 										</span>
 									</td>
 									<td>
@@ -103,7 +105,7 @@ const Wishlist: NextPage = ({ initialInput, ...props }: any) => {
 												disabled={product.productStock < 1}
 												onClick={(e) => addToCart(product, 1, undefined, e.currentTarget.closest('tr'))}
 											>
-												ADD TO CART
+												{t('ADD TO CART')}
 											</Button>
 											<IconButton onClick={() => likeProductHandler(user, product._id)}>
 												<HighlightOffRoundedIcon />
@@ -116,9 +118,9 @@ const Wishlist: NextPage = ({ initialInput, ...props }: any) => {
 					</table>
 					{!loading && products.length === 0 && (
 						<div className={'no-data'}>
-							<p>Your wishlist is empty. Tap the heart on any product to save it.</p>
+							<p>{t('Your wishlist is empty. Tap the heart on any product to save it.')}</p>
 							<Link href={'/shop'}>
-								<Button variant="outlined">GO TO SHOP</Button>
+								<Button variant="outlined">{t('GO TO SHOP')}</Button>
 							</Link>
 						</div>
 					)}

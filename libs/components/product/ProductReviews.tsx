@@ -7,11 +7,13 @@ import { GET_PRODUCT_REVIEWS } from '../../../apollo/user/query';
 import { Product } from '../../types/product/product';
 import { Review, Reviews } from '../../types/review/review';
 import { getImageUrl } from '../../utils';
+import { useTranslation } from 'next-i18next';
 
 const PAGE_SIZE = 5;
 
 /** REVIEW tab of product detail (08): summary, 5 to 1 star bars and the buyer reviews **/
 const ProductReviews = ({ product }: { product: Product }) => {
+	const { t } = useTranslation('common');
 	const [rating, setRating] = useState<number | undefined>(undefined);
 	const [limit, setLimit] = useState<number>(PAGE_SIZE);
 
@@ -39,7 +41,9 @@ const ProductReviews = ({ product }: { product: Product }) => {
 				<Box className={'score'}>
 					<strong>{average.toFixed(1)}</strong>
 					<Rating value={average} precision={0.1} readOnly />
-					<span>{allCount.toLocaleString('en-US')} ratings</span>
+					<span>
+						{allCount.toLocaleString('en-US')} {t('ratings')}
+					</span>
 				</Box>
 				<Box className={'bars'}>
 					{(reviews?.ratingCounts ?? []).map((ele) => (
@@ -49,18 +53,20 @@ const ProductReviews = ({ product }: { product: Product }) => {
 							onClick={() => filterHandler(ele.rating)}
 							disabled={!ele.count}
 						>
-							<span className={'label'}>{ele.rating} Star</span>
+							<span className={'label'}>
+								{ele.rating} {t('Star')}
+							</span>
 							<LinearProgress variant="determinate" value={allCount ? (ele.count / allCount) * 100 : 0} />
 							<span className={'count'}>{ele.count}</span>
 						</button>
 					))}
 				</Box>
-				<p className={'how'}>Only buyers whose order was delivered can rate a product.</p>
+				<p className={'how'}>{t('Only buyers whose order was delivered can rate a product.')}</p>
 			</Box>
 
 			{rating && (
 				<p className={'filter-note'}>
-					Showing {rating} star reviews. <a onClick={() => filterHandler(undefined)}>Show all</a>
+					{t('Showing')} {rating} {t('star reviews.')} <a onClick={() => filterHandler(undefined)}>{t('Show all')}</a>
 				</p>
 			)}
 
@@ -71,7 +77,7 @@ const ProductReviews = ({ product }: { product: Product }) => {
 						<Box className={'review-main'}>
 							<Box className={'review-head'}>
 								<strong>{review.memberData?.memberFullName}</strong>
-								<span className={'verified'}>Verified purchase</span>
+								<span className={'verified'}>{t('Verified purchase')}</span>
 								<span className={'date'}>{moment(review.createdAt).format('D MMM, YYYY')}</span>
 							</Box>
 							<Rating value={review.reviewRating} readOnly size="small" />
@@ -80,7 +86,7 @@ const ProductReviews = ({ product }: { product: Product }) => {
 								<Box className={'seller-reply'}>
 									<StorefrontOutlinedIcon />
 									<Box>
-										<strong>Seller reply</strong>
+										<strong>{t('Seller reply')}</strong>
 										<p>{review.reviewReply}</p>
 									</Box>
 								</Box>
@@ -88,7 +94,9 @@ const ProductReviews = ({ product }: { product: Product }) => {
 						</Box>
 					</Box>
 				))}
-				{!loading && list.length === 0 && <p className={'box-empty'}>No reviews yet. Be the first to rate it!</p>}
+				{!loading && list.length === 0 && (
+					<p className={'box-empty'}>{t('No reviews yet. Be the first to rate it!')}</p>
+				)}
 			</Box>
 
 			{total > list.length && (
@@ -98,7 +106,7 @@ const ProductReviews = ({ product }: { product: Product }) => {
 					disabled={loading}
 					onClick={() => setLimit(limit + PAGE_SIZE)}
 				>
-					{loading ? 'Loading...' : `Show more reviews (${total - list.length})`}
+					{loading ? t('Loading...') : t('Show more reviews ({{n}})', { n: total - list.length })}
 				</Button>
 			)}
 		</Box>

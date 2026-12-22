@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { IconButton } from '@mui/material';
 import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
 import VisibilityOffOutlinedIcon from '@mui/icons-material/VisibilityOffOutlined';
+import { useTranslation } from 'next-i18next';
 
 interface PasswordFieldProps {
 	label: string;
@@ -15,6 +16,7 @@ interface PasswordFieldProps {
 }
 
 const PasswordField = (props: PasswordFieldProps) => {
+	const { t } = useTranslation('common');
 	const { label, labelExtra, value, placeholder, autoComplete, onChange, onEnter } = props;
 	const [show, setShow] = useState<boolean>(false);
 
@@ -37,7 +39,11 @@ const PasswordField = (props: PasswordFieldProps) => {
 					onChange={(e) => onChange(e.target.value)}
 					onKeyDown={(e) => e.key === 'Enter' && onEnter?.()}
 				/>
-				<IconButton size="small" onClick={() => setShow(!show)} aria-label={show ? 'Hide password' : 'Show password'}>
+				<IconButton
+					size="small"
+					onClick={() => setShow(!show)}
+					aria-label={show ? t('Hide password') : t('Show password')}
+				>
 					{show ? <VisibilityOffOutlinedIcon /> : <VisibilityOutlinedIcon />}
 				</IconButton>
 			</div>

@@ -18,6 +18,7 @@ import { addToCart, toggleCompare } from '../../libs/shop';
 import useLikeProduct from '../../libs/hooks/useLikeProduct';
 import PriceTag from '../../libs/components/common/PriceTag';
 import RatingStars from '../../libs/components/common/RatingStars';
+import { useTranslation } from 'next-i18next';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -33,6 +34,7 @@ const optionText = (product: Product, group: ProductOptionGroup) =>
 
 /** screen 11 Compare, up to 4 products kept in compareVar **/
 const Compare: NextPage = () => {
+	const { t } = useTranslation('common');
 	const user = useReactiveVar(userVar);
 	const compareList = useReactiveVar(compareVar);
 
@@ -59,7 +61,7 @@ const Compare: NextPage = () => {
 			label: 'Stock status:',
 			render: (p) => (
 				<span className={p.productStock > 0 ? 'in-stock' : 'out-stock'}>
-					{p.productStock > 0 ? 'IN STOCK' : 'OUT OF STOCK'}
+					{p.productStock > 0 ? t('IN STOCK') : t('OUT OF STOCK')}
 				</span>
 			),
 		},
@@ -78,10 +80,10 @@ const Compare: NextPage = () => {
 			<Stack className={'compare-page'}>
 				<Stack className={'container'}>
 					<Box className={'panel-box empty-box'}>
-						<h3>Compare</h3>
-						<p>Add up to 4 products with the compare button on any product page.</p>
+						<h3>{t('Compare')}</h3>
+						<p>{t('Add up to 4 products with the compare button on any product page.')}</p>
 						<Link href={'/shop'}>
-							<Button variant="contained">GO TO SHOP</Button>
+							<Button variant="contained">{t('GO TO SHOP')}</Button>
 						</Link>
 					</Box>
 				</Stack>
@@ -116,7 +118,7 @@ const Compare: NextPage = () => {
 														disabled={product.productStock < 1}
 														onClick={(e) => addToCart(product, 1, undefined, e.currentTarget.closest('td, th'))}
 													>
-														ADD TO CART
+														{t('ADD TO CART')}
 													</Button>
 													<IconButton className={'heart'} onClick={() => likeProductHandler(user, product._id)}>
 														{liked ? <FavoriteRoundedIcon /> : <FavoriteBorderRoundedIcon />}
@@ -131,7 +133,7 @@ const Compare: NextPage = () => {
 						<tbody>
 							{rows.map((row) => (
 								<tr key={row.label}>
-									<td className={'label'}>{row.label}</td>
+									<td className={'label'}>{t(row.label)}</td>
 									{products.map((product) => (
 										<td key={product._id}>{row.render(product)}</td>
 									))}

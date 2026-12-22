@@ -15,6 +15,7 @@ import { FORGOT_PASSWORD, RESET_PASSWORD } from '../../apollo/user/mutation';
 import { sweetMixinErrorAlert, sweetMixinSuccessAlert, sweetTopSmallSuccessAlert } from '../../libs/sweetAlert';
 import { acceptJwtToken, getErrorMessage } from '../../libs/auth';
 import { Messages } from '../../libs/config';
+import { useTranslation } from 'next-i18next';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -26,6 +27,7 @@ const initialInput = { email: '', code: '', password: '', confirmPassword: '' };
 
 /** screen 18 (the 6 digit code is added, so the reset works without a link) **/
 const ResetPassword: NextPage = () => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 	const device = useDeviceDetect();
 	const [input, setInput] = useState(initialInput);
@@ -95,17 +97,22 @@ const ResetPassword: NextPage = () => {
 				<Stack className={'auth-card single'}>
 					<Box className={'auth-body'}>
 						<Box className={'auth-head'}>
-							<h3>Reset Password</h3>
+							<h3>{t('Reset Password')}</h3>
 							<p>
 								{router.query.sent
-									? `If ${input.email} has a Clicon account, we sent a 6 digit code to it. Enter the code and choose a new password.`
-									: 'Enter the code from your email and choose a new password.'}
+									? t(
+											'If {{email}} has a Clicon account, we sent a 6 digit code to it. Enter the code and choose a new password.',
+											{
+												email: input.email,
+											},
+										)
+									: t('Enter the code from your email and choose a new password.')}
 							</p>
 						</Box>
 
 						{!router.query.sent && (
 							<div className={'input-box'}>
-								<label>Email Address</label>
+								<label>{t('Email Address')}</label>
 								<input
 									type="email"
 									autoComplete="email"
@@ -123,15 +130,15 @@ const ResetPassword: NextPage = () => {
 							onResend={resendHandler}
 						/>
 						<PasswordField
-							label={'Password'}
-							placeholder={'8+ characters'}
+							label={t('Password')}
+							placeholder={t('8+ characters')}
 							autoComplete={'new-password'}
 							value={input.password}
 							onChange={(value) => handleInput('password', value)}
 							onEnter={resetHandler}
 						/>
 						<PasswordField
-							label={'Confirm Password'}
+							label={t('Confirm Password')}
 							autoComplete={'new-password'}
 							value={input.confirmPassword}
 							onChange={(value) => handleInput('confirmPassword', value)}
@@ -145,12 +152,12 @@ const ResetPassword: NextPage = () => {
 							endIcon={<ArrowForwardRoundedIcon />}
 							onClick={resetHandler}
 						>
-							{loading ? 'Saving...' : 'Reset Password'}
+							{loading ? t('Saving...') : t('Reset Password')}
 						</Button>
 
 						<Box className={'auth-links'}>
 							<p>
-								Wrong email? <Link href={'/account/forgot-password'}>Start again</Link>
+								{t('Wrong email?')} <Link href={'/account/forgot-password'}>{t('Start again')}</Link>
 							</p>
 						</Box>
 					</Box>

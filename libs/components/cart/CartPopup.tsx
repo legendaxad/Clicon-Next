@@ -8,6 +8,7 @@ import { cartVar } from '../../../apollo/store';
 import { cartItemKey, removeFromCart } from '../../shop';
 import { getImageUrl } from '../../utils';
 import { useMoney } from '../common/PriceTag';
+import { useTranslation } from 'next-i18next';
 
 interface CartPopupProps {
 	anchorEl: HTMLElement | null;
@@ -16,6 +17,7 @@ interface CartPopupProps {
 
 /** header cart dropdown: lines from the saved cart, the cart page re-checks prices with the server **/
 const CartPopup = ({ anchorEl, onClose }: CartPopupProps) => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 	const money = useMoney();
 	const cart = useReactiveVar(cartVar);
@@ -38,12 +40,12 @@ const CartPopup = ({ anchorEl, onClose }: CartPopupProps) => {
 			disableScrollLock
 		>
 			<Box className={'cart-popup-head'}>
-				Shopping Cart <span>({String(count).padStart(2, '0')})</span>
+				{t('Shopping Cart')} <span>({String(count).padStart(2, '0')})</span>
 			</Box>
 			{cart.length === 0 ? (
 				<Box className={'cart-popup-empty'}>
 					<img src="/img/icons/empty.svg" alt="" />
-					<p>Your cart is empty.</p>
+					<p>{t('Your cart is empty.')}</p>
 				</Box>
 			) : (
 				<Box className={'cart-popup-list'}>
@@ -58,10 +60,10 @@ const CartPopup = ({ anchorEl, onClose }: CartPopupProps) => {
 										<span className={'options'}>{item.itemOptions.map((ele) => ele.optionValue).join(' · ')}</span>
 									)}
 									<span className={'price'}>
-										{item.itemQuantity} x <strong>{money(item.itemPrice)}</strong>
+										{item.itemQuantity} {t('x')} <strong>{money(item.itemPrice)}</strong>
 									</span>
 								</Box>
-								<IconButton className={'remove'} onClick={() => removeFromCart(key)} aria-label="Remove">
+								<IconButton className={'remove'} onClick={() => removeFromCart(key)} aria-label={t('Remove')}>
 									<CloseRoundedIcon />
 								</IconButton>
 							</Box>
@@ -71,8 +73,10 @@ const CartPopup = ({ anchorEl, onClose }: CartPopupProps) => {
 			)}
 			<Box className={'cart-popup-foot'}>
 				<Box className={'subtotal'}>
-					<span>Sub-Total:</span>
-					<strong>{money(subtotal)} USD</strong>
+					<span>{t('Sub-Total:')}</span>
+					<strong>
+						{money(subtotal)} {t('USD')}
+					</strong>
 				</Box>
 				<Button
 					variant="contained"
@@ -81,10 +85,10 @@ const CartPopup = ({ anchorEl, onClose }: CartPopupProps) => {
 					disabled={cart.length === 0}
 					onClick={() => goHandler('/checkout')}
 				>
-					CHECKOUT NOW
+					{t('CHECKOUT NOW')}
 				</Button>
 				<Button variant="outlined" fullWidth onClick={() => goHandler('/cart')}>
-					VIEW CART
+					{t('VIEW CART')}
 				</Button>
 			</Box>
 		</Popover>

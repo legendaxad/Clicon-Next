@@ -8,6 +8,7 @@ import CreditCardOutlinedIcon from '@mui/icons-material/CreditCardOutlined';
 import { Product } from '../../types/product/product';
 import { ProductOptionGroup } from '../../enums/product.enum';
 import ProductReviews from './ProductReviews';
+import { useTranslation } from 'next-i18next';
 
 const tabs = ['DESCRIPTION', 'ADDITIONAL INFORMATION', 'SPECIFICATION', 'REVIEW'];
 const features = [
@@ -19,6 +20,7 @@ const features = [
 ];
 
 const ProductTabs = ({ product }: { product: Product }) => {
+	const { t } = useTranslation('common');
 	const [active, setActive] = useState<number>(0);
 	const groups = Array.from(new Set(product.productOptions.map((ele) => ele.optionGroup)));
 
@@ -27,7 +29,7 @@ const ProductTabs = ({ product }: { product: Product }) => {
 			<Box className={'tab-head'}>
 				{tabs.map((tab, index) => (
 					<span key={tab} className={`tab ${index === active ? 'active' : ''}`} onClick={() => setActive(index)}>
-						{tab}
+						{t(tab)}
 					</span>
 				))}
 			</Box>
@@ -35,31 +37,31 @@ const ProductTabs = ({ product }: { product: Product }) => {
 				{active === 0 && (
 					<Box className={'description'}>
 						<Box className={'text'}>
-							<h4>Description</h4>
-							<p>{product.productDesc ?? 'No description yet.'}</p>
+							<h4>{t('Description')}</h4>
+							<p>{product.productDesc ?? t('No description yet.')}</p>
 						</Box>
 						<Box className={'feature'}>
-							<h4>Feature</h4>
+							<h4>{t('Feature')}</h4>
 							{features.map((ele) => (
 								<p key={ele.text}>
 									{ele.icon}
-									{ele.text}
+									{t(ele.text)}
 								</p>
 							))}
 						</Box>
 						<Box className={'shipping'}>
-							<h4>Shipping Information</h4>
+							<h4>{t('Shipping Information')}</h4>
 							<p>
-								<strong>Courier:</strong> 2 - 4 days, free shipping
+								<strong>{t('Courier:')}</strong> {t('2 - 4 days, free shipping')}
 							</p>
 							<p>
-								<strong>Local Shipping:</strong> up to one week, $19.00
+								<strong>{t('Local Shipping:')}</strong> {t('up to one week, $19.00')}
 							</p>
 							<p>
-								<strong>UPS Ground Shipping:</strong> 4 - 6 days, $29.00
+								<strong>{t('UPS Ground Shipping:')}</strong> {t('4 - 6 days, $29.00')}
 							</p>
 							<p>
-								<strong>Unishop Global Export:</strong> 3 - 4 days, $39.00
+								<strong>{t('Unishop Global Export:')}</strong> {t('3 - 4 days, $39.00')}
 							</p>
 						</Box>
 					</Box>
@@ -68,21 +70,21 @@ const ProductTabs = ({ product }: { product: Product }) => {
 					<table className={'info-table'}>
 						<tbody>
 							<tr>
-								<td>Brand</td>
+								<td>{t('Brand')}</td>
 								<td>{product.productBrand}</td>
 							</tr>
 							<tr>
-								<td>Category</td>
-								<td>{product.categoryData?.categoryName}</td>
+								<td>{t('Category')}</td>
+								<td>{t(product.categoryData?.categoryName ?? '')}</td>
 							</tr>
 							<tr>
-								<td>Sold by</td>
+								<td>{t('Sold by')}</td>
 								<td>{product.memberData?.memberStoreName}</td>
 							</tr>
 							{groups.map((group) => (
 								<tr key={group}>
 									<td>
-										{group === ProductOptionGroup.COLOR ? 'Colors' : group.charAt(0) + group.slice(1).toLowerCase()}
+										{group === ProductOptionGroup.COLOR ? t('Colors') : group.charAt(0) + group.slice(1).toLowerCase()}
 									</td>
 									<td>
 										{product.productOptions
@@ -93,7 +95,7 @@ const ProductTabs = ({ product }: { product: Product }) => {
 								</tr>
 							))}
 							<tr>
-								<td>Tags</td>
+								<td>{t('Tags')}</td>
 								<td>{product.productTags.join(', ')}</td>
 							</tr>
 						</tbody>
@@ -110,7 +112,7 @@ const ProductTabs = ({ product }: { product: Product }) => {
 							))}
 							{!product.productSpecs.length && (
 								<tr>
-									<td colSpan={2}>No specification yet.</td>
+									<td colSpan={2}>{t('No specification yet.')}</td>
 								</tr>
 							)}
 						</tbody>

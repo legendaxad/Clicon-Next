@@ -16,6 +16,7 @@ import NewsletterPopup from '../libs/components/common/NewsletterPopup';
 import QuickView from '../libs/components/product/QuickView';
 import { Product } from '../libs/types/product/product';
 import useLikeProduct from '../libs/hooks/useLikeProduct';
+import { useTranslation } from 'next-i18next';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -41,6 +42,7 @@ const accessoriesTabs: ProductTab[] = [
 
 /** screen 01 Homepage **/
 const Home: NextPage = () => {
+	const { t } = useTranslation('common');
 	const [quickView, setQuickView] = useState<Product | null>(null);
 	const likeProductHandler = useLikeProduct(async () => setQuickView(null));
 
@@ -55,7 +57,7 @@ const Home: NextPage = () => {
 			</Reveal>
 			<Reveal>
 				<TabbedProducts
-					title={'Featured Products'}
+					title={t('Featured Products')}
 					tabs={featuredTabs}
 					side={<FeaturedSide />}
 					sidePosition={'left'}
@@ -67,7 +69,7 @@ const Home: NextPage = () => {
 			</Reveal>
 			<Reveal>
 				<TabbedProducts
-					title={'Computer Accessories'}
+					title={t('Computer Accessories')}
 					tabs={accessoriesTabs}
 					side={<AccessoriesSide />}
 					sidePosition={'right'}

@@ -12,6 +12,7 @@ import { T } from '../../types/common';
 import useLikeProduct from '../../hooks/useLikeProduct';
 import ProductCard from '../common/ProductCard';
 import { SkeletonList } from '../common/ProductCardSkeleton';
+import { useTranslation } from 'next-i18next';
 
 export interface ProductTab {
 	label: string;
@@ -37,6 +38,7 @@ const TabbedProducts = ({
 	sidePosition,
 	quickViewHandler,
 }: TabbedProductsProps) => {
+	const { t } = useTranslation('common');
 	const [activeTab, setActiveTab] = useState<number>(0);
 	const [products, setProducts] = useState<Product[]>([]);
 
@@ -79,12 +81,12 @@ const TabbedProducts = ({
 										className={`tab ${index === activeTab ? 'active' : ''}`}
 										onClick={() => setActiveTab(index)}
 									>
-										{tab.label}
+										{t(tab.label)}
 									</span>
 								))}
 							</Box>
 							<Link href={browseLink} className={'browse-link'}>
-								Browse All Product <ArrowForwardRoundedIcon />
+								{t('Browse All Product')} <ArrowForwardRoundedIcon />
 							</Link>
 						</Box>
 					</Box>
@@ -100,7 +102,7 @@ const TabbedProducts = ({
 						))}
 						{!getProductsLoading && !!categories.length && !products.length && (
 							<Box className={'no-data'}>
-								<p>No products in this tab yet.</p>
+								<p>{t('No products in this tab yet.')}</p>
 							</Box>
 						)}
 					</Box>

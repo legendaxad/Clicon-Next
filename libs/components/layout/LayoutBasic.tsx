@@ -1,3 +1,4 @@
+import { useTranslation } from 'next-i18next';
 import React, { useEffect, useMemo } from 'react';
 import { useRouter } from 'next/router';
 import Head from 'next/head';
@@ -15,6 +16,7 @@ const withLayoutBasic = (Component: any) => {
 	return (props: any) => {
 		const router = useRouter();
 		const device = useDeviceDetect();
+		const { t } = useTranslation('common');
 
 		const memoizedValues = useMemo(() => {
 			let title = 'Clicon',
@@ -133,7 +135,7 @@ const withLayoutBasic = (Component: any) => {
 		return (
 			<>
 				<Head>
-					<title>{`${memoizedValues.title} | Clicon`}</title>
+					<title>{`${t(memoizedValues.title)} | Clicon`}</title>
 					<meta name={'title'} content={`Clicon`} />
 				</Head>
 				<Stack id={device === 'mobile' ? 'mobile-wrap' : 'pc-wrap'}>

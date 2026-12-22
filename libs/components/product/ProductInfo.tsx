@@ -23,6 +23,7 @@ import RatingStars from '../common/RatingStars';
 import PriceTag from '../common/PriceTag';
 import FollowButton from '../common/FollowButton';
 import { getImageUrl } from '../../utils';
+import { useTranslation } from 'next-i18next';
 
 const groupLabel: { [key: string]: string } = {
 	[ProductOptionGroup.COLOR]: 'Color',
@@ -38,6 +39,7 @@ interface ProductInfoProps {
 }
 
 const ProductInfo = ({ product, likeProductHandler, className = '' }: ProductInfoProps) => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 	const user = useReactiveVar(userVar);
 	const compareList = useReactiveVar(compareVar);
@@ -82,29 +84,33 @@ const ProductInfo = ({ product, likeProductHandler, className = '' }: ProductInf
 		<Stack className={`product-info ${className}`}>
 			<Box className={'rating-line'}>
 				<RatingStars value={product.productRating} />
-				<strong>{product.productRating.toFixed(1)} Star Rating</strong>
-				<span>({product.productReviews.toLocaleString('en-US')} User feedback)</span>
+				<strong>
+					{product.productRating.toFixed(1)} {t('Star Rating')}
+				</strong>
+				<span>
+					({product.productReviews.toLocaleString('en-US')} {t('User feedback)')}
+				</span>
 			</Box>
 			<h1 className={'title'}>{product.productTitle}</h1>
 
 			<Box className={'meta-grid'}>
 				<p>
-					Sku: <strong>{product.productSku}</strong>
+					{t('Sku:')} <strong>{product.productSku}</strong>
 				</p>
 				<p>
-					Availability:{' '}
+					{t('Availability:')}{' '}
 					<strong className={variant.stock > 0 ? 'in-stock' : 'out-stock'}>
-						{variant.stock > 0 ? `In Stock (${variant.stock})` : 'Out of Stock'}
+						{variant.stock > 0 ? t('In Stock ({{n}})', { n: variant.stock }) : t('Out of Stock')}
 					</strong>
 				</p>
 				<p>
-					Brand: <strong>{product.productBrand}</strong>
+					{t('Brand:')} <strong>{product.productBrand}</strong>
 				</p>
 				<p>
-					Category: <strong>{product.categoryData?.categoryName ?? '-'}</strong>
+					{t('Category:')} <strong>{t(product.categoryData?.categoryName ?? '-')}</strong>
 				</p>
 				<p>
-					Sold by:{' '}
+					{t('Sold by:')}{' '}
 					<Link href={`/store?id=${product.memberId}`} className={'store-link'}>
 						{product.memberData?.memberStoreName}
 					</Link>
@@ -122,7 +128,7 @@ const ProductInfo = ({ product, likeProductHandler, className = '' }: ProductInf
 						</Avatar>
 						<span>
 							<strong>{product.memberData.memberStoreName}</strong>
-							<em>Visit store</em>
+							<em>{t('Visit store')}</em>
 						</span>
 					</Link>
 					<FollowButton
@@ -135,7 +141,12 @@ const ProductInfo = ({ product, likeProductHandler, className = '' }: ProductInf
 
 			<Box className={'price-line'}>
 				<PriceTag price={variant.price} salePrice={variant.salePrice} size="large" />
-				{discount > 0 && <span className={'discount'}>{discount}% OFF</span>}
+				{discount > 0 && (
+					<span className={'discount'}>
+						{discount}
+						{t('% OFF')}
+					</span>
+				)}
 			</Box>
 
 			<Divider />
@@ -146,7 +157,7 @@ const ProductInfo = ({ product, likeProductHandler, className = '' }: ProductInf
 						const options = product.productOptions.filter((ele) => ele.optionGroup === group);
 						return (
 							<Box key={group} className={'option-box'}>
-								<span className={'option-label'}>{groupLabel[group]}</span>
+								<span className={'option-label'}>{t(groupLabel[group])}</span>
 								{group === ProductOptionGroup.COLOR ? (
 									<Box className={'swatches'}>
 										{options.map((ele) => (
@@ -171,7 +182,7 @@ const ProductInfo = ({ product, likeProductHandler, className = '' }: ProductInf
 											<MenuItem key={ele.optionValue} value={ele.optionValue} disabled={ele.optionStock < 1}>
 												{ele.optionValue}
 												{ele.optionPriceDelta ? ` (+$${ele.optionPriceDelta})` : ''}
-												{ele.optionStock < 1 ? ' - sold out' : ''}
+												{ele.optionStock < 1 ? t(' - sold out') : ''}
 											</MenuItem>
 										))}
 									</Select>
@@ -202,10 +213,10 @@ const ProductInfo = ({ product, likeProductHandler, className = '' }: ProductInf
 					disabled={variant.stock < 1}
 					onClick={(e) => addToCart(product, quantity, selected, galleryOf(e))}
 				>
-					ADD TO CART
+					{t('ADD TO CART')}
 				</Button>
 				<Button variant="outlined" className={'buy-now'} disabled={variant.stock < 1} onClick={buyNowHandler}>
-					BUY NOW
+					{t('BUY NOW')}
 				</Button>
 			</Box>
 
@@ -213,15 +224,15 @@ const ProductInfo = ({ product, likeProductHandler, className = '' }: ProductInf
 				<Box className={'links'}>
 					<span className={'link'} onClick={() => likeProductHandler && likeProductHandler(user, product._id)}>
 						{liked ? <FavoriteRoundedIcon className={'liked'} /> : <FavoriteBorderRoundedIcon />}
-						{liked ? 'In Wishlist' : 'Add to Wishlist'}
+						{liked ? t('In Wishlist') : t('Add to Wishlist')}
 					</span>
 					<span className={'link'} onClick={() => toggleCompare(product._id)}>
 						<SyncAltRoundedIcon />
-						{compareList.includes(product._id) ? 'Remove from Compare' : 'Add to Compare'}
+						{compareList.includes(product._id) ? t('Remove from Compare') : t('Add to Compare')}
 					</span>
 				</Box>
 				<Box className={'share'}>
-					<span>Share product:</span>
+					<span>{t('Share product:')}</span>
 					<ContentCopyRoundedIcon onClick={copyLinkHandler} />
 					<FacebookIcon />
 					<TwitterIcon />
@@ -230,7 +241,7 @@ const ProductInfo = ({ product, likeProductHandler, className = '' }: ProductInf
 			</Box>
 
 			<Box className={'safe-checkout'}>
-				<p>100% Guarantee Safe Checkout</p>
+				<p>{t('100% Guarantee Safe Checkout')}</p>
 				<Box className={'cards'}>
 					{['VISA', 'Mastercard', 'PayPal', 'AMEX', 'Apple Pay'].map((name) => (
 						<span key={name}>{name}</span>

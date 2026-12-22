@@ -6,6 +6,7 @@ import { Order } from '../../types/order/order';
 import { OrderStatus } from '../../enums/order.enum';
 import { OrdersInquiry } from '../../types/order/order.input';
 import OrderTable from './OrderTable';
+import { useTranslation } from 'next-i18next';
 
 const tabs: { label: string; status?: OrderStatus }[] = [
 	{ label: 'All' },
@@ -18,6 +19,7 @@ const tabs: { label: string; status?: OrderStatus }[] = [
 
 /** screen 28 **/
 const OrderHistory = ({ initialInput = { page: 1, limit: 12, search: {} } }: { initialInput?: OrdersInquiry }) => {
+	const { t } = useTranslation('common');
 	const [searchFilter, setSearchFilter] = useState<OrdersInquiry>(initialInput);
 
 	/** APOLLO REQUESTS **/
@@ -36,8 +38,10 @@ const OrderHistory = ({ initialInput = { page: 1, limit: 12, search: {} } }: { i
 	return (
 		<Box className={'mypage-box'}>
 			<Box className={'box-title row'}>
-				<h4>Order History</h4>
-				<span className={'muted'}>{total} orders</span>
+				<h4>{t('Order History')}</h4>
+				<span className={'muted'}>
+					{total} {t('orders')}
+				</span>
 			</Box>
 			<Box className={'status-tabs'}>
 				{tabs.map((tab) => (
@@ -46,14 +50,14 @@ const OrderHistory = ({ initialInput = { page: 1, limit: 12, search: {} } }: { i
 						className={searchFilter.search.orderStatus === tab.status ? 'active' : ''}
 						onClick={() => tabHandler(tab.status)}
 					>
-						{tab.label}
+						{t(tab.label)}
 					</button>
 				))}
 			</Box>
 			{orders.length > 0 ? (
 				<OrderTable orders={orders} />
 			) : (
-				<p className={'box-empty'}>{loading ? 'Loading...' : 'No orders here.'}</p>
+				<p className={'box-empty'}>{loading ? t('Loading...') : t('No orders here.')}</p>
 			)}
 			{total > searchFilter.limit && (
 				<Box className={'pagination-box'}>

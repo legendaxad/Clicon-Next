@@ -11,6 +11,7 @@ import { CommentGroup, CommentStatus } from '../../enums/comment.enum';
 import { getImageUrl } from '../../utils';
 import { getErrorMessage } from '../../auth';
 import { sweetConfirmAlert, sweetMixinErrorAlert, sweetTopSmallSuccessAlert } from '../../sweetAlert';
+import { useTranslation } from 'next-i18next';
 
 interface CommentSectionProps {
 	articleId: string;
@@ -21,6 +22,7 @@ const PAGE_SIZE = 5;
 
 /** "Leave a Comments" form and the comment list at the bottom of screen 26 **/
 const CommentSection = ({ articleId, onChanged }: CommentSectionProps) => {
+	const { t } = useTranslation('common');
 	const user = useReactiveVar(userVar);
 	const [limit, setLimit] = useState<number>(PAGE_SIZE);
 	const [content, setContent] = useState<string>('');
@@ -81,37 +83,37 @@ const CommentSection = ({ articleId, onChanged }: CommentSectionProps) => {
 	return (
 		<Stack>
 			<Box className={'comment-form-box'}>
-				<h3>Leave a Comments</h3>
+				<h3>{t('Leave a Comments')}</h3>
 				{user?._id ? (
 					<form className={'comment-form'} onSubmit={submitHandler}>
 						<div className={'row'}>
 							<label>
-								Full Name
+								{t('Full Name')}
 								<input value={user.memberFullName ?? ''} readOnly />
 							</label>
 							<label>
-								Email Address
+								{t('Email Address')}
 								<input value={user.memberEmail ?? ''} readOnly />
 							</label>
 						</div>
 						<label>
-							Message
+							{t('Message')}
 							<textarea
 								value={content}
 								maxLength={1000}
-								placeholder={'What is your thought?'}
+								placeholder={t('What is your thought?')}
 								onChange={(e) => setContent(e.target.value)}
 							/>
 						</label>
 						<Button type="submit" variant="contained" disabled={!content.trim() || sending}>
-							{sending ? <CircularProgress size={18} color="inherit" /> : 'POST COMMENTS'}
+							{sending ? <CircularProgress size={18} color="inherit" /> : t('POST COMMENTS')}
 						</Button>
 					</form>
 				) : (
 					<Box className={'comment-login'}>
-						<p>Sign in to join the conversation.</p>
+						<p>{t('Sign in to join the conversation.')}</p>
 						<Link href={'/account/join'}>
-							<Button variant="contained">SIGN IN</Button>
+							<Button variant="contained">{t('SIGN IN')}</Button>
 						</Link>
 					</Box>
 				)}
@@ -119,19 +121,19 @@ const CommentSection = ({ articleId, onChanged }: CommentSectionProps) => {
 
 			<Box className={'comment-list-box'}>
 				<h3>
-					Comments <span>({total})</span>
+					{t('Comments')} <span>({total})</span>
 				</h3>
 				{comments.map((comment) => (
 					<Box key={comment._id} className={'comment-item'}>
 						<img src={getImageUrl(comment.memberData?.memberImage)} alt={''} />
 						<div>
 							<div className={'comment-head'}>
-								<strong>{comment.memberData?.memberFullName ?? 'Clicon user'}</strong>
+								<strong>{comment.memberData?.memberFullName ?? t('Clicon user')}</strong>
 								<span>•</span>
 								<span>{moment(comment.createdAt).format('DD MMM, YYYY')}</span>
 								{user?._id === comment.memberId && (
 									<button className={'remove'} onClick={() => removeHandler(comment)}>
-										Delete
+										{t('Delete')}
 									</button>
 								)}
 							</div>
@@ -139,7 +141,7 @@ const CommentSection = ({ articleId, onChanged }: CommentSectionProps) => {
 						</div>
 					</Box>
 				))}
-				{!comments.length && !loading && <p className={'empty'}>Be the first to leave a comment.</p>}
+				{!comments.length && !loading && <p className={'empty'}>{t('Be the first to leave a comment.')}</p>}
 				{total > comments.length && (
 					<Button
 						variant="outlined"
@@ -147,7 +149,7 @@ const CommentSection = ({ articleId, onChanged }: CommentSectionProps) => {
 						disabled={loading}
 						onClick={() => setLimit(limit + PAGE_SIZE)}
 					>
-						{loading ? <CircularProgress size={18} /> : 'LOAD MORE'}
+						{loading ? <CircularProgress size={18} /> : t('LOAD MORE')}
 					</Button>
 				)}
 			</Box>

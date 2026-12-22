@@ -6,6 +6,7 @@ import AccountBalanceWalletOutlinedIcon from '@mui/icons-material/AccountBalance
 import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
 import PhoneIphoneOutlinedIcon from '@mui/icons-material/PhoneIphoneOutlined';
 import { PaymentMethod } from '../../enums/order.enum';
+import { useTranslation } from 'next-i18next';
 
 export const paymentOptions = [
 	{ value: PaymentMethod.CASH, label: 'Cash on Delivery', icon: <PaymentsOutlinedIcon /> },
@@ -20,6 +21,7 @@ export const paymentLabel = (method: PaymentMethod) =>
 
 /** the payment row of screen 14 Checkout **/
 const PaymentOptions = ({ value, onChange }: { value: PaymentMethod; onChange: (value: PaymentMethod) => void }) => {
+	const { t } = useTranslation('common');
 	return (
 		<Box className={'payment-options'} role="radiogroup">
 			{paymentOptions.map((option) => (
@@ -29,7 +31,7 @@ const PaymentOptions = ({ value, onChange }: { value: PaymentMethod; onChange: (
 					onClick={() => onChange(option.value)}
 				>
 					<span className={'icon'}>{option.icon}</span>
-					<span className={'label'}>{option.label}</span>
+					<span className={'label'}>{t(option.label)}</span>
 					<Radio checked={value === option.value} size="small" inputProps={{ 'aria-label': option.label }} />
 				</Box>
 			))}

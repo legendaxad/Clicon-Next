@@ -27,6 +27,7 @@ import { T } from '../../libs/types/common';
 import { getImageUrl } from '../../libs/utils';
 import useLikeProduct from '../../libs/hooks/useLikeProduct';
 import useStoreFollow from '../../libs/hooks/useStoreFollow';
+import { useTranslation } from 'next-i18next';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -44,6 +45,7 @@ const sortOptions = [
 
 /** public store page: who sells it, follow the store, all its products **/
 const StorePage: NextPage = ({ initialInput, ...props }: any) => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 	const storeId = `${router.query.id ?? ''}`;
 	const [store, setStore] = useState<Member | null>(null);
@@ -100,9 +102,9 @@ const StorePage: NextPage = ({ initialInput, ...props }: any) => {
 				<Stack className={'container'}>
 					<div className={'no-data'}>
 						<img src="/img/icons/empty.svg" alt="" />
-						<p>This store does not exist or is closed.</p>
+						<p>{t('This store does not exist or is closed.')}</p>
 						<Link href={'/shop'}>
-							<Button variant="contained">GO TO SHOP</Button>
+							<Button variant="contained">{t('GO TO SHOP')}</Button>
 						</Link>
 					</div>
 				</Stack>
@@ -133,12 +135,20 @@ const StorePage: NextPage = ({ initialInput, ...props }: any) => {
 						<Box className={'store-title'}>
 							<h1>
 								{store ? storeName : <Skeleton width={240} />}
-								{store?.approvedAt && <VerifiedRoundedIcon className={'verified'} titleAccess="Approved by Clicon" />}
+								{store?.approvedAt && (
+									<VerifiedRoundedIcon className={'verified'} titleAccess={t('Approved by Clicon')} />
+								)}
 							</h1>
-							<p>{store ? store.memberStoreDesc || `${storeName} sells on Clicon.` : <Skeleton width={360} />}</p>
+							<p>
+								{store ? (
+									store.memberStoreDesc || t('{{store}} sells on Clicon.', { store: storeName })
+								) : (
+									<Skeleton width={360} />
+								)}
+							</p>
 							{store && (
 								<span className={'joined'}>
-									Selling on Clicon since {moment(store.approvedAt ?? store.createdAt).format('MMMM YYYY')}
+									{t('Selling on Clicon since')} {moment(store.approvedAt ?? store.createdAt).format('MMMM YYYY')}
 								</span>
 							)}
 						</Box>
@@ -150,14 +160,14 @@ const StorePage: NextPage = ({ initialInput, ...props }: any) => {
 								onClick={toggleFollowHandler}
 							>
 								{followed ? <CheckRoundedIcon /> : <PersonAddAlt1OutlinedIcon />}
-								<span className={'label-on'}>{followed ? 'Following' : 'Follow store'}</span>
-								{followed && <span className={'label-hover'}>Unfollow</span>}
+								<span className={'label-on'}>{followed ? t('Following') : t('Follow store')}</span>
+								{followed && <span className={'label-hover'}>{t('Unfollow')}</span>}
 							</Button>
 						)}
 						{isMine && (
 							<Link href={'/_seller/store'}>
 								<Button variant="outlined" className={'follow-btn big'}>
-									Edit my store
+									{t('Edit my store')}
 								</Button>
 							</Link>
 						)}
@@ -166,22 +176,22 @@ const StorePage: NextPage = ({ initialInput, ...props }: any) => {
 						<Box className={'stat'}>
 							<PeopleAltOutlinedIcon />
 							<strong key={followers}>{followers.toLocaleString('en-US')}</strong>
-							<span>{followers === 1 ? 'Follower' : 'Followers'}</span>
+							<span>{followers === 1 ? t('Follower') : t('Followers')}</span>
 						</Box>
 						<Box className={'stat'}>
 							<Inventory2OutlinedIcon />
 							<strong>{(store?.memberProducts ?? 0).toLocaleString('en-US')}</strong>
-							<span>Products</span>
+							<span>{t('Products')}</span>
 						</Box>
 						<Box className={'stat'}>
 							<LocalShippingOutlinedIcon />
 							<strong>{(store?.memberSales ?? 0).toLocaleString('en-US')}</strong>
-							<span>Items sold</span>
+							<span>{t('Items sold')}</span>
 						</Box>
 						<Box className={'stat'}>
 							<StarOutlineRoundedIcon />
 							<strong>{(store?.memberReviews ?? 0).toLocaleString('en-US')}</strong>
-							<span>Reviews</span>
+							<span>{t('Reviews')}</span>
 						</Box>
 					</Box>
 				</Box>
@@ -189,14 +199,14 @@ const StorePage: NextPage = ({ initialInput, ...props }: any) => {
 				<Stack className={'store-products'}>
 					<Box className={'store-toolbar'}>
 						<h2>
-							All products <span>({total.toLocaleString('en-US')})</span>
+							{t('All products')} <span>({total.toLocaleString('en-US')})</span>
 						</h2>
 						<Box className={'sort-by'}>
-							<span>Sort by:</span>
+							<span>{t('Sort by:')}</span>
 							<Select size="small" value={sortIndex} onChange={(e) => sortHandler(Number(e.target.value))}>
 								{sortOptions.map((option, index) => (
 									<MenuItem key={option.label} value={index}>
-										{option.label}
+										{t(option.label)}
 									</MenuItem>
 								))}
 							</Select>
@@ -217,7 +227,7 @@ const StorePage: NextPage = ({ initialInput, ...props }: any) => {
 					{!getProductsLoading && products.length === 0 && (
 						<div className={'no-data'}>
 							<img src="/img/icons/empty.svg" alt="" />
-							<p>This store has no products for sale right now.</p>
+							<p>{t('This store has no products for sale right now.')}</p>
 						</div>
 					)}
 
