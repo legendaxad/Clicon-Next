@@ -47,6 +47,7 @@ Demo logins come from `npm run seed` in the clicon project (see its README).
 
 ## Live features
 
-- graphql-ws subscriptions: live activity toasts, stock changes on product pages, order status on the tracking page, new orders in the seller panel
+- graphql-ws subscriptions: live activity toasts, stock changes on product pages, order status on the tracking page, new orders in the seller panel, follower counts
 - Currency switch (USD, EUR, KRW, UZS) with prices stored in USD
 - Recently viewed products, search suggestions, compare (up to 4 products)
+- Follow stores: public store page `/store?id=`, Follow button next to "Sold by" with a live follower count, My Account "Following" page, seller `/_seller/followers` with a growth chart
