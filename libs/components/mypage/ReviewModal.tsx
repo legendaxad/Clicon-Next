@@ -5,10 +5,10 @@ import { useMutation } from '@apollo/client';
 import { CREATE_REVIEW, UPDATE_REVIEW } from '../../../apollo/user/mutation';
 import { OrderItem } from '../../types/order/order';
 import { Review } from '../../types/review/review';
-import { getImageUrl } from '../../utils';
 import { sweetMixinErrorAlert, sweetTopSmallSuccessAlert } from '../../sweetAlert';
 import { getErrorMessage } from '../../auth';
 import { useTranslation } from 'next-i18next';
+import AppImage from '../common/AppImage';
 
 const ratingWords = ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'];
 
@@ -75,7 +75,7 @@ const ReviewModal = ({ orderId, item, review, onClose, onSaved }: ReviewModalPro
 			{item && (
 				<Box className={'dialog-body'}>
 					<Box className={'review-product'}>
-						<img src={getImageUrl(item.itemImage)} alt={item.itemTitle} />
+						<AppImage src={item.itemImage} alt={item.itemTitle} sizes={'80px'} />
 						<p>{item.itemTitle}</p>
 					</Box>
 					<Box className={'field'}>

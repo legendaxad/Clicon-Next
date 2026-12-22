@@ -21,6 +21,7 @@ import { T } from '../../libs/types/common';
 import useLikeProduct from '../../libs/hooks/useLikeProduct';
 import useDeviceDetect from '../../libs/hooks/useDeviceDetect';
 import { useTranslation } from 'next-i18next';
+import { useMoney } from '../../libs/components/common/PriceTag';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -64,6 +65,7 @@ const ShopList: NextPage = ({ initialInput, ...props }: any) => {
 	const [quickId, setQuickId] = useState<string>('');
 	const [filterOpen, setFilterOpen] = useState<boolean>(false);
 	const device = useDeviceDetect();
+	const money = useMoney();
 
 	/** APOLLO REQUESTS **/
 	const { data: getCategoriesData } = useQuery(GET_CATEGORIES, { fetchPolicy: 'cache-first' });
@@ -113,30 +115,66 @@ const ShopList: NextPage = ({ initialInput, ...props }: any) => {
 		await pushFilter({ ...searchFilter, page: 1, search });
 	};
 
-	const removeFilter = async (key: string) => {
-		const search: T = { ...searchFilter.search };
-		delete search[key];
-		await pushFilter({ ...searchFilter, page: 1, search });
-	};
-
-	/** active filter chips **/
-	const chips: { key: string; label: string }[] = [];
+	/** active filter chips: one chip per choice, a tap on it removes only that choice **/
 	const s = searchFilter.search;
+	const without = (key: keyof ProductsInquiry['search'], keep?: T) => {
+		const search: T = { ...s };
+		if (keep && keep.length) search[key] = keep;
+		else delete search[key];
+		return search;
+	};
+	const chips: { id: string; label: string; search: T }[] = [];
 	if (s.categoryId)
 		chips.push({
-			key: 'categoryId',
-			label: categories.find((ele) => ele._id === s.categoryId)?.categoryName ?? t('Category'),
+			id: 'categoryId',
+			label: t(categories.find((ele) => ele._id === s.categoryId)?.categoryName ?? 'Category'),
+			search: without('categoryId'),
 		});
-	if (s.text) chips.push({ key: 'text', label: `"${s.text}"` });
+	if (s.text) chips.push({ id: 'text', label: `"${s.text}"`, search: without('text') });
 	if (s.pricesRange)
 		chips.push({
-			key: 'pricesRange',
-			label: `$${s.pricesRange.start} - $${s.pricesRange.end >= PRICE_MAX ? '10,000+' : s.pricesRange.end}`,
+			id: 'pricesRange',
+			label: `${money(s.pricesRange.start)} - ${s.pricesRange.end >= PRICE_MAX ? `${money(PRICE_MAX)}+` : money(s.pricesRange.end)}`,
+			search: without('pricesRange'),
 		});
-	if (s.brandList?.length) chips.push({ key: 'brandList', label: s.brandList.join(', ') });
-	if (s.tagList?.length) chips.push({ key: 'tagList', label: s.tagList.join(', ') });
-	if (s.onSale) chips.push({ key: 'onSale', label: 'On sale' });
-	if (s.minRating) chips.push({ key: 'minRating', label: t('{{n}} Star Rating', { n: s.minRating }) });
+	s.brandList?.forEach((brand) =>
+		chips.push({
+			id: `brand-${brand}`,
+			label: brand,
+			search: without(
+				'brandList',
+				s.brandList?.filter((ele) => ele !== brand),
+			),
+		}),
+	);
+	s.tagList?.forEach((tag) =>
+		chips.push({
+			id: `tag-${tag}`,
+			label: `#${t(tag)}`,
+			search: without(
+				'tagList',
+				s.tagList?.filter((ele) => ele !== tag),
+			),
+		}),
+	);
+	s.labelList?.forEach((label) =>
+		chips.push({
+			id: `label-${label}`,
+			label: t(label),
+			search: without(
+				'labelList',
+				s.labelList?.filter((ele) => ele !== label),
+			),
+		}),
+	);
+	if (s.onSale) chips.push({ id: 'onSale', label: t('On sale'), search: without('onSale') });
+	if (s.inStock) chips.push({ id: 'inStock', label: t('In Stock'), search: without('inStock') });
+	if (s.minRating)
+		chips.push({ id: 'minRating', label: t('{{n}} Star Rating', { n: s.minRating }), search: without('minRating') });
+
+	const removeFilter = async (search: T) => {
+		await pushFilter({ ...searchFilter, page: 1, search });
+	};
 
 	const sortIndex = Math.max(
 		sortOptions.findIndex((ele) => ele.sort === searchFilter.sort && ele.direction === searchFilter.direction),
@@ -210,11 +248,22 @@ const ShopList: NextPage = ({ initialInput, ...props }: any) => {
 							<span className={'label'}>{t('Active Filters:')}</span>
 							{chips.length === 0 && <span className={'none'}>{t('None')}</span>}
 							{chips.map((chip) => (
-								<span key={chip.key} className={'chip'}>
-									{t(chip.label)}
-									<CloseRoundedIcon onClick={() => removeFilter(chip.key)} />
-								</span>
+								<button
+									key={chip.id}
+									type="button"
+									className={'chip'}
+									aria-label={`${t('Remove')} ${chip.label}`}
+									onClick={() => removeFilter(chip.search)}
+								>
+									{chip.label}
+									<CloseRoundedIcon />
+								</button>
 							))}
+							{chips.length > 1 && (
+								<button type="button" className={'clear-filters'} onClick={() => removeFilter({})}>
+									{t('Clear all')}
+								</button>
+							)}
 						</Box>
 						<span className={'results'}>
 							<strong>{total.toLocaleString('en-US')}</strong> {t('Results found.')}

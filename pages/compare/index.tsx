@@ -13,7 +13,7 @@ import { GET_PRODUCTS_BY_IDS } from '../../apollo/user/query';
 import { compareVar, userVar } from '../../apollo/store';
 import { Product } from '../../libs/types/product/product';
 import { ProductOptionGroup } from '../../libs/enums/product.enum';
-import { getImageUrl } from '../../libs/utils';
+import AppImage from '../../libs/components/common/AppImage';
 import { addToCart, toggleCompare } from '../../libs/shop';
 import useLikeProduct from '../../libs/hooks/useLikeProduct';
 import PriceTag from '../../libs/components/common/PriceTag';
@@ -107,7 +107,7 @@ const Compare: NextPage = () => {
 												<IconButton className={'remove'} onClick={() => toggleCompare(product._id)}>
 													<CancelRoundedIcon />
 												</IconButton>
-												<img src={getImageUrl(product.productImages[0])} alt={product.productTitle} />
+												<AppImage src={product.productImages[0]} alt={product.productTitle} sizes={'200px'} />
 												<Link href={`/shop/detail?id=${product._id}`} className={'title'}>
 													{product.productTitle}
 												</Link>

@@ -63,13 +63,13 @@
 		font-size: 12px;
 		font-weight: 600;
 		line-height: 16px;
-		color: $white;
+		color: $fixed-white;
 		&.sold-out {
 			background: $gray-500;
 		}
 		&.off {
 			background: $warning;
-			color: $gray-900;
+			color: $fixed-gray-900;
 		}
 		&.hot {
 			background: $danger;
@@ -91,7 +91,7 @@
 	border-radius: 2px;
 	background: #f3de6d;
 	font-size: 16px;
-	color: $gray-900;
+	color: $fixed-gray-900;
 }
 
 .product-card {
@@ -141,7 +141,7 @@
 		&:hover,
 		&.liked {
 			background: $primary;
-			color: $white;
+			color: $fixed-white;
 		}
 	}
 	.title {
@@ -181,6 +181,7 @@
 				height: 48px;
 				border-radius: 2px;
 				background: #ffe7d6;
+				color: $fixed-gray-900;
 			}
 			.add-btn {
 				flex: 1;
@@ -292,7 +293,7 @@
 			width: 48px;
 			height: 48px;
 			background: $primary;
-			color: $white;
+			color: $fixed-white;
 			z-index: 2;
 			&:hover {
 				background: $primary-700;
@@ -374,7 +375,7 @@
 				height: 40px;
 				font-size: 14px;
 				font-weight: 700;
-				color: $white;
+				color: $fixed-white;
 				background: $secondary-500;
 			}
 			span {
@@ -404,6 +405,7 @@
 		.discount {
 			padding: 5px 10px;
 			background: $warning;
+			color: $fixed-gray-900;
 			border-radius: 2px;
 			font-size: 14px;
 			font-weight: 600;
@@ -611,7 +613,7 @@
 		font-size: 18px;
 	}
 	&.MuiButton-contained {
-		color: $white;
+		color: $fixed-white;
 	}
 	&.MuiButton-sizeSmall {
 		height: 34px;

@@ -11,7 +11,7 @@ import 'moment/locale/ru';
 import { koKR, ruRU, enUS } from '@mui/material/locale';
 import { light, dark } from '../scss/MaterialTheme';
 import { useApollo } from '../apollo/client';
-import { themeVar } from '../apollo/store';
+import { storeThemeVar, themeVar } from '../apollo/store';
 import { restoreShopState } from '../libs/shop';
 import nextI18NextConfig from '../next-i18next.config';
 import RouteProgress from '../libs/components/common/RouteProgress';
@@ -20,6 +20,7 @@ import LiveActivityToast from '../libs/components/common/LiveActivityToast';
 import '../scss/app.scss';
 import '../scss/pc/main.scss';
 import '../scss/mobile/main.scss';
+import '../scss/dark.scss';
 
 /** our locale codes follow nestar-client (kr), moment names Korean "ko" **/
 const momentLocales: { [key: string]: string } = { en: 'en', kr: 'ko', ru: 'ru' };
@@ -31,12 +32,14 @@ const App = ({ Component, pageProps }: AppProps) => {
 	moment.locale(momentLocales[router.locale ?? 'en'] ?? 'en');
 	const client = useApollo(pageProps.initialApolloState);
 	const themeMode = useReactiveVar(themeVar);
+	const storeTheme = useReactiveVar(storeThemeVar);
 	const isPanel = router.pathname.startsWith('/_admin') || router.pathname.startsWith('/_seller');
 
 	/** LIFECYCLES **/
 	useEffect(() => {
 		const saved = localStorage.getItem('panelTheme');
 		if (saved === 'dark' || saved === 'light') themeVar({ mode: saved });
+		if (localStorage.getItem('storeTheme') === 'dark') storeThemeVar({ mode: 'dark' });
 		restoreShopState();
 		// open the store in the language picked last time
 		const locale = localStorage.getItem('locale');
@@ -46,11 +49,16 @@ const App = ({ Component, pageProps }: AppProps) => {
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
-	// dark mode is only for the admin and seller panels, the store always follows the Figma (light)
+	// the panels and the store each keep their own light/dark choice
+	const mode = isPanel ? themeMode.mode : storeTheme.mode;
+	useEffect(() => {
+		document.documentElement.classList.toggle('dark-store', !isPanel && storeTheme.mode === 'dark');
+	}, [isPanel, storeTheme.mode]);
+
 	const theme = useMemo(
 		// @ts-ignore
-		() => createTheme(isPanel && themeMode.mode === 'dark' ? dark : light, muiLocales[router.locale ?? 'en'] ?? enUS),
-		[isPanel, themeMode, router.locale],
+		() => createTheme(mode === 'dark' ? dark : light, muiLocales[router.locale ?? 'en'] ?? enUS),
+		[mode, router.locale],
 	);
 
 	return (

@@ -8,9 +8,9 @@ import { GET_ARTICLE_CATEGORY_COUNTS, GET_BOARD_ARTICLES } from '../../../apollo
 import { ArticleCategoryCount, BoardArticle } from '../../types/board-article/board-article';
 import { BoardArticleCategory } from '../../enums/board-article.enum';
 import { Direction } from '../../enums/common.enum';
-import { getImageUrl } from '../../utils';
 import { articleCategoryLabels } from '../../content';
 import { useTranslation } from 'next-i18next';
+import AppImage from '../common/AppImage';
 
 interface BlogSidebarProps {
 	activeCategory?: BoardArticleCategory;
@@ -103,7 +103,7 @@ const BlogSidebar = (props: BlogSidebarProps) => {
 				<Box className={'latest-list'}>
 					{latest.slice(0, 3).map((article) => (
 						<Link key={article._id} href={`/blog/detail?id=${article._id}`} className={'latest-item'}>
-							<img src={getImageUrl(article.articleImage)} alt={article.articleTitle} />
+							<AppImage src={article.articleImage} alt={article.articleTitle} width={760} height={520} sizes={'96px'} />
 							<div>
 								<p>{article.articleTitle}</p>
 								<span>{moment(article.createdAt).format('DD MMM, YYYY')}</span>
@@ -118,7 +118,7 @@ const BlogSidebar = (props: BlogSidebarProps) => {
 				<Box className={'gallery-grid'}>
 					{latest.map((article) => (
 						<Link key={article._id} href={`/blog/detail?id=${article._id}`} title={article.articleTitle}>
-							<img src={getImageUrl(article.articleImage)} alt={article.articleTitle} />
+							<AppImage src={article.articleImage} alt={article.articleTitle} width={760} height={520} sizes={'96px'} />
 						</Link>
 					))}
 				</Box>

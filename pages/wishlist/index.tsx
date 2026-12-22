@@ -12,7 +12,7 @@ import { userVar } from '../../apollo/store';
 import { Product } from '../../libs/types/product/product';
 import { OrdinaryInquiry } from '../../libs/types/product/product.input';
 import { T } from '../../libs/types/common';
-import { getImageUrl } from '../../libs/utils';
+import AppImage from '../../libs/components/common/AppImage';
 import { addToCart } from '../../libs/shop';
 import useLikeProduct from '../../libs/hooks/useLikeProduct';
 import PriceTag from '../../libs/components/common/PriceTag';
@@ -85,7 +85,7 @@ const Wishlist: NextPage = ({ initialInput, ...props }: any) => {
 								<tr key={product._id}>
 									<td>
 										<Link href={`/shop/detail?id=${product._id}`} className={'product-cell'}>
-											<img src={getImageUrl(product.productImages[0])} alt={product.productTitle} />
+											<AppImage src={product.productImages[0]} alt={product.productTitle} sizes={'80px'} />
 											<span>{product.productTitle}</span>
 										</Link>
 									</td>

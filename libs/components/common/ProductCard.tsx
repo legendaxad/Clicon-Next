@@ -8,12 +8,12 @@ import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
 import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
 import { Product } from '../../types/product/product';
 import { userVar } from '../../../apollo/store';
-import { getImageUrl } from '../../utils';
 import { addToCart } from '../../shop';
 import { T } from '../../types/common';
 import PriceTag from './PriceTag';
 import RatingStars from './RatingStars';
 import ProductBadge from './ProductBadge';
+import AppImage from './AppImage';
 import { useTranslation } from 'next-i18next';
 
 interface ProductCardProps {
@@ -33,14 +33,12 @@ const ProductCard = ({ product, likeProductHandler, quickViewHandler, big = fals
 	const cardOf = (e: React.MouseEvent<HTMLElement>) => e.currentTarget.closest('.product-card') as HTMLElement | null;
 
 	const image = (
-		<img
-			src={getImageUrl(product.productImages[0])}
+		<AppImage
+			src={product.productImages[0]}
 			alt={product.productTitle}
+			sizes={big ? '(max-width: 1199px) 100vw, 420px' : '(max-width: 599px) 50vw, (max-width: 1199px) 25vw, 240px'}
 			className={loaded ? 'loaded' : ''}
 			onLoad={() => setLoaded(true)}
-			ref={(el) => {
-				if (el?.complete && !loaded) setLoaded(true);
-			}}
 		/>
 	);
 

@@ -11,16 +11,29 @@ $warning: #ebc80c;
 $danger: #ee5858;
 $success: #2db224;
 
-$gray-900: #191c1f;
-$gray-800: #303639;
-$gray-700: #475156;
-$gray-600: #5f6c72;
-$gray-500: #77878f;
-$gray-400: #929fa5;
-$gray-300: #adb7bc;
-$gray-100: #e4e7e9;
-$gray-50: #f2f4f5;
-$white: #ffffff;
+/** fixed grays: for SCSS color math and for spots that look the same in dark mode (footer, text on orange or blue) **/
+$fixed-gray-900: #191c1f;
+$fixed-gray-800: #303639;
+$fixed-gray-700: #475156;
+$fixed-gray-600: #5f6c72;
+$fixed-gray-500: #77878f;
+$fixed-gray-400: #929fa5;
+$fixed-gray-300: #adb7bc;
+$fixed-gray-100: #e4e7e9;
+$fixed-gray-50: #f2f4f5;
+$fixed-white: #ffffff;
+
+/** theme grays: CSS variables, so the store can switch to dark mode (values in app.scss) **/
+$gray-900: var(--gray-900);
+$gray-800: var(--gray-800);
+$gray-700: var(--gray-700);
+$gray-600: var(--gray-600);
+$gray-500: var(--gray-500);
+$gray-400: var(--gray-400);
+$gray-300: var(--gray-300);
+$gray-100: var(--gray-100);
+$gray-50: var(--gray-50);
+$white: var(--white);
 
 $container: 1320px;
 // widest window that still gets the mobile tree, same as MOBILE_MAX_WIDTH in libs/config.ts

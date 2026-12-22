@@ -24,6 +24,12 @@ export default function Document() {
 				/>
 			</Head>
 			<body>
+				{/* dark store before the first paint, so a dark choice does not flash white */}
+				<script
+					dangerouslySetInnerHTML={{
+						__html: `try{if(localStorage.getItem('storeTheme')==='dark'&&!/\\/_(admin|seller)/.test(location.pathname))document.documentElement.classList.add('dark-store')}catch(e){}`,
+					}}
+				/>
 				<Main />
 				<NextScript />
 			</body>

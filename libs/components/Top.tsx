@@ -3,7 +3,7 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { useTranslation } from 'next-i18next';
 import { useQuery, useReactiveVar } from '@apollo/client';
-import { Avatar, Badge, Box, Divider, IconButton, Menu, MenuItem, Stack } from '@mui/material';
+import { Avatar, Badge, Box, Divider, IconButton, Menu, MenuItem, Stack, Tooltip } from '@mui/material';
 import TwitterIcon from '@mui/icons-material/Twitter';
 import FacebookIcon from '@mui/icons-material/Facebook';
 import PinterestIcon from '@mui/icons-material/Pinterest';
@@ -22,7 +22,9 @@ import PhoneInTalkOutlinedIcon from '@mui/icons-material/PhoneInTalkOutlined';
 import MenuRoundedIcon from '@mui/icons-material/MenuRounded';
 import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
 import StorefrontOutlinedIcon from '@mui/icons-material/StorefrontOutlined';
-import { cartVar, compareVar, currencyVar, userVar } from '../../apollo/store';
+import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined';
+import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined';
+import { cartVar, compareVar, currencyVar, storeThemeVar, userVar } from '../../apollo/store';
 import { GET_CATEGORIES, GET_CURRENCY_RATES } from '../../apollo/user/query';
 import { Category } from '../types/category/category';
 import { CurrencyRate } from '../types/product/product';
@@ -34,7 +36,7 @@ import MobileMenu from './common/MobileMenu';
 import { getJwtToken, logOut, updateUserInfo } from '../auth';
 import { MemberType } from '../enums/member.enum';
 import { languages, supportPhone } from '../config';
-import { changeLanguage, getImageUrl } from '../utils';
+import { changeLanguage, changeStoreTheme, getImageUrl } from '../utils';
 import useDeviceDetect from '../hooks/useDeviceDetect';
 
 const Top = () => {
@@ -43,6 +45,7 @@ const Top = () => {
 	const { t } = useTranslation('common');
 	const user = useReactiveVar(userVar);
 	const currency = useReactiveVar(currencyVar);
+	const storeTheme = useReactiveVar(storeThemeVar);
 	const cart = useReactiveVar(cartVar);
 	const compareList = useReactiveVar(compareVar);
 	const cartCount = cart.reduce((sum, ele) => sum + ele.itemQuantity, 0);
@@ -104,6 +107,18 @@ const Top = () => {
 		await router.push('/');
 	};
 
+	const themeButton = (
+		<Tooltip title={storeTheme.mode === 'dark' ? t('Light mode') : t('Dark mode')}>
+			<IconButton
+				className={'theme-toggle'}
+				aria-label={(storeTheme.mode === 'dark' ? t('Light mode') : t('Dark mode')) as string}
+				onClick={() => changeStoreTheme(storeTheme.mode === 'dark' ? 'light' : 'dark')}
+			>
+				{storeTheme.mode === 'dark' ? <LightModeOutlinedIcon /> : <DarkModeOutlinedIcon />}
+			</IconButton>
+		</Tooltip>
+	);
+
 	if (device === 'mobile') {
 		const tabs = [
 			{ label: 'Home', href: '/', icon: <HomeOutlinedIcon /> },
@@ -123,6 +138,7 @@ const Top = () => {
 							<img src="/img/logo/logo.svg" alt="Clicon" />
 						</Link>
 						<Box className={'icons'}>
+							{themeButton}
 							<IconButton onClick={() => router.push('/compare')} aria-label={t('Compare')}>
 								<Badge badgeContent={compareList.length} color="default" className={'cart-badge'}>
 									<SyncAltRoundedIcon />
@@ -207,6 +223,8 @@ const Top = () => {
 								</MenuItem>
 							))}
 						</Menu>
+						<Divider orientation="vertical" flexItem className={'divider'} />
+						{themeButton}
 					</Box>
 				</Stack>
 			</Stack>

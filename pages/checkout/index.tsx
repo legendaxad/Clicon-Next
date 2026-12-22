@@ -15,7 +15,7 @@ import { CartSummary, OrderAddress } from '../../libs/types/order/order';
 import { CardInput } from '../../libs/types/order/order.input';
 import { PaymentMethod } from '../../libs/enums/order.enum';
 import { T } from '../../libs/types/common';
-import { getImageUrl } from '../../libs/utils';
+import AppImage from '../../libs/components/common/AppImage';
 import { clearCart, formatCardNumber, formatExpiry, toCartItems } from '../../libs/shop';
 import { sweetErrorHandling, sweetMixinErrorAlert } from '../../libs/sweetAlert';
 import { useMoney } from '../../libs/components/common/PriceTag';
@@ -294,7 +294,7 @@ const Checkout: NextPage = () => {
 					<Box className={'summary-items'}>
 						{(summary?.lines ?? []).map((line, index) => (
 							<Box key={index} className={`summary-item ${line.available ? '' : 'problem'}`}>
-								<img src={getImageUrl(line.itemImage)} alt={line.itemTitle} />
+								<AppImage src={line.itemImage} alt={line.itemTitle} sizes={'80px'} />
 								<Box className={'info'}>
 									<p>{line.itemTitle}</p>
 									<span>

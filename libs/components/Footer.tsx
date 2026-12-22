@@ -6,6 +6,7 @@ import PlayArrowRoundedIcon from '@mui/icons-material/PlayArrowRounded';
 import AppleIcon from '@mui/icons-material/Apple';
 import useDeviceDetect from '../hooks/useDeviceDetect';
 import { useTranslation } from 'next-i18next';
+import { popularTags } from '../content';
 
 const topCategories = ['Computer & Laptop', 'SmartPhone', 'Headphone', 'Accessories', 'Camera & Photo', 'TV & Homes'];
 const quickLinks = [
@@ -18,22 +19,6 @@ const quickLinks = [
 	{ label: 'About Us', href: '/about' },
 	{ label: 'Blog', href: '/blog' },
 ];
-const popularTags = [
-	'Game',
-	'iPhone',
-	'TV',
-	'Asus Laptops',
-	'Macbook',
-	'SSD',
-	'Graphics Card',
-	'Power Bank',
-	'Smart TV',
-	'Speaker',
-	'Tablet',
-	'Microwave',
-	'Samsung',
-];
-
 const Footer = () => {
 	const { t } = useTranslation('common');
 	const device = useDeviceDetect();

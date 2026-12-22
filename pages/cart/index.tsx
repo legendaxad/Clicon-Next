@@ -15,7 +15,7 @@ import { GET_CART_SUMMARY } from '../../apollo/user/query';
 import { cartVar, couponVar } from '../../apollo/store';
 import { CartSummary } from '../../libs/types/order/order';
 import { T } from '../../libs/types/common';
-import { getImageUrl } from '../../libs/utils';
+import AppImage from '../../libs/components/common/AppImage';
 import {
 	cartItemKey,
 	removeFromCart,
@@ -127,7 +127,7 @@ const Cart: NextPage = () => {
 												<IconButton className={'remove'} onClick={() => removeFromCart(key)} aria-label={t('Remove')}>
 													<HighlightOffRoundedIcon />
 												</IconButton>
-												<img src={getImageUrl(item.itemImage)} alt={item.itemTitle} />
+												<AppImage src={item.itemImage} alt={item.itemTitle} sizes={'80px'} />
 												<Box className={'texts'}>
 													<Link href={`/shop/detail?id=${item.productId}`}>{item.itemTitle}</Link>
 													{item.itemOptions.length > 0 && (

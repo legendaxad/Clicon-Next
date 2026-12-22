@@ -17,7 +17,7 @@
 				height: 48px;
 			}
 			.menu-btn {
-				color: $white;
+				color: $fixed-white;
 			}
 			.logo-box img {
 				height: 32px;
@@ -25,7 +25,7 @@
 			.icons {
 				display: flex;
 				button {
-					color: $white;
+					color: $fixed-white;
 				}
 				.cart-badge .MuiBadge-badge {
 					background: $white;
@@ -50,7 +50,7 @@
 					outline: none;
 					font-size: 14px;
 				}
-				svg {
+				> svg {
 					color: $gray-900;
 				}
 			}
@@ -83,7 +83,7 @@
 					font-size: 10px;
 					height: 16px;
 					min-width: 16px;
-					color: $white;
+					color: $fixed-white;
 				}
 				&.active {
 					color: $primary;
@@ -132,12 +132,12 @@
 	}
 
 	#footer {
-		background: $gray-900;
+		background: $fixed-gray-900;
 		.footer-container {
 			padding: 32px 16px 24px;
 			align-items: flex-start;
 			gap: 14px;
-			color: $gray-300;
+			color: $fixed-gray-300;
 			font-size: 13px;
 			.logo {
 				height: 36px;
@@ -147,7 +147,7 @@
 			}
 			.phone {
 				font-size: 18px;
-				color: $white;
+				color: $fixed-white;
 				font-weight: 500;
 			}
 			.links {
@@ -156,10 +156,10 @@
 				grid-template-columns: repeat(2, minmax(0, 1fr));
 				gap: 10px;
 				padding: 14px 0;
-				border-top: 1px solid $gray-800;
-				border-bottom: 1px solid $gray-800;
+				border-top: 1px solid $fixed-gray-800;
+				border-bottom: 1px solid $fixed-gray-800;
 				a {
-					color: $gray-300;
+					color: $fixed-gray-300;
 				}
 			}
 			.tags {
@@ -168,16 +168,16 @@
 				gap: 8px;
 				.tag {
 					padding: 6px 10px;
-					border: 1px solid $gray-800;
+					border: 1px solid $fixed-gray-800;
 					border-radius: 2px;
-					color: $white;
+					color: $fixed-white;
 					font-size: 12px;
 				}
 			}
 			.copyright {
 				width: 100%;
 				text-align: center;
-				color: $gray-500;
+				color: $fixed-gray-500;
 				font-size: 12px;
 				margin-top: 8px;
 			}
@@ -196,12 +196,12 @@
 		gap: 8px;
 		padding: 16px;
 		background: $secondary;
-		color: $white;
+		color: $fixed-white;
 		button.MuiIconButton-root {
-			color: $white;
+			color: $fixed-white;
 		}
 		.MuiButton-contained {
-			color: $white;
+			color: $fixed-white;
 			box-shadow: none;
 			font-size: 12px;
 		}
@@ -263,12 +263,89 @@
 			flex-wrap: wrap;
 			gap: 6px;
 			.MuiChip-colorPrimary {
-				color: $white;
+				color: $fixed-white;
 			}
 		}
 		a {
 			color: $secondary-500;
 			font-weight: 600;
 		}
+	}
+}
+
+/** product page: price and Add to Cart stay above the bottom tabs once the buy buttons scroll away **/
+.sticky-buy-bar {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: calc(60px + env(safe-area-inset-bottom));
+	z-index: 1150;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 8px 12px;
+	background: $white;
+	border-top: 1px solid $gray-100;
+	box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.08);
+	transform: translateY(calc(100% + 60px));
+	transition: transform 0.25s ease;
+	&.shown {
+		transform: none;
+	}
+	img {
+		width: 44px;
+		height: 44px;
+		object-fit: contain;
+		flex-shrink: 0;
+	}
+	.bar-text {
+		flex: 1;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+	}
+	.bar-title {
+		font-size: 13px;
+		color: $gray-900;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.price-tag {
+		font-size: 14px;
+	}
+	.add-cart {
+		flex-shrink: 0;
+		gap: 6px;
+		height: 44px;
+		padding: 0 16px;
+		font-size: 13px;
+		font-weight: 700;
+		box-shadow: none;
+		white-space: nowrap;
+		svg {
+			font-size: 20px;
+		}
+	}
+}
+#mobile-wrap .detail-page {
+	padding-bottom: 64px;
+}
+// the back to top button sits above the bottom tabs, and above the buy bar when it shows
+body:has(#mobile-wrap) .MuiIconButton-root.back-to-top {
+	right: 16px;
+	bottom: calc(76px + env(safe-area-inset-bottom));
+	transition:
+		opacity 0.3s ease,
+		transform 0.3s ease,
+		bottom 0.25s ease;
+}
+body:has(#mobile-wrap):has(.sticky-buy-bar.shown) .MuiIconButton-root.back-to-top {
+	bottom: calc(140px + env(safe-area-inset-bottom));
+}
+@media (prefers-reduced-motion: reduce) {
+	.sticky-buy-bar {
+		transition: none;
 	}
 }

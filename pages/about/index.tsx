@@ -11,6 +11,7 @@ import Reveal from '../../libs/components/common/Reveal';
 import ProductLists from '../../libs/components/homepage/ProductLists';
 import NewsletterSection from '../../libs/components/homepage/NewsletterSection';
 import { useTranslation } from 'next-i18next';
+import AppImage from '../../libs/components/common/AppImage';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -49,7 +50,14 @@ const AboutUs: NextPage = () => {
 							))}
 						</ul>
 					</Box>
-					<img className={'intro-image'} src={'/img/about/store.jpg'} alt={'Clicon products'} />
+					<AppImage
+						className={'intro-image'}
+						src={'/img/about/store.jpg'}
+						alt={'Clicon products'}
+						width={1296}
+						height={1072}
+						sizes={'(max-width: 1199px) 100vw, 640px'}
+					/>
 				</Stack>
 			</Stack>
 

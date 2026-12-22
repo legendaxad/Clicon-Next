@@ -142,3 +142,20 @@ export const aboutFeatures: string[] = [
 	'50+ Branches all over the world.',
 	'Over 1 Million Electronics Products',
 ];
+
+/** footer tags and the search box suggestions **/
+export const popularTags = [
+	'Game',
+	'iPhone',
+	'TV',
+	'Asus Laptops',
+	'Macbook',
+	'SSD',
+	'Graphics Card',
+	'Power Bank',
+	'Smart TV',
+	'Speaker',
+	'Tablet',
+	'Microwave',
+	'Samsung',
+];

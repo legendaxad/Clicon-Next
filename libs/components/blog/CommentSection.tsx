@@ -8,10 +8,10 @@ import { CREATE_COMMENT, UPDATE_COMMENT } from '../../../apollo/user/mutation';
 import { userVar } from '../../../apollo/store';
 import { Comment, CommentsInquiry } from '../../types/comment/comment';
 import { CommentGroup, CommentStatus } from '../../enums/comment.enum';
-import { getImageUrl } from '../../utils';
 import { getErrorMessage } from '../../auth';
 import { sweetConfirmAlert, sweetMixinErrorAlert, sweetTopSmallSuccessAlert } from '../../sweetAlert';
 import { useTranslation } from 'next-i18next';
+import AppImage from '../common/AppImage';
 
 interface CommentSectionProps {
 	articleId: string;
@@ -125,7 +125,7 @@ const CommentSection = ({ articleId, onChanged }: CommentSectionProps) => {
 				</h3>
 				{comments.map((comment) => (
 					<Box key={comment._id} className={'comment-item'}>
-						<img src={getImageUrl(comment.memberData?.memberImage)} alt={''} />
+						<AppImage src={comment.memberData?.memberImage} alt={''} width={96} height={96} sizes={'48px'} />
 						<div>
 							<div className={'comment-head'}>
 								<strong>{comment.memberData?.memberFullName ?? t('Clicon user')}</strong>

@@ -39,7 +39,7 @@
 			border-radius: 8px;
 			font-size: 36px;
 			font-weight: 700;
-			color: $white;
+			color: $fixed-white;
 			background: $primary;
 			box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 		}
@@ -149,6 +149,6 @@
 	}
 	.no-data .MuiButton-root {
 		margin-top: 16px;
-		color: $white;
+		color: $fixed-white;
 	}
 }

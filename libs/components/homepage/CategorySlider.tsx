@@ -9,8 +9,8 @@ import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import { GET_CATEGORIES } from '../../../apollo/user/query';
 import { Category } from '../../types/category/category';
 import useDeviceDetect from '../../hooks/useDeviceDetect';
-import { getImageUrl } from '../../utils';
 import { useTranslation } from 'next-i18next';
+import AppImage from '../common/AppImage';
 
 /** "Shop with Categorys" slider on screen 01 **/
 const CategorySlider = () => {
@@ -42,7 +42,7 @@ const CategorySlider = () => {
 						{categories.map((category) => (
 							<SwiperSlide key={category._id}>
 								<div className={'category-item'} onClick={() => router.push(`/shop?category=${category._id}`)}>
-									<img src={getImageUrl(category.categoryImage)} alt={category.categoryName} />
+									<AppImage src={category.categoryImage} alt={category.categoryName} sizes={'160px'} />
 									<span>{t(category.categoryName)}</span>
 								</div>
 							</SwiperSlide>

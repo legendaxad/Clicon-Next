@@ -786,6 +786,7 @@
 			align-items: center;
 			justify-content: space-between;
 			background: #fdfae7;
+			color: $fixed-gray-900;
 			border: 1px solid #f7e99e;
 			border-radius: 4px;
 			h3 {
@@ -795,7 +796,7 @@
 			}
 			p {
 				font-size: 14px;
-				color: $gray-700;
+				color: $fixed-gray-700;
 			}
 			.total {
 				font-size: 28px;
@@ -825,6 +826,7 @@
 				height: 8px;
 				border-radius: 100px;
 				background: #ffe7d6;
+				color: $fixed-gray-900;
 				span {
 					display: block;
 					height: 100%;
@@ -975,6 +977,7 @@
 		}
 		&.cancelled .tracker-head {
 			background: #fdeeee;
+			color: $fixed-gray-900;
 			border-color: #f6c6c6;
 		}
 	}

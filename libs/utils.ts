@@ -1,5 +1,6 @@
 import type { NextRouter } from 'next/router';
 import { REACT_APP_API_URL } from './config';
+import { storeThemeVar } from '../apollo/store';
 
 /** image path from clicon-api uploads/ or a fallback image **/
 export const getImageUrl = (path?: string, fallback: string = '/img/profile/defaultUser.svg'): string => {
@@ -16,4 +17,10 @@ export const formatPrice = (value: number, currency: string = 'USD'): string => 
 export const changeLanguage = async (router: NextRouter, locale: string) => {
 	localStorage.setItem('locale', locale);
 	await router.push(router.asPath, router.asPath, { locale: locale, scroll: false });
+};
+
+/** store light/dark mode, saved like the language; _app puts the class on <html> **/
+export const changeStoreTheme = (mode: 'light' | 'dark') => {
+	localStorage.setItem('storeTheme', mode);
+	storeThemeVar({ mode });
 };

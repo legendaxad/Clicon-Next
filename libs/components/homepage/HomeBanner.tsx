@@ -8,6 +8,7 @@ import CreditCardOutlinedIcon from '@mui/icons-material/CreditCardOutlined';
 import HeadsetMicOutlinedIcon from '@mui/icons-material/HeadsetMicOutlined';
 import { useMoney } from '../common/PriceTag';
 import { useTranslation } from 'next-i18next';
+import AppImage from '../common/AppImage';
 
 const features = [
 	{ icon: <LocalShippingOutlinedIcon />, title: 'FASTED DELIVERY', text: 'Delivery in 24/H' },
@@ -22,6 +23,7 @@ const slides = [
 		title: 'Xbox Consoles',
 		text: 'Save up to 50% on select Xbox games. Get 3 months of PC Game Pass for $2 USD.',
 		image: '/img/banner/xbox.png',
+		imageSize: [225, 280],
 		price: 299,
 		link: '/shop?text=xbox',
 	},
@@ -30,6 +32,7 @@ const slides = [
 		title: 'PlayStation 5',
 		text: 'Lightning fast loading, haptic feedback and 4K gaming with the DualSense controller.',
 		image: '/img/banner/ps5.jpg',
+		imageSize: [480, 480],
 		price: 599,
 		link: '/shop?text=playstation',
 	},
@@ -38,6 +41,7 @@ const slides = [
 		title: 'DJI Camera Drones',
 		text: '4K video, 3-axis gimbal and up to 30 minutes of flight. Free shipping this week.',
 		image: '/img/banner/drone.jpg',
+		imageSize: [480, 480],
 		price: 499,
 		link: '/shop?text=drone',
 	},
@@ -75,7 +79,15 @@ const HomeBanner = () => {
 										</Button>
 									</Link>
 								</Box>
-								<img src={slide.image} alt={slide.title} className={'slide-image'} />
+								<AppImage
+									src={slide.image}
+									alt={slide.title}
+									width={slide.imageSize[0]}
+									height={slide.imageSize[1]}
+									sizes={'(max-width: 1199px) 50vw, 400px'}
+									priority={index === 0}
+									className={'slide-image'}
+								/>
 								<span className={'price-circle'}>{money(slide.price)}</span>
 							</Box>
 						))}
@@ -102,11 +114,11 @@ const HomeBanner = () => {
 									</Button>
 								</Link>
 							</Box>
-							<img src="/img/banner/pixel.png" alt="Google Pixel 6 Pro" />
+							<AppImage src="/img/banner/pixel.png" alt="Google Pixel 6 Pro" width={146} height={166} />
 							<span className={'off-tag'}>{t('29% OFF')}</span>
 						</Box>
 						<Box className={'small-widget light'}>
-							<img src="/img/banner/earbuds.png" alt="Xiaomi FlipBuds Pro" />
+							<AppImage src="/img/banner/earbuds.png" alt="Xiaomi FlipBuds Pro" width={110} height={120} />
 							<Box className={'content'}>
 								<h3>{t('Xiaomi FlipBuds Pro')}</h3>
 								<span className={'price'}>

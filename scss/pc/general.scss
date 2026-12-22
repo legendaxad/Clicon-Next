@@ -11,7 +11,7 @@
 					height: 100%;
 					align-items: center;
 					justify-content: space-between;
-					color: $white;
+					color: $fixed-white;
 					font-size: 14px;
 				}
 				.top-bar-right {
@@ -76,7 +76,7 @@
 							color: $gray-500;
 						}
 					}
-					svg {
+					> svg {
 						color: $gray-900;
 						cursor: pointer;
 					}
@@ -86,7 +86,7 @@
 					align-items: center;
 					gap: 12px;
 					.icon {
-						color: $white;
+						color: $fixed-white;
 						svg {
 							font-size: 30px;
 						}
@@ -127,7 +127,7 @@
 					transition: background 0.2s;
 					&:hover {
 						background: $primary;
-						color: $white;
+						color: $fixed-white;
 					}
 				}
 				.nav-link {
@@ -148,7 +148,7 @@
 						padding: 0 5px;
 						border-radius: 9px;
 						background: $primary;
-						color: $white;
+						color: $fixed-white;
 						font-size: 11px;
 						font-weight: 600;
 						display: flex;
@@ -199,7 +199,7 @@
 	/** FOOTER **/
 	#footer {
 		width: 100%;
-		background: $gray-900;
+		background: $fixed-gray-900;
 		.footer-container {
 			width: 100%;
 			.main {
@@ -212,16 +212,16 @@
 				gap: 12px;
 				strong {
 					margin-bottom: 6px;
-					color: $white;
+					color: $fixed-white;
 					font-size: 16px;
 					font-weight: 500;
 					text-transform: uppercase;
 				}
 				a {
-					color: $gray-400;
+					color: $fixed-gray-400;
 					font-size: 14px;
 					&:hover {
-						color: $white;
+						color: $fixed-white;
 					}
 				}
 				.browse {
@@ -240,23 +240,23 @@
 						margin-bottom: 18px;
 					}
 					.label {
-						color: $gray-500;
+						color: $fixed-gray-500;
 						font-size: 14px;
 					}
 					.phone {
-						color: $white;
+						color: $fixed-white;
 						font-size: 18px;
 						font-weight: 500;
 					}
 					.address {
 						margin-top: 6px;
-						color: $gray-300;
+						color: $fixed-gray-300;
 						font-size: 16px;
 						line-height: 1.5;
 					}
 					.email {
 						margin-top: 6px;
-						color: $white;
+						color: $fixed-white;
 						font-size: 16px;
 						font-weight: 500;
 					}
@@ -267,9 +267,9 @@
 					display: flex;
 					align-items: center;
 					gap: 16px;
-					background: $gray-800;
+					background: $fixed-gray-800;
 					border-radius: 3px;
-					color: $white;
+					color: $fixed-white;
 					cursor: pointer;
 					svg {
 						font-size: 32px;
@@ -291,12 +291,12 @@
 					gap: 8px;
 					.tag {
 						padding: 6px 12px;
-						border: 1px solid $gray-800;
+						border: 1px solid $fixed-gray-800;
 						border-radius: 2px;
-						color: $white;
+						color: $fixed-white;
 						&:hover {
-							border-color: $white;
-							background: $gray-800;
+							border-color: $fixed-white;
+							background: $fixed-gray-800;
 						}
 					}
 				}
@@ -305,9 +305,9 @@
 				height: 72px;
 				align-items: center;
 				justify-content: center;
-				border-top: 1px solid $gray-800;
+				border-top: 1px solid $fixed-gray-800;
 				span {
-					color: $gray-300;
+					color: $fixed-gray-300;
 					font-size: 14px;
 				}
 			}

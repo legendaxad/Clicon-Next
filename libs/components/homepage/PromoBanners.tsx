@@ -4,6 +4,7 @@ import { Box, Button, Stack } from '@mui/material';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import { useMoney } from '../common/PriceTag';
 import { useTranslation } from 'next-i18next';
+import AppImage from '../common/AppImage';
 
 export const FeaturedSide = () => {
 	const { t } = useTranslation('common');
@@ -20,7 +21,11 @@ export const FeaturedSide = () => {
 					{t('SHOP NOW')}
 				</Button>
 			</Link>
-			<img src="/img/banner/keyboard.jpg" alt="Computer and accessories" />
+			<AppImage
+				src="/img/banner/keyboard.jpg"
+				alt="Computer and accessories"
+				sizes={'(max-width: 599px) 100vw, 480px'}
+			/>
 		</Box>
 	);
 };
@@ -31,7 +36,7 @@ export const AccessoriesSide = () => {
 	return (
 		<Stack className={'side-stack'}>
 			<Box className={'promo-tall cream'}>
-				<img src="/img/banner/headphone.jpg" alt="Wireless earbuds" />
+				<AppImage src="/img/banner/headphone.jpg" alt="Wireless earbuds" sizes={'(max-width: 599px) 100vw, 480px'} />
 				<h3>{t('Xiaomi True Wireless Earbuds')}</h3>
 				<p>{t("Escape the noise, It's time to hear the magic with Xiaomi Earbuds.")}</p>
 				<span className={'offer'}>
@@ -78,7 +83,7 @@ export const DoubleBanner = () => {
 							</Button>
 						</Link>
 					</Box>
-					<img src="/img/banner/headphone.jpg" alt="Apple" />
+					<AppImage src="/img/banner/headphone.jpg" alt="Apple" sizes={'(max-width: 599px) 100vw, 480px'} />
 				</Box>
 				<Box className={'promo-wide dark'}>
 					<Box className={'content'}>
@@ -91,7 +96,7 @@ export const DoubleBanner = () => {
 							</Button>
 						</Link>
 					</Box>
-					<img src="/img/banner/pixel.png" alt="Smartphone" />
+					<AppImage src="/img/banner/pixel.png" alt="Smartphone" width={146} height={166} />
 				</Box>
 			</Stack>
 		</Stack>
@@ -116,7 +121,7 @@ export const MacbookBanner = () => {
 				</Box>
 				<Box className={'image'}>
 					<span className={'price-circle'}>{money(1999)}</span>
-					<img src="/img/banner/macbook.jpg" alt="Macbook Pro" />
+					<AppImage src="/img/banner/macbook.jpg" alt="Macbook Pro" sizes={'(max-width: 599px) 100vw, 480px'} />
 				</Box>
 			</Stack>
 		</Stack>

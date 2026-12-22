@@ -1,6 +1,6 @@
 /** MOBILE: home page (01). Same markup as desktop, stacked into one column **/
 #mobile-wrap .home-page {
-	gap: 36px;
+	gap: 48px;
 	padding-bottom: 40px;
 
 	.section-head {
@@ -185,6 +185,10 @@
 		}
 		.products-box {
 			order: 1;
+			min-width: 0;
+		}
+		.right {
+			width: 100%;
 			min-width: 0;
 		}
 		.tabs {

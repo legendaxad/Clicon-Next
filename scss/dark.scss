@@ -1,0 +1,37 @@
+/** STORE DARK MODE: the theme variables in app.scss recolor most of the store, these are the spots they can't **/
+@import '/scss/variables.scss';
+
+// plain inputs take the colors of the box they sit in, not the browser's own dark grey
+:where(html.dark-store) :where(input, textarea, select) {
+	background-color: transparent;
+	color: inherit;
+}
+
+html.dark-store #pc-wrap,
+html.dark-store #mobile-wrap {
+	// buyer dashboard tiles: soft color tints in place of the pastel boxes
+	.mypage .stat-boxes .stat-box {
+		color: inherit;
+		&.total {
+			background: rgba($secondary-500, 0.14);
+		}
+		&.pending {
+			background: rgba($primary, 0.14);
+		}
+		&.completed {
+			background: rgba($success, 0.14);
+		}
+	}
+
+	// the Macbook picture blends into the banner with multiply, which needs a backdrop behind it
+	.home-page .macbook-banner {
+		background: var(--page);
+	}
+
+	// product pictures have white backgrounds, so their tiles get soft corners instead of a hard white square
+	.product-card .image-box,
+	.product-gallery .main-image,
+	.product-row img {
+		border-radius: 4px;
+	}
+}

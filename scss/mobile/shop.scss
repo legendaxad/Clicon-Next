@@ -40,7 +40,24 @@
 		gap: 8px;
 		padding: 10px 12px;
 		.chips {
-			flex-wrap: wrap;
+			flex-wrap: nowrap;
+			width: 100%;
+			overflow-x: auto;
+			scrollbar-width: none;
+			&::-webkit-scrollbar {
+				display: none;
+			}
+			.label {
+				display: none;
+			}
+			.chip,
+			.clear-filters {
+				flex-shrink: 0;
+				white-space: nowrap;
+			}
+		}
+		&:not(:has(.chip)) .chips {
+			display: none;
 		}
 	}
 	.shop-grid {
@@ -77,7 +94,7 @@
 			bottom: 0;
 			margin-top: 16px;
 			height: 48px;
-			color: $white;
+			color: $fixed-white;
 			box-shadow: none;
 			font-weight: 700;
 		}

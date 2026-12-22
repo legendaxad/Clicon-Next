@@ -95,7 +95,7 @@
 			}
 			.yellow {
 				background: $warning;
-				color: $gray-900;
+				color: $fixed-gray-900;
 				padding: 6px 12px;
 				border-radius: 2px;
 				font-weight: 600;
@@ -154,30 +154,68 @@
 		}
 	}
 	.active-filters {
-		height: 44px;
-		padding: 0 24px;
+		min-height: 52px;
+		padding: 8px 24px;
 		background: $gray-50;
 		border-radius: 4px;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
+		gap: 16px;
 		.chips {
 			display: flex;
 			align-items: center;
-			gap: 16px;
+			flex-wrap: wrap;
+			gap: 8px;
 			font-size: 14px;
 			.label,
 			.none {
 				color: $gray-600;
 			}
+			.label {
+				margin-right: 4px;
+			}
+			// the whole pill is the remove button, so one tap is enough on phones
 			.chip {
-				display: flex;
+				display: inline-flex;
 				align-items: center;
-				gap: 4px;
+				gap: 6px;
+				height: 34px;
+				padding: 0 10px 0 14px;
+				border: 1px solid rgba($primary, 0.35);
+				border-radius: 100px;
+				background: $white;
+				font: inherit;
+				font-size: 13px;
+				color: $gray-900;
+				cursor: pointer;
+				animation: chip-in 0.2s ease;
+				transition:
+					background 0.2s ease,
+					border-color 0.2s ease;
 				svg {
-					font-size: 14px;
-					color: $gray-500;
-					cursor: pointer;
+					font-size: 16px;
+					color: $primary;
+				}
+				&:hover,
+				&:focus-visible {
+					background: rgba($primary, 0.08);
+					border-color: $primary;
+					outline: none;
+				}
+			}
+			.clear-filters {
+				height: 34px;
+				padding: 0 8px;
+				border: none;
+				background: none;
+				font: inherit;
+				font-size: 13px;
+				font-weight: 600;
+				color: $secondary;
+				cursor: pointer;
+				&:hover {
+					text-decoration: underline;
 				}
 			}
 		}
@@ -205,7 +243,7 @@
 	.MuiPaginationItem-root {
 		border: 1px solid $gray-100;
 		&.Mui-selected {
-			color: $white;
+			color: $fixed-white;
 		}
 	}
 }
@@ -213,6 +251,8 @@
 .search-suggestions {
 	position: absolute;
 	top: 52px;
+	max-height: min(640px, calc(100vh - 160px));
+	overflow-y: auto;
 	left: 0;
 	right: 0;
 	z-index: 20;
@@ -256,6 +296,117 @@
 			font-weight: 600;
 			color: $primary;
 		}
+		mark {
+			background: none;
+			color: $gray-900;
+			font-weight: 700;
+		}
+	}
+	.search-note {
+		padding: 12px 8px;
+		font-size: 14px;
+		color: $gray-600;
+	}
+	.search-group {
+		padding: 4px 0 8px;
+		& + .search-group {
+			border-top: 1px solid $gray-50;
+			padding-top: 12px;
+		}
+	}
+	.group-head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+	.group-title {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		padding: 4px 8px 8px;
+		font-size: 12px;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: $gray-500;
+		svg {
+			font-size: 18px;
+			color: $primary;
+		}
+	}
+	.clear-all {
+		padding: 4px 8px 8px;
+		font-size: 12px;
+		font-weight: 600;
+		color: $secondary;
+		cursor: pointer;
+	}
+	.recent {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 4px 4px 4px 8px;
+		border-radius: 3px;
+		font-size: 14px;
+		color: $gray-700;
+		cursor: pointer;
+		> svg {
+			font-size: 20px;
+			color: $gray-400;
+		}
+		span {
+			flex: 1;
+			min-width: 0;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+		.MuiIconButton-root {
+			padding: 6px;
+			color: $gray-400;
+			svg {
+				font-size: 16px;
+			}
+		}
+		&.active {
+			background: $gray-50;
+		}
+	}
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		padding: 0 8px;
+	}
+	.chip {
+		padding: 6px 12px;
+		border: 1px solid $gray-100;
+		border-radius: 100px;
+		font-size: 13px;
+		color: $gray-700;
+		cursor: pointer;
+		transition:
+			border-color 0.2s ease,
+			color 0.2s ease,
+			background 0.2s ease;
+		&:hover {
+			border-color: $primary;
+			color: $primary;
+			background: rgba($primary, 0.06);
+		}
+	}
+}
+.search-box {
+	input[type='search']::-webkit-search-cancel-button {
+		display: none;
+	}
+	.clear-text {
+		padding: 4px;
+		margin-right: 4px;
+		color: $gray-400;
+		svg {
+			font-size: 18px;
+		}
 	}
 }
 
@@ -268,5 +419,17 @@
 			background: $gray-50;
 			color: $gray-900;
 		}
+	}
+}
+
+@keyframes chip-in {
+	from {
+		opacity: 0;
+		transform: scale(0.9);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.shop-page .active-filters .chips .chip {
+		animation: none;
 	}
 }

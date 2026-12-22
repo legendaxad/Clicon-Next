@@ -9,7 +9,7 @@ import CheckCircleOutlineRoundedIcon from '@mui/icons-material/CheckCircleOutlin
 import CancelOutlinedIcon from '@mui/icons-material/CancelOutlined';
 import { Order, OrderItem } from '../../types/order/order';
 import { OrderStatus } from '../../enums/order.enum';
-import { getImageUrl } from '../../utils';
+import AppImage from '../common/AppImage';
 import { useMoney } from '../common/PriceTag';
 import { paymentLabel } from './PaymentOptions';
 import { useTranslation } from 'next-i18next';
@@ -115,7 +115,7 @@ const OrderTracker = ({ order, index, count, itemAction }: OrderTrackerProps) =>
 					</h4>
 					{order.orderItems.map((item, itemIndex) => (
 						<Box key={itemIndex} className={'item'}>
-							<img src={getImageUrl(item.itemImage)} alt={item.itemTitle} />
+							<AppImage src={item.itemImage} alt={item.itemTitle} sizes={'80px'} />
 							<Box className={'info'}>
 								<p>{item.itemTitle}</p>
 								{item.itemOptions.length > 0 && (

@@ -6,9 +6,9 @@ import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import { cartVar } from '../../../apollo/store';
 import { cartItemKey, removeFromCart } from '../../shop';
-import { getImageUrl } from '../../utils';
 import { useMoney } from '../common/PriceTag';
 import { useTranslation } from 'next-i18next';
+import AppImage from '../common/AppImage';
 
 interface CartPopupProps {
 	anchorEl: HTMLElement | null;
@@ -53,7 +53,7 @@ const CartPopup = ({ anchorEl, onClose }: CartPopupProps) => {
 						const key = cartItemKey(item);
 						return (
 							<Box key={key} className={'cart-popup-item'}>
-								<img src={getImageUrl(item.itemImage)} alt={item.itemTitle} />
+								<AppImage src={item.itemImage} alt={item.itemTitle} sizes={'80px'} />
 								<Box className={'info'}>
 									<p onClick={() => goHandler(`/shop/detail?id=${item.productId}`)}>{item.itemTitle}</p>
 									{item.itemOptions.length > 0 && (

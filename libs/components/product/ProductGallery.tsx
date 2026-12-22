@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { IconButton, Stack } from '@mui/material';
 import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
-import { getImageUrl } from '../../utils';
+import AppImage from '../common/AppImage';
 
 const VISIBLE = 6;
 
@@ -27,7 +27,7 @@ const ProductGallery = ({ images, title }: { images: string[]; title: string }) 
 	return (
 		<Stack className={'product-gallery'}>
 			<div className={'main-image'}>
-				<img src={getImageUrl(images[active])} alt={title} />
+				<AppImage src={images[active]} alt={title} sizes={'(max-width: 899px) 100vw, 600px'} priority />
 			</div>
 			{images.length > 1 && (
 				<Stack className={'thumbs'}>
@@ -40,7 +40,7 @@ const ProductGallery = ({ images, title }: { images: string[]; title: string }) 
 							className={`thumb ${start + index === active ? 'active' : ''}`}
 							onClick={() => setActive(start + index)}
 						>
-							<img src={getImageUrl(image)} alt={title} />
+							<AppImage src={image} alt={title} sizes={'96px'} />
 						</div>
 					))}
 					<IconButton className={'arrow right'} onClick={() => moveHandler(1)}>

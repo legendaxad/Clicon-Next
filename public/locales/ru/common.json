@@ -1140,5 +1140,13 @@
 	"City": "Город",
 	"Zip Code": "Индекс",
 	"5 or fewer left": "осталось 5 или меньше",
-	"reviews": "отзывов"
+	"reviews": "отзывов",
+	"Popular searches": "Популярные запросы",
+	"Recent searches": "Недавние запросы",
+	"Clear all": "Очистить всё",
+	"Trending now": "Сейчас в тренде",
+	"Searching...": "Ищем...",
+	"No products match \"": "Нет товаров по запросу \"",
+	"Clear": "Очистить",
+	"In Stock": "В наличии"
 }

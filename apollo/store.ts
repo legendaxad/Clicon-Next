@@ -3,6 +3,9 @@ import { CustomJwtPayload } from '../libs/types/customJwtPayload';
 
 export const themeVar = makeVar<{ mode: 'light' | 'dark' }>({ mode: 'light' });
 
+/** the store has its own light/dark choice, separate from the panels **/
+export const storeThemeVar = makeVar<{ mode: 'light' | 'dark' }>({ mode: 'light' });
+
 export const userVar = makeVar<CustomJwtPayload>({
 	_id: '',
 	memberType: '',

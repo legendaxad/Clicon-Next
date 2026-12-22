@@ -1,14 +1,15 @@
 #pc-wrap .home-page,
 #mobile-wrap .home-page {
-	gap: 72px;
-	padding-bottom: 72px;
+	// roomy sections so the page breathes between product rows
+	gap: 104px;
+	padding-bottom: 104px;
 
 	.section-head {
 		width: 100%;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		margin-bottom: 24px;
+		margin-bottom: 32px;
 		h2 {
 			font-size: 24px;
 			font-weight: 600;
@@ -142,7 +143,7 @@
 			border-radius: 50%;
 			border: 4px solid $white;
 			background: $secondary-500;
-			color: $white;
+			color: $fixed-white;
 			font-size: 22px;
 			font-weight: 600;
 			display: flex;
@@ -179,8 +180,8 @@
 				}
 			}
 			&.dark {
-				background: $gray-900;
-				color: $white;
+				background: $fixed-gray-900;
+				color: $fixed-white;
 				.eyebrow {
 					color: $warning;
 				}
@@ -195,7 +196,7 @@
 					top: 20px;
 					right: 24px;
 					background: $warning;
-					color: $gray-900;
+					color: $fixed-gray-900;
 					padding: 8px 16px;
 					font-weight: 600;
 					border-radius: 2px;
@@ -318,7 +319,7 @@
 			border: none;
 			border-radius: 50%;
 			background: $primary;
-			color: $white;
+			color: $fixed-white;
 			display: flex;
 			align-items: center;
 			justify-content: center;
@@ -411,12 +412,14 @@
 		}
 		&.yellow {
 			background: #f3de6d;
+			color: $fixed-gray-900;
 			.eyebrow {
 				color: $danger;
 			}
 		}
 		&.cream {
 			background: #fff3d1;
+			color: $fixed-gray-900;
 			height: auto;
 			padding: 24px 32px;
 			img {
@@ -435,20 +438,20 @@
 		text-align: center;
 		&.navy {
 			background: #124261;
-			color: $white;
+			color: $fixed-white;
 			h3 {
 				font-size: 28px;
 				font-weight: 600;
 			}
 			p {
-				color: $white;
+				color: $fixed-white;
 				opacity: 0.85;
 				strong {
 					color: $warning;
 				}
 			}
 			.eyebrow {
-				color: $white;
+				color: $fixed-white;
 				background: rgba(255, 255, 255, 0.12);
 				padding: 6px 12px;
 				border-radius: 2px;
@@ -501,10 +504,10 @@
 			}
 		}
 		&.dark {
-			background: $gray-900;
-			color: $white;
+			background: $fixed-gray-900;
+			color: $fixed-white;
 			p {
-				color: $gray-300;
+				color: $fixed-gray-300;
 			}
 			img {
 				width: 200px;
@@ -522,15 +525,16 @@
 	}
 	.badge-blue {
 		background: $secondary-500;
-		color: $white;
+		color: $fixed-white;
 	}
 	.badge-yellow {
 		background: $warning;
-		color: $gray-900;
+		color: $fixed-gray-900;
 	}
 	.macbook-banner .container {
 		height: 424px;
 		background: #ffe7d6;
+		color: $fixed-gray-900;
 		border-radius: 4px;
 		padding: 0 72px;
 		align-items: center;
@@ -563,8 +567,9 @@
 				width: 100px;
 				height: 100px;
 				border-radius: 50%;
-				border: 4px solid $white;
+				border: 4px solid $fixed-white;
 				background: #ffcea4;
+				color: $fixed-gray-900;
 				font-size: 22px;
 				font-weight: 600;
 				display: flex;
@@ -583,7 +588,7 @@
 /** SUBSCRIBE TO OUR NEWSLETTER (01) **/
 #pc-wrap .home-page .newsletter-section,
 #mobile-wrap .home-page .newsletter-section {
-	margin-bottom: -72px;
+	margin-bottom: -104px;
 	padding: 72px 0;
 	background: $secondary;
 	.container {
@@ -595,13 +600,13 @@
 			font-size: 32px;
 			line-height: 40px;
 			font-weight: 600;
-			color: $white;
+			color: $fixed-white;
 		}
 		p {
 			max-width: 536px;
 			font-size: 16px;
 			line-height: 24px;
-			color: rgba($white, 0.7);
+			color: rgba($fixed-white, 0.7);
 			margin-bottom: 20px;
 		}
 		.newsletter-form {
@@ -611,17 +616,17 @@
 			margin-top: 32px;
 			padding-top: 32px;
 			width: 424px;
-			border-top: 1px solid rgba($white, 0.16);
+			border-top: 1px solid rgba($fixed-white, 0.16);
 			display: flex;
 			justify-content: space-between;
 			align-items: center;
 			.brand {
-				color: rgba($white, 0.8);
+				color: rgba($fixed-white, 0.8);
 				font-weight: 700;
 				font-size: 18px;
 				transition: color 0.2s;
 				&:hover {
-					color: $white;
+					color: $fixed-white;
 				}
 				&.google {
 					font-weight: 500;

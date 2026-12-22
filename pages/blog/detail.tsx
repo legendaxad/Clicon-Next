@@ -21,13 +21,13 @@ import { BoardArticle } from '../../libs/types/board-article/board-article';
 import { BoardArticleCategory } from '../../libs/enums/board-article.enum';
 import { Message } from '../../libs/enums/common.enum';
 import { T } from '../../libs/types/common';
-import { getImageUrl } from '../../libs/utils';
 import { getErrorMessage } from '../../libs/auth';
 import { sweetMixinErrorAlert, sweetTopSmallSuccessAlert } from '../../libs/sweetAlert';
 import ArticleMeta from '../../libs/components/blog/ArticleMeta';
 import BlogSidebar from '../../libs/components/blog/BlogSidebar';
 import CommentSection from '../../libs/components/blog/CommentSection';
 import { useTranslation } from 'next-i18next';
+import AppImage from '../../libs/components/common/AppImage';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -105,7 +105,14 @@ const BlogDetail: NextPage = () => {
 		<Stack className={'blog-detail-page'}>
 			<Stack className={'container column'}>
 				{article ? (
-					<img className={'hero-image'} src={getImageUrl(article.articleImage)} alt={article.articleTitle} />
+					<AppImage
+						className={'hero-image'}
+						src={article.articleImage}
+						alt={article.articleTitle}
+						width={760}
+						height={520}
+						sizes={'(max-width: 1199px) 100vw, 900px'}
+					/>
 				) : (
 					<Skeleton variant="rounded" className={'hero-image'} />
 				)}
@@ -118,7 +125,7 @@ const BlogDetail: NextPage = () => {
 								<h1>{article.articleTitle}</h1>
 								<Box className={'author-row'}>
 									<Box className={'author'}>
-										<img src={getImageUrl(article.memberData?.memberImage)} alt={''} />
+										<AppImage src={article.memberData?.memberImage} alt={''} width={96} height={96} sizes={'48px'} />
 										<strong>{article.memberData?.memberFullName ?? t('Clicon')}</strong>
 										<span className={'views'}>
 											<VisibilityOutlinedIcon /> {article.articleViews}

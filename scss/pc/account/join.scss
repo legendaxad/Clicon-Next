@@ -60,7 +60,7 @@
 			.submit {
 				height: 48px;
 				margin-top: 4px;
-				color: $white;
+				color: $fixed-white;
 				font-weight: 700;
 			}
 			.or {
@@ -279,7 +279,7 @@
 			left: 24px;
 			padding: 8px 14px;
 			background: $warning;
-			color: $gray-900;
+			color: $fixed-gray-900;
 			font-weight: 700;
 			font-size: 16px;
 			border-radius: 2px;
@@ -345,7 +345,7 @@
 	.MuiButton-root {
 		height: 48px;
 		padding: 0 24px;
-		color: $white;
+		color: $fixed-white;
 		font-weight: 700;
 		white-space: nowrap;
 	}

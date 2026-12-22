@@ -1140,5 +1140,13 @@
 	"City": "도시",
 	"Zip Code": "우편번호",
 	"5 or fewer left": "5개 이하 남음",
-	"reviews": "개 리뷰"
+	"reviews": "개 리뷰",
+	"Popular searches": "인기 검색어",
+	"Recent searches": "최근 검색어",
+	"Clear all": "모두 지우기",
+	"Trending now": "지금 인기 상품",
+	"Searching...": "검색 중...",
+	"No products match \"": "일치하는 상품이 없습니다: \"",
+	"Clear": "지우기",
+	"In Stock": "재고 있음"
 }

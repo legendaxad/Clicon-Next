@@ -2,6 +2,41 @@
 @import 'variables.scss';
 @import 'reset.scss';
 
+/** store colors: light follows the Figma, dark is picked in the top bar (html.dark-store, set in _document and Top) **/
+:root {
+	--page: #{$fixed-white};
+	--white: #{$fixed-white};
+	--gray-50: #{$fixed-gray-50};
+	--gray-100: #{$fixed-gray-100};
+	--gray-300: #{$fixed-gray-300};
+	--gray-400: #{$fixed-gray-400};
+	--gray-500: #{$fixed-gray-500};
+	--gray-600: #{$fixed-gray-600};
+	--gray-700: #{$fixed-gray-700};
+	--gray-800: #{$fixed-gray-800};
+	--gray-900: #{$fixed-gray-900};
+}
+html.dark-store {
+	color-scheme: dark;
+	--page: #121519;
+	--white: #191c20;
+	--gray-50: #22272c;
+	--gray-100: #2f353a;
+	--gray-300: #4d565c;
+	--gray-400: #6e797f;
+	--gray-500: #8d989e;
+	--gray-600: #a5afb4;
+	--gray-700: #bcc5c9;
+	--gray-800: #d3d9dc;
+	--gray-900: #eef1f2;
+}
+
+// next/image pictures size like a plain <img>: page rules set the box, the width and height only keep the shape
+:where(img[data-nimg]) {
+	width: auto;
+	height: auto;
+}
+
 a {
 	white-space: nowrap;
 	text-decoration: none;
@@ -19,6 +54,8 @@ p {
 body {
 	font-family: $font;
 	color: $gray-900;
+	background: var(--page);
+	transition: background 0.2s ease;
 	&::-webkit-scrollbar {
 		width: 9px;
 	}

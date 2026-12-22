@@ -9,6 +9,7 @@ import { Category } from '../../types/category/category';
 import { ProductsInquiry } from '../../types/product/product.input';
 import { useMoney } from '../common/PriceTag';
 import { useTranslation } from 'next-i18next';
+import AppImage from '../common/AppImage';
 
 export const PRICE_MAX = 10000;
 export const popularBrands = [
@@ -181,7 +182,7 @@ const ShopFilter = ({ searchFilter, setFilter }: ShopFilterProps) => {
 			</Box>
 
 			<Box className={'filter-banner'}>
-				<img src="/img/banner/macbook.jpg" alt="Macbook" />
+				<AppImage src="/img/banner/macbook.jpg" alt="Macbook" sizes={'312px'} />
 				<h3>{t('Heavy on Features. Light on Price.')}</h3>
 				<p>
 					{t('Only for:')}{' '}

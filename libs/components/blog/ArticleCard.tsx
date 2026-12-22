@@ -3,10 +3,10 @@ import Link from 'next/link';
 import { Box, Button } from '@mui/material';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import { BoardArticle } from '../../types/board-article/board-article';
-import { getImageUrl } from '../../utils';
 import { articleCategoryLabels } from '../../content';
 import ArticleMeta from './ArticleMeta';
 import { useTranslation } from 'next-i18next';
+import AppImage from '../common/AppImage';
 
 interface ArticleCardProps {
 	article: BoardArticle;
@@ -20,7 +20,13 @@ const ArticleCard = ({ article }: ArticleCardProps) => {
 	return (
 		<Box className={'article-card'}>
 			<Link href={href} className={'article-image'}>
-				<img src={getImageUrl(article.articleImage)} alt={article.articleTitle} />
+				<AppImage
+					src={article.articleImage}
+					alt={article.articleTitle}
+					width={760}
+					height={520}
+					sizes={'(max-width: 599px) 100vw, (max-width: 1199px) 50vw, 420px'}
+				/>
 				<span className={'article-badge'}>{t(articleCategoryLabels[article.articleCategory])}</span>
 			</Link>
 			<Box className={'article-body'}>

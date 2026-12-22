@@ -17,6 +17,7 @@ import { Product } from '../../libs/types/product/product';
 import { Direction } from '../../libs/enums/common.enum';
 import { T } from '../../libs/types/common';
 import useLikeProduct from '../../libs/hooks/useLikeProduct';
+import useDeviceDetect from '../../libs/hooks/useDeviceDetect';
 import { useTranslation } from 'next-i18next';
 
 export const getStaticProps = async ({ locale }: any) => ({
@@ -48,6 +49,7 @@ const RelatedColumn = ({ title, search, exclude }: { title: string; search: T; e
 /** screen 08 Product details **/
 const ProductDetail: NextPage = () => {
 	const { t } = useTranslation('common');
+	const device = useDeviceDetect();
 	const router = useRouter();
 	const productId = router.query.id as string;
 	const [product, setProduct] = useState<Product | null>(null);
@@ -131,6 +133,7 @@ const ProductDetail: NextPage = () => {
 							product={product}
 							likeProductHandler={likeProductHandler}
 							className={stockFlash ? 'stock-flash' : ''}
+							stickyBar={device === 'mobile'}
 						/>
 					</Stack>
 					<ProductTabs product={product} />

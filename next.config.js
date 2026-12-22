@@ -1,6 +1,18 @@
+const apiUrl = new URL(process.env.REACT_APP_API_URL || 'http://localhost:3007');
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
 	reactStrictMode: true,
+	images: {
+		remotePatterns: [
+			{
+				protocol: apiUrl.protocol.replace(':', ''),
+				hostname: apiUrl.hostname,
+				port: apiUrl.port,
+				pathname: '/uploads/**',
+			},
+		],
+	},
 	env: {
 		REACT_APP_API_URL: process.env.REACT_APP_API_URL,
 		REACT_APP_API_GRAPHQL_URL: process.env.REACT_APP_API_GRAPHQL_URL,

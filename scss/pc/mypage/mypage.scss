@@ -41,7 +41,7 @@
 			}
 			&.active {
 				background: $primary;
-				color: $white;
+				color: $fixed-white;
 				font-weight: 600;
 			}
 		}
@@ -245,18 +245,21 @@
 				}
 				&.total {
 					background: #eaf6fe;
+					color: $fixed-gray-900;
 					svg {
 						color: $secondary-500;
 					}
 				}
 				&.pending {
 					background: #fff3eb;
+					color: $fixed-gray-900;
 					svg {
 						color: $primary;
 					}
 				}
 				&.completed {
 					background: #eaf7e9;
+					color: $fixed-gray-900;
 					svg {
 						color: $success;
 					}
@@ -309,7 +312,7 @@
 				width: 48px;
 				height: 48px;
 				font-weight: 700;
-				color: $white;
+				color: $fixed-white;
 				background: $primary;
 			}
 			span {
@@ -367,7 +370,7 @@
 		}
 		.MuiButton-root {
 			margin-top: 12px;
-			color: $white;
+			color: $fixed-white;
 			box-shadow: none;
 		}
 	}
@@ -405,7 +408,7 @@
 			&.active {
 				background: $primary;
 				border-color: $primary;
-				color: $white;
+				color: $fixed-white;
 			}
 		}
 	}
@@ -570,7 +573,7 @@
 		.save-btn {
 			height: 44px;
 			padding: 0 24px;
-			color: $white;
+			color: $fixed-white;
 			font-weight: 700;
 		}
 	}
@@ -583,7 +586,7 @@
 	height: 184px;
 	padding: 24px;
 	border-radius: 6px;
-	color: $white;
+	color: $fixed-white;
 	display: flex;
 	flex-direction: column;
 	overflow: hidden;
@@ -600,7 +603,7 @@
 		width: 200px;
 		height: 200px;
 		border-radius: 50%;
-		background: rgba($white, 0.08);
+		background: rgba($fixed-white, 0.08);
 	}
 	&.visa,
 	&.other {
@@ -622,10 +625,10 @@
 			letter-spacing: 1px;
 		}
 		button {
-			color: rgba($white, 0.8);
+			color: rgba($fixed-white, 0.8);
 			z-index: 1;
 			&:hover {
-				color: $white;
+				color: $fixed-white;
 			}
 		}
 	}
@@ -635,6 +638,7 @@
 		height: 26px;
 		border-radius: 4px;
 		background: linear-gradient(135deg, #f0d77a, #c9a640);
+		color: $fixed-gray-900;
 	}
 	.number {
 		margin-top: 16px;
@@ -768,7 +772,7 @@
 		align-self: flex-start;
 		height: 48px;
 		padding: 0 32px;
-		color: $white;
+		color: $fixed-white;
 		font-weight: 700;
 	}
 }

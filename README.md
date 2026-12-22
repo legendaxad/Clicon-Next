@@ -37,6 +37,16 @@ The desktop container is 1320px like the Figma and shrinks on 1200px to 1367px l
 On tablets the mobile tree shows 3 or 4 product columns (`scss/mobile/tablet.scss`).
 The admin and seller panels have a light and a dark theme (toggle in the panel header). Under 1200px their menu shrinks to icons, grids use fewer columns and wide tables scroll inside their card.
 
+## Dark mode and store UI
+
+- The store has its own light and dark mode (sun and moon button in the top bar, kept in `localStorage` as `storeTheme`). The panels keep their own switch.
+- Grays in `scss/variables.scss` are CSS variables (`$gray-900: var(--gray-900)`), their light and dark values live in `scss/app.scss`. Use `$fixed-*` for color math and for spots that must look the same in both modes (footer, text on orange or blue, pastel banners). The few dark-only fixes are in `scss/dark.scss`.
+- Store pictures go through `AppImage` (next/image): resized webp files, lazy loading and a fixed shape. Allowed image hosts come from `REACT_APP_API_URL` in `next.config.js`.
+- Search box: recent searches (`localStorage` `recentSearches`), popular searches, trending products, and suggestions with photo and price while typing.
+- Product page on phones: a bar with the price and Add to Cart stays above the bottom tabs once the buy buttons scroll away.
+- `/shop` shows each chosen filter as a chip, a tap removes it, Clear all removes every filter.
+- The newsletter popup waits for 20 seconds and 60% of the home page (or the mouse leaving the window), then stays away two weeks. "Just bought" toasts come at most once a minute, three times a visit, never on phones or while paying.
+
 ## Languages
 
 - English, Korean and Russian, same set as nestar-client (`en`, `kr`, `ru` in `next-i18next.config.js`)

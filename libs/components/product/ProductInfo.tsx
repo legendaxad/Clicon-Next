@@ -1,8 +1,8 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
 import { useReactiveVar } from '@apollo/client';
 import Link from 'next/link';
-import { Avatar, Box, Button, Divider, IconButton, MenuItem, Select, Stack } from '@mui/material';
+import { Avatar, Box, Button, Divider, IconButton, MenuItem, Portal, Select, Stack } from '@mui/material';
 import RemoveRoundedIcon from '@mui/icons-material/RemoveRounded';
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
 import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
@@ -23,6 +23,7 @@ import RatingStars from '../common/RatingStars';
 import PriceTag from '../common/PriceTag';
 import FollowButton from '../common/FollowButton';
 import { getImageUrl } from '../../utils';
+import AppImage from '../common/AppImage';
 import { useTranslation } from 'next-i18next';
 
 const groupLabel: { [key: string]: string } = {
@@ -36,15 +37,18 @@ interface ProductInfoProps {
 	product: Product;
 	likeProductHandler?: (user: T, id: string) => void;
 	className?: string;
+	stickyBar?: boolean;
 }
 
-const ProductInfo = ({ product, likeProductHandler, className = '' }: ProductInfoProps) => {
+const ProductInfo = ({ product, likeProductHandler, className = '', stickyBar = false }: ProductInfoProps) => {
 	const { t } = useTranslation('common');
 	const router = useRouter();
 	const user = useReactiveVar(userVar);
 	const compareList = useReactiveVar(compareVar);
 	const [selected, setSelected] = useState<{ [group: string]: string }>(getDefaultOptions(product));
 	const [quantity, setQuantity] = useState<number>(1);
+	const [barShown, setBarShown] = useState<boolean>(false);
+	const buyLineRef = useRef<HTMLDivElement>(null);
 	const groups = getOptionGroups(product);
 	const variant = useMemo(() => getVariantState(product, selected), [product, selected]);
 	const liked = !!product?.meLiked?.[0]?.myFavorite;
@@ -55,6 +59,16 @@ const ProductInfo = ({ product, likeProductHandler, className = '' }: ProductInf
 		setSelected(getDefaultOptions(product));
 		setQuantity(1);
 	}, [product._id]);
+
+	useEffect(() => {
+		// the bottom bar shows once the buy buttons scroll up out of view
+		const buyLine = buyLineRef.current;
+		if (!stickyBar || !buyLine) return;
+		const scrollHandler = () => setBarShown(buyLine.getBoundingClientRect().bottom < 0);
+		scrollHandler();
+		window.addEventListener('scroll', scrollHandler, { passive: true });
+		return () => window.removeEventListener('scroll', scrollHandler);
+	}, [stickyBar]);
 
 	useEffect(() => {
 		if (quantity > variant.stock) setQuantity(Math.max(variant.stock, 1));
@@ -193,7 +207,7 @@ const ProductInfo = ({ product, likeProductHandler, className = '' }: ProductInf
 				</Box>
 			)}
 
-			<Box className={'buy-line'}>
+			<Box className={'buy-line'} ref={buyLineRef}>
 				<Box className={'quantity'}>
 					<IconButton onClick={() => setQuantity(Math.max(quantity - 1, 1))} disabled={quantity <= 1}>
 						<RemoveRoundedIcon />
@@ -248,6 +262,34 @@ const ProductInfo = ({ product, likeProductHandler, className = '' }: ProductInf
 					))}
 				</Box>
 			</Box>
+			{stickyBar && (
+				<Portal>
+					<Box className={`sticky-buy-bar ${barShown ? 'shown' : ''}`} aria-hidden={!barShown}>
+						<AppImage src={product.productImages[0]} alt={product.productTitle} width={96} height={96} sizes={'48px'} />
+						<Box className={'bar-text'}>
+							<span className={'bar-title'}>{product.productTitle}</span>
+							<PriceTag price={variant.price} salePrice={variant.salePrice} />
+						</Box>
+						<Button
+							variant="contained"
+							className={'add-cart'}
+							disabled={variant.stock < 1}
+							tabIndex={barShown ? 0 : -1}
+							onClick={() =>
+								addToCart(
+									product,
+									quantity,
+									selected,
+									document.querySelector('.detail-top .product-gallery .main-image'),
+								)
+							}
+						>
+							<ShoppingCartOutlinedIcon />
+							{variant.stock < 1 ? t('Out of Stock') : t('ADD TO CART')}
+						</Button>
+					</Box>
+				</Portal>
+			)}
 		</Stack>
 	);
 };

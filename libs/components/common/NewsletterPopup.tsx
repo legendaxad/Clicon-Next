@@ -7,11 +7,14 @@ import useDeviceDetect from '../../hooks/useDeviceDetect';
 import { userVar } from '../../../apollo/store';
 import { MemberType } from '../../enums/member.enum';
 import { useTranslation } from 'next-i18next';
+import AppImage from './AppImage';
 
-const SHOW_AFTER = 7000;
-const HIDE_DAYS = 3;
+const MIN_TIME = 20000;
+const SCROLL_SHARE = 0.6;
+const HIDE_DAYS = 14;
 
-/** screen 05: shows once on the home page, then waits a few days after "close" **/
+/** screen 05: waits until the buyer has looked around (20 s and 60% of the home page, or the mouse heads for the tabs),
+ * shows once, then stays away two weeks after "close" **/
 const NewsletterPopup = () => {
 	const { t } = useTranslation('common');
 	const device = useDeviceDetect();
@@ -25,8 +28,28 @@ const NewsletterPopup = () => {
 		const saved = localStorage.getItem(NEWSLETTER_KEY);
 		if (saved === 'hidden' || (saved && Number(saved) > Date.now())) return;
 
-		const timer = setTimeout(() => setOpen(true), SHOW_AFTER);
-		return () => clearTimeout(timer);
+		const startedAt = Date.now();
+		let fired = false;
+		const show = () => {
+			if (fired || Date.now() - startedAt < MIN_TIME) return;
+			fired = true;
+			setOpen(true);
+			cleanUp();
+		};
+		const scrollHandler = () => {
+			const page = document.documentElement;
+			if ((window.scrollY + window.innerHeight) / page.scrollHeight >= SCROLL_SHARE) show();
+		};
+		const leaveHandler = (e: MouseEvent) => {
+			if (e.clientY <= 0) show();
+		};
+		const cleanUp = () => {
+			window.removeEventListener('scroll', scrollHandler);
+			document.removeEventListener('mouseout', leaveHandler);
+		};
+		window.addEventListener('scroll', scrollHandler, { passive: true });
+		document.addEventListener('mouseout', leaveHandler);
+		return cleanUp;
 	}, [device, user?.memberType]);
 
 	/** HANDLERS **/
@@ -44,7 +67,7 @@ const NewsletterPopup = () => {
 				<CloseRoundedIcon />
 			</IconButton>
 			<Box className={'popup-image'}>
-				<img src="/img/banner/headphone.jpg" alt="" />
+				<AppImage src="/img/banner/headphone.jpg" sizes={'400px'} />
 				<span className={'off-badge'}>{t('5% OFF')}</span>
 			</Box>
 			<Box className={'popup-content'}>
