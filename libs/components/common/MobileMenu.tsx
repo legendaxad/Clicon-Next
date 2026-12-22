@@ -97,6 +97,7 @@ const MobileMenu = ({ open, categories, rates, onClose }: MobileMenuProps) => {
 			{user?._id && (
 				<List className={'menu-list'}>
 					<ListItemButton onClick={() => goHandler('/mypage')}>My Account</ListItemButton>
+					<ListItemButton onClick={() => goHandler('/mypage?category=following')}>Following</ListItemButton>
 					{user.memberType === MemberType.SELLER && (
 						<ListItemButton onClick={() => goHandler('/_seller')}>Seller Panel</ListItemButton>
 					)}

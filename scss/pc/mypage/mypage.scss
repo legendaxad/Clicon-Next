@@ -279,6 +279,98 @@
 		gap: 16px;
 		padding: 24px;
 	}
+	/** following: one card per store with its newest products **/
+	.following-list {
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+		padding: 24px;
+	}
+	.follow-card {
+		border: 1px solid $gray-100;
+		border-radius: 4px;
+		overflow: hidden;
+		.follow-head {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 16px;
+			padding: 16px 20px;
+			background: $gray-50;
+			border-bottom: 1px solid $gray-100;
+		}
+		.store-name {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			min-width: 0;
+			white-space: normal;
+			.MuiAvatar-root {
+				width: 48px;
+				height: 48px;
+				font-weight: 700;
+				color: $white;
+				background: $primary;
+			}
+			span {
+				display: flex;
+				flex-direction: column;
+				gap: 2px;
+				min-width: 0;
+			}
+			strong {
+				font-size: 16px;
+				font-weight: 600;
+				color: $gray-900;
+			}
+			em {
+				font-style: normal;
+				font-size: 13px;
+				color: $gray-500;
+			}
+			&:hover strong {
+				color: $primary;
+			}
+		}
+		.follow-actions {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			flex-shrink: 0;
+		}
+		.visit-btn {
+			color: $secondary-500;
+			font-weight: 600;
+		}
+		.follow-products {
+			display: grid;
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			gap: 16px;
+			padding: 20px;
+		}
+	}
+	.following-empty {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 8px;
+		padding: 40px 24px;
+		text-align: center;
+		p {
+			font-size: 18px;
+			font-weight: 500;
+			color: $gray-900;
+		}
+		span {
+			font-size: 14px;
+			color: $gray-500;
+		}
+		.MuiButton-root {
+			margin-top: 12px;
+			color: $white;
+			box-shadow: none;
+		}
+	}
 	.address-row {
 		display: grid;
 		grid-template-columns: 1fr 1fr;

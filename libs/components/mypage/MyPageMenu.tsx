@@ -9,6 +9,7 @@ import FavoriteBorderRoundedIcon from '@mui/icons-material/FavoriteBorderRounded
 import CompareArrowsRoundedIcon from '@mui/icons-material/CompareArrowsRounded';
 import CreditCardOutlinedIcon from '@mui/icons-material/CreditCardOutlined';
 import HistoryRoundedIcon from '@mui/icons-material/HistoryRounded';
+import StorefrontRoundedIcon from '@mui/icons-material/StorefrontRounded';
 import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
 import LogoutRoundedIcon from '@mui/icons-material/LogoutRounded';
 import { logOut } from '../../auth';
@@ -22,6 +23,7 @@ export const myPageMenu = [
 	{ label: 'Wishlist', href: '/wishlist', icon: <FavoriteBorderRoundedIcon /> },
 	{ label: 'Compare', href: '/compare', icon: <CompareArrowsRoundedIcon /> },
 	{ label: 'Cards & Address', category: 'cards', icon: <CreditCardOutlinedIcon /> },
+	{ label: 'Following', category: 'following', icon: <StorefrontRoundedIcon /> },
 	{ label: 'Browsing History', category: 'history', icon: <HistoryRoundedIcon /> },
 	{ label: 'Setting', category: 'settings', icon: <SettingsOutlinedIcon /> },
 ];

@@ -16,6 +16,7 @@ import OrderHistory from '../../libs/components/mypage/OrderHistory';
 import OrderDetail from '../../libs/components/mypage/OrderDetail';
 import CardsAddress from '../../libs/components/mypage/CardsAddress';
 import BrowsingHistory from '../../libs/components/mypage/BrowsingHistory';
+import Following from '../../libs/components/mypage/Following';
 import Settings from '../../libs/components/mypage/Settings';
 
 export const getStaticProps = async ({ locale }: any) => ({
@@ -62,6 +63,7 @@ const MyPage: NextPage = () => {
 							{category === 'orders' && <OrderHistory />}
 							{category === 'order' && <OrderDetail orderId={`${router.query.orderId ?? ''}`} />}
 							{category === 'cards' && <CardsAddress profile={profile} refetchProfile={refetchProfile} />}
+							{category === 'following' && <Following />}
 							{category === 'history' && <BrowsingHistory />}
 							{category === 'settings' && <Settings profile={profile} refetchProfile={refetchProfile} />}
 						</>
