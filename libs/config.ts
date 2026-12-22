@@ -27,3 +27,6 @@ export const languages: { code: string; label: string; name: string }[] = [
 	{ code: 'kr', label: 'Kor', name: '한국어' },
 	{ code: 'ru', label: 'Rus', name: 'Русский' },
 ];
+
+/** below this window width the store uses the mobile tree (#mobile-wrap); keep in sync with $mobile-max in scss/variables.scss **/
+export const MOBILE_MAX_WIDTH = 1199;

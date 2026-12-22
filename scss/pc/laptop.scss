@@ -1,0 +1,140 @@
+/** SMALL LAPTOPS: the Figma is 1320px wide, these rules let the desktop tree fit 1200px to 1367px windows.
+    Narrower windows get the mobile tree (useDeviceDetect, $mobile-max). **/
+@media (max-width: 1367px) {
+	#pc-wrap {
+		/** home banner: the console image sat under the title **/
+		.home-page .home-banner {
+			.widgets {
+				height: 480px;
+			}
+			.main-widget {
+				padding: 0 40px;
+				.slide {
+					padding: 0 40px;
+				}
+				.content {
+					width: 300px;
+					h2 {
+						font-size: 40px;
+						line-height: 48px;
+					}
+					p {
+						font-size: 16px;
+					}
+				}
+				img {
+					right: 24px;
+					bottom: 48px;
+					height: 320px;
+				}
+				.price-circle {
+					top: 40px;
+					right: 40px;
+				}
+				.dots {
+					left: 40px;
+					bottom: 40px;
+				}
+			}
+			.small-widgets {
+				width: 380px;
+			}
+			.small-widget {
+				padding: 32px;
+				.content h3 {
+					font-size: 20px;
+					line-height: 28px;
+				}
+				&.dark .content {
+					max-width: 56%;
+				}
+			}
+		}
+		#footer .footer-container {
+			.main {
+				gap: 24px;
+			}
+			.footer-box.tags {
+				width: 280px;
+			}
+		}
+		.home-page .category-slider .slider-arrow {
+			&.prev {
+				left: -16px;
+			}
+			&.next {
+				right: -16px;
+			}
+		}
+	}
+}
+
+/** ADMIN AND SELLER PANELS on tablets and small windows: the menu shrinks to icons (PanelFrame),
+    grids drop to fewer columns and wide tables scroll inside their card **/
+@media (max-width: 1199px) {
+	#pc-wrap.panel {
+		.panel-content {
+			padding: 24px 20px;
+		}
+		.panel-toolbar .panel-search {
+			width: 240px;
+		}
+		.stat-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.dash-grid {
+			&.two-one,
+			&.halves {
+				grid-template-columns: minmax(0, 1fr);
+			}
+		}
+		.product-editor .editor-grid {
+			grid-template-columns: minmax(0, 1fr);
+			.editor-side {
+				position: static;
+			}
+		}
+		.inbox {
+			grid-template-columns: minmax(0, 1fr);
+			.inbox-list {
+				max-height: 360px;
+				border-right: none;
+				border-bottom: 1px solid var(--panel-border);
+			}
+		}
+		.panel-table .MuiTable-root {
+			min-width: 880px;
+		}
+		.panel-card-toolbar {
+			flex-wrap: wrap;
+		}
+		.panel-page-head {
+			flex-wrap: wrap;
+			gap: 12px;
+		}
+		.MuiToggleButton-root {
+			white-space: nowrap;
+		}
+	}
+}
+
+@media (max-width: 767px) {
+	#pc-wrap.panel {
+		.panel-content {
+			padding: 16px 12px;
+		}
+		.panel-toolbar .panel-search {
+			display: none;
+		}
+		.stat-grid,
+		.stat-grid.small {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.product-editor .form-grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.panel-card-toolbar .panel-search-input {
+			width: 100%;
+		}
+	}
+}

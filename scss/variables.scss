@@ -23,4 +23,6 @@ $gray-50: #f2f4f5;
 $white: #ffffff;
 
 $container: 1320px;
+// widest window that still gets the mobile tree, same as MOBILE_MAX_WIDTH in libs/config.ts
+$mobile-max: 1199px;
 $dropdown-shadow: 0px 8px 40px rgba(0, 0, 0, 0.12);

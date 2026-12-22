@@ -1,0 +1,59 @@
+/** TABLETS AND NARROW WINDOWS: the mobile tree is used up to $mobile-max (1199px),
+    so between phone and laptop width the grids get more columns instead of growing huge cards **/
+@media (min-width: 600px) {
+	#mobile-wrap {
+		.container {
+			padding: 0 24px;
+		}
+		.product-gallery .main-image {
+			height: 420px;
+		}
+	}
+	#mobile-wrap .home-page {
+		.home-banner {
+			.main-widget {
+				height: 420px;
+				img {
+					height: 240px;
+					max-width: 50%;
+				}
+			}
+			.features {
+				grid-template-columns: repeat(4, minmax(0, 1fr));
+			}
+		}
+		.best-deals .small-grid,
+		.tabbed-products .products-grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+	#mobile-wrap .shop-page .shop-grid,
+	#mobile-wrap .store-page .shop-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 900px) {
+	#mobile-wrap .home-page {
+		.best-deals .small-grid,
+		.tabbed-products .products-grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+	#mobile-wrap .shop-page .shop-grid,
+	#mobile-wrap .store-page .shop-grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+	/** product page: gallery and details side by side again **/
+	#mobile-wrap .detail-page .detail-top {
+		flex-direction: row;
+		align-items: flex-start;
+		.product-gallery {
+			width: 45%;
+			flex: none;
+		}
+		.product-info {
+			flex: 1;
+		}
+	}
+}

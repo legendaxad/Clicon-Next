@@ -30,10 +30,12 @@ npm run dev                  # http://localhost:3000
 
 ## Desktop and mobile
 
-`useDeviceDetect` reads the user agent. Layouts render `#pc-wrap` on desktop and `#mobile-wrap` on phones.
+`useDeviceDetect` picks the tree: phones, and any window narrower than 1200px (`MOBILE_MAX_WIDTH`), get `#mobile-wrap`, wider screens get `#pc-wrap`. It follows window resizes.
 Store page styles in `scss/pc` cover both trees, and `scss/mobile` (loaded after them) changes the layout for phones:
 a blue header with a menu drawer and search, a bottom tab bar, a filter drawer on `/shop` and stacked tables on cart, wishlist and my account.
-The admin and seller panels are desktop only and have a light and a dark theme (toggle in the panel header).
+The desktop container is 1320px like the Figma and shrinks on 1200px to 1367px laptops (`scss/pc/laptop.scss`).
+On tablets the mobile tree shows 3 or 4 product columns (`scss/mobile/tablet.scss`).
+The admin and seller panels have a light and a dark theme (toggle in the panel header). Under 1200px their menu shrinks to icons, grids use fewer columns and wide tables scroll inside their card.
 
 ## Languages
 
