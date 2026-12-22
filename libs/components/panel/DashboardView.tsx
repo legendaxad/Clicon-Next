@@ -116,6 +116,37 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 				)}
 			</Box>
 
+			{!isAdmin && (
+				<Box className={'stat-grid small'}>
+					<StatCard
+						label="Followers"
+						value={stats?.followers ?? 0}
+						loading={loading && !stats}
+						icon={<PeopleAltOutlinedIcon />}
+						tone="orange"
+						note={`${stats?.newFollowers ?? 0} new in the last ${days} days`}
+						onClick={() => router.push('/_seller/followers')}
+					/>
+					<StatCard
+						label="Active products"
+						value={stats?.products ?? 0}
+						loading={loading && !stats}
+						icon={<StorefrontOutlinedIcon />}
+						tone="blue"
+						onClick={() => router.push('/_seller/products')}
+					/>
+					<StatCard
+						label="Low stock"
+						value={stats?.lowStockProducts ?? 0}
+						loading={loading && !stats}
+						icon={<WarningAmberRoundedIcon />}
+						tone="red"
+						note={'5 or fewer left'}
+						onClick={() => router.push('/_seller/products')}
+					/>
+				</Box>
+			)}
+
 			{isAdmin && (
 				<Box className={'stat-grid small'}>
 					<StatCard
