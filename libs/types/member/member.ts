@@ -1,6 +1,7 @@
 import { CardBrand, MemberAuthType, MemberStatus, MemberType } from '../../enums/member.enum';
 import { OrderAddress } from '../order/order';
 import { MetaCounter } from '../common';
+import { MeFollowed } from '../follow/follow';
 
 export interface MemberCard {
 	_id: string;
@@ -31,6 +32,8 @@ export interface Member {
 	memberReviews: number;
 	memberLikes: number;
 	memberViews: number;
+	memberFollowers: number;
+	memberFollowings: number;
 	memberBillingAddress?: OrderAddress | null;
 	memberShippingAddress?: OrderAddress | null;
 	memberCards?: MemberCard[];
@@ -39,6 +42,7 @@ export interface Member {
 	createdAt: Date;
 	updatedAt: Date;
 	accessToken?: string;
+	meFollowed?: MeFollowed[] | null;
 }
 
 export interface Members {

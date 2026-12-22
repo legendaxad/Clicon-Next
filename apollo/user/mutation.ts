@@ -411,3 +411,35 @@ export const REPLY_REVIEW_BY_SELLER = gql`
 		}
 	}
 `;
+
+/**************************
+ *         FOLLOW         *
+ *************************/
+
+export const SUBSCRIBE = gql`
+	mutation Subscribe($input: String!) {
+		subscribe(input: $input) {
+			_id
+			memberFollowers
+			meFollowed {
+				followingId
+				followerId
+				myFollowing
+			}
+		}
+	}
+`;
+
+export const UNSUBSCRIBE = gql`
+	mutation Unsubscribe($input: String!) {
+		unsubscribe(input: $input) {
+			_id
+			memberFollowers
+			meFollowed {
+				followingId
+				followerId
+				myFollowing
+			}
+		}
+	}
+`;

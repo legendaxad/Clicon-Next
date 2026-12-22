@@ -83,10 +83,32 @@ export const GET_MEMBER = gql`
 			memberReviews
 			memberLikes
 			memberViews
+			memberFollowers
+			memberFollowings
 			approvedAt
 			deletedAt
 			createdAt
 			updatedAt
+			meFollowed {
+				followingId
+				followerId
+				myFollowing
+			}
+		}
+	}
+`;
+
+/** follow state of one store: used by the Follow button everywhere **/
+export const GET_STORE_FOLLOW = gql`
+	query GetStoreFollow($input: String!) {
+		getMember(memberId: $input) {
+			_id
+			memberFollowers
+			meFollowed {
+				followingId
+				followerId
+				myFollowing
+			}
 		}
 	}
 `;
@@ -150,6 +172,7 @@ const PRODUCT_CARD_FIELDS = `
 		memberFullName
 		memberStoreName
 		memberStoreLogo
+		memberFollowers
 	}
 	categoryData {
 		_id
@@ -651,6 +674,8 @@ export const GET_SELLER_DASHBOARD = gql`
 			pendingSellers
 			newInquiries
 			notRepliedReviews
+			followers
+			newFollowers
 			daily {
 				date
 				revenue
@@ -710,6 +735,82 @@ export const GET_SELLER_REVIEWS = gql`
 			}
 			metaCounter {
 				total
+			}
+		}
+	}
+`;
+
+/**************************
+ *         FOLLOW         *
+ *************************/
+
+export const GET_MY_FOLLOWINGS = gql`
+	query GetMyFollowings($input: FollowInquiry!) {
+		getMyFollowings(input: $input) {
+			list {
+				_id
+				followingId
+				followerId
+				createdAt
+				followingData {
+					_id
+					memberFullName
+					memberStoreName
+					memberStoreLogo
+					memberStoreDesc
+					memberProducts
+					memberSales
+					memberReviews
+					memberFollowers
+					createdAt
+				}
+				followingProducts {
+					${PRODUCT_CARD_FIELDS}
+				}
+			}
+			metaCounter {
+				total
+			}
+		}
+	}
+`;
+
+export const GET_MY_FOLLOWERS = gql`
+	query GetMyFollowers($input: FollowInquiry!) {
+		getMyFollowers(input: $input) {
+			list {
+				_id
+				followingId
+				followerId
+				createdAt
+				followerData {
+					_id
+					memberFullName
+					memberImage
+					memberVerified
+					memberOrders
+					memberReviews
+					memberFollowings
+					createdAt
+				}
+			}
+			metaCounter {
+				total
+			}
+		}
+	}
+`;
+
+export const GET_MY_FOLLOWER_STATS = gql`
+	query GetMyFollowerStats($input: StatisticInput!) {
+		getMyFollowerStats(input: $input) {
+			days
+			followers
+			newFollowers
+			followersChange
+			daily {
+				date
+				count
 			}
 		}
 	}

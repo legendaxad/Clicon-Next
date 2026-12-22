@@ -50,6 +50,8 @@ export interface DashboardStats {
 	pendingSellers?: number | null;
 	newInquiries?: number | null;
 	notRepliedReviews?: number | null;
+	followers?: number | null;
+	newFollowers?: number | null;
 	daily: StatPoint[];
 	statusCounts: StatCount[];
 	paymentCounts: StatCount[];

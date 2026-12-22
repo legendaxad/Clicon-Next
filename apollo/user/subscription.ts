@@ -62,3 +62,12 @@ export const SELLER_ORDER_ARRIVED = gql`
 		}
 	}
 `;
+
+export const STORE_FOLLOWERS_CHANGED = gql`
+	subscription StoreFollowersChanged($input: String!) {
+		storeFollowersChanged(storeId: $input) {
+			_id
+			memberFollowers
+		}
+	}
+`;
