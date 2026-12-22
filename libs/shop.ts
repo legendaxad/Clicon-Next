@@ -3,6 +3,7 @@ import { Product, ProductOption } from './types/product/product';
 import { ProductOptionGroup } from './enums/product.enum';
 import { sweetMixinErrorAlert, sweetTopSmallSuccessAlert } from './sweetAlert';
 import { flyToCart } from './motion';
+import { i18n } from 'next-i18next';
 
 const COMPARE_KEY = 'compareList';
 const CART_KEY = 'cartItems';
@@ -79,7 +80,11 @@ export const toggleCompare = async (productId: string) => {
 	if (index > -1) list.splice(index, 1);
 	else {
 		if (list.length >= COMPARE_MAX) {
-			await sweetMixinErrorAlert(`You can compare up to ${COMPARE_MAX} products`);
+			await sweetMixinErrorAlert(
+				i18n
+					? i18n.t('You can compare up to {{n}} products', { n: COMPARE_MAX })
+					: `You can compare up to ${COMPARE_MAX} products`,
+			);
 			return;
 		}
 		list.push(productId);

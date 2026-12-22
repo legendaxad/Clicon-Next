@@ -33,11 +33,9 @@ import CartPopup from './cart/CartPopup';
 import MobileMenu from './common/MobileMenu';
 import { getJwtToken, logOut, updateUserInfo } from '../auth';
 import { MemberType } from '../enums/member.enum';
-import { supportPhone } from '../config';
-import { getImageUrl } from '../utils';
+import { languages, supportPhone } from '../config';
+import { changeLanguage, getImageUrl } from '../utils';
 import useDeviceDetect from '../hooks/useDeviceDetect';
-
-const languages = [{ code: 'en', label: 'Eng' }];
 
 const Top = () => {
 	const device = useDeviceDetect();
@@ -118,19 +116,19 @@ const Top = () => {
 			<Stack className={'navbar'}>
 				<Stack className={`navbar-main ${fixed ? 'fixed' : ''}`}>
 					<Box className={'bar-row'}>
-						<IconButton onClick={() => setMenuOpen(true)} aria-label="Open menu" className={'menu-btn'}>
+						<IconButton onClick={() => setMenuOpen(true)} aria-label={t('Open menu')} className={'menu-btn'}>
 							<MenuRoundedIcon />
 						</IconButton>
 						<Link href={'/'} className={'logo-box'}>
 							<img src="/img/logo/logo.svg" alt="Clicon" />
 						</Link>
 						<Box className={'icons'}>
-							<IconButton onClick={() => router.push('/compare')} aria-label="Compare">
+							<IconButton onClick={() => router.push('/compare')} aria-label={t('Compare')}>
 								<Badge badgeContent={compareList.length} color="default" className={'cart-badge'}>
 									<SyncAltRoundedIcon />
 								</Badge>
 							</IconButton>
-							<IconButton onClick={() => router.push('/cart')} aria-label="Cart">
+							<IconButton onClick={() => router.push('/cart')} aria-label={t('Cart')}>
 								<Badge badgeContent={cartCount} showZero color="default" className={'cart-badge'}>
 									<ShoppingCartOutlinedIcon />
 								</Badge>
@@ -150,7 +148,7 @@ const Top = () => {
 								<Badge badgeContent={tab.badge ?? 0} color="primary">
 									{tab.icon}
 								</Badge>
-								<span>{tab.label}</span>
+								<span>{t(tab.label)}</span>
 							</Link>
 						);
 					})}
@@ -177,13 +175,20 @@ const Top = () => {
 						</Box>
 						<Divider orientation="vertical" flexItem className={'divider'} />
 						<Box className={'select'} onClick={(e) => setLangAnchor(e.currentTarget)}>
-							<span>{languages[0].label}</span>
+							<span>{(languages.find((ele) => ele.code === router.locale) ?? languages[0]).label}</span>
 							<KeyboardArrowDownRoundedIcon />
 						</Box>
 						<Menu anchorEl={langAnchor} open={Boolean(langAnchor)} onClose={() => setLangAnchor(null)}>
 							{languages.map((lang) => (
-								<MenuItem key={lang.code} onClick={() => setLangAnchor(null)}>
-									{lang.label}
+								<MenuItem
+									key={lang.code}
+									selected={lang.code === router.locale}
+									onClick={() => {
+										setLangAnchor(null);
+										changeLanguage(router, lang.code);
+									}}
+								>
+									{lang.name}
 								</MenuItem>
 							))}
 						</Menu>
@@ -246,17 +251,17 @@ const Top = () => {
 							<Divider />
 							{user?._id && !user.memberVerified && (
 								<MenuItem className={'verify-item'} onClick={() => userMenuHandler('/account/verify-email')}>
-									Verify your email <span className={'dot'} />
+									{t('Verify your email')} <span className={'dot'} />
 								</MenuItem>
 							)}
-							<MenuItem onClick={() => userMenuHandler('/mypage')}>My Account</MenuItem>
+							<MenuItem onClick={() => userMenuHandler('/mypage')}>{t('My Account')}</MenuItem>
 							{user?.memberType === MemberType.SELLER && (
-								<MenuItem onClick={() => userMenuHandler('/_seller')}>Seller Panel</MenuItem>
+								<MenuItem onClick={() => userMenuHandler('/_seller')}>{t('Seller Panel')}</MenuItem>
 							)}
 							{user?.memberType === MemberType.ADMIN && (
-								<MenuItem onClick={() => userMenuHandler('/_admin')}>Admin Panel</MenuItem>
+								<MenuItem onClick={() => userMenuHandler('/_admin')}>{t('Admin Panel')}</MenuItem>
 							)}
-							<MenuItem onClick={logoutHandler}>Log out</MenuItem>
+							<MenuItem onClick={logoutHandler}>{t('Log out')}</MenuItem>
 						</Menu>
 						<SignInPopup anchorEl={signInAnchor} onClose={() => setSignInAnchor(null)} />
 					</Box>
@@ -282,11 +287,11 @@ const Top = () => {
 						>
 							{categories.map((category) => (
 								<MenuItem key={category._id} onClick={() => categoryClickHandler(category)}>
-									{category.categoryName}
+									{t(category.categoryName)}
 								</MenuItem>
 							))}
 							<Divider />
-							<MenuItem onClick={() => categoryClickHandler()}>Browse All Product</MenuItem>
+							<MenuItem onClick={() => categoryClickHandler()}>{t('Browse All Product')}</MenuItem>
 						</Menu>
 						<Link href={'/track-order'} className={'nav-link'}>
 							<LocationOnOutlinedIcon />

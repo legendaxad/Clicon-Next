@@ -35,6 +35,14 @@ Store page styles in `scss/pc` cover both trees, and `scss/mobile` (loaded after
 a blue header with a menu drawer and search, a bottom tab bar, a filter drawer on `/shop` and stacked tables on cart, wishlist and my account.
 The admin and seller panels are desktop only and have a light and a dark theme (toggle in the panel header).
 
+## Languages
+
+- English, Korean and Russian, same set as nestar-client (`en`, `kr`, `ru` in `next-i18next.config.js`)
+- Switch in the top bar or the mobile menu; the choice is kept in `localStorage` and opens the store in that language next time
+- Phrases live in `public/locales/<lang>/common.json`, the key is the English text (`t('Add to Cart')`), so a missing phrase shows in English
+- clicon-api error messages, sweetalert texts, dates (moment) and MUI table controls follow the language too
+- Product titles, reviews, blog posts and store descriptions are shown as they were written; the seeded category names are translated
+
 ## Roles
 
 | Role                | Home after sign in                                                |

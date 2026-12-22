@@ -1,3 +1,4 @@
+import type { NextRouter } from 'next/router';
 import { REACT_APP_API_URL } from './config';
 
 /** image path from clicon-api uploads/ or a fallback image **/
@@ -9,4 +10,10 @@ export const getImageUrl = (path?: string, fallback: string = '/img/profile/defa
 
 export const formatPrice = (value: number, currency: string = 'USD'): string => {
 	return new Intl.NumberFormat('en-US', { style: 'currency', currency: currency }).format(value ?? 0);
+};
+
+/** switch the page language like nestar-client: remember it, then reload the same page in that locale **/
+export const changeLanguage = async (router: NextRouter, locale: string) => {
+	localStorage.setItem('locale', locale);
+	await router.push(router.asPath, router.asPath, { locale: locale, scroll: false });
 };

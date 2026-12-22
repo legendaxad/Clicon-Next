@@ -20,3 +20,10 @@ export const CODE_RESEND_SECONDS = 60;
 
 /** same as clicon-api LOW_STOCK_LIMIT **/
 export const LOW_STOCK_LIMIT = 5;
+
+/** same set as next-i18next.config.js, each name is written in its own language **/
+export const languages: { code: string; label: string; name: string }[] = [
+	{ code: 'en', label: 'Eng', name: 'English' },
+	{ code: 'kr', label: 'Kor', name: '한국어' },
+	{ code: 'ru', label: 'Rus', name: 'Русский' },
+];

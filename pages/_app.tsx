@@ -5,10 +5,15 @@ import { CssBaseline } from '@mui/material';
 import React, { useEffect, useMemo } from 'react';
 import { ApolloProvider, useReactiveVar } from '@apollo/client';
 import { appWithTranslation } from 'next-i18next';
+import moment from 'moment';
+import 'moment/locale/ko';
+import 'moment/locale/ru';
+import { koKR, ruRU, enUS } from '@mui/material/locale';
 import { light, dark } from '../scss/MaterialTheme';
 import { useApollo } from '../apollo/client';
 import { themeVar } from '../apollo/store';
 import { restoreShopState } from '../libs/shop';
+import nextI18NextConfig from '../next-i18next.config';
 import RouteProgress from '../libs/components/common/RouteProgress';
 import BackToTop from '../libs/components/common/BackToTop';
 import LiveActivityToast from '../libs/components/common/LiveActivityToast';
@@ -16,8 +21,14 @@ import '../scss/app.scss';
 import '../scss/pc/main.scss';
 import '../scss/mobile/main.scss';
 
+/** our locale codes follow nestar-client (kr), moment names Korean "ko" **/
+const momentLocales: { [key: string]: string } = { en: 'en', kr: 'ko', ru: 'ru' };
+/** MUI texts like "Rows per page" in the tables **/
+const muiLocales: { [key: string]: object } = { en: enUS, kr: koKR, ru: ruRU };
+
 const App = ({ Component, pageProps }: AppProps) => {
 	const router = useRouter();
+	moment.locale(momentLocales[router.locale ?? 'en'] ?? 'en');
 	const client = useApollo(pageProps.initialApolloState);
 	const themeMode = useReactiveVar(themeVar);
 	const isPanel = router.pathname.startsWith('/_admin') || router.pathname.startsWith('/_seller');
@@ -27,11 +38,20 @@ const App = ({ Component, pageProps }: AppProps) => {
 		const saved = localStorage.getItem('panelTheme');
 		if (saved === 'dark' || saved === 'light') themeVar({ mode: saved });
 		restoreShopState();
+		// open the store in the language picked last time
+		const locale = localStorage.getItem('locale');
+		if (locale && locale !== router.locale && nextI18NextConfig.i18n.locales.includes(locale)) {
+			router.replace(router.asPath, router.asPath, { locale: locale, scroll: false }).then();
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 	// dark mode is only for the admin and seller panels, the store always follows the Figma (light)
-	// @ts-ignore
-	const theme = useMemo(() => createTheme(isPanel && themeMode.mode === 'dark' ? dark : light), [isPanel, themeMode]);
+	const theme = useMemo(
+		// @ts-ignore
+		() => createTheme(isPanel && themeMode.mode === 'dark' ? dark : light, muiLocales[router.locale ?? 'en'] ?? enUS),
+		[isPanel, themeMode, router.locale],
+	);
 
 	return (
 		<ApolloProvider client={client}>

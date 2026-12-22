@@ -10,8 +10,9 @@ import { CurrencyRate } from '../../types/product/product';
 import { MemberType } from '../../enums/member.enum';
 import { saveCurrency } from '../../shop';
 import { logOut } from '../../auth';
-import { getImageUrl } from '../../utils';
-import { supportPhone } from '../../config';
+import { changeLanguage, getImageUrl } from '../../utils';
+import { languages, supportPhone } from '../../config';
+import { useTranslation } from 'next-i18next';
 
 interface MobileMenuProps {
 	open: boolean;
@@ -34,6 +35,7 @@ const links = [
 
 /** mobile side menu: account, every page, categories and the currency switch **/
 const MobileMenu = ({ open, categories, rates, onClose }: MobileMenuProps) => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 	const user = useReactiveVar(userVar);
 	const currency = useReactiveVar(currencyVar);
@@ -64,31 +66,31 @@ const MobileMenu = ({ open, categories, rates, onClose }: MobileMenuProps) => {
 					</Box>
 				) : (
 					<Button variant="contained" onClick={() => goHandler('/account/join')}>
-						Sign in or create account
+						{t('Sign in or create account')}
 					</Button>
 				)}
-				<IconButton onClick={onClose} aria-label="Close menu">
+				<IconButton onClick={onClose} aria-label={t('Close menu')}>
 					<CloseRoundedIcon />
 				</IconButton>
 			</Box>
 
 			<List className={'menu-list'}>
 				<ListItemButton onClick={() => setCategoriesOpen(!categoriesOpen)}>
-					<span>All Category</span>
+					<span>{t('All Category')}</span>
 					<ExpandMoreRoundedIcon className={categoriesOpen ? 'turned' : ''} />
 				</ListItemButton>
 				<Collapse in={categoriesOpen}>
 					<List className={'sub-list'}>
 						{categories.map((category) => (
 							<ListItemButton key={category._id} onClick={() => goHandler(`/shop?category=${category._id}`)}>
-								{category.categoryName}
+								{t(category.categoryName)}
 							</ListItemButton>
 						))}
 					</List>
 				</Collapse>
 				{links.map((link) => (
 					<ListItemButton key={link.href} selected={router.pathname === link.href} onClick={() => goHandler(link.href)}>
-						{link.label}
+						{t(link.label)}
 					</ListItemButton>
 				))}
 			</List>
@@ -96,20 +98,20 @@ const MobileMenu = ({ open, categories, rates, onClose }: MobileMenuProps) => {
 			<Divider />
 			{user?._id && (
 				<List className={'menu-list'}>
-					<ListItemButton onClick={() => goHandler('/mypage')}>My Account</ListItemButton>
-					<ListItemButton onClick={() => goHandler('/mypage?category=following')}>Following</ListItemButton>
+					<ListItemButton onClick={() => goHandler('/mypage')}>{t('My Account')}</ListItemButton>
+					<ListItemButton onClick={() => goHandler('/mypage?category=following')}>{t('Following')}</ListItemButton>
 					{user.memberType === MemberType.SELLER && (
-						<ListItemButton onClick={() => goHandler('/_seller')}>Seller Panel</ListItemButton>
+						<ListItemButton onClick={() => goHandler('/_seller')}>{t('Seller Panel')}</ListItemButton>
 					)}
 					{user.memberType === MemberType.ADMIN && (
-						<ListItemButton onClick={() => goHandler('/_admin')}>Admin Panel</ListItemButton>
+						<ListItemButton onClick={() => goHandler('/_admin')}>{t('Admin Panel')}</ListItemButton>
 					)}
-					<ListItemButton onClick={logoutHandler}>Log out</ListItemButton>
+					<ListItemButton onClick={logoutHandler}>{t('Log out')}</ListItemButton>
 				</List>
 			)}
 
 			<Box className={'menu-foot'}>
-				<span>Currency</span>
+				<span>{t('Currency')}</span>
 				<Box className={'chips'}>
 					{rates.map((rate) => (
 						<Chip
@@ -117,6 +119,17 @@ const MobileMenu = ({ open, categories, rates, onClose }: MobileMenuProps) => {
 							label={rate.currencyCode}
 							color={rate.currencyCode === currency.currencyCode ? 'primary' : 'default'}
 							onClick={() => saveCurrency(rate)}
+						/>
+					))}
+				</Box>
+				<span>{t('Language')}</span>
+				<Box className={'chips'}>
+					{languages.map((lang) => (
+						<Chip
+							key={lang.code}
+							label={lang.name}
+							color={lang.code === router.locale ? 'primary' : 'default'}
+							onClick={() => changeLanguage(router, lang.code)}
 						/>
 					))}
 				</Box>
