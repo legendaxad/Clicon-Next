@@ -27,6 +27,7 @@ import { themeVar, userVar } from '../../../apollo/store';
 import { logOut } from '../../auth';
 import { getImageUrl } from '../../utils';
 import { useTranslation } from 'next-i18next';
+import { MOBILE_MAX_WIDTH } from '../../config';
 
 const drawerWidth = 272;
 const collapsedWidth = 80;
@@ -50,7 +51,12 @@ const PanelFrame = ({ title, roleLabel, menu, children }: PanelFrameProps) => {
 
 	/** LIFECYCLES **/
 	useEffect(() => {
-		setCollapsed(localStorage.getItem('panelCollapsed') === 'true');
+		// on tablets and small windows the menu shows icons only, so the tables keep their room
+		const query = window.matchMedia(`(max-width: ${MOBILE_MAX_WIDTH}px)`);
+		const changeHandler = () => setCollapsed(query.matches || localStorage.getItem('panelCollapsed') === 'true');
+		changeHandler();
+		query.addEventListener('change', changeHandler);
+		return () => query.removeEventListener('change', changeHandler);
 	}, []);
 
 	/** HANDLERS **/
