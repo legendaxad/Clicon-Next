@@ -22,6 +22,7 @@ import { BoardArticle } from '../../../types/board-article/board-article';
 import { BoardArticleStatus } from '../../../enums/board-article.enum';
 import { articleCategoryLabels } from '../../../content';
 import { getImageUrl } from '../../../utils';
+import { useTranslation } from 'next-i18next';
 
 interface AdminArticleListProps {
 	articles: BoardArticle[];
@@ -36,25 +37,26 @@ export const AdminArticleList = ({
 	updateStatusHandler,
 	removeArticleHandler,
 }: AdminArticleListProps) => {
+	const { t } = useTranslation('common');
 	return (
 		<TableContainer className={'panel-table'}>
 			<Table>
 				<TableHead>
 					<TableRow>
-						<TableCell>Post</TableCell>
-						<TableCell>Category</TableCell>
-						<TableCell>Views</TableCell>
-						<TableCell>Likes</TableCell>
-						<TableCell>Comments</TableCell>
-						<TableCell>Published</TableCell>
-						<TableCell align="right">Actions</TableCell>
+						<TableCell>{t('Post')}</TableCell>
+						<TableCell>{t('Category')}</TableCell>
+						<TableCell>{t('Views')}</TableCell>
+						<TableCell>{t('Likes')}</TableCell>
+						<TableCell>{t('Comments')}</TableCell>
+						<TableCell>{t('Published')}</TableCell>
+						<TableCell align="right">{t('Actions')}</TableCell>
 					</TableRow>
 				</TableHead>
 				<TableBody>
 					{articles.length === 0 && (
 						<TableRow>
 							<TableCell colSpan={7} className={'empty'}>
-								No posts here.
+								{t('No posts here.')}
 							</TableCell>
 						</TableRow>
 					)}
@@ -74,7 +76,7 @@ export const AdminArticleList = ({
 								</Box>
 							</TableCell>
 							<TableCell>
-								<Chip size="small" label={articleCategoryLabels[article.articleCategory]} />
+								<Chip size="small" label={t(articleCategoryLabels[article.articleCategory])} />
 							</TableCell>
 							<TableCell>{article.articleViews.toLocaleString('en-US')}</TableCell>
 							<TableCell>{article.articleLikes}</TableCell>
@@ -84,17 +86,17 @@ export const AdminArticleList = ({
 								<Box className={'row-actions'}>
 									{article.articleStatus === BoardArticleStatus.ACTIVE ? (
 										<>
-											<Tooltip title="Open on the blog">
+											<Tooltip title={t('Open on the blog')}>
 												<IconButton onClick={() => window.open(`/blog/detail?id=${article._id}`, '_blank')}>
 													<OpenInNewRoundedIcon />
 												</IconButton>
 											</Tooltip>
-											<Tooltip title="Edit">
+											<Tooltip title={t('Edit')}>
 												<IconButton onClick={() => editArticleHandler(article)}>
 													<EditOutlinedIcon />
 												</IconButton>
 											</Tooltip>
-											<Tooltip title="Move to trash">
+											<Tooltip title={t('Move to trash')}>
 												<IconButton
 													className={'danger'}
 													onClick={() => updateStatusHandler(article, BoardArticleStatus.DELETE)}
@@ -105,12 +107,12 @@ export const AdminArticleList = ({
 										</>
 									) : (
 										<>
-											<Tooltip title="Restore">
+											<Tooltip title={t('Restore')}>
 												<IconButton onClick={() => updateStatusHandler(article, BoardArticleStatus.ACTIVE)}>
 													<RestoreRoundedIcon />
 												</IconButton>
 											</Tooltip>
-											<Tooltip title="Delete forever">
+											<Tooltip title={t('Delete forever')}>
 												<IconButton className={'danger'} onClick={() => removeArticleHandler(article)}>
 													<DeleteForeverOutlinedIcon />
 												</IconButton>

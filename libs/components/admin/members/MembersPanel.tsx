@@ -11,11 +11,13 @@ import { MemberStatus, MemberType } from '../../../enums/member.enum';
 import { Direction } from '../../../enums/common.enum';
 import { T } from '../../../types/common';
 import { sweetConfirmAlert, sweetErrorHandlingForAdmin, sweetTopSmallSuccessAlert } from '../../../sweetAlert';
+import { useTranslation } from 'next-i18next';
 
 const statusTabs = ['ALL', MemberStatus.PENDING, MemberStatus.ACTIVE, MemberStatus.BLOCK];
 
 /** list page used by /_admin/sellers (sellerView) and /_admin/members **/
 const MembersPanel = ({ sellerView }: { sellerView: boolean }) => {
+	const { t } = useTranslation('common');
 	const initialInquiry: MembersInquiry = {
 		page: 1,
 		limit: 10,
@@ -94,11 +96,11 @@ const MembersPanel = ({ sellerView }: { sellerView: boolean }) => {
 		<Stack className={'panel-page'}>
 			<Box className={'panel-page-head'}>
 				<div>
-					<Typography variant="h4">{sellerView ? 'Sellers' : 'Members'}</Typography>
+					<Typography variant="h4">{sellerView ? t('Sellers') : t('Members')}</Typography>
 					<span>
 						{sellerView
-							? 'Approve new sellers before they can list products, and block stores that break the rules.'
-							: 'Every buyer, seller and admin account on Clicon.'}
+							? t('Approve new sellers before they can list products, and block stores that break the rules.')
+							: t('Every buyer, seller and admin account on Clicon.')}
 					</span>
 				</div>
 			</Box>
@@ -107,13 +109,13 @@ const MembersPanel = ({ sellerView }: { sellerView: boolean }) => {
 				<Box className={'panel-card-toolbar'}>
 					<Tabs value={statusTab} onChange={tabChangeHandler} textColor="primary" indicatorColor="primary">
 						{statusTabs.map((tab) => (
-							<Tab key={tab} value={tab} label={tab} />
+							<Tab key={tab} value={tab} label={t(tab)} />
 						))}
 					</Tabs>
 					<OutlinedInput
 						size="small"
 						value={searchText}
-						placeholder={sellerView ? 'Search name, email or store' : 'Search name or email'}
+						placeholder={sellerView ? t('Search name, email or store') : t('Search name or email')}
 						onChange={(e) => setSearchText(e.target.value)}
 						startAdornment={
 							<InputAdornment position="start">

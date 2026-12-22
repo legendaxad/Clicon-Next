@@ -18,6 +18,7 @@ import { getImageUrl } from '../../../utils';
 import { formatMoney } from '../../common/PriceTag';
 import { paymentLabel } from '../../order/PaymentOptions';
 import { orderStatusColor, statusLabel } from '../../seller/orders/SellerOrderList';
+import { useTranslation } from 'next-i18next';
 
 const usd = { currencyCode: 'USD', currencySymbol: '$', currencyRate: 1 };
 
@@ -28,25 +29,26 @@ interface AdminOrderListProps {
 }
 
 export const AdminOrderList = ({ orders, freshIds, openOrderHandler }: AdminOrderListProps) => {
+	const { t } = useTranslation('common');
 	return (
 		<TableContainer className={'panel-table'}>
 			<Table>
 				<TableHead>
 					<TableRow>
-						<TableCell>Order</TableCell>
-						<TableCell>Buyer</TableCell>
-						<TableCell>Store</TableCell>
-						<TableCell>Items</TableCell>
-						<TableCell>Total</TableCell>
-						<TableCell>Payment</TableCell>
-						<TableCell>Status</TableCell>
+						<TableCell>{t('Order')}</TableCell>
+						<TableCell>{t('Buyer')}</TableCell>
+						<TableCell>{t('Store')}</TableCell>
+						<TableCell>{t('Items')}</TableCell>
+						<TableCell>{t('Total')}</TableCell>
+						<TableCell>{t('Payment')}</TableCell>
+						<TableCell>{t('Status')}</TableCell>
 					</TableRow>
 				</TableHead>
 				<TableBody>
 					{orders.length === 0 && (
 						<TableRow>
 							<TableCell colSpan={7} className={'empty'}>
-								No orders match these filters.
+								{t('No orders match these filters.')}
 							</TableCell>
 						</TableRow>
 					)}
@@ -82,7 +84,9 @@ export const AdminOrderList = ({ orders, freshIds, openOrderHandler }: AdminOrde
 												<Avatar key={index} variant="rounded" src={getImageUrl(item.itemImage)} />
 											))}
 										</AvatarGroup>
-										<span>{itemCount} pcs</span>
+										<span>
+											{itemCount} {t('pcs')}
+										</span>
 									</Box>
 								</TableCell>
 								<TableCell>
@@ -90,11 +94,11 @@ export const AdminOrderList = ({ orders, freshIds, openOrderHandler }: AdminOrde
 								</TableCell>
 								<TableCell>
 									<Box className={'order-cell'}>
-										<span>{paymentLabel(order.paymentMethod)}</span>
+										<span>{t(paymentLabel(order.paymentMethod))}</span>
 										<Chip
 											size="small"
 											variant="outlined"
-											label={order.paymentStatus}
+											label={t(order.paymentStatus)}
 											color={
 												order.paymentStatus === PaymentStatus.PAID
 													? 'success'
@@ -108,7 +112,7 @@ export const AdminOrderList = ({ orders, freshIds, openOrderHandler }: AdminOrde
 								<TableCell>
 									<Chip
 										size="small"
-										label={statusLabel(order.orderStatus)}
+										label={t(statusLabel(order.orderStatus))}
 										color={orderStatusColor[order.orderStatus]}
 									/>
 								</TableCell>

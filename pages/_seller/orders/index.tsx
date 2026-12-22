@@ -26,6 +26,14 @@ import { OrderStatus } from '../../../libs/enums/order.enum';
 import { Direction } from '../../../libs/enums/common.enum';
 import { T } from '../../../libs/types/common';
 import { sweetConfirmAlert, sweetErrorHandling, sweetTopSmallSuccessAlert } from '../../../libs/sweetAlert';
+import { useTranslation } from 'next-i18next';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+
+export const getStaticProps = async ({ locale }: any) => ({
+	props: {
+		...(await serverSideTranslations(locale, ['common'])),
+	},
+});
 
 const statusTabs = [
 	'ALL',
@@ -37,6 +45,7 @@ const statusTabs = [
 ];
 
 const SellerOrders: NextPage = ({ initialInquiry, ...props }: any) => {
+	const { t } = useTranslation('common');
 	const [ordersInquiry, setOrdersInquiry] = useState<OrdersInquiry>(initialInquiry);
 	const [orders, setOrders] = useState<Order[]>([]);
 	const [ordersTotal, setOrdersTotal] = useState<number>(0);
@@ -114,7 +123,10 @@ const SellerOrders: NextPage = ({ initialInquiry, ...props }: any) => {
 			await updateOrderBySeller({ variables: { input: { _id: order._id, orderStatus } } });
 			await getSellerOrdersRefetch({ input: ordersInquiry });
 			await sweetTopSmallSuccessAlert(
-				`Order #${order.orderCode} is now ${orderStatus.replace(/_/g, ' ').toLowerCase()}`,
+				t('Order #{{code}} is now {{status}}', {
+					code: order.orderCode,
+					status: t(orderStatus.replace(/_/g, ' ')).toLowerCase(),
+				}),
 			);
 		} catch (err: any) {
 			await sweetErrorHandling(err);
@@ -125,10 +137,12 @@ const SellerOrders: NextPage = ({ initialInquiry, ...props }: any) => {
 		<Stack className={'panel-page'}>
 			<Box className={'panel-page-head'}>
 				<div>
-					<Typography variant="h4">Orders</Typography>
+					<Typography variant="h4">{t('Orders')}</Typography>
 					<span>
-						<span className={'live-dot'} /> Live. New orders appear here by themselves, and every step you take shows up
-						on the buyer&apos;s tracking page.
+						<span className={'live-dot'} />{' '}
+						{t(
+							"Live. New orders appear here by themselves, and every step you take shows up on the buyer's tracking page.",
+						)}
 					</span>
 				</div>
 			</Box>
@@ -143,14 +157,14 @@ const SellerOrders: NextPage = ({ initialInquiry, ...props }: any) => {
 						variant="scrollable"
 					>
 						{statusTabs.map((tab) => (
-							<Tab key={tab} value={tab} label={tab.replace(/_/g, ' ')} />
+							<Tab key={tab} value={tab} label={t(tab.replace(/_/g, ' '))} />
 						))}
 					</Tabs>
 					<Box className={'toolbar-right'}>
 						<OutlinedInput
 							size="small"
 							value={searchText}
-							placeholder="Search order ID, buyer or product"
+							placeholder={t('Search order ID, buyer or product')}
 							onChange={(e) => setSearchText(e.target.value)}
 							startAdornment={
 								<InputAdornment position="start">

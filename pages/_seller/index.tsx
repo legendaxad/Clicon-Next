@@ -13,8 +13,17 @@ import { T } from '../../libs/types/common';
 import { userVar } from '../../apollo/store';
 import { Member } from '../../libs/types/member/member';
 import { MemberStatus } from '../../libs/enums/member.enum';
+import { useTranslation } from 'next-i18next';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+
+export const getStaticProps = async ({ locale }: any) => ({
+	props: {
+		...(await serverSideTranslations(locale, ['common'])),
+	},
+});
 
 const SellerHome: NextPage = () => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 	const user = useReactiveVar(userVar);
 
@@ -53,22 +62,25 @@ const SellerHome: NextPage = () => {
 			<Box className={'panel-page-head'}>
 				<div>
 					<Typography variant="h4">{profile?.memberStoreName ?? user.memberStoreName}</Typography>
-					<span>Welcome back, {user.memberFullName}.</span>
+					<span>
+						{t('Welcome back,')} {user.memberFullName}.
+					</span>
 				</div>
 				<Button variant="outlined" onClick={() => router.push('/_seller/store')}>
-					Store settings
+					{t('Store settings')}
 				</Button>
 			</Box>
 
 			{status === MemberStatus.PENDING && (
 				<Alert severity="warning" className={'panel-alert'}>
-					Your store is waiting for approval from the Clicon team. You can set up your store profile now, and you can
-					list products as soon as it is approved.
+					{t(
+						'Your store is waiting for approval from the Clicon team. You can set up your store profile now, and you can list products as soon as it is approved.',
+					)}
 				</Alert>
 			)}
 			{status === MemberStatus.BLOCK && (
 				<Alert severity="error" className={'panel-alert'}>
-					Your store has been blocked. Please contact Clicon support.
+					{t('Your store has been blocked. Please contact Clicon support.')}
 				</Alert>
 			)}
 
@@ -81,7 +93,7 @@ const SellerHome: NextPage = () => {
 				side={
 					arrived ? (
 						<Box className={'live-feed'}>
-							<h4>Just now</h4>
+							<h4>{t('Just now')}</h4>
 							<p className={'arrived'}>{arrived}</p>
 						</Box>
 					) : null

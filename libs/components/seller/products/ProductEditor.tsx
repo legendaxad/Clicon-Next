@@ -32,6 +32,7 @@ import { getImageUrl } from '../../../utils';
 import { Messages } from '../../../config';
 import { sweetErrorHandling, sweetMixinErrorAlert, sweetTopSmallSuccessAlert } from '../../../sweetAlert';
 import { popularBrands, popularTags } from '../../shop/ShopFilter';
+import { useTranslation } from 'next-i18next';
 
 const MAX_IMAGES = 10;
 const validTypes = ['image/png', 'image/jpg', 'image/jpeg', 'image/webp'];
@@ -63,6 +64,7 @@ const toLocalInput = (value?: string | Date | null) => {
 
 /** create and edit screen for /_seller/products/create and /_seller/products/edit?id= **/
 const ProductEditor = ({ productId }: { productId?: string }) => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 	const user = useReactiveVar(userVar);
 	const [form, setForm] = useState<ProductInput>(emptyForm);
@@ -115,7 +117,7 @@ const ProductEditor = ({ productId }: { productId?: string }) => {
 			const files = Array.from(fileList ?? []).filter((file) => validTypes.includes(file.type));
 			if (!files.length) throw new Error(Messages.error5);
 			const room = MAX_IMAGES - form.productImages.length;
-			if (room < 1) throw new Error(`You can add up to ${MAX_IMAGES} images`);
+			if (room < 1) throw new Error(t('You can add up to {{n}} images', { n: MAX_IMAGES }));
 
 			const result = await imagesUploader({ variables: { files: files.slice(0, room), target: 'product' } });
 			changeHandler('productImages', [...form.productImages, ...(result.data?.imagesUploader ?? [])]);
@@ -216,40 +218,41 @@ const ProductEditor = ({ productId }: { productId?: string }) => {
 		<Stack className={'panel-page product-editor'}>
 			<Box className={'panel-page-head'}>
 				<div>
-					<Typography variant="h4">{isEdit ? 'Edit product' : 'Add product'}</Typography>
-					<span>Prices are in USD. Buyers can switch the currency in the store.</span>
+					<Typography variant="h4">{isEdit ? t('Edit product') : t('Add product')}</Typography>
+					<span>{t('Prices are in USD. Buyers can switch the currency in the store.')}</span>
 				</div>
 				<Box className={'head-actions'}>
 					<Button variant="outlined" onClick={() => router.push('/_seller/products')}>
-						Cancel
+						{t('Cancel')}
 					</Button>
 					<Button variant="contained" onClick={saveHandler} disabled={creating || updating || uploading || pending}>
-						{isEdit ? 'Save changes' : 'Publish product'}
+						{isEdit ? t('Save changes') : t('Publish product')}
 					</Button>
 				</Box>
 			</Box>
 
 			{pending && (
 				<Alert severity="warning" className={'panel-alert'}>
-					Your store is waiting for super admin approval. You can prepare a product, but publishing is locked until
-					then.
+					{t(
+						'Your store is waiting for super admin approval. You can prepare a product, but publishing is locked until then.',
+					)}
 				</Alert>
 			)}
 
 			<Box className={'editor-grid'}>
 				<Stack className={'editor-main'}>
 					<Stack className={'panel-card'}>
-						<h3 className={'card-title'}>Basic information</h3>
+						<h3 className={'card-title'}>{t('Basic information')}</h3>
 						<Box className={'form-grid'}>
 							<TextField
-								label="Product title"
+								label={t('Product title')}
 								value={form.productTitle}
 								onChange={(e) => changeHandler('productTitle', e.target.value)}
 								className={'full'}
 								inputProps={{ maxLength: 150 }}
 							/>
 							<TextField
-								label="SKU"
+								label={t('SKU')}
 								value={form.productSku}
 								onChange={(e) => changeHandler('productSku', e.target.value)}
 							/>
@@ -258,30 +261,30 @@ const ProductEditor = ({ productId }: { productId?: string }) => {
 								options={popularBrands}
 								value={form.productBrand}
 								onInputChange={(e, value) => changeHandler('productBrand', value)}
-								renderInput={(params) => <TextField {...params} label="Brand" />}
+								renderInput={(params) => <TextField {...params} label={t('Brand')} />}
 							/>
 							<TextField
 								select
-								label="Category"
+								label={t('Category')}
 								value={form.productCategoryId}
 								onChange={(e) => changeHandler('productCategoryId', e.target.value)}
 							>
 								{categories.map((category) => (
 									<MenuItem key={category._id} value={category._id}>
-										{category.categoryName}
+										{t(category.categoryName)}
 									</MenuItem>
 								))}
 							</TextField>
 							<TextField
 								select
-								label="Label"
+								label={t('Label')}
 								value={form.productLabel ?? ''}
 								onChange={(e) => changeHandler('productLabel', e.target.value || null)}
 							>
-								<MenuItem value="">None</MenuItem>
+								<MenuItem value="">{t('None')}</MenuItem>
 								{Object.values(ProductLabel).map((label) => (
 									<MenuItem key={label} value={label}>
-										{label.replace('_', ' ')}
+										{t(label.replace('_', ' '))}
 									</MenuItem>
 								))}
 							</TextField>
@@ -291,11 +294,13 @@ const ProductEditor = ({ productId }: { productId?: string }) => {
 								options={popularTags}
 								value={form.productTags ?? []}
 								onChange={(e, value) => changeHandler('productTags', (value as string[]).slice(0, 15))}
-								renderInput={(params) => <TextField {...params} label="Tags" placeholder="Type and press Enter" />}
+								renderInput={(params) => (
+									<TextField {...params} label={t('Tags')} placeholder={t('Type and press Enter')} />
+								)}
 								className={'full'}
 							/>
 							<TextField
-								label="Description"
+								label={t('Description')}
 								value={form.productDesc}
 								onChange={(e) => changeHandler('productDesc', e.target.value)}
 								className={'full'}
@@ -307,9 +312,9 @@ const ProductEditor = ({ productId }: { productId?: string }) => {
 					</Stack>
 
 					<Stack className={'panel-card'}>
-						<h3 className={'card-title'}>Images</h3>
+						<h3 className={'card-title'}>{t('Images')}</h3>
 						<span className={'card-hint'}>
-							The first image is the cover. Up to {MAX_IMAGES} images, PNG, JPG or WEBP.
+							{t('The first image is the cover. Up to')} {MAX_IMAGES} {t('images, PNG, JPG or WEBP.')}
 						</span>
 						<Box
 							className={`drop-zone ${dragging ? 'dragging' : ''}`}
@@ -326,7 +331,7 @@ const ProductEditor = ({ productId }: { productId?: string }) => {
 							onClick={() => fileRef.current?.click()}
 						>
 							{uploading ? <CircularProgress size={28} /> : <CloudUploadOutlinedIcon />}
-							<p>Drag images here or click to browse</p>
+							<p>{t('Drag images here or click to browse')}</p>
 							<input
 								ref={fileRef}
 								type="file"
@@ -344,12 +349,12 @@ const ProductEditor = ({ productId }: { productId?: string }) => {
 								<Box key={image} className={`image-item ${index === 0 ? 'cover' : ''}`}>
 									<img src={getImageUrl(image)} alt="" />
 									<Box className={'image-actions'}>
-										<Tooltip title={index === 0 ? 'Cover image' : 'Make cover'}>
+										<Tooltip title={index === 0 ? t('Cover image') : t('Make cover')}>
 											<IconButton size="small" onClick={() => makeCoverHandler(index)}>
 												{index === 0 ? <StarRoundedIcon /> : <StarOutlineRoundedIcon />}
 											</IconButton>
 										</Tooltip>
-										<Tooltip title="Remove">
+										<Tooltip title={t('Remove')}>
 											<IconButton size="small" onClick={() => removeImageHandler(index)}>
 												<DeleteOutlineRoundedIcon />
 											</IconButton>
@@ -363,9 +368,9 @@ const ProductEditor = ({ productId }: { productId?: string }) => {
 					<Stack className={'panel-card'}>
 						<Box className={'card-title-row'}>
 							<div>
-								<h3 className={'card-title'}>Variants</h3>
+								<h3 className={'card-title'}>{t('Variants')}</h3>
 								<span className={'card-hint'}>
-									Colour, size, memory or storage. Each choice adds its price change and has its own stock.
+									{t('Colour, size, memory or storage. Each choice adds its price change and has its own stock.')}
 								</span>
 							</div>
 							<Button
@@ -383,7 +388,7 @@ const ProductEditor = ({ productId }: { productId?: string }) => {
 									])
 								}
 							>
-								Add variant
+								{t('Add variant')}
 							</Button>
 						</Box>
 						{(form.productOptions ?? []).map((option, index) => (
@@ -391,7 +396,7 @@ const ProductEditor = ({ productId }: { productId?: string }) => {
 								<TextField
 									select
 									size="small"
-									label="Type"
+									label={t('Type')}
 									value={option.optionGroup}
 									onChange={(e) => optionChangeHandler(index, 'optionGroup', e.target.value)}
 								>
@@ -403,15 +408,15 @@ const ProductEditor = ({ productId }: { productId?: string }) => {
 								</TextField>
 								<TextField
 									size="small"
-									label="Value"
-									placeholder="Black, 256GB, 55 inch"
+									label={t('Value')}
+									placeholder={t('Black, 256GB, 55 inch')}
 									value={option.optionValue}
 									onChange={(e) => optionChangeHandler(index, 'optionValue', e.target.value)}
 								/>
 								{option.optionGroup === ProductOptionGroup.COLOR ? (
 									<TextField
 										size="small"
-										label="Colour"
+										label={t('Colour')}
 										type="color"
 										value={option.optionHex ?? '#191C1F'}
 										onChange={(e) => optionChangeHandler(index, 'optionHex', e.target.value)}
@@ -421,7 +426,7 @@ const ProductEditor = ({ productId }: { productId?: string }) => {
 								)}
 								<TextField
 									size="small"
-									label="Price change"
+									label={t('Price change')}
 									type="number"
 									value={option.optionPriceDelta}
 									onChange={(e) => optionChangeHandler(index, 'optionPriceDelta', e.target.value)}
@@ -429,7 +434,7 @@ const ProductEditor = ({ productId }: { productId?: string }) => {
 								/>
 								<TextField
 									size="small"
-									label="Stock"
+									label={t('Stock')}
 									type="number"
 									value={option.optionStock}
 									onChange={(e) => optionChangeHandler(index, 'optionStock', e.target.value)}
@@ -450,29 +455,29 @@ const ProductEditor = ({ productId }: { productId?: string }) => {
 
 					<Stack className={'panel-card'}>
 						<Box className={'card-title-row'}>
-							<h3 className={'card-title'}>Specification</h3>
+							<h3 className={'card-title'}>{t('Specification')}</h3>
 							<Button
 								startIcon={<AddRoundedIcon />}
 								onClick={() =>
 									changeHandler('productSpecs', [...(form.productSpecs ?? []), { specName: '', specValue: '' }])
 								}
 							>
-								Add row
+								{t('Add row')}
 							</Button>
 						</Box>
 						{(form.productSpecs ?? []).map((spec, index) => (
 							<Box key={index} className={'row-grid spec'}>
 								<TextField
 									size="small"
-									label="Name"
-									placeholder="Display"
+									label={t('Name')}
+									placeholder={t('Display')}
 									value={spec.specName}
 									onChange={(e) => specChangeHandler(index, 'specName', e.target.value)}
 								/>
 								<TextField
 									size="small"
-									label="Value"
-									placeholder="6.1 inch OLED"
+									label={t('Value')}
+									placeholder={t('6.1 inch OLED')}
 									value={spec.specValue}
 									onChange={(e) => specChangeHandler(index, 'specValue', e.target.value)}
 								/>
@@ -493,41 +498,41 @@ const ProductEditor = ({ productId }: { productId?: string }) => {
 
 				<Stack className={'editor-side'}>
 					<Stack className={'panel-card'}>
-						<h3 className={'card-title'}>Price and stock</h3>
+						<h3 className={'card-title'}>{t('Price and stock')}</h3>
 						<TextField
-							label="Regular price"
+							label={t('Regular price')}
 							type="number"
 							value={form.productPrice}
 							onChange={(e) => changeHandler('productPrice', e.target.value)}
 							InputProps={{ startAdornment: <InputAdornment position="start">$</InputAdornment> }}
 						/>
 						<TextField
-							label="Sale price"
+							label={t('Sale price')}
 							type="number"
 							value={form.productSalePrice}
-							helperText="Leave 0 for no sale. Must be lower than the regular price."
+							helperText={t('Leave 0 for no sale. Must be lower than the regular price.')}
 							onChange={(e) => changeHandler('productSalePrice', e.target.value)}
 							InputProps={{ startAdornment: <InputAdornment position="start">$</InputAdornment> }}
 						/>
 						<TextField
-							label="Stock"
+							label={t('Stock')}
 							type="number"
 							value={form.productStock}
 							onChange={(e) => changeHandler('productStock', e.target.value)}
 						/>
 						<TextField
-							label="Deal ends at"
+							label={t('Deal ends at')}
 							type="datetime-local"
 							value={form.productDealEndsAt ?? ''}
-							helperText="Shows the countdown in Best Deals."
+							helperText={t('Shows the countdown in Best Deals.')}
 							onChange={(e) => changeHandler('productDealEndsAt', e.target.value)}
 							InputLabelProps={{ shrink: true }}
 						/>
 					</Stack>
 					<Stack className={'panel-card preview-card'}>
-						<h3 className={'card-title'}>Preview</h3>
+						<h3 className={'card-title'}>{t('Preview')}</h3>
 						<img src={getImageUrl(form.productImages[0], '/img/icons/empty.svg')} alt="" />
-						<strong>{form.productTitle || 'Product title'}</strong>
+						<strong>{form.productTitle || t('Product title')}</strong>
 						<Box className={'price-cell'}>
 							{Number(form.productSalePrice) > 0 ? (
 								<>

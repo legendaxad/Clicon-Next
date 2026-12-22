@@ -18,6 +18,7 @@ import { OrderStatus, PaymentStatus } from '../../../enums/order.enum';
 import { getImageUrl } from '../../../utils';
 import { formatMoney } from '../../common/PriceTag';
 import { paymentLabel } from '../../order/PaymentOptions';
+import { useTranslation } from 'next-i18next';
 
 export const orderStatusColor: Record<string, 'default' | 'info' | 'warning' | 'primary' | 'success' | 'error'> = {
 	PLACED: 'info',
@@ -42,25 +43,26 @@ interface SellerOrderListProps {
 }
 
 export const SellerOrderList = ({ orders, freshIds, openOrderHandler, moveOrderHandler }: SellerOrderListProps) => {
+	const { t } = useTranslation('common');
 	return (
 		<TableContainer className={'panel-table'}>
 			<Table>
 				<TableHead>
 					<TableRow>
-						<TableCell>Order</TableCell>
-						<TableCell>Customer</TableCell>
-						<TableCell>Items</TableCell>
-						<TableCell>Total</TableCell>
-						<TableCell>Payment</TableCell>
-						<TableCell>Status</TableCell>
-						<TableCell align="right">Next step</TableCell>
+						<TableCell>{t('Order')}</TableCell>
+						<TableCell>{t('Customer')}</TableCell>
+						<TableCell>{t('Items')}</TableCell>
+						<TableCell>{t('Total')}</TableCell>
+						<TableCell>{t('Payment')}</TableCell>
+						<TableCell>{t('Status')}</TableCell>
+						<TableCell align="right">{t('Next step')}</TableCell>
 					</TableRow>
 				</TableHead>
 				<TableBody>
 					{orders.length === 0 && (
 						<TableRow>
 							<TableCell colSpan={7} className={'empty'}>
-								No orders here yet. New orders show up on this page by themselves.
+								{t('No orders here yet. New orders show up on this page by themselves.')}
 							</TableCell>
 						</TableRow>
 					)}
@@ -98,7 +100,9 @@ export const SellerOrderList = ({ orders, freshIds, openOrderHandler, moveOrderH
 												<Avatar key={index} variant="rounded" src={getImageUrl(item.itemImage)} />
 											))}
 										</AvatarGroup>
-										<span>{itemCount} pcs</span>
+										<span>
+											{itemCount} {t('pcs')}
+										</span>
 									</Box>
 								</TableCell>
 								<TableCell>
@@ -106,11 +110,11 @@ export const SellerOrderList = ({ orders, freshIds, openOrderHandler, moveOrderH
 								</TableCell>
 								<TableCell>
 									<Box className={'order-cell'}>
-										<span>{paymentLabel(order.paymentMethod)}</span>
+										<span>{t(paymentLabel(order.paymentMethod))}</span>
 										<Chip
 											size="small"
 											variant="outlined"
-											label={order.paymentStatus}
+											label={t(order.paymentStatus)}
 											color={
 												order.paymentStatus === PaymentStatus.PAID
 													? 'success'
@@ -124,7 +128,7 @@ export const SellerOrderList = ({ orders, freshIds, openOrderHandler, moveOrderH
 								<TableCell>
 									<Chip
 										size="small"
-										label={statusLabel(order.orderStatus)}
+										label={t(statusLabel(order.orderStatus))}
 										color={orderStatusColor[order.orderStatus]}
 									/>
 								</TableCell>
@@ -138,7 +142,7 @@ export const SellerOrderList = ({ orders, freshIds, openOrderHandler, moveOrderH
 												moveOrderHandler(order, step.status);
 											}}
 										>
-											{step.label}
+											{t(step.label)}
 										</Button>
 									) : (
 										<span className={'muted'}>-</span>

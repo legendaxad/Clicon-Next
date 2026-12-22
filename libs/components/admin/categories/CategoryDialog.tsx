@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, TextField } from '@mui/material';
 import ImageUploadField from '../../panel/ImageUploadField';
 import { Category } from '../../../types/category/category';
+import { useTranslation } from 'next-i18next';
 
 export interface CategoryForm {
 	categoryName: string;
@@ -20,6 +21,7 @@ interface CategoryDialogProps {
 
 /** add a new category, or edit one when `category` is given **/
 const CategoryDialog = ({ open, category, nextOrder, onClose, onSave }: CategoryDialogProps) => {
+	const { t } = useTranslation('common');
 	const [form, setForm] = useState<CategoryForm>({
 		categoryName: '',
 		categoryDesc: '',
@@ -55,25 +57,25 @@ const CategoryDialog = ({ open, category, nextOrder, onClose, onSave }: Category
 
 	return (
 		<Dialog open={open} onClose={onClose} fullWidth maxWidth="sm" disablePortal className={'panel-dialog'}>
-			<DialogTitle>{category ? 'Edit category' : 'New category'}</DialogTitle>
+			<DialogTitle>{category ? t('Edit category') : t('New category')}</DialogTitle>
 			<DialogContent>
 				<Box className={'dialog-form'}>
 					<ImageUploadField
 						value={form.categoryImage}
 						target={'category'}
-						label={'Category image'}
+						label={t('Category image')}
 						onChange={(path) => setForm({ ...form, categoryImage: path })}
 					/>
 					<TextField
-						label="Name"
+						label={t('Name')}
 						value={form.categoryName}
 						onChange={(e) => setForm({ ...form, categoryName: e.target.value })}
 						inputProps={{ maxLength: 40 }}
-						helperText={category ? 'Changing the name also changes the link in the store.' : ' '}
+						helperText={category ? t('Changing the name also changes the link in the store.') : ' '}
 						autoFocus
 					/>
 					<TextField
-						label="Short description"
+						label={t('Short description')}
 						value={form.categoryDesc}
 						onChange={(e) => setForm({ ...form, categoryDesc: e.target.value })}
 						inputProps={{ maxLength: 200 }}
@@ -81,18 +83,18 @@ const CategoryDialog = ({ open, category, nextOrder, onClose, onSave }: Category
 						minRows={2}
 					/>
 					<TextField
-						label="Position in menus"
+						label={t('Position in menus')}
 						type="number"
 						value={form.categoryOrder}
 						onChange={(e) => setForm({ ...form, categoryOrder: Math.max(0, parseInt(e.target.value || '0', 10)) })}
-						helperText="Lower numbers come first."
+						helperText={t('Lower numbers come first.')}
 					/>
 				</Box>
 			</DialogContent>
 			<DialogActions>
-				<Button onClick={onClose}>Cancel</Button>
+				<Button onClick={onClose}>{t('Cancel')}</Button>
 				<Button variant="contained" onClick={saveHandler} disabled={!ready || saving}>
-					{category ? 'Save changes' : 'Add category'}
+					{category ? t('Save changes') : t('Add category')}
 				</Button>
 			</DialogActions>
 		</Dialog>

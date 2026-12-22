@@ -26,6 +26,14 @@ import { ProductLabel, ProductStatus } from '../../../libs/enums/product.enum';
 import { Direction } from '../../../libs/enums/common.enum';
 import { T } from '../../../libs/types/common';
 import { sweetConfirmAlert, sweetErrorHandlingForAdmin, sweetTopSmallSuccessAlert } from '../../../libs/sweetAlert';
+import { useTranslation } from 'next-i18next';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+
+export const getStaticProps = async ({ locale }: any) => ({
+	props: {
+		...(await serverSideTranslations(locale, ['common'])),
+	},
+});
 
 const statusTabs = ['ALL', ProductStatus.ACTIVE, ProductStatus.PAUSE, ProductStatus.BLOCK, ProductStatus.DELETE];
 const sortOptions = [
@@ -36,6 +44,7 @@ const sortOptions = [
 ];
 
 const AdminProducts: NextPage = ({ initialInquiry, ...props }: any) => {
+	const { t } = useTranslation('common');
 	const [productsInquiry, setProductsInquiry] = useState<AllProductsInquiry>(initialInquiry);
 	const [products, setProducts] = useState<Product[]>([]);
 	const [productsTotal, setProductsTotal] = useState<number>(0);
@@ -110,11 +119,13 @@ const AdminProducts: NextPage = ({ initialInquiry, ...props }: any) => {
 	) => {
 		try {
 			if (input.productStatus === ProductStatus.BLOCK) {
-				const confirmed = await sweetConfirmAlert(`Block "${product.productTitle}"? Buyers will not see it any more.`);
+				const confirmed = await sweetConfirmAlert(
+					t('Block "{{title}}"? Buyers will not see it any more.', { title: product.productTitle }),
+				);
 				if (!confirmed) return;
 			}
 			if (input.productStatus === ProductStatus.DELETE) {
-				const confirmed = await sweetConfirmAlert(`Move "${product.productTitle}" to trash?`);
+				const confirmed = await sweetConfirmAlert(t('Move "{{title}}" to trash?', { title: product.productTitle }));
 				if (!confirmed) return;
 			}
 			await updateProductByAdmin({ variables: { input: { _id: product._id, ...input } } });
@@ -127,7 +138,9 @@ const AdminProducts: NextPage = ({ initialInquiry, ...props }: any) => {
 
 	const removeProductHandler = async (product: Product) => {
 		try {
-			const confirmed = await sweetConfirmAlert(`Delete "${product.productTitle}" forever? This cannot be undone.`);
+			const confirmed = await sweetConfirmAlert(
+				t('Delete "{{title}}" forever? This cannot be undone.', { title: product.productTitle }),
+			);
 			if (!confirmed) return;
 			await removeProductByAdmin({ variables: { input: product._id } });
 			await getAllProductsRefetch({ input: productsInquiry });
@@ -141,8 +154,10 @@ const AdminProducts: NextPage = ({ initialInquiry, ...props }: any) => {
 		<Stack className={'panel-page'}>
 			<Box className={'panel-page-head'}>
 				<div>
-					<Typography variant="h4">Products</Typography>
-					<span>Every listing from every seller. Block anything that breaks the rules, or give it a store label.</span>
+					<Typography variant="h4">{t('Products')}</Typography>
+					<span>
+						{t('Every listing from every seller. Block anything that breaks the rules, or give it a store label.')}
+					</span>
 				</div>
 			</Box>
 
@@ -156,7 +171,7 @@ const AdminProducts: NextPage = ({ initialInquiry, ...props }: any) => {
 						variant="scrollable"
 					>
 						{statusTabs.map((tab) => (
-							<Tab key={tab} value={tab} label={tab === ProductStatus.DELETE ? 'TRASH' : tab} />
+							<Tab key={tab} value={tab} label={tab === ProductStatus.DELETE ? t('TRASH') : t(tab)} />
 						))}
 					</Tabs>
 					<Box className={'toolbar-right'}>
@@ -166,7 +181,7 @@ const AdminProducts: NextPage = ({ initialInquiry, ...props }: any) => {
 							onChange={(e) => categoryChangeHandler(e.target.value)}
 							className={'panel-select'}
 						>
-							<MenuItem value={'ALL'}>All categories</MenuItem>
+							<MenuItem value={'ALL'}>{t('All categories')}</MenuItem>
 							{categories.map((category) => (
 								<MenuItem key={category._id} value={category._id}>
 									{category.categoryName}
@@ -181,14 +196,14 @@ const AdminProducts: NextPage = ({ initialInquiry, ...props }: any) => {
 						>
 							{sortOptions.map((option) => (
 								<MenuItem key={option.value} value={option.value}>
-									{option.label}
+									{t(option.label)}
 								</MenuItem>
 							))}
 						</Select>
 						<OutlinedInput
 							size="small"
 							value={searchText}
-							placeholder="Search title, SKU or brand"
+							placeholder={t('Search title, SKU or brand')}
 							onChange={(e) => setSearchText(e.target.value)}
 							startAdornment={
 								<InputAdornment position="start">

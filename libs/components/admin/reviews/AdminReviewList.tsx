@@ -16,6 +16,7 @@ import {
 import { Review } from '../../../types/review/review';
 import { ReviewStatus } from '../../../enums/review.enum';
 import { getImageUrl } from '../../../utils';
+import { useTranslation } from 'next-i18next';
 
 interface AdminReviewListProps {
 	reviews: Review[];
@@ -23,23 +24,24 @@ interface AdminReviewListProps {
 }
 
 export const AdminReviewList = ({ reviews, updateReviewHandler }: AdminReviewListProps) => {
+	const { t } = useTranslation('common');
 	return (
 		<TableContainer className={'panel-table'}>
 			<Table>
 				<TableHead>
 					<TableRow>
-						<TableCell>Product</TableCell>
-						<TableCell>Buyer</TableCell>
-						<TableCell>Review</TableCell>
-						<TableCell>Status</TableCell>
-						<TableCell align="right">Action</TableCell>
+						<TableCell>{t('Product')}</TableCell>
+						<TableCell>{t('Buyer')}</TableCell>
+						<TableCell>{t('Review')}</TableCell>
+						<TableCell>{t('Status')}</TableCell>
+						<TableCell align="right">{t('Action')}</TableCell>
 					</TableRow>
 				</TableHead>
 				<TableBody>
 					{reviews.length === 0 && (
 						<TableRow>
 							<TableCell colSpan={5} className={'empty'}>
-								No reviews match these filters.
+								{t('No reviews match these filters.')}
 							</TableCell>
 						</TableRow>
 					)}
@@ -53,7 +55,9 @@ export const AdminReviewList = ({ reviews, updateReviewHandler }: AdminReviewLis
 										className={'product-thumb'}
 									/>
 									<div>
-										<strong className={'product-name'}>{review.productData?.productTitle ?? 'Removed product'}</strong>
+										<strong className={'product-name'}>
+											{review.productData?.productTitle ?? t('Removed product')}
+										</strong>
 										<span>{review.sellerData?.memberStoreName ?? ''}</span>
 									</div>
 								</Box>
@@ -72,7 +76,7 @@ export const AdminReviewList = ({ reviews, updateReviewHandler }: AdminReviewLis
 								<p>{review.reviewContent}</p>
 								{review.reviewReply && (
 									<p className={'reply'}>
-										<strong>Seller reply:</strong> {review.reviewReply}
+										<strong>{t('Seller reply:')}</strong> {review.reviewReply}
 									</p>
 								)}
 							</TableCell>
@@ -80,18 +84,18 @@ export const AdminReviewList = ({ reviews, updateReviewHandler }: AdminReviewLis
 								<Chip
 									size="small"
 									variant="outlined"
-									label={review.reviewStatus === ReviewStatus.ACTIVE ? 'VISIBLE' : 'HIDDEN'}
+									label={review.reviewStatus === ReviewStatus.ACTIVE ? t('VISIBLE') : t('HIDDEN')}
 									color={review.reviewStatus === ReviewStatus.ACTIVE ? 'success' : 'default'}
 								/>
 							</TableCell>
 							<TableCell align="right">
 								{review.reviewStatus === ReviewStatus.ACTIVE ? (
 									<Button size="small" color="error" onClick={() => updateReviewHandler(review, ReviewStatus.DELETE)}>
-										Hide
+										{t('Hide')}
 									</Button>
 								) : (
 									<Button size="small" onClick={() => updateReviewHandler(review, ReviewStatus.ACTIVE)}>
-										Restore
+										{t('Restore')}
 									</Button>
 								)}
 							</TableCell>

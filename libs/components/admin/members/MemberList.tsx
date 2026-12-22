@@ -18,6 +18,7 @@ import MoreVertRoundedIcon from '@mui/icons-material/MoreVertRounded';
 import { Member } from '../../../types/member/member';
 import { MemberStatus, MemberType } from '../../../enums/member.enum';
 import { getImageUrl } from '../../../utils';
+import { useTranslation } from 'next-i18next';
 
 interface MemberPanelListProps {
 	members: Member[];
@@ -33,6 +34,7 @@ const statusColor: Record<string, 'success' | 'warning' | 'error' | 'default'> =
 };
 
 export const MemberPanelList = ({ members, sellerView, updateMemberHandler }: MemberPanelListProps) => {
+	const { t } = useTranslation('common');
 	const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 	const [target, setTarget] = useState<Member | null>(null);
 
@@ -57,20 +59,20 @@ export const MemberPanelList = ({ members, sellerView, updateMemberHandler }: Me
 			<Table>
 				<TableHead>
 					<TableRow>
-						<TableCell>{sellerView ? 'Seller' : 'Member'}</TableCell>
-						{sellerView && <TableCell>Store</TableCell>}
-						<TableCell>Role</TableCell>
-						<TableCell>Status</TableCell>
-						<TableCell>{sellerView ? 'Products' : 'Orders'}</TableCell>
-						<TableCell>Joined</TableCell>
-						<TableCell align="right">Action</TableCell>
+						<TableCell>{sellerView ? t('Seller') : t('Member')}</TableCell>
+						{sellerView && <TableCell>{t('Store')}</TableCell>}
+						<TableCell>{t('Role')}</TableCell>
+						<TableCell>{t('Status')}</TableCell>
+						<TableCell>{sellerView ? t('Products') : t('Orders')}</TableCell>
+						<TableCell>{t('Joined')}</TableCell>
+						<TableCell align="right">{t('Action')}</TableCell>
 					</TableRow>
 				</TableHead>
 				<TableBody>
 					{members.length === 0 && (
 						<TableRow>
 							<TableCell colSpan={7} align="center" className={'empty'}>
-								No data found
+								{t('No data found')}
 							</TableCell>
 						</TableRow>
 					)}
@@ -86,11 +88,11 @@ export const MemberPanelList = ({ members, sellerView, updateMemberHandler }: Me
 								</Box>
 							</TableCell>
 							{sellerView && <TableCell>{member.memberStoreName ?? '-'}</TableCell>}
-							<TableCell>{member.memberType}</TableCell>
+							<TableCell>{t(member.memberType)}</TableCell>
 							<TableCell>
 								<Chip
 									size="small"
-									label={member.memberStatus}
+									label={t(member.memberStatus)}
 									color={statusColor[member.memberStatus]}
 									variant="outlined"
 								/>
@@ -109,16 +111,16 @@ export const MemberPanelList = ({ members, sellerView, updateMemberHandler }: Me
 
 			<Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={closeMenuHandler}>
 				{target?.memberStatus === MemberStatus.PENDING && (
-					<MenuItem onClick={() => actionHandler(MemberStatus.ACTIVE)}>Approve seller</MenuItem>
+					<MenuItem onClick={() => actionHandler(MemberStatus.ACTIVE)}>{t('Approve seller')}</MenuItem>
 				)}
 				{target?.memberStatus === MemberStatus.BLOCK && (
-					<MenuItem onClick={() => actionHandler(MemberStatus.ACTIVE)}>Unblock</MenuItem>
+					<MenuItem onClick={() => actionHandler(MemberStatus.ACTIVE)}>{t('Unblock')}</MenuItem>
 				)}
 				{target?.memberStatus !== MemberStatus.BLOCK && target?.memberType !== MemberType.ADMIN && (
-					<MenuItem onClick={() => actionHandler(MemberStatus.BLOCK)}>Block</MenuItem>
+					<MenuItem onClick={() => actionHandler(MemberStatus.BLOCK)}>{t('Block')}</MenuItem>
 				)}
 				{target?.memberType === MemberType.USER && (
-					<MenuItem onClick={() => actionHandler(undefined, MemberType.ADMIN)}>Make admin</MenuItem>
+					<MenuItem onClick={() => actionHandler(undefined, MemberType.ADMIN)}>{t('Make admin')}</MenuItem>
 				)}
 			</Menu>
 		</TableContainer>

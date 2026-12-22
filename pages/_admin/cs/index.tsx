@@ -12,6 +12,14 @@ import { Inquiry } from '../../../libs/types/inquiry/inquiry';
 import { InquiryStatus } from '../../../libs/enums/inquiry.enum';
 import { T } from '../../../libs/types/common';
 import { sweetErrorHandlingForAdmin, sweetTopSmallSuccessAlert } from '../../../libs/sweetAlert';
+import { useTranslation } from 'next-i18next';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+
+export const getStaticProps = async ({ locale }: any) => ({
+	props: {
+		...(await serverSideTranslations(locale, ['common'])),
+	},
+});
 
 const statusTabs = ['ALL', InquiryStatus.NEW, InquiryStatus.ANSWERED, InquiryStatus.CLOSED];
 const statusColor: Record<string, 'warning' | 'success' | 'default'> = {
@@ -21,6 +29,7 @@ const statusColor: Record<string, 'warning' | 'success' | 'default'> = {
 };
 
 const AdminSupport: NextPage = ({ initialInquiry, ...props }: any) => {
+	const { t } = useTranslation('common');
 	const [inquiriesInquiry, setInquiriesInquiry] = useState<T>(initialInquiry);
 	const [inquiries, setInquiries] = useState<Inquiry[]>([]);
 	const [inquiriesTotal, setInquiriesTotal] = useState<number>(0);
@@ -76,10 +85,11 @@ const AdminSupport: NextPage = ({ initialInquiry, ...props }: any) => {
 		<Stack className={'panel-page'}>
 			<Box className={'panel-page-head'}>
 				<div>
-					<Typography variant="h4">Support inbox</Typography>
+					<Typography variant="h4">{t('Support inbox')}</Typography>
 					<span>
-						Messages sent from the help center. Reply by email, then mark the message answered. The FAQ text lives in
-						the store code (libs/content.ts).
+						{t(
+							'Messages sent from the help center. Reply by email, then mark the message answered. The FAQ text lives in the store code (libs/content.ts).',
+						)}
 					</span>
 				</div>
 			</Box>
@@ -88,7 +98,7 @@ const AdminSupport: NextPage = ({ initialInquiry, ...props }: any) => {
 				<Box className={'panel-card-toolbar'}>
 					<Tabs value={statusTab} onChange={tabChangeHandler} textColor="primary" indicatorColor="primary">
 						{statusTabs.map((tab) => (
-							<Tab key={tab} value={tab} label={tab} />
+							<Tab key={tab} value={tab} label={t(tab)} />
 						))}
 					</Tabs>
 				</Box>
@@ -98,7 +108,7 @@ const AdminSupport: NextPage = ({ initialInquiry, ...props }: any) => {
 						{inquiries.length === 0 && (
 							<Box className={'inbox-empty'}>
 								<InboxOutlinedIcon />
-								<span>Nothing here. Nice work.</span>
+								<span>{t('Nothing here. Nice work.')}</span>
 							</Box>
 						)}
 						{inquiries.map((inquiry) => (
@@ -127,11 +137,11 @@ const AdminSupport: NextPage = ({ initialInquiry, ...props }: any) => {
 									<div>
 										<Typography variant="h6">{selected.inquirySubject}</Typography>
 										<span>
-											{selected.inquiryName} · {selected.inquiryEmail} · {selected.memberId ? 'Member' : 'Guest'} ·{' '}
-											{moment(selected.createdAt).format('MMM D, YYYY, h:mm A')}
+											{selected.inquiryName} · {selected.inquiryEmail} · {selected.memberId ? t('Member') : t('Guest')}{' '}
+											· {moment(selected.createdAt).format('MMM D, YYYY, h:mm A')}
 										</span>
 									</div>
-									<Chip size="small" label={selected.inquiryStatus} color={statusColor[selected.inquiryStatus]} />
+									<Chip size="small" label={t(selected.inquiryStatus)} color={statusColor[selected.inquiryStatus]} />
 								</Box>
 								<p className={'detail-message'}>{selected.inquiryMessage}</p>
 								<Box className={'detail-actions'}>
@@ -144,23 +154,23 @@ const AdminSupport: NextPage = ({ initialInquiry, ...props }: any) => {
 											updateInquiryHandler(selected, InquiryStatus.ANSWERED)
 										}
 									>
-										Reply by email
+										{t('Reply by email')}
 									</Button>
 									{selected.inquiryStatus === InquiryStatus.NEW && (
 										<Button variant="outlined" onClick={() => updateInquiryHandler(selected, InquiryStatus.ANSWERED)}>
-											Mark answered
+											{t('Mark answered')}
 										</Button>
 									)}
 									{selected.inquiryStatus !== InquiryStatus.CLOSED && (
 										<Button color="inherit" onClick={() => updateInquiryHandler(selected, InquiryStatus.CLOSED)}>
-											Close
+											{t('Close')}
 										</Button>
 									)}
 								</Box>
 							</>
 						) : (
 							<Box className={'inbox-empty'}>
-								<span>Pick a message to read it.</span>
+								<span>{t('Pick a message to read it.')}</span>
 							</Box>
 						)}
 					</Box>

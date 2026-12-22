@@ -23,8 +23,17 @@ import { Newsletter } from '../../../libs/types/newsletter/newsletter';
 import { OrdinaryInquiry } from '../../../libs/types/product/product.input';
 import { T } from '../../../libs/types/common';
 import { sweetTopSmallSuccessAlert } from '../../../libs/sweetAlert';
+import { useTranslation } from 'next-i18next';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+
+export const getStaticProps = async ({ locale }: any) => ({
+	props: {
+		...(await serverSideTranslations(locale, ['common'])),
+	},
+});
 
 const AdminNewsletter: NextPage = ({ initialInquiry, ...props }: any) => {
+	const { t } = useTranslation('common');
 	const [newslettersInquiry, setNewslettersInquiry] = useState<OrdinaryInquiry>(initialInquiry);
 	const [newsletters, setNewsletters] = useState<Newsletter[]>([]);
 	const [newslettersTotal, setNewslettersTotal] = useState<number>(0);
@@ -51,17 +60,17 @@ const AdminNewsletter: NextPage = ({ initialInquiry, ...props }: any) => {
 
 	const copyEmailsHandler = async () => {
 		await navigator.clipboard?.writeText(newsletters.map((ele) => ele.newsletterEmail).join(', '));
-		await sweetTopSmallSuccessAlert(`${newsletters.length} emails copied`);
+		await sweetTopSmallSuccessAlert(t('{{n}} emails copied', { n: newsletters.length }));
 	};
 
 	return (
 		<Stack className={'panel-page'}>
 			<Box className={'panel-page-head'}>
 				<div>
-					<Typography variant="h4">Newsletter</Typography>
+					<Typography variant="h4">{t('Newsletter')}</Typography>
 					<span>
-						{newslettersTotal} people get the Clicon newsletter. Each one got a one-time welcome coupon when they
-						joined.
+						{newslettersTotal}{' '}
+						{t('people get the Clicon newsletter. Each one got a one-time welcome coupon when they joined.')}
 					</span>
 				</div>
 				<Box className={'head-actions'}>
@@ -71,7 +80,7 @@ const AdminNewsletter: NextPage = ({ initialInquiry, ...props }: any) => {
 						onClick={copyEmailsHandler}
 						disabled={!newsletters.length}
 					>
-						Copy emails on this page
+						{t('Copy emails on this page')}
 					</Button>
 				</Box>
 			</Box>
@@ -82,17 +91,17 @@ const AdminNewsletter: NextPage = ({ initialInquiry, ...props }: any) => {
 						<Table>
 							<TableHead>
 								<TableRow>
-									<TableCell>Email</TableCell>
-									<TableCell>Account</TableCell>
-									<TableCell>Welcome coupon</TableCell>
-									<TableCell>Joined</TableCell>
+									<TableCell>{t('Email')}</TableCell>
+									<TableCell>{t('Account')}</TableCell>
+									<TableCell>{t('Welcome coupon')}</TableCell>
+									<TableCell>{t('Joined')}</TableCell>
 								</TableRow>
 							</TableHead>
 							<TableBody>
 								{newsletters.length === 0 && (
 									<TableRow>
 										<TableCell colSpan={4} className={'empty'}>
-											No subscribers yet.
+											{t('No subscribers yet.')}
 										</TableCell>
 									</TableRow>
 								)}
@@ -105,7 +114,7 @@ const AdminNewsletter: NextPage = ({ initialInquiry, ...props }: any) => {
 											<Chip
 												size="small"
 												variant="outlined"
-												label={newsletter.memberId ? 'Member' : 'Guest'}
+												label={newsletter.memberId ? t('Member') : t('Guest')}
 												color={newsletter.memberId ? 'primary' : 'default'}
 											/>
 										</TableCell>

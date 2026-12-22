@@ -38,9 +38,18 @@ import { Follower, FollowerStats } from '../../../libs/types/follow/follow';
 import { FollowInquiry } from '../../../libs/types/follow/follow.input';
 import { getImageUrl } from '../../../libs/utils';
 import { T } from '../../../libs/types/common';
+import { useTranslation } from 'next-i18next';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+
+export const getStaticProps = async ({ locale }: any) => ({
+	props: {
+		...(await serverSideTranslations(locale, ['common'])),
+	},
+});
 
 /** seller panel: who follows the store and how the number grows **/
 const SellerFollowers: NextPage = ({ initialInquiry, ...props }: any) => {
+	const { t } = useTranslation('common');
 	const user = useReactiveVar(userVar);
 	const [followersInquiry, setFollowersInquiry] = useState<FollowInquiry>(initialInquiry);
 	const [followers, setFollowers] = useState<Follower[]>([]);
@@ -108,21 +117,21 @@ const SellerFollowers: NextPage = ({ initialInquiry, ...props }: any) => {
 		<Stack className={'panel-page followers-page'}>
 			<Box className={'panel-page-head'}>
 				<div>
-					<Typography variant="h4">Followers</Typography>
-					<span>Buyers who follow your store see your newest products on their Following page.</span>
+					<Typography variant="h4">{t('Followers')}</Typography>
+					<span>{t('Buyers who follow your store see your newest products on their Following page.')}</span>
 				</div>
 				<Box className={'head-actions'}>
 					<ToggleButtonGroup size="small" exclusive value={days} onChange={(e, value) => value && setDays(value)}>
 						{dashboardRanges.map((range) => (
 							<ToggleButton key={range} value={range}>
-								Last {range} days
+								{t('Last')} {range} {t('days')}
 							</ToggleButton>
 						))}
 					</ToggleButtonGroup>
 					{user?._id && (
 						<Link href={`/store?id=${user._id}`} target="_blank">
 							<Button variant="outlined" size="small" endIcon={<OpenInNewRoundedIcon />}>
-								View my store
+								{t('View my store')}
 							</Button>
 						</Link>
 					)}
@@ -131,37 +140,39 @@ const SellerFollowers: NextPage = ({ initialInquiry, ...props }: any) => {
 
 			<Box className={'stat-grid small'}>
 				<StatCard
-					label="Followers"
+					label={t('Followers')}
 					value={stats?.followers}
 					loading={statsLoading && !stats}
 					icon={<PeopleAltOutlinedIcon />}
 					tone="orange"
-					note={'Updates live when a buyer follows'}
+					note={t('Updates live when a buyer follows')}
 				/>
 				<StatCard
-					label={`New in the last ${days} days`}
+					label={t('New in the last {{days}} days', { days })}
 					value={stats?.newFollowers}
 					loading={statsLoading && !stats}
 					icon={<PersonAddAlt1OutlinedIcon />}
 					tone="green"
 					delta={stats?.followersChange}
-					deltaLabel={`vs previous ${days} days`}
+					deltaLabel={t('vs previous {{days}} days', { days })}
 				/>
 			</Box>
 
 			<Stack className={'panel-card chart-card'}>
 				<Box className={'chart-head'}>
 					<div>
-						<h3>Followers over time</h3>
-						<span>Total followers at the end of each day, last {days} days</span>
+						<h3>{t('Followers over time')}</h3>
+						<span>
+							{t('Total followers at the end of each day, last')} {days} {t('days')}
+						</span>
 					</div>
 					<Box className={'chart-tools'}>
 						<ToggleButtonGroup size="small" exclusive value={asTable ? 'table' : 'chart'}>
 							<ToggleButton value="chart" onClick={() => setAsTable(false)}>
-								Chart
+								{t('Chart')}
 							</ToggleButton>
 							<ToggleButton value="table" onClick={() => setAsTable(true)}>
-								Table
+								{t('Table')}
 							</ToggleButton>
 						</ToggleButtonGroup>
 					</Box>
@@ -173,9 +184,9 @@ const SellerFollowers: NextPage = ({ initialInquiry, ...props }: any) => {
 						<table>
 							<thead>
 								<tr>
-									<th>Date</th>
-									<th>New followers</th>
-									<th>Total</th>
+									<th>{t('Date')}</th>
+									<th>{t('New followers')}</th>
+									<th>{t('Total')}</th>
 								</tr>
 							</thead>
 							<tbody>
@@ -203,14 +214,14 @@ const SellerFollowers: NextPage = ({ initialInquiry, ...props }: any) => {
 			<Stack className={'panel-card'}>
 				<Box className={'panel-card-toolbar'}>
 					<strong className={'toolbar-title'}>
-						{followersTotal.toLocaleString('en-US')} {followersTotal === 1 ? 'follower' : 'followers'}
+						{followersTotal.toLocaleString('en-US')} {followersTotal === 1 ? t('follower') : t('followers')}
 					</strong>
 					<OutlinedInput
 						value={searchText}
 						onChange={(e) => setSearchText(e.target.value)}
 						onKeyDown={(e) => e.key === 'Enter' && searchHandler()}
 						className={'panel-search-input'}
-						placeholder="Search by name"
+						placeholder={t('Search by name')}
 						endAdornment={
 							<InputAdornment position="end">
 								<SearchRoundedIcon onClick={searchHandler} className={'clickable'} />
@@ -223,10 +234,10 @@ const SellerFollowers: NextPage = ({ initialInquiry, ...props }: any) => {
 					<Table className={'panel-table'}>
 						<TableHead>
 							<TableRow>
-								<TableCell>Buyer</TableCell>
-								<TableCell>Followed</TableCell>
-								<TableCell align="right">Stores they follow</TableCell>
-								<TableCell align="right">Reviews written</TableCell>
+								<TableCell>{t('Buyer')}</TableCell>
+								<TableCell>{t('Followed')}</TableCell>
+								<TableCell align="right">{t('Stores they follow')}</TableCell>
+								<TableCell align="right">{t('Reviews written')}</TableCell>
 							</TableRow>
 						</TableHead>
 						<TableBody>
@@ -234,8 +245,10 @@ const SellerFollowers: NextPage = ({ initialInquiry, ...props }: any) => {
 								<TableRow>
 									<TableCell colSpan={4} align="center" className={'empty'}>
 										{followersInquiry.search?.text
-											? 'No follower matches this name.'
-											: 'No followers yet. Buyers can follow your store from your store page or any of your products.'}
+											? t('No follower matches this name.')
+											: t(
+													'No followers yet. Buyers can follow your store from your store page or any of your products.',
+												)}
 									</TableCell>
 								</TableRow>
 							)}
@@ -257,7 +270,9 @@ const SellerFollowers: NextPage = ({ initialInquiry, ...props }: any) => {
 													{follower.followerData?.memberFullName}
 													{follower.followerData?.memberVerified && <VerifiedRoundedIcon className={'verified'} />}
 												</strong>
-												<span>Joined {moment(follower.followerData?.createdAt).format('MMM YYYY')}</span>
+												<span>
+													{t('Joined')} {moment(follower.followerData?.createdAt).format('MMM YYYY')}
+												</span>
 											</div>
 										</Box>
 									</TableCell>

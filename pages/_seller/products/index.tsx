@@ -27,10 +27,19 @@ import { ProductStatus } from '../../../libs/enums/product.enum';
 import { Direction } from '../../../libs/enums/common.enum';
 import { T } from '../../../libs/types/common';
 import { sweetConfirmAlert, sweetErrorHandling, sweetTopSmallSuccessAlert } from '../../../libs/sweetAlert';
+import { useTranslation } from 'next-i18next';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+
+export const getStaticProps = async ({ locale }: any) => ({
+	props: {
+		...(await serverSideTranslations(locale, ['common'])),
+	},
+});
 
 const statusTabs = ['ALL', ProductStatus.ACTIVE, ProductStatus.PAUSE, ProductStatus.BLOCK];
 
 const SellerProducts: NextPage = ({ initialInquiry, ...props }: any) => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 	const [productsInquiry, setProductsInquiry] = useState<SellerProductsInquiry>(initialInquiry);
 	const [products, setProducts] = useState<Product[]>([]);
@@ -111,15 +120,15 @@ const SellerProducts: NextPage = ({ initialInquiry, ...props }: any) => {
 		<Stack className={'panel-page'}>
 			<Box className={'panel-page-head'}>
 				<div>
-					<Typography variant="h4">My Products</Typography>
-					<span>Everything you sell on Clicon. Paused products stay here but are hidden from the store.</span>
+					<Typography variant="h4">{t('My Products')}</Typography>
+					<span>{t('Everything you sell on Clicon. Paused products stay here but are hidden from the store.')}</span>
 				</div>
 				<Button
 					variant="contained"
 					startIcon={<AddRoundedIcon />}
 					onClick={() => router.push('/_seller/products/create')}
 				>
-					Add Product
+					{t('Add Product')}
 				</Button>
 			</Box>
 
@@ -127,18 +136,18 @@ const SellerProducts: NextPage = ({ initialInquiry, ...props }: any) => {
 				<Box className={'panel-card-toolbar'}>
 					<Tabs value={statusTab} onChange={tabChangeHandler} textColor="primary" indicatorColor="primary">
 						{statusTabs.map((tab) => (
-							<Tab key={tab} value={tab} label={tab} />
+							<Tab key={tab} value={tab} label={t(tab)} />
 						))}
 					</Tabs>
 					<Box className={'toolbar-right'}>
 						<FormControlLabel
 							control={<Switch size="small" onChange={(e) => lowStockHandler(e.target.checked)} />}
-							label="Low stock only"
+							label={t('Low stock only')}
 						/>
 						<OutlinedInput
 							size="small"
 							value={searchText}
-							placeholder="Search title, SKU or brand"
+							placeholder={t('Search title, SKU or brand')}
 							onChange={(e) => setSearchText(e.target.value)}
 							startAdornment={
 								<InputAdornment position="start">

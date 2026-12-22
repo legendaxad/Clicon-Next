@@ -6,6 +6,7 @@ import { IMAGE_UPLOADER } from '../../../apollo/user/mutation';
 import { getImageUrl } from '../../utils';
 import { Messages } from '../../config';
 import { sweetErrorHandlingForAdmin } from '../../sweetAlert';
+import { useTranslation } from 'next-i18next';
 
 interface ImageUploadFieldProps {
 	value: string;
@@ -17,6 +18,7 @@ interface ImageUploadFieldProps {
 
 /** one image picker for panel forms: uploads right away and hands back the saved path **/
 const ImageUploadField = ({ value, target, label, wide, onChange }: ImageUploadFieldProps) => {
+	const { t } = useTranslation('common');
 	/** APOLLO REQUESTS **/
 	const [imageUploader, { loading: uploading }] = useMutation(IMAGE_UPLOADER);
 
@@ -47,9 +49,9 @@ const ImageUploadField = ({ value, target, label, wide, onChange }: ImageUploadF
 			</Box>
 			<div>
 				<strong>{label}</strong>
-				<span>PNG, JPG or WEBP.</span>
+				<span>{t('PNG, JPG or WEBP.')}</span>
 				<Button component="label" variant="outlined" size="small" disabled={uploading}>
-					{value ? 'Change image' : 'Upload image'}
+					{value ? t('Change image') : t('Upload image')}
 					<input hidden type="file" accept="image/png, image/jpeg, image/webp" onChange={uploadHandler} />
 				</Button>
 			</div>

@@ -18,6 +18,7 @@ import SegmentBar from './charts/SegmentBar';
 import { compactMoney, compactNumber, formatMoney, orderStatusSeries } from './charts/chartUtils';
 import { DashboardStats } from '../../types/statistic/statistic';
 import { getImageUrl } from '../../utils';
+import { useTranslation } from 'next-i18next';
 
 export const dashboardRanges = [7, 30, 90];
 
@@ -40,10 +41,11 @@ interface DashboardViewProps {
 
 /** charts and tiles shared by the admin (/_admin) and seller (/_seller) dashboards **/
 const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: DashboardViewProps) => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 	const [metric, setMetric] = useState<'revenue' | 'orders'>('revenue');
 	const [asTable, setAsTable] = useState<boolean>(false);
-	const deltaLabel = `vs previous ${days} days`;
+	const deltaLabel = t('vs previous {{days}} days', { days });
 	const daily = stats?.daily ?? [];
 	const base = isAdmin ? '/_admin' : '/_seller';
 
@@ -59,7 +61,7 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 				>
 					{dashboardRanges.map((range) => (
 						<ToggleButton key={range} value={range}>
-							Last {range} days
+							{t('Last')} {range} {t('days')}
 						</ToggleButton>
 					))}
 				</ToggleButtonGroup>
@@ -67,7 +69,7 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 
 			<Box className={'stat-grid'}>
 				<StatCard
-					label="Revenue"
+					label={t('Revenue')}
 					value={stats ? formatMoney(stats.revenue) : undefined}
 					loading={loading && !stats}
 					icon={<PaymentsOutlinedIcon />}
@@ -76,7 +78,7 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 					deltaLabel={deltaLabel}
 				/>
 				<StatCard
-					label="Orders"
+					label={t('Orders')}
 					value={stats?.orders}
 					loading={loading && !stats}
 					icon={<ReceiptLongOutlinedIcon />}
@@ -86,31 +88,34 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 					onClick={() => router.push(`${base}/orders`)}
 				/>
 				<StatCard
-					label="Average order"
+					label={t('Average order')}
 					value={stats ? formatMoney(stats.averageOrder) : undefined}
 					loading={loading && !stats}
 					icon={<ShoppingBasketOutlinedIcon />}
 					tone="green"
-					note={`Cancelled orders are not counted`}
+					note={t('Cancelled orders are not counted')}
 				/>
 				{isAdmin ? (
 					<StatCard
-						label="Buyers"
+						label={t('Buyers')}
 						value={stats?.buyers ?? 0}
 						loading={loading && !stats}
 						icon={<PeopleAltOutlinedIcon />}
 						tone="red"
-						note={`${stats?.newBuyers ?? 0} joined in the last ${days} days`}
+						note={t('{{n}} joined in the last {{days}} days', { n: stats?.newBuyers ?? 0, days })}
 						onClick={() => router.push('/_admin/members')}
 					/>
 				) : (
 					<StatCard
-						label="Rating"
+						label={t('Rating')}
 						value={stats ? `${stats.averageRating} / 5` : undefined}
 						loading={loading && !stats}
 						icon={<StarOutlineRoundedIcon />}
 						tone="red"
-						note={`${stats?.reviews ?? 0} reviews, ${stats?.notRepliedReviews ?? 0} waiting for a reply`}
+						note={t('{{n}} reviews, {{waiting}} waiting for a reply', {
+							n: stats?.reviews ?? 0,
+							waiting: stats?.notRepliedReviews ?? 0,
+						})}
 						onClick={() => router.push('/_seller/reviews')}
 					/>
 				)}
@@ -119,16 +124,16 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 			{!isAdmin && (
 				<Box className={'stat-grid small'}>
 					<StatCard
-						label="Followers"
+						label={t('Followers')}
 						value={stats?.followers ?? 0}
 						loading={loading && !stats}
 						icon={<PeopleAltOutlinedIcon />}
 						tone="orange"
-						note={`${stats?.newFollowers ?? 0} new in the last ${days} days`}
+						note={t('{{n}} new in the last {{days}} days', { n: stats?.newFollowers ?? 0, days })}
 						onClick={() => router.push('/_seller/followers')}
 					/>
 					<StatCard
-						label="Active products"
+						label={t('Active products')}
 						value={stats?.products ?? 0}
 						loading={loading && !stats}
 						icon={<StorefrontOutlinedIcon />}
@@ -136,12 +141,12 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 						onClick={() => router.push('/_seller/products')}
 					/>
 					<StatCard
-						label="Low stock"
+						label={t('Low stock')}
 						value={stats?.lowStockProducts ?? 0}
 						loading={loading && !stats}
 						icon={<WarningAmberRoundedIcon />}
 						tone="red"
-						note={'5 or fewer left'}
+						note={t('5 or fewer left')}
 						onClick={() => router.push('/_seller/products')}
 					/>
 				</Box>
@@ -150,7 +155,7 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 			{isAdmin && (
 				<Box className={'stat-grid small'}>
 					<StatCard
-						label="Active sellers"
+						label={t('Active sellers')}
 						value={stats?.sellers ?? 0}
 						loading={loading && !stats}
 						icon={<StorefrontOutlinedIcon />}
@@ -158,7 +163,7 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 						onClick={() => router.push('/_admin/sellers')}
 					/>
 					<StatCard
-						label="Waiting for approval"
+						label={t('Waiting for approval')}
 						value={stats?.pendingSellers ?? 0}
 						loading={loading && !stats}
 						icon={<HourglassTopRoundedIcon />}
@@ -166,7 +171,7 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 						onClick={() => router.push('/_admin/sellers')}
 					/>
 					<StatCard
-						label="New support messages"
+						label={t('New support messages')}
 						value={stats?.newInquiries ?? 0}
 						loading={loading && !stats}
 						icon={<MailOutlineRoundedIcon />}
@@ -174,12 +179,12 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 						onClick={() => router.push('/_admin/cs')}
 					/>
 					<StatCard
-						label="Product rating"
+						label={t('Product rating')}
 						value={stats ? `${stats.averageRating} / 5` : undefined}
 						loading={loading && !stats}
 						icon={<StarOutlineRoundedIcon />}
 						tone="red"
-						note={`${stats?.reviews ?? 0} reviews`}
+						note={`${stats?.reviews ?? 0} ${t('reviews')}`}
 						onClick={() => router.push('/_admin/reviews')}
 					/>
 				</Box>
@@ -189,23 +194,25 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 				<Stack className={'panel-card chart-card'}>
 					<Box className={'chart-head'}>
 						<div>
-							<h3>{metric === 'revenue' ? 'Revenue' : 'Orders'} by day</h3>
+							<h3>
+								{metric === 'revenue' ? t('Revenue') : t('Orders')} {t('by day')}
+							</h3>
 							<span>
-								{metric === 'revenue' ? formatMoney(stats?.revenue ?? 0) : `${stats?.orders ?? 0} orders`} in the last{' '}
-								{days} days
+								{metric === 'revenue' ? formatMoney(stats?.revenue ?? 0) : `${stats?.orders ?? 0} orders`}{' '}
+								{t('in the last')} {days} {t('days')}
 							</span>
 						</div>
 						<Box className={'chart-tools'}>
 							<ToggleButtonGroup size="small" exclusive value={metric} onChange={(e, v) => v && setMetric(v)}>
-								<ToggleButton value="revenue">Revenue</ToggleButton>
-								<ToggleButton value="orders">Orders</ToggleButton>
+								<ToggleButton value="revenue">{t('Revenue')}</ToggleButton>
+								<ToggleButton value="orders">{t('Orders')}</ToggleButton>
 							</ToggleButtonGroup>
 							<ToggleButtonGroup size="small" exclusive value={asTable ? 'table' : 'chart'}>
 								<ToggleButton value="chart" onClick={() => setAsTable(false)}>
-									Chart
+									{t('Chart')}
 								</ToggleButton>
 								<ToggleButton value="table" onClick={() => setAsTable(true)}>
-									Table
+									{t('Table')}
 								</ToggleButton>
 							</ToggleButtonGroup>
 						</Box>
@@ -217,9 +224,9 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 							<table>
 								<thead>
 									<tr>
-										<th>Date</th>
-										<th>Orders</th>
-										<th>Revenue</th>
+										<th>{t('Date')}</th>
+										<th>{t('Orders')}</th>
+										<th>{t('Revenue')}</th>
 									</tr>
 								</thead>
 								<tbody>
@@ -246,8 +253,10 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 				<Stack className={'panel-card chart-card'}>
 					<Box className={'chart-head'}>
 						<div>
-							<h3>Orders by status</h3>
-							<span>All orders placed in the last {days} days</span>
+							<h3>{t('Orders by status')}</h3>
+							<span>
+								{t('All orders placed in the last')} {days} {t('days')}
+							</span>
 						</div>
 					</Box>
 					{stats ? (
@@ -271,8 +280,10 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 				<Stack className={'panel-card chart-card'}>
 					<Box className={'chart-head'}>
 						<div>
-							<h3>Top products</h3>
-							<span>By revenue, last {days} days</span>
+							<h3>{t('Top products')}</h3>
+							<span>
+								{t('By revenue, last')} {days} {t('days')}
+							</span>
 						</div>
 					</Box>
 					<BarList
@@ -291,8 +302,10 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 					<Stack className={'panel-card chart-card'}>
 						<Box className={'chart-head'}>
 							<div>
-								<h3>Top sellers</h3>
-								<span>By revenue, last {days} days</span>
+								<h3>{t('Top sellers')}</h3>
+								<span>
+									{t('By revenue, last')} {days} {t('days')}
+								</span>
 							</div>
 						</Box>
 						<BarList
@@ -310,10 +323,10 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 					<Stack className={'panel-card chart-card'}>
 						<Box className={'chart-head'}>
 							<div>
-								<h3>Low stock</h3>
+								<h3>{t('Low stock')}</h3>
 								<span>
-									{stats?.lowStockProducts ?? 0} active product{stats?.lowStockProducts === 1 ? '' : 's'} with 5 or
-									fewer left
+									{stats?.lowStockProducts ?? 0} {t('active product')}
+									{stats?.lowStockProducts === 1 ? '' : t('s')} {t('with 5 or fewer left')}
 								</span>
 							</div>
 						</Box>
@@ -326,8 +339,10 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 				<Stack className={'panel-card chart-card'}>
 					<Box className={'chart-head'}>
 						<div>
-							<h3>Sales by category</h3>
-							<span>Item revenue, last {days} days</span>
+							<h3>{t('Sales by category')}</h3>
+							<span>
+								{t('Item revenue, last')} {days} {t('days')}
+							</span>
 						</div>
 					</Box>
 					<BarList
@@ -343,8 +358,10 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 				<Stack className={'panel-card chart-card'}>
 					<Box className={'chart-head'}>
 						<div>
-							<h3>Payment methods</h3>
-							<span>Orders, last {days} days</span>
+							<h3>{t('Payment methods')}</h3>
+							<span>
+								{t('Orders, last')} {days} {t('days')}
+							</span>
 						</div>
 					</Box>
 					<BarList
@@ -353,7 +370,7 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 							label: paymentLabels[ele.key] ?? ele.key,
 							value: ele.count,
 							display: `${ele.count}`,
-							detail: `${ele.count} orders · ${formatMoney(ele.amount ?? 0)}`,
+							detail: `${ele.count} ${t('orders')} · ${formatMoney(ele.amount ?? 0)}`,
 						}))}
 					/>
 				</Stack>
@@ -363,8 +380,10 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 				<Stack className={'panel-card chart-card'}>
 					<Box className={'chart-head'}>
 						<div>
-							<h3>Low stock</h3>
-							<span>{stats?.lowStockProducts ?? 0} active products with 5 or fewer left, all sellers</span>
+							<h3>{t('Low stock')}</h3>
+							<span>
+								{stats?.lowStockProducts ?? 0} {t('active products with 5 or fewer left, all sellers')}
+							</span>
 						</div>
 					</Box>
 					<LowStockList stats={stats} onEdit={() => router.push('/_admin/products')} />
@@ -375,8 +394,9 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 };
 
 const LowStockList = ({ stats, onEdit }: { stats?: DashboardStats; onEdit: (id: string) => void }) => {
+	const { t } = useTranslation('common');
 	const list = stats?.lowStockList ?? [];
-	if (!list.length) return <p className={'chart-empty'}>Every product has enough stock.</p>;
+	if (!list.length) return <p className={'chart-empty'}>{t('Every product has enough stock.')}</p>;
 	return (
 		<Box className={'low-stock-list'}>
 			{list.map((ele) => (
@@ -385,10 +405,10 @@ const LowStockList = ({ stats, onEdit }: { stats?: DashboardStats; onEdit: (id: 
 					<span>{ele.productTitle}</span>
 					<b className={ele.productStock === 0 ? 'out' : ''}>
 						{ele.productStock === 0 ? (
-							'Out of stock'
+							t('Out of stock')
 						) : (
 							<>
-								<WarningAmberRoundedIcon /> {ele.productStock} left
+								<WarningAmberRoundedIcon /> {ele.productStock} {t('left')}
 							</>
 						)}
 					</b>

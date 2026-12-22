@@ -21,6 +21,7 @@ import { ProductLabel, ProductStatus } from '../../../enums/product.enum';
 import { getImageUrl } from '../../../utils';
 import { formatMoney } from '../../common/PriceTag';
 import { LOW_STOCK_LIMIT } from '../../../config';
+import { useTranslation } from 'next-i18next';
 
 export const productStatusColor: Record<string, 'success' | 'warning' | 'error' | 'default'> = {
 	ACTIVE: 'success',
@@ -41,6 +42,7 @@ interface AdminProductListProps {
 }
 
 export const AdminProductList = ({ products, updateProductHandler, removeProductHandler }: AdminProductListProps) => {
+	const { t } = useTranslation('common');
 	const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 	const [target, setTarget] = useState<Product | null>(null);
 
@@ -65,21 +67,21 @@ export const AdminProductList = ({ products, updateProductHandler, removeProduct
 			<Table>
 				<TableHead>
 					<TableRow>
-						<TableCell>Product</TableCell>
-						<TableCell>Store</TableCell>
-						<TableCell>Price</TableCell>
-						<TableCell>Stock</TableCell>
-						<TableCell>Sold</TableCell>
-						<TableCell>Rating</TableCell>
-						<TableCell>Status</TableCell>
-						<TableCell align="right">Action</TableCell>
+						<TableCell>{t('Product')}</TableCell>
+						<TableCell>{t('Store')}</TableCell>
+						<TableCell>{t('Price')}</TableCell>
+						<TableCell>{t('Stock')}</TableCell>
+						<TableCell>{t('Sold')}</TableCell>
+						<TableCell>{t('Rating')}</TableCell>
+						<TableCell>{t('Status')}</TableCell>
+						<TableCell align="right">{t('Action')}</TableCell>
 					</TableRow>
 				</TableHead>
 				<TableBody>
 					{products.length === 0 && (
 						<TableRow>
 							<TableCell colSpan={8} className={'empty'}>
-								No products match these filters.
+								{t('No products match these filters.')}
 							</TableCell>
 						</TableRow>
 					)}
@@ -91,8 +93,8 @@ export const AdminProductList = ({ products, updateProductHandler, removeProduct
 									<div>
 										<strong className={'product-name'}>{product.productTitle}</strong>
 										<span>
-											SKU {product.productSku} · {product.productBrand}
-											{product.productLabel ? ` · ${product.productLabel.replace('_', ' ')}` : ''}
+											{t('SKU')} {product.productSku} · {product.productBrand}
+											{product.productLabel ? ` · ${t(product.productLabel.replace('_', ' '))}` : ''}
 										</span>
 									</div>
 								</Box>
@@ -100,7 +102,7 @@ export const AdminProductList = ({ products, updateProductHandler, removeProduct
 							<TableCell>
 								<Box className={'order-cell'}>
 									<strong>{product.memberData?.memberStoreName ?? product.memberData?.memberFullName ?? '-'}</strong>
-									<span>{product.categoryData?.categoryName ?? '-'}</span>
+									<span>{t(product.categoryData?.categoryName ?? '-')}</span>
 								</Box>
 							</TableCell>
 							<TableCell>
@@ -115,9 +117,9 @@ export const AdminProductList = ({ products, updateProductHandler, removeProduct
 							</TableCell>
 							<TableCell>
 								{product.productStock < 1 ? (
-									<Chip size="small" color="error" label="Out of stock" />
+									<Chip size="small" color="error" label={t('Out of stock')} />
 								) : product.productStock <= LOW_STOCK_LIMIT ? (
-									<Chip size="small" color="warning" label={`Low: ${product.productStock}`} />
+									<Chip size="small" color="warning" label={t('Low: {{n}}', { n: product.productStock })} />
 								) : (
 									product.productStock
 								)}
@@ -132,13 +134,13 @@ export const AdminProductList = ({ products, updateProductHandler, removeProduct
 							<TableCell>
 								<Chip
 									size="small"
-									label={product.productStatus}
+									label={t(product.productStatus)}
 									color={productStatusColor[product.productStatus]}
 									variant="outlined"
 								/>
 							</TableCell>
 							<TableCell align="right">
-								<IconButton onClick={(e) => openMenuHandler(e, product)} aria-label="Product actions">
+								<IconButton onClick={(e) => openMenuHandler(e, product)} aria-label={t('Product actions')}>
 									<MoreVertRoundedIcon />
 								</IconButton>
 							</TableCell>
@@ -149,28 +151,30 @@ export const AdminProductList = ({ products, updateProductHandler, removeProduct
 
 			<Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={closeMenuHandler}>
 				{target?.productStatus === ProductStatus.ACTIVE && (
-					<MenuItem onClick={() => window.open(`/shop/detail?id=${target._id}`, '_blank')}>View in store</MenuItem>
+					<MenuItem onClick={() => window.open(`/shop/detail?id=${target._id}`, '_blank')}>
+						{t('View in store')}
+					</MenuItem>
 				)}
 				{target?.productStatus !== ProductStatus.DELETE &&
 					labels
 						.filter((label) => label !== target?.productLabel)
 						.map((label) => (
 							<MenuItem key={label} onClick={() => actionHandler({ productLabel: label })}>
-								Label as {label.replace('_', ' ').toLowerCase()}
+								{t('Label as')} {label.replace('_', ' ').toLowerCase()}
 							</MenuItem>
 						))}
 				{target?.productStatus !== ProductStatus.DELETE && <Divider />}
 				{(target?.productStatus === ProductStatus.ACTIVE || target?.productStatus === ProductStatus.PAUSE) && (
 					<MenuItem className={'danger'} onClick={() => actionHandler({ productStatus: ProductStatus.BLOCK })}>
-						Block (hide from the store)
+						{t('Block (hide from the store)')}
 					</MenuItem>
 				)}
 				{target?.productStatus === ProductStatus.BLOCK && (
-					<MenuItem onClick={() => actionHandler({ productStatus: ProductStatus.ACTIVE })}>Unblock</MenuItem>
+					<MenuItem onClick={() => actionHandler({ productStatus: ProductStatus.ACTIVE })}>{t('Unblock')}</MenuItem>
 				)}
 				{target?.productStatus !== ProductStatus.DELETE && (
 					<MenuItem className={'danger'} onClick={() => actionHandler({ productStatus: ProductStatus.DELETE })}>
-						Move to trash
+						{t('Move to trash')}
 					</MenuItem>
 				)}
 				{target?.productStatus === ProductStatus.DELETE && (
@@ -181,7 +185,7 @@ export const AdminProductList = ({ products, updateProductHandler, removeProduct
 							closeMenuHandler();
 						}}
 					>
-						Delete forever
+						{t('Delete forever')}
 					</MenuItem>
 				)}
 			</Menu>

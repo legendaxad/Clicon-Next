@@ -26,6 +26,7 @@ import PanelMenuList, { PanelMenuItem } from './PanelMenuList';
 import { themeVar, userVar } from '../../../apollo/store';
 import { logOut } from '../../auth';
 import { getImageUrl } from '../../utils';
+import { useTranslation } from 'next-i18next';
 
 const drawerWidth = 272;
 const collapsedWidth = 80;
@@ -39,6 +40,7 @@ interface PanelFrameProps {
 
 /** shared frame of the super admin (/_admin) and seller (/_seller) panels **/
 const PanelFrame = ({ title, roleLabel, menu, children }: PanelFrameProps) => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 	const user = useReactiveVar(userVar);
 	const theme = useReactiveVar(themeVar);
@@ -72,7 +74,7 @@ const PanelFrame = ({ title, roleLabel, menu, children }: PanelFrameProps) => {
 	return (
 		<>
 			<Head>
-				<title>{`${title} | Clicon ${roleLabel}`}</title>
+				<title>{`${t(title)} | Clicon ${t(roleLabel)}`}</title>
 			</Head>
 			<Box id={'pc-wrap'} className={`panel ${theme.mode}`} sx={{ display: 'flex' }}>
 				<Drawer
@@ -88,8 +90,8 @@ const PanelFrame = ({ title, roleLabel, menu, children }: PanelFrameProps) => {
 						<img src="/img/logo/favicon.svg" alt="Clicon" />
 						{!collapsed && (
 							<div>
-								<strong>CLICON</strong>
-								<span>{roleLabel}</span>
+								<strong>{t('CLICON')}</strong>
+								<span>{t(roleLabel)}</span>
 							</div>
 						)}
 					</Box>
@@ -105,15 +107,15 @@ const PanelFrame = ({ title, roleLabel, menu, children }: PanelFrameProps) => {
 							</IconButton>
 							<Box className={'panel-search'}>
 								<SearchRoundedIcon />
-								<input type="text" placeholder="Search..." />
+								<input type="text" placeholder={t('Search...')} />
 							</Box>
 							<Stack direction="row" alignItems="center" gap={1} sx={{ marginLeft: 'auto' }}>
-								<Tooltip title="Go to store">
+								<Tooltip title={t('Go to store')}>
 									<IconButton onClick={() => router.push('/')}>
 										<StorefrontOutlinedIcon />
 									</IconButton>
 								</Tooltip>
-								<Tooltip title={theme.mode === 'dark' ? 'Light mode' : 'Dark mode'}>
+								<Tooltip title={theme.mode === 'dark' ? t('Light mode') : t('Dark mode')}>
 									<IconButton onClick={toggleThemeHandler}>
 										{theme.mode === 'dark' ? <LightModeOutlinedIcon /> : <DarkModeOutlinedIcon />}
 									</IconButton>
@@ -136,7 +138,7 @@ const PanelFrame = ({ title, roleLabel, menu, children }: PanelFrameProps) => {
 										<span>{user?.memberEmail}</span>
 									</Box>
 									<Divider />
-									<MenuItem onClick={logoutHandler}>Log out</MenuItem>
+									<MenuItem onClick={logoutHandler}>{t('Log out')}</MenuItem>
 								</Menu>
 							</Stack>
 						</Toolbar>

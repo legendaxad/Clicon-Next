@@ -20,6 +20,7 @@ import ContentCopyRoundedIcon from '@mui/icons-material/ContentCopyRounded';
 import { Coupon } from '../../../types/coupon/coupon';
 import { CouponStatus, CouponType } from '../../../enums/coupon.enum';
 import { formatMoney } from '../../panel/charts/chartUtils';
+import { useTranslation } from 'next-i18next';
 
 interface CouponListProps {
 	coupons: Coupon[];
@@ -28,29 +29,32 @@ interface CouponListProps {
 	copyCodeHandler: (code: string) => void;
 }
 
-export const couponValueLabel = (coupon: Coupon) =>
-	coupon.couponType === CouponType.PERCENT ? `${coupon.couponValue}% off` : `${formatMoney(coupon.couponValue)} off`;
+export const couponValueLabel = (coupon: Coupon, t: (key: string) => string = (key) => key) =>
+	coupon.couponType === CouponType.PERCENT
+		? `${coupon.couponValue}% ${t('off')}`
+		: `${formatMoney(coupon.couponValue)} ${t('off')}`;
 
 export const CouponList = ({ coupons, editCouponHandler, updateStatusHandler, copyCodeHandler }: CouponListProps) => {
+	const { t } = useTranslation('common');
 	return (
 		<TableContainer className={'panel-table'}>
 			<Table>
 				<TableHead>
 					<TableRow>
-						<TableCell>Code</TableCell>
-						<TableCell>Discount</TableCell>
-						<TableCell>Minimum order</TableCell>
-						<TableCell>Used</TableCell>
-						<TableCell>Expires</TableCell>
-						<TableCell>Status</TableCell>
-						<TableCell align="right">Actions</TableCell>
+						<TableCell>{t('Code')}</TableCell>
+						<TableCell>{t('Discount')}</TableCell>
+						<TableCell>{t('Minimum order')}</TableCell>
+						<TableCell>{t('Used')}</TableCell>
+						<TableCell>{t('Expires')}</TableCell>
+						<TableCell>{t('Status')}</TableCell>
+						<TableCell align="right">{t('Actions')}</TableCell>
 					</TableRow>
 				</TableHead>
 				<TableBody>
 					{coupons.length === 0 && (
 						<TableRow>
 							<TableCell colSpan={7} className={'empty'}>
-								No coupons here.
+								{t('No coupons here.')}
 							</TableCell>
 						</TableRow>
 					)}
@@ -62,18 +66,18 @@ export const CouponList = ({ coupons, editCouponHandler, updateStatusHandler, co
 								<TableCell>
 									<Box className={'coupon-cell'}>
 										<strong>{coupon.couponCode}</strong>
-										<span>{coupon.couponDesc ?? (coupon.memberId ? 'Newsletter gift' : '')}</span>
+										<span>{coupon.couponDesc ?? (coupon.memberId ? t('Newsletter gift') : '')}</span>
 									</Box>
 								</TableCell>
 								<TableCell>
-									<strong>{couponValueLabel(coupon)}</strong>
+									<strong>{couponValueLabel(coupon, t)}</strong>
 								</TableCell>
-								<TableCell>{coupon.couponMinAmount ? formatMoney(coupon.couponMinAmount) : 'None'}</TableCell>
+								<TableCell>{coupon.couponMinAmount ? formatMoney(coupon.couponMinAmount) : t('None')}</TableCell>
 								<TableCell>
 									<Box className={'usage-cell'}>
 										<span>
 											{coupon.couponUsed}
-											{coupon.couponMaxUses ? ` of ${coupon.couponMaxUses}` : ' times'}
+											{coupon.couponMaxUses ? ` ${t('of')} ${coupon.couponMaxUses}` : t(' times')}
 										</span>
 										{!!coupon.couponMaxUses && (
 											<LinearProgress
@@ -89,41 +93,41 @@ export const CouponList = ({ coupons, editCouponHandler, updateStatusHandler, co
 											{moment(coupon.couponExpiresAt).format('MMM D, YYYY')}
 										</span>
 									) : (
-										<span className={'muted'}>Never</span>
+										<span className={'muted'}>{t('Never')}</span>
 									)}
 								</TableCell>
 								<TableCell>
 									{expired || usedUp ? (
-										<Chip size="small" variant="outlined" label={expired ? 'EXPIRED' : 'USED UP'} />
+										<Chip size="small" variant="outlined" label={expired ? t('EXPIRED') : t('USED UP')} />
 									) : (
 										<Chip
 											size="small"
 											variant="outlined"
-											label={coupon.couponStatus}
+											label={t(coupon.couponStatus)}
 											color={coupon.couponStatus === CouponStatus.ACTIVE ? 'success' : 'warning'}
 										/>
 									)}
 								</TableCell>
 								<TableCell align="right">
 									<Box className={'row-actions'}>
-										<Tooltip title="Copy code">
+										<Tooltip title={t('Copy code')}>
 											<IconButton onClick={() => copyCodeHandler(coupon.couponCode)}>
 												<ContentCopyRoundedIcon />
 											</IconButton>
 										</Tooltip>
-										<Tooltip title="Edit">
+										<Tooltip title={t('Edit')}>
 											<IconButton onClick={() => editCouponHandler(coupon)}>
 												<EditOutlinedIcon />
 											</IconButton>
 										</Tooltip>
 										{coupon.couponStatus === CouponStatus.ACTIVE ? (
-											<Tooltip title="Pause">
+											<Tooltip title={t('Pause')}>
 												<IconButton onClick={() => updateStatusHandler(coupon, CouponStatus.PAUSE)}>
 													<PauseCircleOutlineRoundedIcon />
 												</IconButton>
 											</Tooltip>
 										) : (
-											<Tooltip title="Turn back on">
+											<Tooltip title={t('Turn back on')}>
 												<IconButton onClick={() => updateStatusHandler(coupon, CouponStatus.ACTIVE)}>
 													<PlayCircleOutlineRoundedIcon />
 												</IconButton>

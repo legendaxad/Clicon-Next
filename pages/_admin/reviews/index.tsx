@@ -10,6 +10,14 @@ import { Review } from '../../../libs/types/review/review';
 import { ReviewStatus } from '../../../libs/enums/review.enum';
 import { T } from '../../../libs/types/common';
 import { sweetConfirmAlert, sweetErrorHandlingForAdmin, sweetTopSmallSuccessAlert } from '../../../libs/sweetAlert';
+import { useTranslation } from 'next-i18next';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+
+export const getStaticProps = async ({ locale }: any) => ({
+	props: {
+		...(await serverSideTranslations(locale, ['common'])),
+	},
+});
 
 const statusTabs = [
 	{ value: 'ALL', label: 'ALL' },
@@ -18,6 +26,7 @@ const statusTabs = [
 ];
 
 const AdminReviews: NextPage = ({ initialInquiry, ...props }: any) => {
+	const { t } = useTranslation('common');
 	const [reviewsInquiry, setReviewsInquiry] = useState<T>(initialInquiry);
 	const [reviews, setReviews] = useState<Review[]>([]);
 	const [reviewsTotal, setReviewsTotal] = useState<number>(0);
@@ -80,8 +89,8 @@ const AdminReviews: NextPage = ({ initialInquiry, ...props }: any) => {
 		<Stack className={'panel-page'}>
 			<Box className={'panel-page-head'}>
 				<div>
-					<Typography variant="h4">Reviews</Typography>
-					<span>Buyers can only review items from delivered orders. Hide anything abusive or off topic.</span>
+					<Typography variant="h4">{t('Reviews')}</Typography>
+					<span>{t('Buyers can only review items from delivered orders. Hide anything abusive or off topic.')}</span>
 				</div>
 			</Box>
 
@@ -89,7 +98,7 @@ const AdminReviews: NextPage = ({ initialInquiry, ...props }: any) => {
 				<Box className={'panel-card-toolbar'}>
 					<Tabs value={statusTab} onChange={tabChangeHandler} textColor="primary" indicatorColor="primary">
 						{statusTabs.map((tab) => (
-							<Tab key={tab.value} value={tab.value} label={tab.label} />
+							<Tab key={tab.value} value={tab.value} label={t(tab.label)} />
 						))}
 					</Tabs>
 					<Box className={'toolbar-right'}>
@@ -99,10 +108,11 @@ const AdminReviews: NextPage = ({ initialInquiry, ...props }: any) => {
 							onChange={(e) => ratingChangeHandler(Number(e.target.value))}
 							className={'panel-select'}
 						>
-							<MenuItem value={0}>All ratings</MenuItem>
+							<MenuItem value={0}>{t('All ratings')}</MenuItem>
 							{[5, 4, 3, 2, 1].map((rating) => (
 								<MenuItem key={rating} value={rating}>
-									{rating} star{rating > 1 ? 's' : ''}
+									{rating} {t('star')}
+									{rating > 1 ? t('s') : ''}
 								</MenuItem>
 							))}
 						</Select>

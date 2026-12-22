@@ -12,8 +12,17 @@ import { Review } from '../../../libs/types/review/review';
 import { getImageUrl } from '../../../libs/utils';
 import { T } from '../../../libs/types/common';
 import { sweetErrorHandling, sweetTopSmallSuccessAlert } from '../../../libs/sweetAlert';
+import { useTranslation } from 'next-i18next';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+
+export const getStaticProps = async ({ locale }: any) => ({
+	props: {
+		...(await serverSideTranslations(locale, ['common'])),
+	},
+});
 
 const SellerReviews: NextPage = ({ initialInquiry, ...props }: any) => {
+	const { t } = useTranslation('common');
 	const [reviewsInquiry, setReviewsInquiry] = useState<T>(initialInquiry);
 	const [reviews, setReviews] = useState<Review[]>([]);
 	const [reviewsTotal, setReviewsTotal] = useState<number>(0);
@@ -67,8 +76,10 @@ const SellerReviews: NextPage = ({ initialInquiry, ...props }: any) => {
 		<Stack className={'panel-page'}>
 			<Box className={'panel-page-head'}>
 				<div>
-					<Typography variant="h4">Reviews</Typography>
-					<span>What buyers say about your products. Your reply shows under the review on the product page.</span>
+					<Typography variant="h4">{t('Reviews')}</Typography>
+					<span>
+						{t('What buyers say about your products. Your reply shows under the review on the product page.')}
+					</span>
 				</div>
 			</Box>
 
@@ -80,8 +91,8 @@ const SellerReviews: NextPage = ({ initialInquiry, ...props }: any) => {
 						textColor="primary"
 						indicatorColor="primary"
 					>
-						<Tab value={'ALL'} label={'ALL'} />
-						<Tab value={'WAITING'} label={'WAITING FOR REPLY'} />
+						<Tab value={'ALL'} label={t('ALL')} />
+						<Tab value={'WAITING'} label={t('WAITING FOR REPLY')} />
 					</Tabs>
 				</Box>
 
@@ -89,7 +100,7 @@ const SellerReviews: NextPage = ({ initialInquiry, ...props }: any) => {
 					{reviews.length === 0 && (
 						<Box className={'inbox-empty'}>
 							<StarOutlineRoundedIcon />
-							<span>{reviewsInquiry.notReplied ? 'You have replied to every review.' : 'No reviews yet.'}</span>
+							<span>{reviewsInquiry.notReplied ? t('You have replied to every review.') : t('No reviews yet.')}</span>
 						</Box>
 					)}
 					{reviews.map((review) => (
@@ -106,7 +117,9 @@ const SellerReviews: NextPage = ({ initialInquiry, ...props }: any) => {
 								</Box>
 								<Box className={'review-meta'}>
 									<Rating value={review.reviewRating} size="small" readOnly />
-									<span>by {review.memberData?.memberFullName}</span>
+									<span>
+										{t('by')} {review.memberData?.memberFullName}
+									</span>
 								</Box>
 								<p>{review.reviewContent}</p>
 
@@ -115,7 +128,7 @@ const SellerReviews: NextPage = ({ initialInquiry, ...props }: any) => {
 										<TextField
 											value={replyText}
 											onChange={(e) => setReplyText(e.target.value)}
-											placeholder="Thank the buyer, or explain what you will do"
+											placeholder={t('Thank the buyer, or explain what you will do')}
 											inputProps={{ maxLength: 500 }}
 											multiline
 											minRows={2}
@@ -123,28 +136,28 @@ const SellerReviews: NextPage = ({ initialInquiry, ...props }: any) => {
 											autoFocus
 										/>
 										<Box className={'reply-actions'}>
-											<Button onClick={() => setReplyingId('')}>Cancel</Button>
+											<Button onClick={() => setReplyingId('')}>{t('Cancel')}</Button>
 											<Button
 												variant="contained"
 												disabled={replyText.trim().length < 2 || replying}
 												onClick={() => sendReplyHandler(review)}
 											>
-												Post reply
+												{t('Post reply')}
 											</Button>
 										</Box>
 									</Box>
 								) : review.reviewReply ? (
 									<Box className={'reply'}>
-										<strong>Your reply</strong>
+										<strong>{t('Your reply')}</strong>
 										{review.repliedAt && <span> · {moment(review.repliedAt).fromNow()}</span>}
 										<p>{review.reviewReply}</p>
 										<Button size="small" onClick={() => openReplyHandler(review)}>
-											Edit reply
+											{t('Edit reply')}
 										</Button>
 									</Box>
 								) : (
 									<Button size="small" startIcon={<ReplyRoundedIcon />} onClick={() => openReplyHandler(review)}>
-										Reply
+										{t('Reply')}
 									</Button>
 								)}
 							</Box>

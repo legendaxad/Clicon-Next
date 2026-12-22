@@ -22,6 +22,7 @@ import { Product } from '../../../types/product/product';
 import { ProductStatus } from '../../../enums/product.enum';
 import { getImageUrl } from '../../../utils';
 import { formatMoney } from '../../common/PriceTag';
+import { useTranslation } from 'next-i18next';
 
 const statusColor: Record<string, 'success' | 'warning' | 'error' | 'default'> = {
 	ACTIVE: 'success',
@@ -37,6 +38,7 @@ interface SellerProductListProps {
 }
 
 export const SellerProductList = ({ products, updateProductHandler }: SellerProductListProps) => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 
 	return (
@@ -44,21 +46,21 @@ export const SellerProductList = ({ products, updateProductHandler }: SellerProd
 			<Table>
 				<TableHead>
 					<TableRow>
-						<TableCell>Product</TableCell>
-						<TableCell>Category</TableCell>
-						<TableCell>Price</TableCell>
-						<TableCell>Stock</TableCell>
-						<TableCell>Sold</TableCell>
-						<TableCell>Views / Likes</TableCell>
-						<TableCell>Status</TableCell>
-						<TableCell align="right">Actions</TableCell>
+						<TableCell>{t('Product')}</TableCell>
+						<TableCell>{t('Category')}</TableCell>
+						<TableCell>{t('Price')}</TableCell>
+						<TableCell>{t('Stock')}</TableCell>
+						<TableCell>{t('Sold')}</TableCell>
+						<TableCell>{t('Views / Likes')}</TableCell>
+						<TableCell>{t('Status')}</TableCell>
+						<TableCell align="right">{t('Actions')}</TableCell>
 					</TableRow>
 				</TableHead>
 				<TableBody>
 					{products.length === 0 && (
 						<TableRow>
 							<TableCell colSpan={8} className={'empty'}>
-								No products yet. Use &quot;Add Product&quot; to list your first one.
+								{t('No products yet. Use "Add Product" to list your first one.')}
 							</TableCell>
 						</TableRow>
 					)}
@@ -70,12 +72,12 @@ export const SellerProductList = ({ products, updateProductHandler }: SellerProd
 									<div>
 										<strong className={'product-name'}>{product.productTitle}</strong>
 										<span>
-											SKU {product.productSku} · {product.productBrand}
+											{t('SKU')} {product.productSku} · {product.productBrand}
 										</span>
 									</div>
 								</Box>
 							</TableCell>
-							<TableCell>{product.categoryData?.categoryName ?? '-'}</TableCell>
+							<TableCell>{t(product.categoryData?.categoryName ?? '-')}</TableCell>
 							<TableCell>
 								{product.productSalePrice ? (
 									<Box className={'price-cell'}>
@@ -88,9 +90,9 @@ export const SellerProductList = ({ products, updateProductHandler }: SellerProd
 							</TableCell>
 							<TableCell>
 								{product.productStock < 1 ? (
-									<Chip size="small" color="error" label="Out of stock" />
+									<Chip size="small" color="error" label={t('Out of stock')} />
 								) : product.productStock <= 5 ? (
-									<Chip size="small" color="warning" label={`Low: ${product.productStock}`} />
+									<Chip size="small" color="warning" label={t('Low: {{n}}', { n: product.productStock })} />
 								) : (
 									product.productStock
 								)}
@@ -102,7 +104,7 @@ export const SellerProductList = ({ products, updateProductHandler }: SellerProd
 							<TableCell>
 								<Chip
 									size="small"
-									label={product.productStatus}
+									label={t(product.productStatus)}
 									color={statusColor[product.productStatus]}
 									variant="outlined"
 								/>
@@ -110,33 +112,33 @@ export const SellerProductList = ({ products, updateProductHandler }: SellerProd
 							<TableCell align="right">
 								<Box className={'row-actions'}>
 									{product.productStatus === ProductStatus.ACTIVE && (
-										<Tooltip title="View in store">
+										<Tooltip title={t('View in store')}>
 											<IconButton onClick={() => window.open(`/shop/detail?id=${product._id}`, '_blank')}>
 												<OpenInNewRoundedIcon />
 											</IconButton>
 										</Tooltip>
 									)}
-									<Tooltip title="Edit">
+									<Tooltip title={t('Edit')}>
 										<IconButton onClick={() => router.push(`/_seller/products/edit?id=${product._id}`)}>
 											<EditOutlinedIcon />
 										</IconButton>
 									</Tooltip>
 									{product.productStatus === ProductStatus.ACTIVE && (
-										<Tooltip title="Pause (hide from the store)">
+										<Tooltip title={t('Pause (hide from the store)')}>
 											<IconButton onClick={() => updateProductHandler(product._id, ProductStatus.PAUSE)}>
 												<PauseCircleOutlineRoundedIcon />
 											</IconButton>
 										</Tooltip>
 									)}
 									{product.productStatus === ProductStatus.PAUSE && (
-										<Tooltip title="Put back on sale">
+										<Tooltip title={t('Put back on sale')}>
 											<IconButton onClick={() => updateProductHandler(product._id, ProductStatus.ACTIVE)}>
 												<PlayCircleOutlineRoundedIcon />
 											</IconButton>
 										</Tooltip>
 									)}
 									{product.productStatus !== ProductStatus.BLOCK && (
-										<Tooltip title="Delete">
+										<Tooltip title={t('Delete')}>
 											<IconButton
 												className={'danger'}
 												onClick={() => updateProductHandler(product._id, ProductStatus.DELETE)}

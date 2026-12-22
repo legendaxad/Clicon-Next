@@ -19,6 +19,14 @@ import { Direction } from '../../../libs/enums/common.enum';
 import { articleCategoryLabels } from '../../../libs/content';
 import { T } from '../../../libs/types/common';
 import { sweetConfirmAlert, sweetErrorHandlingForAdmin, sweetTopSmallSuccessAlert } from '../../../libs/sweetAlert';
+import { useTranslation } from 'next-i18next';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+
+export const getStaticProps = async ({ locale }: any) => ({
+	props: {
+		...(await serverSideTranslations(locale, ['common'])),
+	},
+});
 
 const statusTabs = [
 	{ value: BoardArticleStatus.ACTIVE, label: 'PUBLISHED' },
@@ -26,6 +34,7 @@ const statusTabs = [
 ];
 
 const AdminBlog: NextPage = ({ initialInquiry, ...props }: any) => {
+	const { t } = useTranslation('common');
 	const [articlesInquiry, setArticlesInquiry] = useState<AllBoardArticlesInquiry>(initialInquiry);
 	const [articles, setArticles] = useState<BoardArticle[]>([]);
 	const [articlesTotal, setArticlesTotal] = useState<number>(0);
@@ -89,7 +98,7 @@ const AdminBlog: NextPage = ({ initialInquiry, ...props }: any) => {
 	const updateStatusHandler = async (article: BoardArticle, articleStatus: BoardArticleStatus) => {
 		try {
 			if (articleStatus === BoardArticleStatus.DELETE) {
-				const confirmed = await sweetConfirmAlert(`Move "${article.articleTitle}" to trash?`);
+				const confirmed = await sweetConfirmAlert(t('Move "{{title}}" to trash?', { title: article.articleTitle }));
 				if (!confirmed) return;
 			}
 			await updateBoardArticleByAdmin({ variables: { input: { _id: article._id, articleStatus } } });
@@ -102,7 +111,9 @@ const AdminBlog: NextPage = ({ initialInquiry, ...props }: any) => {
 
 	const removeArticleHandler = async (article: BoardArticle) => {
 		try {
-			const confirmed = await sweetConfirmAlert(`Delete "${article.articleTitle}" forever? This cannot be undone.`);
+			const confirmed = await sweetConfirmAlert(
+				t('Delete "{{title}}" forever? This cannot be undone.', { title: article.articleTitle }),
+			);
 			if (!confirmed) return;
 			await removeBoardArticleByAdmin({ variables: { input: article._id } });
 			await getAllArticlesRefetch({ input: articlesInquiry });
@@ -116,12 +127,12 @@ const AdminBlog: NextPage = ({ initialInquiry, ...props }: any) => {
 		<Stack className={'panel-page'}>
 			<Box className={'panel-page-head'}>
 				<div>
-					<Typography variant="h4">Blog</Typography>
-					<span>News, guides and reviews on the store blog. New posts show on the home page right away.</span>
+					<Typography variant="h4">{t('Blog')}</Typography>
+					<span>{t('News, guides and reviews on the store blog. New posts show on the home page right away.')}</span>
 				</div>
 				<Box className={'head-actions'}>
 					<Button variant="contained" startIcon={<AddRoundedIcon />} onClick={() => openDialogHandler(null)}>
-						New post
+						{t('New post')}
 					</Button>
 				</Box>
 			</Box>
@@ -135,7 +146,7 @@ const AdminBlog: NextPage = ({ initialInquiry, ...props }: any) => {
 						indicatorColor="primary"
 					>
 						{statusTabs.map((tab) => (
-							<Tab key={tab.value} value={tab.value} label={tab.label} />
+							<Tab key={tab.value} value={tab.value} label={t(tab.label)} />
 						))}
 					</Tabs>
 					<Box className={'toolbar-right'}>
@@ -145,10 +156,10 @@ const AdminBlog: NextPage = ({ initialInquiry, ...props }: any) => {
 							onChange={(e) => categoryChangeHandler(e.target.value)}
 							className={'panel-select'}
 						>
-							<MenuItem value={'ALL'}>All categories</MenuItem>
+							<MenuItem value={'ALL'}>{t('All categories')}</MenuItem>
 							{Object.values(BoardArticleCategory).map((category) => (
 								<MenuItem key={category} value={category}>
-									{articleCategoryLabels[category]}
+									{t(articleCategoryLabels[category])}
 								</MenuItem>
 							))}
 						</Select>

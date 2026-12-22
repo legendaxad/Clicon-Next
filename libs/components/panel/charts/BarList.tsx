@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Box } from '@mui/material';
+import { useTranslation } from 'next-i18next';
 
 export interface BarItem {
 	key: string;
@@ -17,6 +18,7 @@ interface BarListProps {
 
 /** horizontal bars from one baseline, value at the tip, details in the tooltip **/
 const BarList = ({ items, emptyText = 'No data for this period' }: BarListProps) => {
+	const { t } = useTranslation('common');
 	const [hover, setHover] = useState<string>('');
 	const max = Math.max(...items.map((ele) => ele.value), 0) || 1;
 
@@ -33,7 +35,7 @@ const BarList = ({ items, emptyText = 'No data for this period' }: BarListProps)
 				>
 					<div className={'bar-label'}>
 						{item.image && <img src={item.image} alt={''} />}
-						<span title={item.label}>{item.label}</span>
+						<span title={t(item.label)}>{t(item.label)}</span>
 					</div>
 					<div className={'bar-track'}>
 						<div

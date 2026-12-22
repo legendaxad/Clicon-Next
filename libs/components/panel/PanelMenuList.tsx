@@ -1,6 +1,7 @@
 import React from 'react';
 import { useRouter } from 'next/router';
 import { Chip, List, ListItemButton, ListItemIcon, ListItemText, Tooltip } from '@mui/material';
+import { useTranslation } from 'next-i18next';
 
 export interface PanelMenuItem {
 	label: string;
@@ -10,6 +11,7 @@ export interface PanelMenuItem {
 }
 
 const PanelMenuList = ({ items, collapsed }: { items: PanelMenuItem[]; collapsed: boolean }) => {
+	const { t } = useTranslation('common');
 	const router = useRouter();
 
 	return (
@@ -24,13 +26,13 @@ const PanelMenuList = ({ items, collapsed }: { items: PanelMenuItem[]; collapsed
 						onClick={() => router.push(item.href)}
 					>
 						<ListItemIcon className={'panel-menu-icon'}>{item.icon}</ListItemIcon>
-						{!collapsed && <ListItemText primary={item.label} />}
-						{!collapsed && !item.ready && <Chip label="Soon" size="small" className={'soon'} />}
+						{!collapsed && <ListItemText primary={t(item.label)} />}
+						{!collapsed && !item.ready && <Chip label={t('Soon')} size="small" className={'soon'} />}
 					</ListItemButton>
 				);
 
 				return collapsed ? (
-					<Tooltip key={item.href} title={item.label} placement="right">
+					<Tooltip key={item.href} title={t(item.label)} placement="right">
 						<span>{button}</span>
 					</Tooltip>
 				) : (

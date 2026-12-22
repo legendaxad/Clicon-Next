@@ -26,6 +26,14 @@ import { OrderStatus } from '../../../libs/enums/order.enum';
 import { Direction } from '../../../libs/enums/common.enum';
 import { T } from '../../../libs/types/common';
 import { sweetConfirmAlert, sweetErrorHandlingForAdmin, sweetTopSmallSuccessAlert } from '../../../libs/sweetAlert';
+import { useTranslation } from 'next-i18next';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+
+export const getStaticProps = async ({ locale }: any) => ({
+	props: {
+		...(await serverSideTranslations(locale, ['common'])),
+	},
+});
 
 const statusTabs = [
 	'ALL',
@@ -37,6 +45,7 @@ const statusTabs = [
 ];
 
 const AdminOrders: NextPage = ({ initialInquiry, ...props }: any) => {
+	const { t } = useTranslation('common');
 	const [ordersInquiry, setOrdersInquiry] = useState<OrdersInquiry>(initialInquiry);
 	const [orders, setOrders] = useState<Order[]>([]);
 	const [ordersTotal, setOrdersTotal] = useState<number>(0);
@@ -66,7 +75,13 @@ const AdminOrders: NextPage = ({ initialInquiry, ...props }: any) => {
 		onData: async ({ data }: T) => {
 			const activity = data?.data?.liveActivity;
 			if (!activity) return;
-			setArrived(`${activity.buyerName} from ${activity.buyerCity} just bought ${activity.productTitle}`);
+			setArrived(
+				t('{{buyer}} from {{city}} just bought {{product}}', {
+					buyer: activity.buyerName,
+					city: activity.buyerCity,
+					product: activity.productTitle,
+				}),
+			);
 			const result: T = await getAllOrdersRefetch({ input: ordersInquiry });
 			const since = Date.now() - 15000;
 			const ids: string[] = (result?.data?.getAllOrdersByAdmin?.list ?? [])
@@ -118,7 +133,10 @@ const AdminOrders: NextPage = ({ initialInquiry, ...props }: any) => {
 			await updateOrderByAdmin({ variables: { input: { _id: order._id, orderStatus } } });
 			await getAllOrdersRefetch({ input: ordersInquiry });
 			await sweetTopSmallSuccessAlert(
-				`Order #${order.orderCode} is now ${orderStatus.replace(/_/g, ' ').toLowerCase()}`,
+				t('Order #{{code}} is now {{status}}', {
+					code: order.orderCode,
+					status: t(orderStatus.replace(/_/g, ' ')).toLowerCase(),
+				}),
 			);
 		} catch (err: any) {
 			await sweetErrorHandlingForAdmin(err);
@@ -129,10 +147,12 @@ const AdminOrders: NextPage = ({ initialInquiry, ...props }: any) => {
 		<Stack className={'panel-page'}>
 			<Box className={'panel-page-head'}>
 				<div>
-					<Typography variant="h4">Orders</Typography>
+					<Typography variant="h4">{t('Orders')}</Typography>
 					<span>
-						<span className={'live-dot'} /> Live. Orders from every store appear here as buyers pay. You can move or
-						cancel any order when a seller needs help.
+						<span className={'live-dot'} />{' '}
+						{t(
+							'Live. Orders from every store appear here as buyers pay. You can move or cancel any order when a seller needs help.',
+						)}
 					</span>
 				</div>
 			</Box>
@@ -147,14 +167,14 @@ const AdminOrders: NextPage = ({ initialInquiry, ...props }: any) => {
 						variant="scrollable"
 					>
 						{statusTabs.map((tab) => (
-							<Tab key={tab} value={tab} label={tab.replace(/_/g, ' ')} />
+							<Tab key={tab} value={tab} label={t(tab.replace(/_/g, ' '))} />
 						))}
 					</Tabs>
 					<Box className={'toolbar-right'}>
 						<OutlinedInput
 							size="small"
 							value={searchText}
-							placeholder="Search order ID, buyer or product"
+							placeholder={t('Search order ID, buyer or product')}
 							onChange={(e) => setSearchText(e.target.value)}
 							startAdornment={
 								<InputAdornment position="start">

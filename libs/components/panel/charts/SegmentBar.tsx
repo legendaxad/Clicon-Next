@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Box } from '@mui/material';
+import { useTranslation } from 'next-i18next';
 
 export interface Segment {
 	key: string;
@@ -10,10 +11,16 @@ export interface Segment {
 
 /** part of a whole: one bar split by 2px gaps, the legend carries the names and numbers **/
 const SegmentBar = ({ segments, unit }: { segments: Segment[]; unit: string }) => {
+	const { t } = useTranslation('common');
 	const [hover, setHover] = useState<string>('');
 	const total = segments.reduce((sum, ele) => sum + ele.value, 0);
 
-	if (!total) return <p className={'chart-empty'}>No {unit} in this period</p>;
+	if (!total)
+		return (
+			<p className={'chart-empty'}>
+				{t('No')} {unit} {t('in this period')}
+			</p>
+		);
 
 	return (
 		<Box className={'segment-chart'}>
@@ -39,7 +46,7 @@ const SegmentBar = ({ segments, unit }: { segments: Segment[]; unit: string }) =
 						onMouseLeave={() => setHover('')}
 					>
 						<i style={{ background: `var(--series-${ele.slot})` }} />
-						<span>{ele.label}</span>
+						<span>{t(ele.label)}</span>
 						<b>{ele.value}</b>
 						<em>{Math.round((ele.value / total) * 100)}%</em>
 					</li>

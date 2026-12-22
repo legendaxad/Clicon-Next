@@ -13,10 +13,19 @@ import { Coupon, CouponsInquiry } from '../../../libs/types/coupon/coupon';
 import { CouponStatus } from '../../../libs/enums/coupon.enum';
 import { T } from '../../../libs/types/common';
 import { sweetErrorHandlingForAdmin, sweetTopSmallSuccessAlert } from '../../../libs/sweetAlert';
+import { useTranslation } from 'next-i18next';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+
+export const getStaticProps = async ({ locale }: any) => ({
+	props: {
+		...(await serverSideTranslations(locale, ['common'])),
+	},
+});
 
 const statusTabs = ['ALL', CouponStatus.ACTIVE, CouponStatus.PAUSE];
 
 const AdminCoupons: NextPage = ({ initialInquiry, ...props }: any) => {
+	const { t } = useTranslation('common');
 	const [couponsInquiry, setCouponsInquiry] = useState<CouponsInquiry>(initialInquiry);
 	const [coupons, setCoupons] = useState<Coupon[]>([]);
 	const [couponsTotal, setCouponsTotal] = useState<number>(0);
@@ -75,7 +84,9 @@ const AdminCoupons: NextPage = ({ initialInquiry, ...props }: any) => {
 				});
 			}
 			await getAllCouponsRefetch({ input: couponsInquiry });
-			await sweetTopSmallSuccessAlert(editing ? 'Coupon saved' : `Coupon ${form.couponCode} is live`);
+			await sweetTopSmallSuccessAlert(
+				editing ? 'Coupon saved' : t('Coupon {{code}} is live', { code: form.couponCode }),
+			);
 			return true;
 		} catch (err: any) {
 			await sweetErrorHandlingForAdmin(err);
@@ -95,19 +106,19 @@ const AdminCoupons: NextPage = ({ initialInquiry, ...props }: any) => {
 
 	const copyCodeHandler = async (code: string) => {
 		await navigator.clipboard?.writeText(code);
-		await sweetTopSmallSuccessAlert(`${code} copied`);
+		await sweetTopSmallSuccessAlert(t('{{code}} copied', { code }));
 	};
 
 	return (
 		<Stack className={'panel-page'}>
 			<Box className={'panel-page-head'}>
 				<div>
-					<Typography variant="h4">Coupons</Typography>
-					<span>Discount codes buyers type at checkout. A paused coupon stops working right away.</span>
+					<Typography variant="h4">{t('Coupons')}</Typography>
+					<span>{t('Discount codes buyers type at checkout. A paused coupon stops working right away.')}</span>
 				</div>
 				<Box className={'head-actions'}>
 					<Button variant="contained" startIcon={<AddRoundedIcon />} onClick={() => openDialogHandler(null)}>
-						New coupon
+						{t('New coupon')}
 					</Button>
 				</Box>
 			</Box>
@@ -116,7 +127,7 @@ const AdminCoupons: NextPage = ({ initialInquiry, ...props }: any) => {
 				<Box className={'panel-card-toolbar'}>
 					<Tabs value={statusTab} onChange={tabChangeHandler} textColor="primary" indicatorColor="primary">
 						{statusTabs.map((tab) => (
-							<Tab key={tab} value={tab} label={tab === CouponStatus.PAUSE ? 'PAUSED' : tab} />
+							<Tab key={tab} value={tab} label={tab === CouponStatus.PAUSE ? t('PAUSED') : t(tab)} />
 						))}
 					</Tabs>
 				</Box>

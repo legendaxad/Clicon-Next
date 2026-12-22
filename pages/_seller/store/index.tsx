@@ -11,8 +11,17 @@ import { updateStorage, updateUserInfo } from '../../../libs/auth';
 import { getImageUrl } from '../../../libs/utils';
 import { sweetErrorHandling, sweetTopSmallSuccessAlert } from '../../../libs/sweetAlert';
 import { Messages } from '../../../libs/config';
+import { useTranslation } from 'next-i18next';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+
+export const getStaticProps = async ({ locale }: any) => ({
+	props: {
+		...(await serverSideTranslations(locale, ['common'])),
+	},
+});
 
 const SellerStore: NextPage = () => {
+	const { t } = useTranslation('common');
 	const [form, setForm] = useState<MemberUpdate>({});
 
 	/** APOLLO REQUESTS **/
@@ -73,8 +82,8 @@ const SellerStore: NextPage = () => {
 		<Stack className={'panel-page'}>
 			<Box className={'panel-page-head'}>
 				<div>
-					<Typography variant="h4">Store settings</Typography>
-					<span>Buyers see this name and logo on every product you sell.</span>
+					<Typography variant="h4">{t('Store settings')}</Typography>
+					<span>{t('Buyers see this name and logo on every product you sell.')}</span>
 				</div>
 			</Box>
 
@@ -82,30 +91,30 @@ const SellerStore: NextPage = () => {
 				<Box className={'logo-row'}>
 					<Avatar src={getImageUrl(form.memberStoreLogo, '/img/logo/favicon.svg')} variant="rounded" />
 					<Button component="label" variant="outlined" startIcon={<CloudUploadOutlinedIcon />} disabled={uploading}>
-						{uploading ? 'Uploading...' : 'Upload logo'}
+						{uploading ? t('Uploading...') : t('Upload logo')}
 						<input hidden type="file" accept="image/png,image/jpeg,image/webp" onChange={uploadLogoHandler} />
 					</Button>
 				</Box>
 
 				<Box className={'form-grid'}>
 					<TextField
-						label="Store name"
+						label={t('Store name')}
 						value={form.memberStoreName ?? ''}
 						onChange={(e) => changeHandler('memberStoreName', e.target.value)}
 					/>
 					<TextField
-						label="Owner name"
+						label={t('Owner name')}
 						value={form.memberFullName ?? ''}
 						onChange={(e) => changeHandler('memberFullName', e.target.value)}
 					/>
 					<TextField
-						label="Phone"
+						label={t('Phone')}
 						value={form.memberPhone ?? ''}
 						onChange={(e) => changeHandler('memberPhone', e.target.value)}
 					/>
 				</Box>
 				<TextField
-					label="About the store"
+					label={t('About the store')}
 					multiline
 					minRows={4}
 					value={form.memberStoreDesc ?? ''}
@@ -114,7 +123,7 @@ const SellerStore: NextPage = () => {
 
 				<Box className={'form-actions'}>
 					<Button variant="contained" onClick={saveHandler} disabled={saving}>
-						{saving ? 'Saving...' : 'Save changes'}
+						{saving ? t('Saving...') : t('Save changes')}
 					</Button>
 				</Box>
 			</Stack>

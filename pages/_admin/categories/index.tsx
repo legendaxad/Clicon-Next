@@ -13,10 +13,19 @@ import { CategoryStatus } from '../../../libs/enums/category.enum';
 import { Direction } from '../../../libs/enums/common.enum';
 import { T } from '../../../libs/types/common';
 import { sweetConfirmAlert, sweetErrorHandlingForAdmin, sweetTopSmallSuccessAlert } from '../../../libs/sweetAlert';
+import { useTranslation } from 'next-i18next';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+
+export const getStaticProps = async ({ locale }: any) => ({
+	props: {
+		...(await serverSideTranslations(locale, ['common'])),
+	},
+});
 
 const statusTabs = ['ALL', CategoryStatus.ACTIVE, CategoryStatus.HIDDEN];
 
 const AdminCategories: NextPage = () => {
+	const { t } = useTranslation('common');
 	const [categories, setCategories] = useState<Category[]>([]);
 	const [statusTab, setStatusTab] = useState<string>('ALL');
 	const [dialogOpen, setDialogOpen] = useState<boolean>(false);
@@ -66,7 +75,9 @@ const AdminCategories: NextPage = () => {
 	const updateStatusHandler = async (category: Category, categoryStatus: CategoryStatus) => {
 		try {
 			if (categoryStatus === CategoryStatus.DELETE) {
-				const confirmed = await sweetConfirmAlert(`Delete the "${category.categoryName}" category?`);
+				const confirmed = await sweetConfirmAlert(
+					t('Delete the "{{name}}" category?', { name: category.categoryName }),
+				);
 				if (!confirmed) return;
 			}
 			await updateCategoryByAdmin({ variables: { input: { _id: category._id, categoryStatus } } });
@@ -89,14 +100,16 @@ const AdminCategories: NextPage = () => {
 		<Stack className={'panel-page'}>
 			<Box className={'panel-page-head'}>
 				<div>
-					<Typography variant="h4">Categories</Typography>
+					<Typography variant="h4">{t('Categories')}</Typography>
 					<span>
-						The store menu and the home page slider use these. Hidden ones keep their products but drop out of menus.
+						{t(
+							'The store menu and the home page slider use these. Hidden ones keep their products but drop out of menus.',
+						)}
 					</span>
 				</div>
 				<Box className={'head-actions'}>
 					<Button variant="contained" startIcon={<AddRoundedIcon />} onClick={() => openDialogHandler(null)}>
-						New category
+						{t('New category')}
 					</Button>
 				</Box>
 			</Box>
@@ -110,7 +123,7 @@ const AdminCategories: NextPage = () => {
 						indicatorColor="primary"
 					>
 						{statusTabs.map((tab) => (
-							<Tab key={tab} value={tab} label={tab} />
+							<Tab key={tab} value={tab} label={t(tab)} />
 						))}
 					</Tabs>
 				</Box>
