@@ -45,6 +45,10 @@ const withLayoutBasic = (Component: any) => {
 					title = 'Shop';
 					crumbs = [{ label: 'Shop', href: '/shop' }, { label: 'Shop Grid' }];
 					break;
+				case '/store':
+					title = 'Store';
+					crumbs = [{ label: 'Shop', href: '/shop' }, { label: 'Store' }];
+					break;
 				case '/wishlist':
 					title = 'Wishlist';
 					crumbs = [{ label: 'Wishlist' }];
@@ -80,6 +84,7 @@ const withLayoutBasic = (Component: any) => {
 						order: 'Order Details',
 						cards: 'Cards & Address',
 						history: 'Browsing History',
+						following: 'Following',
 						settings: 'Setting',
 					};
 					title = labels[`${router.query.category ?? 'dashboard'}`] ?? 'Dashboard';

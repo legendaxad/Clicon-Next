@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
 import { useReactiveVar } from '@apollo/client';
-import { Box, Button, Divider, IconButton, MenuItem, Select, Stack } from '@mui/material';
+import Link from 'next/link';
+import { Avatar, Box, Button, Divider, IconButton, MenuItem, Select, Stack } from '@mui/material';
 import RemoveRoundedIcon from '@mui/icons-material/RemoveRounded';
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
 import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
@@ -20,6 +21,8 @@ import { T } from '../../types/common';
 import { sweetTopSmallSuccessAlert } from '../../sweetAlert';
 import RatingStars from '../common/RatingStars';
 import PriceTag from '../common/PriceTag';
+import FollowButton from '../common/FollowButton';
+import { getImageUrl } from '../../utils';
 
 const groupLabel: { [key: string]: string } = {
 	[ProductOptionGroup.COLOR]: 'Color',
@@ -101,9 +104,34 @@ const ProductInfo = ({ product, likeProductHandler, className = '' }: ProductInf
 					Category: <strong>{product.categoryData?.categoryName ?? '-'}</strong>
 				</p>
 				<p>
-					Sold by: <strong>{product.memberData?.memberStoreName}</strong>
+					Sold by:{' '}
+					<Link href={`/store?id=${product.memberId}`} className={'store-link'}>
+						{product.memberData?.memberStoreName}
+					</Link>
 				</p>
 			</Box>
+
+			{product.memberData && (
+				<Box className={'store-line'}>
+					<Link href={`/store?id=${product.memberId}`} className={'store-name'}>
+						<Avatar
+							variant="rounded"
+							src={product.memberData.memberStoreLogo ? getImageUrl(product.memberData.memberStoreLogo) : undefined}
+						>
+							{(product.memberData.memberStoreName ?? '').slice(0, 2).toUpperCase()}
+						</Avatar>
+						<span>
+							<strong>{product.memberData.memberStoreName}</strong>
+							<em>Visit store</em>
+						</span>
+					</Link>
+					<FollowButton
+						storeId={product.memberId}
+						initialFollowers={product.memberData.memberFollowers ?? 0}
+						size="small"
+					/>
+				</Box>
+			)}
 
 			<Box className={'price-line'}>
 				<PriceTag price={variant.price} salePrice={variant.salePrice} size="large" />

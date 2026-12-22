@@ -1,0 +1,154 @@
+/** public store page (no Figma screen: built from the shop page parts) **/
+#pc-wrap .store-page,
+#mobile-wrap .store-page {
+	padding: 32px 0 72px 0;
+	.container {
+		flex-direction: column;
+		gap: 32px;
+	}
+
+	.store-hero {
+		position: relative;
+		border: 1px solid $gray-100;
+		border-radius: 6px;
+		overflow: hidden;
+		background: $white;
+		.store-cover {
+			height: 140px;
+			background:
+				radial-gradient(circle at 85% 20%, rgba(250, 130, 50, 0.35), transparent 45%),
+				linear-gradient(120deg, $secondary 0%, #2484c2 60%, #2da5f3 100%);
+		}
+		.store-head {
+			display: flex;
+			align-items: flex-start;
+			gap: 24px;
+			padding: 20px 32px 0 32px;
+			> .MuiButton-root,
+			> a {
+				align-self: center;
+				flex-shrink: 0;
+			}
+		}
+		.store-logo {
+			width: 112px;
+			height: 112px;
+			margin-top: -76px;
+			flex-shrink: 0;
+			border: 4px solid $white;
+			border-radius: 8px;
+			font-size: 36px;
+			font-weight: 700;
+			color: $white;
+			background: $primary;
+			box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+		}
+		.store-title {
+			flex: 1;
+			min-width: 0;
+			padding-bottom: 4px;
+			h1 {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				font-size: 28px;
+				line-height: 36px;
+				font-weight: 600;
+				color: $gray-900;
+				.verified {
+					font-size: 22px;
+					color: $secondary-500;
+				}
+			}
+			p {
+				margin-top: 4px;
+				font-size: 14px;
+				line-height: 20px;
+				color: $gray-600;
+			}
+			.joined {
+				display: block;
+				margin-top: 4px;
+				font-size: 12px;
+				color: $gray-500;
+			}
+		}
+		.store-stats {
+			display: grid;
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			margin-top: 24px;
+			border-top: 1px solid $gray-100;
+			.stat {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				gap: 8px;
+				padding: 20px 12px;
+				font-size: 14px;
+				color: $gray-600;
+				& + .stat {
+					border-left: 1px solid $gray-100;
+				}
+				svg {
+					font-size: 22px;
+					color: $primary;
+				}
+				strong {
+					display: inline-block;
+					font-size: 20px;
+					font-weight: 600;
+					color: $gray-900;
+				}
+				&:first-child strong {
+					animation: count-pop 0.4s ease;
+				}
+			}
+		}
+	}
+
+	.store-products {
+		gap: 20px;
+		scroll-margin-top: 120px;
+	}
+	.store-toolbar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		h2 {
+			font-size: 24px;
+			font-weight: 600;
+			color: $gray-900;
+			span {
+				font-size: 16px;
+				font-weight: 400;
+				color: $gray-500;
+			}
+		}
+		.sort-by {
+			display: flex;
+			align-items: center;
+			gap: 16px;
+			span {
+				font-size: 14px;
+				color: $gray-900;
+			}
+			.MuiSelect-select {
+				width: 160px;
+				font-size: 14px;
+			}
+		}
+	}
+	.shop-grid {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: 16px;
+		&.loading {
+			opacity: 0.5;
+		}
+	}
+	.no-data .MuiButton-root {
+		margin-top: 16px;
+		color: $white;
+	}
+}

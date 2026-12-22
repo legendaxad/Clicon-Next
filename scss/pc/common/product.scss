@@ -328,6 +328,14 @@
 		line-height: 28px;
 	}
 	.meta-grid {
+		.store-link {
+			color: $secondary-500;
+			font-weight: 600;
+			white-space: normal;
+			&:hover {
+				text-decoration: underline;
+			}
+		}
 		display: grid;
 		grid-template-columns: 1fr 1fr;
 		gap: 8px 24px;
@@ -343,6 +351,49 @@
 			}
 			&.out-stock {
 				color: $danger;
+			}
+		}
+	}
+	.store-line {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 12px 16px;
+		border: 1px solid $gray-100;
+		border-radius: 4px;
+		background: $gray-50;
+		.store-name {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			min-width: 0;
+			white-space: normal;
+			.MuiAvatar-root {
+				width: 40px;
+				height: 40px;
+				font-size: 14px;
+				font-weight: 700;
+				color: $white;
+				background: $secondary-500;
+			}
+			span {
+				display: flex;
+				flex-direction: column;
+				min-width: 0;
+			}
+			strong {
+				font-size: 14px;
+				font-weight: 600;
+				color: $gray-900;
+			}
+			em {
+				font-style: normal;
+				font-size: 12px;
+				color: $secondary-500;
+			}
+			&:hover strong {
+				color: $primary;
 			}
 		}
 	}
@@ -527,5 +578,79 @@
 				top: 12px;
 			}
 		}
+	}
+}
+
+/** Follow / Following button for a store (product page, store page, following list) **/
+.follow-box {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex-shrink: 0;
+	.follow-count {
+		font-size: 13px;
+		color: $gray-600;
+		white-space: nowrap;
+		strong {
+			display: inline-block;
+			color: $gray-900;
+			font-weight: 600;
+			animation: count-pop 0.4s ease;
+		}
+	}
+}
+.follow-btn.MuiButton-root {
+	gap: 6px;
+	font-weight: 700;
+	white-space: nowrap;
+	box-shadow: none;
+	&:hover {
+		box-shadow: none;
+	}
+	svg {
+		font-size: 18px;
+	}
+	&.MuiButton-contained {
+		color: $white;
+	}
+	&.MuiButton-sizeSmall {
+		height: 34px;
+		padding: 0 14px;
+		font-size: 12px;
+	}
+	&.big {
+		height: 48px;
+		padding: 0 24px;
+		font-size: 14px;
+	}
+	.label-hover {
+		display: none;
+	}
+	&.followed {
+		color: $success;
+		border-color: $success;
+		&:hover {
+			color: $danger;
+			border-color: $danger;
+			background: rgba(238, 82, 82, 0.06);
+			.label-on {
+				display: none;
+			}
+			.label-hover {
+				display: inline;
+			}
+			svg {
+				display: none;
+			}
+		}
+	}
+}
+@keyframes count-pop {
+	0% {
+		transform: scale(1.35);
+		color: $primary;
+	}
+	100% {
+		transform: scale(1);
 	}
 }
