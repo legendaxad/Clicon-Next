@@ -3,6 +3,8 @@ const apiUrl = new URL(process.env.REACT_APP_API_URL || 'http://localhost:3007')
 /** @type {import('next').NextConfig} */
 const nextConfig = {
 	reactStrictMode: true,
+	// "standalone" in the Dockerfile: a small server without the whole node_modules
+	output: process.env.NEXT_OUTPUT || undefined,
 	images: {
 		remotePatterns: [
 			{
