@@ -23,7 +23,7 @@ import PaymentCard from './PaymentCard';
 import AddressBox from './AddressBox';
 import AddressModal from './AddressModal';
 import AddCardModal from './AddCardModal';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 /** screen 27 **/
 const Dashboard = ({ profile, refetchProfile }: { profile: Member; refetchProfile: () => void }) => {

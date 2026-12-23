@@ -20,7 +20,7 @@ import ContentCopyRoundedIcon from '@mui/icons-material/ContentCopyRounded';
 import { Coupon } from '../../../types/coupon/coupon';
 import { CouponStatus, CouponType } from '../../../enums/coupon.enum';
 import { formatMoney } from '../../panel/charts/chartUtils';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 interface CouponListProps {
 	coupons: Coupon[];

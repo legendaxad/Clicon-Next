@@ -13,7 +13,7 @@ import {
 } from '@mui/material';
 import { Coupon } from '../../../types/coupon/coupon';
 import { CouponType } from '../../../enums/coupon.enum';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 export interface CouponForm {
 	couponCode: string;

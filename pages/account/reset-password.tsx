@@ -5,7 +5,7 @@ import { useRouter } from 'next/router';
 import { Box, Button, Stack } from '@mui/material';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import { useMutation } from '@apollo/client';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import useDeviceDetect from '../../libs/hooks/useDeviceDetect';
 import useResendTimer from '../../libs/hooks/useResendTimer';
 import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
@@ -15,7 +15,7 @@ import { FORGOT_PASSWORD, RESET_PASSWORD } from '../../apollo/user/mutation';
 import { sweetMixinErrorAlert, sweetMixinSuccessAlert, sweetTopSmallSuccessAlert } from '../../libs/sweetAlert';
 import { acceptJwtToken, getErrorMessage } from '../../libs/auth';
 import { Messages } from '../../libs/config';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {

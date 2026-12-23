@@ -12,7 +12,7 @@ import useLikeProduct from '../../hooks/useLikeProduct';
 import ProductCard from '../common/ProductCard';
 import CountdownTimer from '../common/CountdownTimer';
 import ProductCardSkeleton, { SkeletonList } from '../common/ProductCardSkeleton';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 const BestDeals = ({ quickViewHandler }: { quickViewHandler: (product: Product) => void }) => {
 	const { t } = useTranslation('common');

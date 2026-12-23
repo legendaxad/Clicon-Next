@@ -5,7 +5,7 @@ The backend lives in the separate `clicon` project (NestJS + GraphQL + MongoDB).
 
 ## Stack
 
-- Next.js 14 (Pages Router), React 18, TypeScript
+- Next.js 16 (Pages Router), React 18, TypeScript
 - Apollo Client with `apollo-upload-client`, reactive vars in `apollo/store.ts`
 - MUI 5 + SCSS (`scss/pc`, `scss/mobile`), next-i18next, sweetalert2, swiper
 

@@ -7,13 +7,13 @@ import { Box, Button, Stack } from '@mui/material';
 import CheckCircleOutlineRoundedIcon from '@mui/icons-material/CheckCircleOutlineRounded';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import StorefrontOutlinedIcon from '@mui/icons-material/StorefrontOutlined';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
 import { GET_ORDER_GROUP } from '../../apollo/user/query';
 import { userVar } from '../../apollo/store';
 import { OrderGroup } from '../../libs/types/order/order';
 import { useMoney } from '../../libs/components/common/PriceTag';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {

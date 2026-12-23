@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { NextPage } from 'next';
 import { Stack } from '@mui/material';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import withLayoutMain from '../libs/components/layout/LayoutHome';
 import HomeBanner from '../libs/components/homepage/HomeBanner';
 import BestDeals from '../libs/components/homepage/BestDeals';
@@ -16,7 +16,7 @@ import NewsletterPopup from '../libs/components/common/NewsletterPopup';
 import QuickView from '../libs/components/product/QuickView';
 import { Product } from '../libs/types/product/product';
 import useLikeProduct from '../libs/hooks/useLikeProduct';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {

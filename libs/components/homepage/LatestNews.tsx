@@ -7,7 +7,7 @@ import { GET_BOARD_ARTICLES } from '../../../apollo/user/query';
 import { BoardArticle } from '../../types/board-article/board-article';
 import { Direction } from '../../enums/common.enum';
 import ArticleCard from '../blog/ArticleCard';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 /** "Latest News" on screen 01: the three newest blog posts **/
 const LatestNews = () => {

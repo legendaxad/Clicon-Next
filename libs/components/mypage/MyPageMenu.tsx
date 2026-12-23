@@ -14,7 +14,7 @@ import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
 import LogoutRoundedIcon from '@mui/icons-material/LogoutRounded';
 import { logOut } from '../../auth';
 import { sweetConfirmAlert } from '../../sweetAlert';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 export const myPageMenu = [
 	{ label: 'Dashboard', category: 'dashboard', icon: <StorefrontOutlinedIcon /> },

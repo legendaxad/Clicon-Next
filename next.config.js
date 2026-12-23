@@ -6,6 +6,9 @@ const nextConfig = {
 	// "standalone" in the Dockerfile: a small server without the whole node_modules
 	output: process.env.NEXT_OUTPUT || undefined,
 	images: {
+		// clicon-api answers on a local address on both the server (host-gateway) and a developer's computer.
+		// Next.js 16 refuses those by default; remotePatterns still only allows this one API.
+		dangerouslyAllowLocalIP: true,
 		remotePatterns: [
 			{
 				protocol: apiUrl.protocol.replace(':', ''),

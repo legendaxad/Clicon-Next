@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Box, Button, Stack } from '@mui/material';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import { useMoney } from '../common/PriceTag';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import AppImage from '../common/AppImage';
 
 export const FeaturedSide = () => {

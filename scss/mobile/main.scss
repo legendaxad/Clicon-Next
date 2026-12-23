@@ -1,8 +1,8 @@
 /** IMPORTS **/
-@import '/scss/variables.scss';
-@import '/scss/mobile/general.scss';
-@import '/scss/mobile/home.scss';
-@import '/scss/mobile/shop.scss';
-@import '/scss/mobile/order.scss';
-@import '/scss/mobile/content.scss';
-@import '/scss/mobile/tablet.scss';
+@import '../variables.scss';
+@import 'general.scss';
+@import 'home.scss';
+@import 'shop.scss';
+@import 'order.scss';
+@import 'content.scss';
+@import 'tablet.scss';

@@ -12,7 +12,7 @@ import PeopleAltOutlinedIcon from '@mui/icons-material/PeopleAltOutlined';
 import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
 import StarOutlineRoundedIcon from '@mui/icons-material/StarOutlineRounded';
 import moment from 'moment';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
 import { SkeletonList } from '../../libs/components/common/ProductCardSkeleton';
 import ProductCard from '../../libs/components/common/ProductCard';
@@ -27,7 +27,7 @@ import { T } from '../../libs/types/common';
 import { getImageUrl } from '../../libs/utils';
 import useLikeProduct from '../../libs/hooks/useLikeProduct';
 import useStoreFollow from '../../libs/hooks/useStoreFollow';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {

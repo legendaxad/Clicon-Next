@@ -8,7 +8,7 @@ import { getImageUrl } from '../../../utils';
 import { formatMoney } from '../../common/PriceTag';
 import { paymentLabel } from '../../order/PaymentOptions';
 import { nextStep, orderStatusColor, statusLabel } from './SellerOrderList';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 const usd = { currencyCode: 'USD', currencySymbol: '$', currencyRate: 1 };
 

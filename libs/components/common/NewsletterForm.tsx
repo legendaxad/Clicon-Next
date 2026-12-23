@@ -8,7 +8,7 @@ import { userVar } from '../../../apollo/store';
 import { getErrorMessage } from '../../auth';
 import { saveCoupon } from '../../shop';
 import { sweetMixinErrorAlert } from '../../sweetAlert';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 export const NEWSLETTER_KEY = 'newsletterPopup';
 

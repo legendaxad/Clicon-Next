@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box, Stack } from '@mui/material';
 import NewsletterForm from '../common/NewsletterForm';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 const brands = ['Google', 'amazon', 'PHILIPS', 'TOSHIBA', 'SAMSUNG'];
 

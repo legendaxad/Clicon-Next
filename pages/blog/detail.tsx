@@ -12,7 +12,7 @@ import TwitterIcon from '@mui/icons-material/Twitter';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import LinkRoundedIcon from '@mui/icons-material/LinkRounded';
 import FormatQuoteRoundedIcon from '@mui/icons-material/FormatQuoteRounded';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
 import { GET_BOARD_ARTICLE } from '../../apollo/user/query';
 import { LIKE_TARGET_BOARD_ARTICLE } from '../../apollo/user/mutation';
@@ -26,7 +26,7 @@ import { sweetMixinErrorAlert, sweetTopSmallSuccessAlert } from '../../libs/swee
 import ArticleMeta from '../../libs/components/blog/ArticleMeta';
 import BlogSidebar from '../../libs/components/blog/BlogSidebar';
 import CommentSection from '../../libs/components/blog/CommentSection';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import AppImage from '../../libs/components/common/AppImage';
 
 export const getStaticProps = async ({ locale }: any) => ({

@@ -18,7 +18,7 @@ import MoreVertRoundedIcon from '@mui/icons-material/MoreVertRounded';
 import { Member } from '../../../types/member/member';
 import { MemberStatus, MemberType } from '../../../enums/member.enum';
 import { getImageUrl } from '../../../utils';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 interface MemberPanelListProps {
 	members: Member[];

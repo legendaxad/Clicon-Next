@@ -13,7 +13,7 @@ import { acceptJwtToken, getErrorMessage } from '../../auth';
 import { sweetMixinErrorAlert, sweetTopSmallSuccessAlert } from '../../sweetAlert';
 import AddressFields, { cleanAddress, emptyAddress, isAddressComplete } from '../order/AddressFields';
 import PasswordField from '../account/PasswordField';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 const toForm = (address?: OrderAddress | null, fallback: Partial<OrderAddress> = {}): OrderAddress => {
 	if (!address) return { ...emptyAddress, ...fallback };

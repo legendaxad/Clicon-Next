@@ -11,7 +11,7 @@ import { getImageUrl } from '../../utils';
 import useLikeProduct from '../../hooks/useLikeProduct';
 import ProductCard from '../common/ProductCard';
 import FollowButton from '../common/FollowButton';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 /** buyer: the stores they follow, each with its newest products **/
 const Following = () => {

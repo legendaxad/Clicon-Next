@@ -16,7 +16,7 @@ import {
 import { Review } from '../../../types/review/review';
 import { ReviewStatus } from '../../../enums/review.enum';
 import { getImageUrl } from '../../../utils';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 interface AdminReviewListProps {
 	reviews: Review[];

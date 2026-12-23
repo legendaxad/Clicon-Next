@@ -8,7 +8,7 @@ import { logIn } from '../../auth';
 import { userVar } from '../../../apollo/store';
 import { MemberType } from '../../enums/member.enum';
 import { sweetMixinErrorAlert, sweetTopSmallSuccessAlert } from '../../sweetAlert';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 interface SignInPopupProps {
 	anchorEl: HTMLElement | null;

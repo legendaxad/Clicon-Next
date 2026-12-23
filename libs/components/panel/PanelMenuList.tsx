@@ -1,7 +1,7 @@
 import React from 'react';
 import { useRouter } from 'next/router';
 import { Chip, List, ListItemButton, ListItemIcon, ListItemText, Tooltip } from '@mui/material';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 export interface PanelMenuItem {
 	label: string;

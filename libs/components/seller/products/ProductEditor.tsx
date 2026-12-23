@@ -32,7 +32,7 @@ import { getImageUrl } from '../../../utils';
 import { Messages } from '../../../config';
 import { sweetErrorHandling, sweetMixinErrorAlert, sweetTopSmallSuccessAlert } from '../../../sweetAlert';
 import { popularBrands, popularTags } from '../../shop/ShopFilter';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 const MAX_IMAGES = 10;
 const validTypes = ['image/png', 'image/jpg', 'image/jpeg', 'image/webp'];

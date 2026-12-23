@@ -1,24 +1,24 @@
 /** IMPORTS **/
-@import '/scss/variables.scss';
-@import '/scss/pc/general.scss';
+@import '../variables.scss';
+@import 'general.scss';
 
-@import '/scss/pc/common/form.scss';
-@import '/scss/pc/common/product.scss';
-@import '/scss/pc/common/motion.scss';
-@import '/scss/pc/home/home.scss';
-@import '/scss/pc/shop/shop.scss';
-@import '/scss/pc/shop/detail.scss';
-@import '/scss/pc/shop/wishlist.scss';
-@import '/scss/pc/shop/store.scss';
-@import '/scss/pc/order/order.scss';
-@import '/scss/pc/account/join.scss';
-@import '/scss/pc/mypage/mypage.scss';
-@import '/scss/pc/blog/blog.scss';
-@import '/scss/pc/content/content.scss';
-@import '/scss/pc/admin/admin.scss';
-@import '/scss/pc/admin/dashboard.scss';
-@import '/scss/pc/admin/pages.scss';
-@import '/scss/pc/laptop.scss';
+@import 'common/form.scss';
+@import 'common/product.scss';
+@import 'common/motion.scss';
+@import 'home/home.scss';
+@import 'shop/shop.scss';
+@import 'shop/detail.scss';
+@import 'shop/wishlist.scss';
+@import 'shop/store.scss';
+@import 'order/order.scss';
+@import 'account/join.scss';
+@import 'mypage/mypage.scss';
+@import 'blog/blog.scss';
+@import 'content/content.scss';
+@import 'admin/admin.scss';
+@import 'admin/dashboard.scss';
+@import 'admin/pages.scss';
+@import 'laptop.scss';
 
 body {
 	overflow-y: scroll;

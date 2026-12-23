@@ -2,7 +2,7 @@ import React from 'react';
 import { Box } from '@mui/material';
 import { CartSummary } from '../../types/order/order';
 import { useMoney } from '../common/PriceTag';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 /** "Card Totals" box of the cart and checkout screens **/
 const CartTotals = ({ summary, children }: { summary?: CartSummary; children?: React.ReactNode }) => {

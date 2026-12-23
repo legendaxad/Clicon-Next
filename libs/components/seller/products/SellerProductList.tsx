@@ -22,7 +22,7 @@ import { Product } from '../../../types/product/product';
 import { ProductStatus } from '../../../enums/product.enum';
 import { getImageUrl } from '../../../utils';
 import { formatMoney } from '../../common/PriceTag';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 const statusColor: Record<string, 'success' | 'warning' | 'error' | 'default'> = {
 	ACTIVE: 'success',

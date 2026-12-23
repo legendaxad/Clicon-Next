@@ -9,7 +9,7 @@ import { AddressType } from '../../enums/member.enum';
 import { T } from '../../types/common';
 import { sweetMixinErrorAlert, sweetTopSmallSuccessAlert } from '../../sweetAlert';
 import { getErrorMessage } from '../../auth';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 interface AddressModalProps {
 	addressType: AddressType | null;

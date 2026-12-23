@@ -6,7 +6,7 @@ import { IMAGE_UPLOADER } from '../../../apollo/user/mutation';
 import { getImageUrl } from '../../utils';
 import { Messages } from '../../config';
 import { sweetErrorHandlingForAdmin } from '../../sweetAlert';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 interface ImageUploadFieldProps {
 	value: string;

@@ -6,7 +6,7 @@ import { useMutation, useQuery, useReactiveVar } from '@apollo/client';
 import { Box, Button, Checkbox, FormControlLabel, Radio, Stack, TextField } from '@mui/material';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
 import { GET_CART_SUMMARY, GET_MY_PROFILE } from '../../apollo/user/query';
 import { CREATE_ORDER, UPDATE_MEMBER_ADDRESS } from '../../apollo/user/mutation';
@@ -28,7 +28,7 @@ import AddressFields, {
 } from '../../libs/components/order/AddressFields';
 import { Member } from '../../libs/types/member/member';
 import { AddressType } from '../../libs/enums/member.enum';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {

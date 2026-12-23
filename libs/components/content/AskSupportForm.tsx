@@ -8,7 +8,7 @@ import { userVar } from '../../../apollo/store';
 import { InquiryInput } from '../../types/inquiry/inquiry';
 import { getErrorMessage } from '../../auth';
 import { sweetMixinErrorAlert } from '../../sweetAlert';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 const emptyInput: InquiryInput = { inquiryName: '', inquiryEmail: '', inquirySubject: '', inquiryMessage: '' };
 

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useQuery, useReactiveVar, useSubscription } from '@apollo/client';
 import { Box, Button, CircularProgress, Stack } from '@mui/material';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
 import { TRACK_ORDER } from '../../apollo/user/query';
 import { ORDER_STATUS_CHANGED } from '../../apollo/user/subscription';
@@ -12,7 +12,7 @@ import { userVar } from '../../apollo/store';
 import { OrderGroup } from '../../libs/types/order/order';
 import { T } from '../../libs/types/common';
 import OrderTracker from '../../libs/components/order/OrderTracker';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {

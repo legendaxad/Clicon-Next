@@ -9,7 +9,7 @@ import { ArticleCategoryCount, BoardArticle } from '../../types/board-article/bo
 import { BoardArticleCategory } from '../../enums/board-article.enum';
 import { Direction } from '../../enums/common.enum';
 import { articleCategoryLabels } from '../../content';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import AppImage from '../common/AppImage';
 
 interface BlogSidebarProps {

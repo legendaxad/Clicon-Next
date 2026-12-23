@@ -18,7 +18,7 @@ import SegmentBar from './charts/SegmentBar';
 import { compactMoney, compactNumber, formatMoney, orderStatusSeries } from './charts/chartUtils';
 import { DashboardStats } from '../../types/statistic/statistic';
 import { getImageUrl } from '../../utils';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 export const dashboardRanges = [7, 30, 90];
 

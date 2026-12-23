@@ -3,7 +3,7 @@ import { Box, Button } from '@mui/material';
 import PersonAddAlt1OutlinedIcon from '@mui/icons-material/PersonAddAlt1Outlined';
 import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
 import useStoreFollow from '../../hooks/useStoreFollow';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 interface FollowButtonProps {
 	storeId: string;

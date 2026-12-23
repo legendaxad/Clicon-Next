@@ -20,7 +20,7 @@ import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
 import { Category } from '../../../types/category/category';
 import { CategoryStatus } from '../../../enums/category.enum';
 import { getImageUrl } from '../../../utils';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 interface CategoryListProps {
 	categories: Category[];

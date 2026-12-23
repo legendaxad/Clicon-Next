@@ -7,7 +7,7 @@ import { GET_PRODUCT_REVIEWS } from '../../../apollo/user/query';
 import { Product } from '../../types/product/product';
 import { Review, Reviews } from '../../types/review/review';
 import { getImageUrl } from '../../utils';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 const PAGE_SIZE = 5;
 

@@ -12,7 +12,7 @@ import { OrderStatus } from '../../enums/order.enum';
 import AppImage from '../common/AppImage';
 import { useMoney } from '../common/PriceTag';
 import { paymentLabel } from './PaymentOptions';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 const steps = [
 	{ status: OrderStatus.PLACED, label: 'Order Placed', icon: <ReceiptLongOutlinedIcon /> },

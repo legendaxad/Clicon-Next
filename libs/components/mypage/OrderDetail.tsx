@@ -14,7 +14,7 @@ import { T } from '../../types/common';
 import { sweetConfirmAlert, sweetErrorHandling, sweetTopSmallSuccessAlert } from '../../sweetAlert';
 import OrderTracker from '../order/OrderTracker';
 import ReviewModal from './ReviewModal';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 /** screen 29 order detail with screen 30 "Leave a Rating" **/
 const OrderDetail = ({ orderId }: { orderId: string }) => {

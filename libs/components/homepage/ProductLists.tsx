@@ -6,7 +6,7 @@ import { ProductsInquiry } from '../../types/product/product.input';
 import { Product } from '../../types/product/product';
 import { Direction } from '../../enums/common.enum';
 import ProductRow from '../common/ProductRow';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 const ProductColumn = ({ title, input }: { title: string; input: ProductsInquiry }) => {
 	/** APOLLO REQUESTS **/

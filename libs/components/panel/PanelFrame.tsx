@@ -26,7 +26,7 @@ import PanelMenuList, { PanelMenuItem } from './PanelMenuList';
 import { themeVar, userVar } from '../../../apollo/store';
 import { logOut } from '../../auth';
 import { getImageUrl } from '../../utils';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import { MOBILE_MAX_WIDTH } from '../../config';
 
 const drawerWidth = 272;

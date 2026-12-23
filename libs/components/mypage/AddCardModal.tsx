@@ -6,7 +6,7 @@ import { ADD_MEMBER_CARD } from '../../../apollo/user/mutation';
 import { formatCardNumber, formatExpiry } from '../../shop';
 import { sweetMixinErrorAlert, sweetTopSmallSuccessAlert } from '../../sweetAlert';
 import { getErrorMessage } from '../../auth';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 const emptyCard = { cardName: '', cardNumber: '', cardExpiry: '' };
 

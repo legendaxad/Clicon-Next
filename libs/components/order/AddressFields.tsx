@@ -2,7 +2,7 @@ import React from 'react';
 import { Box, MenuItem, TextField } from '@mui/material';
 import { OrderAddress } from '../../types/order/order';
 import { T } from '../../types/common';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 export const countries = ['United States', 'South Korea', 'Uzbekistan', 'United Kingdom', 'Germany', 'Japan', 'Canada'];
 
