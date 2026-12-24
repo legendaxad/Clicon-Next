@@ -17,6 +17,17 @@ npm install
 npm run dev                  # http://localhost:3000
 ```
 
+## Checks and workflow
+
+```bash
+npm run lint && npm run format:check && npm run typecheck && npm test
+```
+
+Work on a branch and open a pull request: GitHub Actions runs the same checks and the build, and `master` only takes
+changes that pass. Every merge builds an image named after its commit. The store is live at
+[clicon.legendaxad.org](https://clicon.legendaxad.org), and the server setup is in
+[Clicon-Nest](https://github.com/legendaxad/Clicon-Nest/blob/master/deploy/README.md).
+
 ## Structure
 
 | Folder                     | Contents                                                             |
