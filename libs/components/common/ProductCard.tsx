@@ -14,7 +14,7 @@ import PriceTag from './PriceTag';
 import RatingStars from './RatingStars';
 import ProductBadge from './ProductBadge';
 import AppImage from './AppImage';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 interface ProductCardProps {
 	product: Product;

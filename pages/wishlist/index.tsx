@@ -5,7 +5,7 @@ import { useQuery, useReactiveVar } from '@apollo/client';
 import { Box, Button, IconButton, Pagination, Stack } from '@mui/material';
 import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
 import HighlightOffRoundedIcon from '@mui/icons-material/HighlightOffRounded';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
 import { GET_FAVORITES } from '../../apollo/user/query';
 import { userVar } from '../../apollo/store';
@@ -16,7 +16,7 @@ import AppImage from '../../libs/components/common/AppImage';
 import { addToCart } from '../../libs/shop';
 import useLikeProduct from '../../libs/hooks/useLikeProduct';
 import PriceTag from '../../libs/components/common/PriceTag';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {

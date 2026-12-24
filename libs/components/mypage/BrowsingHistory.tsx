@@ -6,7 +6,7 @@ import { Product } from '../../types/product/product';
 import useLikeProduct from '../../hooks/useLikeProduct';
 import ProductCard from '../common/ProductCard';
 import { SkeletonList } from '../common/ProductCardSkeleton';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 /** screen 33: products the member opened, newest first (View module) **/
 const BrowsingHistory = () => {

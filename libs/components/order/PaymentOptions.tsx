@@ -6,7 +6,7 @@ import AccountBalanceWalletOutlinedIcon from '@mui/icons-material/AccountBalance
 import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
 import PhoneIphoneOutlinedIcon from '@mui/icons-material/PhoneIphoneOutlined';
 import { PaymentMethod } from '../../enums/order.enum';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 export const paymentOptions = [
 	{ value: PaymentMethod.CASH, label: 'Cash on Delivery', icon: <PaymentsOutlinedIcon /> },

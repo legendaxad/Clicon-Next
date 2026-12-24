@@ -6,7 +6,7 @@ import { Box, Button, Drawer, IconButton, MenuItem, Pagination, Select, Stack } 
 import TuneRoundedIcon from '@mui/icons-material/TuneRounded';
 import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
 import ShopFilter, { PRICE_MAX } from '../../libs/components/shop/ShopFilter';
 import { SkeletonList } from '../../libs/components/common/ProductCardSkeleton';
@@ -20,7 +20,7 @@ import { Direction } from '../../libs/enums/common.enum';
 import { T } from '../../libs/types/common';
 import useLikeProduct from '../../libs/hooks/useLikeProduct';
 import useDeviceDetect from '../../libs/hooks/useDeviceDetect';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import { useMoney } from '../../libs/components/common/PriceTag';
 
 export const getStaticProps = async ({ locale }: any) => ({

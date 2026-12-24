@@ -11,7 +11,7 @@ import { MemberStatus, MemberType } from '../../../enums/member.enum';
 import { Direction } from '../../../enums/common.enum';
 import { T } from '../../../types/common';
 import { sweetConfirmAlert, sweetErrorHandlingForAdmin, sweetTopSmallSuccessAlert } from '../../../sweetAlert';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 const statusTabs = ['ALL', MemberStatus.PENDING, MemberStatus.ACTIVE, MemberStatus.BLOCK];
 

@@ -3,7 +3,7 @@ import { Box, IconButton, Tooltip } from '@mui/material';
 import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
 import { MemberCard } from '../../types/member/member';
 import { CardBrand } from '../../enums/member.enum';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 const brandLabel: Record<string, string> = {
 	[CardBrand.VISA]: 'VISA',

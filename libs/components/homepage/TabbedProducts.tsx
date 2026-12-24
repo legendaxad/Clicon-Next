@@ -12,7 +12,7 @@ import { T } from '../../types/common';
 import useLikeProduct from '../../hooks/useLikeProduct';
 import ProductCard from '../common/ProductCard';
 import { SkeletonList } from '../common/ProductCardSkeleton';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 export interface ProductTab {
 	label: string;

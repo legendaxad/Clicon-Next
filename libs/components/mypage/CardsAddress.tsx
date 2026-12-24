@@ -12,7 +12,7 @@ import PaymentCard from './PaymentCard';
 import AddressBox from './AddressBox';
 import AddressModal from './AddressModal';
 import AddCardModal from './AddCardModal';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 /** screens 31 (cards and address) and 32 (add card) **/
 const CardsAddress = ({ profile, refetchProfile }: { profile: Member; refetchProfile: () => void }) => {

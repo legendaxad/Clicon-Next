@@ -6,7 +6,7 @@ import { Box, Button, Stack } from '@mui/material';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import MarkEmailReadOutlinedIcon from '@mui/icons-material/MarkEmailReadOutlined';
 import { useMutation, useReactiveVar } from '@apollo/client';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import useDeviceDetect from '../../libs/hooks/useDeviceDetect';
 import useResendTimer from '../../libs/hooks/useResendTimer';
 import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
@@ -17,7 +17,7 @@ import { sweetMixinErrorAlert, sweetMixinSuccessAlert, sweetTopSmallSuccessAlert
 import { acceptJwtToken, getErrorMessage, getJwtToken } from '../../libs/auth';
 import { Messages } from '../../libs/config';
 import { MemberType } from '../../libs/enums/member.enum';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {

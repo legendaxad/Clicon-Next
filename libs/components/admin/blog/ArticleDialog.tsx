@@ -5,7 +5,7 @@ import { BoardArticle } from '../../../types/board-article/board-article';
 import { BoardArticleInput } from '../../../types/board-article/board-article.input';
 import { BoardArticleCategory } from '../../../enums/board-article.enum';
 import { articleCategoryLabels } from '../../../content';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 interface ArticleDialogProps {
 	open: boolean;

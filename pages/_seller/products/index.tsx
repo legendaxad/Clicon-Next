@@ -27,8 +27,8 @@ import { ProductStatus } from '../../../libs/enums/product.enum';
 import { Direction } from '../../../libs/enums/common.enum';
 import { T } from '../../../libs/types/common';
 import { sweetConfirmAlert, sweetErrorHandling, sweetTopSmallSuccessAlert } from '../../../libs/sweetAlert';
-import { useTranslation } from 'next-i18next';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { useTranslation } from 'next-i18next/pages';
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {

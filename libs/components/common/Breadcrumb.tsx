@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Stack } from '@mui/material';
 import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 export interface BreadcrumbItem {
 	label: string;

@@ -2,7 +2,7 @@ import React from 'react';
 import { Product } from '../../types/product/product';
 import { ProductLabel } from '../../enums/product.enum';
 import { getDiscountPercent } from '../../shop';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 const labelText: { [key: string]: string } = {
 	[ProductLabel.HOT]: 'HOT',

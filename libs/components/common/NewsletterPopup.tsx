@@ -6,7 +6,7 @@ import NewsletterForm, { NEWSLETTER_KEY } from './NewsletterForm';
 import useDeviceDetect from '../../hooks/useDeviceDetect';
 import { userVar } from '../../../apollo/store';
 import { MemberType } from '../../enums/member.enum';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import AppImage from './AppImage';
 
 const MIN_TIME = 20000;

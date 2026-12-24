@@ -1,5 +1,5 @@
 /** STORE DARK MODE: the theme variables in app.scss recolor most of the store, these are the spots they can't **/
-@import '/scss/variables.scss';
+@import 'variables.scss';
 
 // plain inputs take the colors of the box they sit in, not the browser's own dark grey
 :where(html.dark-store) :where(input, textarea, select) {

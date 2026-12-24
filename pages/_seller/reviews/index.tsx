@@ -12,8 +12,8 @@ import { Review } from '../../../libs/types/review/review';
 import { getImageUrl } from '../../../libs/utils';
 import { T } from '../../../libs/types/common';
 import { sweetErrorHandling, sweetTopSmallSuccessAlert } from '../../../libs/sweetAlert';
-import { useTranslation } from 'next-i18next';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { useTranslation } from 'next-i18next/pages';
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {

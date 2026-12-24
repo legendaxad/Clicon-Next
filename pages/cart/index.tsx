@@ -9,7 +9,7 @@ import RemoveRoundedIcon from '@mui/icons-material/RemoveRounded';
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
 import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
 import { GET_CART_SUMMARY } from '../../apollo/user/query';
 import { cartVar, couponVar } from '../../apollo/store';
@@ -27,7 +27,7 @@ import {
 import { useMoney } from '../../libs/components/common/PriceTag';
 import CartTotals from '../../libs/components/cart/CartTotals';
 import LiveStockWatch from '../../libs/components/cart/LiveStockWatch';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {

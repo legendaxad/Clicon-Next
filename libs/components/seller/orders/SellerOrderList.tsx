@@ -18,7 +18,7 @@ import { OrderStatus, PaymentStatus } from '../../../enums/order.enum';
 import { getImageUrl } from '../../../utils';
 import { formatMoney } from '../../common/PriceTag';
 import { paymentLabel } from '../../order/PaymentOptions';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 export const orderStatusColor: Record<string, 'default' | 'info' | 'warning' | 'primary' | 'success' | 'error'> = {
 	PLACED: 'info',

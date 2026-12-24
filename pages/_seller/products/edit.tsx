@@ -3,7 +3,7 @@ import type { NextPage } from 'next';
 import { useRouter } from 'next/router';
 import withSellerLayout from '../../../libs/components/layout/LayoutSeller';
 import ProductEditor from '../../../libs/components/seller/products/ProductEditor';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {

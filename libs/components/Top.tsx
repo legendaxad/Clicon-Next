@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import { useQuery, useReactiveVar } from '@apollo/client';
 import { Avatar, Badge, Box, Divider, IconButton, Menu, MenuItem, Stack, Tooltip } from '@mui/material';
 import TwitterIcon from '@mui/icons-material/Twitter';

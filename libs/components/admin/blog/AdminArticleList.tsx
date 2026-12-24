@@ -22,7 +22,7 @@ import { BoardArticle } from '../../../types/board-article/board-article';
 import { BoardArticleStatus } from '../../../enums/board-article.enum';
 import { articleCategoryLabels } from '../../../content';
 import { getImageUrl } from '../../../utils';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 interface AdminArticleListProps {
 	articles: BoardArticle[];

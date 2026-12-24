@@ -8,7 +8,7 @@ import CreditCardOutlinedIcon from '@mui/icons-material/CreditCardOutlined';
 import { Product } from '../../types/product/product';
 import { ProductOptionGroup } from '../../enums/product.enum';
 import ProductReviews from './ProductReviews';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 const tabs = ['DESCRIPTION', 'ADDITIONAL INFORMATION', 'SPECIFICATION', 'REVIEW'];
 const features = [

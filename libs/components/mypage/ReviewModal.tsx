@@ -7,7 +7,7 @@ import { OrderItem } from '../../types/order/order';
 import { Review } from '../../types/review/review';
 import { sweetMixinErrorAlert, sweetTopSmallSuccessAlert } from '../../sweetAlert';
 import { getErrorMessage } from '../../auth';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import AppImage from '../common/AppImage';
 
 const ratingWords = ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'];

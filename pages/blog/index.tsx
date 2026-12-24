@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 import { useQuery } from '@apollo/client';
 import { Box, MenuItem, Pagination, Select, Stack } from '@mui/material';
 import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
 import { GET_BOARD_ARTICLES } from '../../apollo/user/query';
 import { BoardArticle } from '../../libs/types/board-article/board-article';
@@ -16,7 +16,7 @@ import { articleCategoryLabels, articleSortOptions } from '../../libs/content';
 import ArticleCard from '../../libs/components/blog/ArticleCard';
 import BlogSidebar from '../../libs/components/blog/BlogSidebar';
 import Reveal from '../../libs/components/common/Reveal';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {

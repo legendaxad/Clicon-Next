@@ -4,7 +4,7 @@ import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { useQuery, useSubscription } from '@apollo/client';
 import { Box, CircularProgress, Stack } from '@mui/material';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import withLayoutFull from '../../libs/components/layout/LayoutFull';
 import Breadcrumb from '../../libs/components/common/Breadcrumb';
 import ProductGallery from '../../libs/components/product/ProductGallery';
@@ -18,7 +18,7 @@ import { Direction } from '../../libs/enums/common.enum';
 import { T } from '../../libs/types/common';
 import useLikeProduct from '../../libs/hooks/useLikeProduct';
 import useDeviceDetect from '../../libs/hooks/useDeviceDetect';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {

@@ -7,7 +7,7 @@ import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
 import FavoriteBorderRoundedIcon from '@mui/icons-material/FavoriteBorderRounded';
 import FavoriteRoundedIcon from '@mui/icons-material/FavoriteRounded';
 import CancelRoundedIcon from '@mui/icons-material/CancelRounded';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
 import { GET_PRODUCTS_BY_IDS } from '../../apollo/user/query';
 import { compareVar, userVar } from '../../apollo/store';
@@ -18,7 +18,7 @@ import { addToCart, toggleCompare } from '../../libs/shop';
 import useLikeProduct from '../../libs/hooks/useLikeProduct';
 import PriceTag from '../../libs/components/common/PriceTag';
 import RatingStars from '../../libs/components/common/RatingStars';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {

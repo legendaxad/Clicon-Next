@@ -8,7 +8,7 @@ import { GET_CATEGORIES } from '../../../apollo/user/query';
 import { Category } from '../../types/category/category';
 import { ProductsInquiry } from '../../types/product/product.input';
 import { useMoney } from '../common/PriceTag';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import AppImage from '../common/AppImage';
 
 export const PRICE_MAX = 10000;

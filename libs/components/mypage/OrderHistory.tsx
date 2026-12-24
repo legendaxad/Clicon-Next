@@ -6,7 +6,7 @@ import { Order } from '../../types/order/order';
 import { OrderStatus } from '../../enums/order.enum';
 import { OrdersInquiry } from '../../types/order/order.input';
 import OrderTable from './OrderTable';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 const tabs: { label: string; status?: OrderStatus }[] = [
 	{ label: 'All' },

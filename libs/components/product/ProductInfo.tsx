@@ -24,7 +24,7 @@ import PriceTag from '../common/PriceTag';
 import FollowButton from '../common/FollowButton';
 import { getImageUrl } from '../../utils';
 import AppImage from '../common/AppImage';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 const groupLabel: { [key: string]: string } = {
 	[ProductOptionGroup.COLOR]: 'Color',

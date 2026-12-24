@@ -4,13 +4,13 @@ import Link from 'next/link';
 import { Box, Button, Stack } from '@mui/material';
 import DoneAllRoundedIcon from '@mui/icons-material/DoneAllRounded';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
 import { aboutFeatures, teamMembers } from '../../libs/content';
 import Reveal from '../../libs/components/common/Reveal';
 import ProductLists from '../../libs/components/homepage/ProductLists';
 import NewsletterSection from '../../libs/components/homepage/NewsletterSection';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import AppImage from '../../libs/components/common/AppImage';
 
 export const getStaticProps = async ({ locale }: any) => ({

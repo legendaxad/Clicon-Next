@@ -5,7 +5,7 @@ import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import { Order } from '../../types/order/order';
 import { OrderStatus } from '../../enums/order.enum';
 import { useMoney } from '../common/PriceTag';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 /** Figma shows three words: in progress, completed and canceled **/
 export const buyerStatus = (status: OrderStatus): { label: string; className: string } => {

@@ -8,7 +8,7 @@ import { LiveActivity } from '../../types/order/order';
 import { T } from '../../types/common';
 import AppImage from './AppImage';
 import useDeviceDetect from '../../hooks/useDeviceDetect';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 const SHOW_TIME = 6000;
 const REST_TIME = 60000;

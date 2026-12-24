@@ -21,7 +21,7 @@ import { ProductLabel, ProductStatus } from '../../../enums/product.enum';
 import { getImageUrl } from '../../../utils';
 import { formatMoney } from '../../common/PriceTag';
 import { LOW_STOCK_LIMIT } from '../../../config';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 export const productStatusColor: Record<string, 'success' | 'warning' | 'error' | 'default'> = {
 	ACTIVE: 'success',

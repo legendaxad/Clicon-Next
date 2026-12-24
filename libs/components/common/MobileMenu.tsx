@@ -12,7 +12,7 @@ import { saveCurrency } from '../../shop';
 import { logOut } from '../../auth';
 import { changeLanguage, getImageUrl } from '../../utils';
 import { languages, supportPhone } from '../../config';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 interface MobileMenuProps {
 	open: boolean;

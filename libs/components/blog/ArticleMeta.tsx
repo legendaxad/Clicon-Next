@@ -7,7 +7,7 @@ import ChatBubbleOutlineRoundedIcon from '@mui/icons-material/ChatBubbleOutlineR
 import LayersOutlinedIcon from '@mui/icons-material/LayersOutlined';
 import { BoardArticle } from '../../types/board-article/board-article';
 import { articleCategoryLabels } from '../../content';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 interface ArticleMetaProps {
 	article: BoardArticle;

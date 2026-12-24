@@ -3,13 +3,13 @@ import { useRouter } from 'next/router';
 import { useQuery } from '@apollo/client';
 import { Stack } from '@mui/material';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation } from 'swiper';
+import { Navigation } from 'swiper/modules';
 import ArrowBackRoundedIcon from '@mui/icons-material/ArrowBackRounded';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import { GET_CATEGORIES } from '../../../apollo/user/query';
 import { Category } from '../../types/category/category';
 import useDeviceDetect from '../../hooks/useDeviceDetect';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import AppImage from '../common/AppImage';
 
 /** "Shop with Categorys" slider on screen 01 **/

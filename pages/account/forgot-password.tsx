@@ -5,13 +5,13 @@ import { useRouter } from 'next/router';
 import { Box, Button, Stack } from '@mui/material';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import { useMutation } from '@apollo/client';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import useDeviceDetect from '../../libs/hooks/useDeviceDetect';
 import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
 import { FORGOT_PASSWORD } from '../../apollo/user/mutation';
 import { sweetMixinErrorAlert } from '../../libs/sweetAlert';
 import { getErrorMessage } from '../../libs/auth';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {

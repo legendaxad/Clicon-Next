@@ -4,7 +4,7 @@ import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { CssBaseline } from '@mui/material';
 import React, { useEffect, useMemo } from 'react';
 import { ApolloProvider, useReactiveVar } from '@apollo/client';
-import { appWithTranslation } from 'next-i18next';
+import { appWithTranslation } from 'next-i18next/pages';
 import moment from 'moment';
 import 'moment/locale/ko';
 import 'moment/locale/ru';

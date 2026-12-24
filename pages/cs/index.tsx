@@ -16,12 +16,12 @@ import StorefrontOutlinedIcon from '@mui/icons-material/StorefrontOutlined';
 import PhoneInTalkOutlinedIcon from '@mui/icons-material/PhoneInTalkOutlined';
 import ChatOutlinedIcon from '@mui/icons-material/ChatOutlined';
 import HeadsetMicOutlinedIcon from '@mui/icons-material/HeadsetMicOutlined';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
 import { faqs, supportTopics } from '../../libs/content';
 import { supportEmail, supportPhone } from '../../libs/config';
 import Reveal from '../../libs/components/common/Reveal';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {

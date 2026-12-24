@@ -3,7 +3,7 @@ import { Product, ProductOption } from './types/product/product';
 import { ProductOptionGroup } from './enums/product.enum';
 import { sweetMixinErrorAlert, sweetTopSmallSuccessAlert } from './sweetAlert';
 import { flyToCart } from './motion';
-import { i18n } from 'next-i18next';
+import { i18n } from 'next-i18next/pages';
 
 const COMPARE_KEY = 'compareList';
 const CART_KEY = 'cartItems';

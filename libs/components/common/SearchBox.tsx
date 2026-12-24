@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
 import { useLazyQuery } from '@apollo/client';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import { Box, ClickAwayListener, IconButton } from '@mui/material';
 import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 import HistoryRoundedIcon from '@mui/icons-material/HistoryRounded';

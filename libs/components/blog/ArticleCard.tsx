@@ -5,7 +5,7 @@ import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import { BoardArticle } from '../../types/board-article/board-article';
 import { articleCategoryLabels } from '../../content';
 import ArticleMeta from './ArticleMeta';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import AppImage from '../common/AppImage';
 
 interface ArticleCardProps {

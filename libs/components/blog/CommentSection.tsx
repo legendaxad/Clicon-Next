@@ -10,7 +10,7 @@ import { Comment, CommentsInquiry } from '../../types/comment/comment';
 import { CommentGroup, CommentStatus } from '../../enums/comment.enum';
 import { getErrorMessage } from '../../auth';
 import { sweetConfirmAlert, sweetMixinErrorAlert, sweetTopSmallSuccessAlert } from '../../sweetAlert';
-import { useTranslation } from 'next-i18next';
+import { useTranslation } from 'next-i18next/pages';
 import AppImage from '../common/AppImage';
 
 interface CommentSectionProps {
