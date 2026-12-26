@@ -13,6 +13,7 @@ import useLikeProduct from '../../hooks/useLikeProduct';
 import ProductCard from '../common/ProductCard';
 import { SkeletonList } from '../common/ProductCardSkeleton';
 import { useTranslation } from 'next-i18next/pages';
+import AnimatedTitle from '../common/AnimatedTitle';
 
 export interface ProductTab {
 	label: string;
@@ -72,7 +73,7 @@ const TabbedProducts = ({
 				{sidePosition === 'left' && <Box className={'side'}>{side}</Box>}
 				<Box className={'products-box'}>
 					<Box className={'section-head'}>
-						<h2>{title}</h2>
+						<AnimatedTitle text={title} />
 						<Box className={'right'}>
 							<Box className={'tabs'}>
 								{tabs.map((tab, index) => (

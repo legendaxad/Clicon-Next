@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { Box, Button, Stack } from '@mui/material';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
@@ -9,6 +10,12 @@ import HeadsetMicOutlinedIcon from '@mui/icons-material/HeadsetMicOutlined';
 import { useMoney } from '../common/PriceTag';
 import { useTranslation } from 'next-i18next/pages';
 import AppImage from '../common/AppImage';
+import AnimatedTitle from '../common/AnimatedTitle';
+import { can3d, whenIdle } from '../../motion';
+import type { ModelName } from '../../three/models';
+
+// three.js is big, so it stays out of the page's own code and only loads when the scene is shown
+const BannerScene = dynamic(() => import('./BannerScene'), { ssr: false });
 
 const features = [
 	{ icon: <LocalShippingOutlinedIcon />, title: 'FASTED DELIVERY', text: 'Delivery in 24/H' },
@@ -17,13 +24,23 @@ const features = [
 	{ icon: <HeadsetMicOutlinedIcon />, title: 'SUPPORT 24/7', text: 'Live contact/message' },
 ];
 
-const slides = [
+const slides: {
+	eyebrow: string;
+	title: string;
+	text: string;
+	image: string;
+	imageSize: [number, number];
+	model: ModelName;
+	price: number;
+	link: string;
+}[] = [
 	{
 		eyebrow: 'THE BEST PLACE TO PLAY',
 		title: 'Xbox Consoles',
 		text: 'Save up to 50% on select Xbox games. Get 3 months of PC Game Pass for $2 USD.',
 		image: '/img/banner/xbox.png',
 		imageSize: [225, 280],
+		model: 'xbox',
 		price: 299,
 		link: '/shop?text=xbox',
 	},
@@ -33,6 +50,7 @@ const slides = [
 		text: 'Lightning fast loading, haptic feedback and 4K gaming with the DualSense controller.',
 		image: '/img/banner/ps5.jpg',
 		imageSize: [480, 480],
+		model: 'playstation',
 		price: 599,
 		link: '/shop?text=playstation',
 	},
@@ -42,6 +60,7 @@ const slides = [
 		text: '4K video, 3-axis gimbal and up to 30 minutes of flight. Free shipping this week.',
 		image: '/img/banner/drone.jpg',
 		imageSize: [480, 480],
+		model: 'drone',
 		price: 499,
 		link: '/shop?text=drone',
 	},
@@ -54,6 +73,8 @@ const HomeBanner = () => {
 	const money = useMoney();
 	const [active, setActive] = useState<number>(0);
 	const [paused, setPaused] = useState<boolean>(false);
+	const [sceneOn, setSceneOn] = useState<boolean>(false);
+	const [sceneReady, setSceneReady] = useState<boolean>(false);
 
 	/** LIFECYCLES **/
 	useEffect(() => {
@@ -62,16 +83,27 @@ const HomeBanner = () => {
 		return () => clearTimeout(timer);
 	}, [active, paused]);
 
+	useEffect(() => {
+		// the photos show first, the 3D products replace them once the page has finished its own work
+		if (!can3d()) return;
+		return whenIdle(() => setSceneOn(true));
+	}, []);
+
 	return (
 		<Stack className={'home-banner'}>
 			<Stack className={'container'}>
 				<Stack className={'widgets'}>
-					<Box className={'main-widget'} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+					<Box
+						className={`main-widget ${sceneReady ? 'has-scene' : ''}`}
+						onMouseEnter={() => setPaused(true)}
+						onMouseLeave={() => setPaused(false)}
+					>
+						{sceneOn && <BannerScene model={slides[active].model} onReady={setSceneReady} />}
 						{slides.map((slide, index) => (
 							<Box key={slide.title} className={`slide ${index === active ? 'active' : ''}`}>
 								<Box className={'content'}>
 									<span className={'eyebrow'}>{t(slide.eyebrow)}</span>
-									<h2>{t(slide.title)}</h2>
+									<AnimatedTitle text={t(slide.title)} by={'letter'} play={index === active} />
 									<p>{t(slide.text)}</p>
 									<Link href={slide.link}>
 										<Button variant="contained" endIcon={<ArrowForwardRoundedIcon />}>

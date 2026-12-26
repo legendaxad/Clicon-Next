@@ -13,6 +13,7 @@ import ProductCard from '../common/ProductCard';
 import CountdownTimer from '../common/CountdownTimer';
 import ProductCardSkeleton, { SkeletonList } from '../common/ProductCardSkeleton';
 import { useTranslation } from 'next-i18next/pages';
+import AnimatedTitle from '../common/AnimatedTitle';
 
 const BestDeals = ({ quickViewHandler }: { quickViewHandler: (product: Product) => void }) => {
 	const { t } = useTranslation('common');
@@ -42,7 +43,7 @@ const BestDeals = ({ quickViewHandler }: { quickViewHandler: (product: Product) 
 			<Stack className={'container'}>
 				<Box className={'section-head'}>
 					<Box className={'left'}>
-						<h2>{t('Best Deals')}</h2>
+						<AnimatedTitle text={t('Best Deals')} />
 						{endsAt && (
 							<>
 								<span className={'ends'}>{t('Deals ends in')}</span>

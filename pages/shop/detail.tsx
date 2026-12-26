@@ -17,6 +17,8 @@ import { Product } from '../../libs/types/product/product';
 import { Direction } from '../../libs/enums/common.enum';
 import { T } from '../../libs/types/common';
 import useLikeProduct from '../../libs/hooks/useLikeProduct';
+import { productModels } from '../../libs/content';
+import { getOpenedProduct } from '../../libs/motion';
 import useDeviceDetect from '../../libs/hooks/useDeviceDetect';
 import { useTranslation } from 'next-i18next/pages';
 
@@ -52,7 +54,7 @@ const ProductDetail: NextPage = () => {
 	const device = useDeviceDetect();
 	const router = useRouter();
 	const productId = router.query.id as string;
-	const [product, setProduct] = useState<Product | null>(null);
+	const [loaded, setProduct] = useState<Product | null>(null);
 
 	/** APOLLO REQUESTS **/
 	const {
@@ -66,6 +68,9 @@ const ProductDetail: NextPage = () => {
 		notifyOnNetworkStatusChange: true,
 		onCompleted: (data: T) => setProduct(data?.getProduct ?? null),
 	});
+	// coming from a card, its photo, title and price are here already while the full product loads
+	const opened = getOpenedProduct(productId);
+	const product = loaded ?? (loading && opened ? opened.product : null);
 	const likeProductHandler = useLikeProduct(() => getProductRefetch({ input: productId }));
 
 	/** live stock: another buyer's order or the seller's restock shows up without a reload **/
@@ -128,7 +133,12 @@ const ProductDetail: NextPage = () => {
 			<Stack className={'detail-page'}>
 				<Stack className={'container'}>
 					<Stack className={'detail-top'}>
-						<ProductGallery images={product.productImages} title={product.productTitle} />
+						<ProductGallery
+							images={product.productImages}
+							title={product.productTitle}
+							poster={opened?.product._id === product._id ? opened?.photo : undefined}
+							model={productModels[product.productSku]}
+						/>
 						<ProductInfo
 							product={product}
 							likeProductHandler={likeProductHandler}
@@ -136,7 +146,7 @@ const ProductDetail: NextPage = () => {
 							stickyBar={device === 'mobile'}
 						/>
 					</Stack>
-					<ProductTabs product={product} />
+					{loaded && <ProductTabs product={loaded} />}
 					<Stack className={'related'}>
 						<RelatedColumn
 							title={t('RELATED PRODUCT')}

@@ -145,7 +145,7 @@ const Top = () => {
 								</Badge>
 							</IconButton>
 							<IconButton onClick={() => router.push('/cart')} aria-label={t('Cart')}>
-								<Badge badgeContent={cartCount} showZero color="default" className={'cart-badge'}>
+								<Badge badgeContent={cartCount} showZero color="default" className={'cart-badge cart-target'}>
 									<ShoppingCartOutlinedIcon />
 								</Badge>
 							</IconButton>
@@ -161,7 +161,11 @@ const Top = () => {
 						const active = tab.href === '/' ? router.pathname === '/' : router.pathname.startsWith(tab.href);
 						return (
 							<Link key={tab.label} href={tab.href} className={`tab ${active ? 'active' : ''}`}>
-								<Badge badgeContent={tab.badge ?? 0} color="primary">
+								<Badge
+									badgeContent={tab.badge ?? 0}
+									color="primary"
+									className={tab.href === '/cart' ? 'cart-target' : ''}
+								>
 									{tab.icon}
 								</Badge>
 								<span>{t(tab.label)}</span>
@@ -239,7 +243,7 @@ const Top = () => {
 					<SearchBox />
 					<Box className={'icons'}>
 						<IconButton className={'icon'} onClick={(e) => setCartAnchor(e.currentTarget)}>
-							<Badge badgeContent={cartCount} showZero className={'cart-badge'}>
+							<Badge badgeContent={cartCount} showZero className={'cart-badge cart-target'}>
 								<ShoppingCartOutlinedIcon />
 							</Badge>
 						</IconButton>

@@ -10,6 +10,7 @@ import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
 import { userVar } from '../../apollo/store';
 import { sweetMixinErrorAlert } from '../../libs/sweetAlert';
 import { useTranslation } from 'next-i18next/pages';
+import AnimatedTitle from '../../libs/components/common/AnimatedTitle';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -39,7 +40,7 @@ const TrackOrder: NextPage = () => {
 		<Stack className={'track-page'}>
 			<Stack className={'container'}>
 				<Box className={'track-form'}>
-					<h2>{t('Track Order')}</h2>
+					<AnimatedTitle text={t('Track Order')} />
 					<p>
 						{t(
 							'To track your order please enter your order ID in the input field below and press the "Track Order" button. This was given to you on your receipt and in the confirmation email you should have received.',

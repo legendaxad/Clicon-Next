@@ -8,6 +8,7 @@ import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
 import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import withLayoutBasic from '../libs/components/layout/LayoutBasic';
 import { useTranslation } from 'next-i18next/pages';
+import AnimatedTitle from '../libs/components/common/AnimatedTitle';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -60,7 +61,7 @@ const NotFound: NextPage = () => {
 						</g>
 					</svg>
 				</Box>
-				<h1>{t('404, Page not founds')}</h1>
+				<AnimatedTitle tag={'h1'} text={t('404, Page not founds')} />
 				<p>
 					{t(
 						'Something went wrong. It’s look that your requested could not be found. It’s look like the link is broken or the page is removed.',

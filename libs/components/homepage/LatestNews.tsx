@@ -8,6 +8,7 @@ import { BoardArticle } from '../../types/board-article/board-article';
 import { Direction } from '../../enums/common.enum';
 import ArticleCard from '../blog/ArticleCard';
 import { useTranslation } from 'next-i18next/pages';
+import AnimatedTitle from '../common/AnimatedTitle';
 
 /** "Latest News" on screen 01: the three newest blog posts **/
 const LatestNews = () => {
@@ -25,7 +26,7 @@ const LatestNews = () => {
 		<Stack className={'latest-news'}>
 			<Stack className={'container column'}>
 				<Box className={'news-head'}>
-					<h2>{t('Latest News')}</h2>
+					<AnimatedTitle text={t('Latest News')} />
 					<Link href={'/blog'} className={'browse'}>
 						{t('Browse All Posts')} <ArrowForwardRoundedIcon />
 					</Link>

@@ -165,6 +165,10 @@
 		animation: fadeIn 0.35s ease both;
 	}
 
+	.cart-target.bump {
+		animation: bump 0.5s ease;
+	}
+
 	/** sticky main bar **/
 	#top .navbar {
 		.main-bar-space {
@@ -178,9 +182,6 @@
 			z-index: 1100;
 			box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
 			animation: slideDown 0.3s ease both;
-		}
-		.cart-badge.bump {
-			animation: bump 0.5s ease;
 		}
 		.cart-badge .MuiBadge-badge {
 			transition: transform 0.2s ease;
@@ -200,7 +201,8 @@
 			.product-card,
 			.category-item,
 			.product-row {
-				animation: fadeUp 0.5s ease both;
+				// not "both": a kept last frame would block the hover and tilt transforms
+				animation: fadeUp 0.5s ease backwards;
 			}
 			@for $i from 1 through 12 {
 				.product-card:nth-child(#{$i}),
@@ -208,6 +210,51 @@
 				.product-row:nth-child(#{$i}) {
 					animation-delay: #{$i * 50}ms;
 				}
+			}
+		}
+	}
+
+	/** 3D tilt: tiltCard in libs/motion.ts sets the variables while the mouse moves over a card **/
+	.product-card.tilt {
+		&::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			z-index: 3;
+			border-radius: inherit;
+			pointer-events: none;
+			background: radial-gradient(
+				circle 220px at var(--light-x, 50%) var(--light-y, 50%),
+				rgba($primary, 0.16),
+				transparent
+			);
+			opacity: 0;
+			transition: opacity 0.3s ease;
+		}
+		@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+			&:hover {
+				z-index: 2;
+				transform: perspective(900px) translateY(-4px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+				transform-style: preserve-3d;
+				// short, so the card keeps up with the mouse
+				transition:
+					box-shadow 0.25s ease,
+					transform 0.12s ease-out,
+					border-color 0.25s ease;
+				&::after {
+					opacity: 1;
+				}
+				// the photo and the badges stand a little in front of the card
+				.image-box {
+					transform: translateZ(28px);
+				}
+				.product-badges {
+					transform: translateZ(40px);
+				}
+			}
+			.image-box,
+			.product-badges {
+				transition: transform 0.25s ease;
 			}
 		}
 	}
@@ -274,9 +321,6 @@
 		.title {
 			transition: color 0.2s ease;
 		}
-		&.big:hover {
-			transform: none;
-		}
 		&.skeleton {
 			cursor: default;
 			pointer-events: none;
@@ -334,6 +378,27 @@
 	.home-page .home-banner {
 		.main-widget {
 			animation: fadeUp 0.6s ease both;
+			/** 3D products (BannerScene): the canvas covers the photo side of the banner **/
+			.banner-scene {
+				position: absolute;
+				top: 0;
+				right: 0;
+				width: 60%;
+				height: 100%;
+				pointer-events: none;
+				opacity: 0;
+				transition: opacity 0.4s ease;
+			}
+			&.has-scene {
+				.banner-scene {
+					opacity: 1;
+				}
+				.slide .slide-image,
+				.slide.active .slide-image {
+					opacity: 0;
+					animation: none;
+				}
+			}
 			.slide {
 				position: absolute;
 				inset: 0;
@@ -345,7 +410,7 @@
 				transition:
 					opacity 0.6s ease,
 					visibility 0.6s;
-				.content > * {
+				.content > *:not(h2) {
 					opacity: 0;
 					transform: translateY(20px);
 					transition:
@@ -369,7 +434,7 @@
 				&.active {
 					opacity: 1;
 					visibility: visible;
-					.content > * {
+					.content > *:not(h2) {
 						opacity: 1;
 						transform: none;
 						@for $i from 1 through 4 {
@@ -458,6 +523,75 @@
 			}
 		}
 	}
+}
+
+/** HEADER TEXT (AnimatedTitle). The hidden start only exists for people who want motion **/
+@keyframes wordRise {
+	from {
+		transform: translateY(110%) rotate(5deg);
+		color: $primary;
+	}
+	60% {
+		color: $primary;
+	}
+}
+@keyframes letterFlip {
+	from {
+		opacity: 0;
+		transform: translateY(0.5em) rotateX(-100deg);
+	}
+	60% {
+		opacity: 1;
+	}
+}
+.animated-title {
+	.word,
+	.piece {
+		display: inline-block;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		&.by-word .word {
+			// clips the words below their line, with room for letters like g and й
+			overflow: hidden;
+			padding: 0.15em 0;
+			margin: -0.15em 0;
+			vertical-align: bottom;
+		}
+		&.by-word .piece {
+			transform-origin: 0 100%;
+		}
+		&.by-letter .word {
+			perspective: 400px;
+		}
+		&.by-letter .piece {
+			transform-origin: 50% 100%;
+		}
+		&:not(.play) .piece {
+			visibility: hidden;
+			// a banner title stays while its slide fades out
+			transition: visibility 0s 0.6s;
+		}
+		&.play.by-word .piece {
+			animation: wordRise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+			animation-delay: calc(120ms + var(--order) * 90ms);
+		}
+		&.play.by-letter .piece {
+			animation: letterFlip 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+			animation-delay: calc(150ms + var(--order) * 32ms);
+		}
+	}
+}
+
+/** PAGE CHANGE: the card photo grows into the product page photo (openProduct in libs/motion.ts) **/
+::view-transition-group(product-photo) {
+	animation-duration: 0.45s;
+	animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+}
+::view-transition-old(product-photo),
+::view-transition-new(product-photo) {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
 }
 
 @media (prefers-reduced-motion: reduce) {

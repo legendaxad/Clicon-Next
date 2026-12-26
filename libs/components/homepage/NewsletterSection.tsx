@@ -2,6 +2,7 @@ import React from 'react';
 import { Box, Stack } from '@mui/material';
 import NewsletterForm from '../common/NewsletterForm';
 import { useTranslation } from 'next-i18next/pages';
+import AnimatedTitle from '../common/AnimatedTitle';
 
 const brands = ['Google', 'amazon', 'PHILIPS', 'TOSHIBA', 'SAMSUNG'];
 
@@ -11,7 +12,7 @@ const NewsletterSection = () => {
 	return (
 		<Stack className={'newsletter-section'}>
 			<Stack className={'container'}>
-				<h3>{t('Subscribe to our newsletter')}</h3>
+				<AnimatedTitle tag={'h3'} text={t('Subscribe to our newsletter')} />
 				<p>
 					{t('Get the best deals, new arrivals and tech news first. Subscribe now and get 5% off your first order.')}
 				</p>

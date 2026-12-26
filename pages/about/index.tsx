@@ -12,6 +12,7 @@ import ProductLists from '../../libs/components/homepage/ProductLists';
 import NewsletterSection from '../../libs/components/homepage/NewsletterSection';
 import { useTranslation } from 'next-i18next/pages';
 import AppImage from '../../libs/components/common/AppImage';
+import AnimatedTitle from '../../libs/components/common/AnimatedTitle';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -35,7 +36,7 @@ const AboutUs: NextPage = () => {
 				<Stack className={'container'}>
 					<Box className={'intro-text'}>
 						<span className={'badge'}>{t('WHO WE ARE')}</span>
-						<h1>{t('Clicon - largest electronics retail shop in the world.')}</h1>
+						<AnimatedTitle tag={'h1'} text={t('Clicon - largest electronics retail shop in the world.')} />
 						<p>
 							{t(
 								'Clicon brings trusted sellers and smart shoppers together. Every store on Clicon is checked by our team before it can sell, prices are clear, and you can follow each order live from the moment you pay until it reaches your door.',
@@ -64,7 +65,7 @@ const AboutUs: NextPage = () => {
 			<Reveal>
 				<Stack className={'about-team'}>
 					<Stack className={'container column'}>
-						<h2>{t('Our core team member')}</h2>
+						<AnimatedTitle text={t('Our core team member')} />
 						<Box className={'team-grid'}>
 							{teamMembers.map((member) => (
 								<Box key={member.name} className={'team-card'}>

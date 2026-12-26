@@ -10,6 +10,7 @@ import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
 import { faqs, faqTopics } from '../../libs/content';
 import AskSupportForm from '../../libs/components/content/AskSupportForm';
 import { useTranslation } from 'next-i18next/pages';
+import AnimatedTitle from '../../libs/components/common/AnimatedTitle';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -45,7 +46,7 @@ const Faq: NextPage = () => {
 		<Stack className={'faq-page'}>
 			<Stack className={'container'}>
 				<Stack className={'faq-main'}>
-					<h1>{t('Frequently Asked Questions')}</h1>
+					<AnimatedTitle tag={'h1'} text={t('Frequently Asked Questions')} />
 					<Box className={'faq-tools'}>
 						<Box className={'faq-search'}>
 							<SearchRoundedIcon />
