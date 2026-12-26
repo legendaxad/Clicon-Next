@@ -1,4 +1,5 @@
 import { BoardArticleCategory } from './enums/board-article.enum';
+import type { ModelName } from './three/models';
 
 /** static text for the blog, help center, FAQ and about pages (screens 21-26) **/
 
@@ -16,6 +17,12 @@ export const articleSortOptions = [
 	{ label: 'Most Liked', sort: 'articleLikes' },
 	{ label: 'Most Discussed', sort: 'articleComments' },
 ];
+
+/** products with a 360° view, by productSku. A new one needs a model in libs/three/models.ts **/
+export const productModels: { [productSku: string]: ModelName } = {
+	'PS5-DISC': 'playstation',
+	'DRN-4K-W': 'drone',
+};
 
 export interface FaqItem {
 	topic: string;

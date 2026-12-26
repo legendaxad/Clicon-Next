@@ -48,6 +48,14 @@ The desktop container is 1320px like the Figma and shrinks on 1200px to 1367px l
 On tablets the mobile tree shows 3 or 4 product columns (`scss/mobile/tablet.scss`).
 The admin and seller panels have a light and a dark theme (toggle in the panel header). Under 1200px their menu shrinks to icons, grids use fewer columns and wide tables scroll inside their card.
 
+## 3D and motion
+
+- Home banner: real 3D products (three.js) that turn in with their slide and lean toward the mouse. `libs/three/models.ts` draws the models in code, so there are no model files. The photos show first, and stay when the visitor asked for less motion or data, or the browser has no WebGL.
+- 360° view: a button on the product page and in quick view for the products in `productModels` (`libs/content.ts`, by SKU). To add one, draw it in `libs/three/models.ts` and add its SKU.
+- three.js is about 145 KB compressed. It loads after the home page is done, or when a buyer opens a 360° view, never on other pages.
+- Section titles use `AnimatedTitle` (word by word, banner titles letter by letter).
+- `libs/motion.ts` has the card tilt, fly to cart and `openProduct`, which makes the card photo grow into the product page. Browsers without View Transitions just open the page.
+
 ## Dark mode and store UI
 
 - The store has its own light and dark mode (sun and moon button in the top bar, kept in `localStorage` as `storeTheme`). The panels keep their own switch.

@@ -3,6 +3,7 @@ import { Dialog, IconButton, Stack } from '@mui/material';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 import { Product } from '../../types/product/product';
 import { T } from '../../types/common';
+import { productModels } from '../../content';
 import ProductGallery from './ProductGallery';
 import ProductInfo from './ProductInfo';
 
@@ -21,7 +22,11 @@ const QuickView = ({ product, onClose, likeProductHandler }: QuickViewProps) => 
 					<IconButton className={'close'} onClick={onClose}>
 						<CloseRoundedIcon />
 					</IconButton>
-					<ProductGallery images={product.productImages} title={product.productTitle} />
+					<ProductGallery
+						images={product.productImages}
+						title={product.productTitle}
+						model={productModels[product.productSku]}
+					/>
 					<ProductInfo product={product} likeProductHandler={likeProductHandler} />
 				</Stack>
 			)}

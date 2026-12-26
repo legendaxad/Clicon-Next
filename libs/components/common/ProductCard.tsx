@@ -9,6 +9,7 @@ import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
 import { Product } from '../../types/product/product';
 import { userVar } from '../../../apollo/store';
 import { addToCart } from '../../shop';
+import { openProduct, resetTilt, tiltCard } from '../../motion';
 import { T } from '../../types/common';
 import PriceTag from './PriceTag';
 import RatingStars from './RatingStars';
@@ -28,9 +29,9 @@ const ProductCard = ({ product, likeProductHandler, quickViewHandler, big = fals
 	const router = useRouter();
 	const user = useReactiveVar(userVar);
 	const liked = !!product?.meLiked?.[0]?.myFavorite;
-	const detailLink = `/shop/detail?id=${product._id}`;
 	const [loaded, setLoaded] = useState<boolean>(false);
 	const cardOf = (e: React.MouseEvent<HTMLElement>) => e.currentTarget.closest('.product-card') as HTMLElement | null;
+	const openHandler = (e: React.MouseEvent<HTMLElement>) => openProduct(router, product, cardOf(e));
 
 	const image = (
 		<AppImage
@@ -61,7 +62,7 @@ const ProductCard = ({ product, likeProductHandler, quickViewHandler, big = fals
 				className={'card-action'}
 				onClick={(e) => {
 					e.stopPropagation();
-					quickViewHandler ? quickViewHandler(product) : router.push(detailLink);
+					quickViewHandler ? quickViewHandler(product) : openHandler(e);
 				}}
 			>
 				<VisibilityOutlinedIcon />
@@ -71,13 +72,13 @@ const ProductCard = ({ product, likeProductHandler, quickViewHandler, big = fals
 
 	if (big) {
 		return (
-			<Stack className={'product-card big'}>
+			<Stack className={'product-card big tilt'} onPointerMove={tiltCard} onPointerLeave={resetTilt}>
 				<ProductBadge product={product} />
-				<div className={`image-box ${loaded ? '' : 'pending'}`} onClick={() => router.push(detailLink)}>
+				<div className={`image-box ${loaded ? '' : 'pending'}`} onClick={openHandler}>
 					{image}
 				</div>
 				<RatingStars value={product.productRating} count={product.productReviews} />
-				<p className={'title big'} onClick={() => router.push(detailLink)}>
+				<p className={'title big'} onClick={openHandler}>
 					{product.productTitle}
 				</p>
 				<PriceTag price={product.productPrice} salePrice={product.productSalePrice} size="medium" />
@@ -102,7 +103,7 @@ const ProductCard = ({ product, likeProductHandler, quickViewHandler, big = fals
 	}
 
 	return (
-		<Stack className={'product-card'} onClick={() => router.push(detailLink)}>
+		<Stack className={'product-card tilt'} onClick={openHandler} onPointerMove={tiltCard} onPointerLeave={resetTilt}>
 			<ProductBadge product={product} />
 			<div className={`image-box ${loaded ? '' : 'pending'}`}>
 				{image}

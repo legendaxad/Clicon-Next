@@ -11,6 +11,7 @@ import { Category } from '../../types/category/category';
 import useDeviceDetect from '../../hooks/useDeviceDetect';
 import { useTranslation } from 'next-i18next/pages';
 import AppImage from '../common/AppImage';
+import AnimatedTitle from '../common/AnimatedTitle';
 
 /** "Shop with Categorys" slider on screen 01 **/
 const CategorySlider = () => {
@@ -26,7 +27,7 @@ const CategorySlider = () => {
 	return (
 		<Stack className={'category-slider'}>
 			<Stack className={'container'}>
-				<h2 className={'center-title'}>{t('Shop with Categorys')}</h2>
+				<AnimatedTitle className={'center-title'} text={t('Shop with Categorys')} />
 				<div className={'slider-box'}>
 					<button className={'slider-arrow prev cat-prev'}>
 						<ArrowBackRoundedIcon />

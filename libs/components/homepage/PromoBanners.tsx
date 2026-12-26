@@ -5,13 +5,14 @@ import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import { useMoney } from '../common/PriceTag';
 import { useTranslation } from 'next-i18next/pages';
 import AppImage from '../common/AppImage';
+import AnimatedTitle from '../common/AnimatedTitle';
 
 export const FeaturedSide = () => {
 	const { t } = useTranslation('common');
 	return (
 		<Box className={'promo-tall yellow'}>
 			<span className={'eyebrow'}>{t('COMPUTER & ACCESSORIES')}</span>
-			<h3>{t('32% Discount')}</h3>
+			<AnimatedTitle tag={'h3'} text={t('32% Discount')} />
 			<p>{t('For all ellectronics products')}</p>
 			<span className={'offer'}>
 				{t('Offers ends in:')} <strong>{t('ENDS OF CHRISTMAS')}</strong>
@@ -37,7 +38,7 @@ export const AccessoriesSide = () => {
 		<Stack className={'side-stack'}>
 			<Box className={'promo-tall cream'}>
 				<AppImage src="/img/banner/headphone.jpg" alt="Wireless earbuds" sizes={'(max-width: 599px) 100vw, 480px'} />
-				<h3>{t('Xiaomi True Wireless Earbuds')}</h3>
+				<AnimatedTitle tag={'h3'} text={t('Xiaomi True Wireless Earbuds')} />
 				<p>{t("Escape the noise, It's time to hear the magic with Xiaomi Earbuds.")}</p>
 				<span className={'offer'}>
 					{t('Only for:')}{' '}
@@ -53,7 +54,7 @@ export const AccessoriesSide = () => {
 			</Box>
 			<Box className={'promo-short navy'}>
 				<span className={'eyebrow'}>{t('SUMMER SALES')}</span>
-				<h3>{t('37% DISCOUNT')}</h3>
+				<AnimatedTitle tag={'h3'} text={t('37% DISCOUNT')} />
 				<p>
 					{t('only for')} <strong>{t('SmartPhone')}</strong> {t('product.')}
 				</p>
@@ -75,7 +76,7 @@ export const DoubleBanner = () => {
 				<Box className={'promo-wide light'}>
 					<Box className={'content'}>
 						<span className={'badge-blue'}>{t('INTRODUCING')}</span>
-						<h3>{t('New Apple Homepod Mini')}</h3>
+						<AnimatedTitle tag={'h3'} text={t('New Apple Homepod Mini')} />
 						<p>{t('Jam-packed with innovation, HomePod mini delivers unexpectedly.')}</p>
 						<Link href={'/shop?text=apple'}>
 							<Button variant="contained" endIcon={<ArrowForwardRoundedIcon />}>
@@ -88,7 +89,7 @@ export const DoubleBanner = () => {
 				<Box className={'promo-wide dark'}>
 					<Box className={'content'}>
 						<span className={'badge-yellow'}>{t('INTRODUCING NEW')}</span>
-						<h3>{t('Xiaomi Mi 11 Ultra 12GB+256GB')}</h3>
+						<AnimatedTitle tag={'h3'} text={t('Xiaomi Mi 11 Ultra 12GB+256GB')} />
 						<p>{t('*Data provided by internal laboratories. Industry measurment.')}</p>
 						<Link href={'/shop?text=phone'}>
 							<Button variant="contained" endIcon={<ArrowForwardRoundedIcon />}>
@@ -111,7 +112,7 @@ export const MacbookBanner = () => {
 			<Stack className={'container'}>
 				<Box className={'content'}>
 					<span className={'badge-blue'}>{t('SAVE UP TO $200.00')}</span>
-					<h2>{t('Macbook Pro')}</h2>
+					<AnimatedTitle text={t('Macbook Pro')} />
 					<p>{t('Apple M1 Max Chip. 32GB Unified Memory, 1TB SSD Storage')}</p>
 					<Link href={'/shop?text=macbook'}>
 						<Button variant="contained" endIcon={<ArrowForwardRoundedIcon />}>

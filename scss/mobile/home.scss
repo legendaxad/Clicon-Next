@@ -68,6 +68,12 @@
 				max-width: 60%;
 				object-fit: contain;
 			}
+			.banner-scene {
+				top: auto;
+				bottom: 0;
+				width: 72%;
+				height: 56%;
+			}
 			.price-circle {
 				top: auto;
 				right: auto;
@@ -211,6 +217,11 @@
 		height: auto;
 		min-height: 420px;
 		padding: 24px;
+		// the Russian offer text is wider than a phone
+		.offer {
+			white-space: normal;
+			line-height: 32px;
+		}
 	}
 
 	/** banners **/

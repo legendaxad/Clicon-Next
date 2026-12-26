@@ -22,6 +22,7 @@ import { faqs, supportTopics } from '../../libs/content';
 import { supportEmail, supportPhone } from '../../libs/config';
 import Reveal from '../../libs/components/common/Reveal';
 import { useTranslation } from 'next-i18next/pages';
+import AnimatedTitle from '../../libs/components/common/AnimatedTitle';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -59,7 +60,7 @@ const CustomerSupport: NextPage = () => {
 				<Stack className={'container'}>
 					<Box className={'cs-search'}>
 						<span className={'badge'}>{t('HELP CENTER')}</span>
-						<h1>{t('How we can help you!')}</h1>
+						<AnimatedTitle tag={'h1'} text={t('How we can help you!')} />
 						<form onSubmit={searchHandler}>
 							<SearchRoundedIcon />
 							<input
@@ -86,7 +87,7 @@ const CustomerSupport: NextPage = () => {
 
 			<Stack className={'container column'}>
 				<Reveal className={'cs-section'}>
-					<h2>{t('What can we assist you with today?')}</h2>
+					<AnimatedTitle text={t('What can we assist you with today?')} />
 					<Box className={'topic-grid'}>
 						{supportTopics.map((topic) => (
 							<Link key={topic.key} href={topic.href} className={'topic-button'}>
@@ -98,7 +99,7 @@ const CustomerSupport: NextPage = () => {
 				</Reveal>
 
 				<Reveal className={'cs-section popular'}>
-					<h3>{t('Popular Topics')}</h3>
+					<AnimatedTitle tag={'h3'} text={t('Popular Topics')} />
 					<ul className={'popular-list'}>
 						{faqs.slice(0, 9).map((faq) => (
 							<li key={faq.question}>
@@ -112,7 +113,7 @@ const CustomerSupport: NextPage = () => {
 			<Stack className={'cs-contact'}>
 				<Stack className={'container column'}>
 					<span className={'badge blue'}>{t('CONTACT US')}</span>
-					<h2>{t('Don’t find your answer. Contact with us')}</h2>
+					<AnimatedTitle text={t('Don’t find your answer. Contact with us')} />
 					<Box className={'contact-cards'}>
 						<Reveal className={'contact-card'}>
 							<span className={'icon blue'}>

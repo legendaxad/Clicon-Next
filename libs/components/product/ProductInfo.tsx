@@ -275,14 +275,7 @@ const ProductInfo = ({ product, likeProductHandler, className = '', stickyBar = 
 							className={'add-cart'}
 							disabled={variant.stock < 1}
 							tabIndex={barShown ? 0 : -1}
-							onClick={() =>
-								addToCart(
-									product,
-									quantity,
-									selected,
-									document.querySelector('.detail-top .product-gallery .main-image'),
-								)
-							}
+							onClick={(e) => addToCart(product, quantity, selected, e.currentTarget.closest('.sticky-buy-bar'))}
 						>
 							<ShoppingCartOutlinedIcon />
 							{variant.stock < 1 ? t('Out of Stock') : t('ADD TO CART')}
