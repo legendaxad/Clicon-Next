@@ -13,6 +13,7 @@ import { light, dark } from '../scss/MaterialTheme';
 import { useApollo } from '../apollo/client';
 import { storeThemeVar, themeVar } from '../apollo/store';
 import { restoreShopState } from '../libs/shop';
+import { fontDisplay, fontText } from '../libs/fonts';
 import nextI18NextConfig from '../next-i18next.config';
 import RouteProgress from '../libs/components/common/RouteProgress';
 import BackToTop from '../libs/components/common/BackToTop';
@@ -65,6 +66,12 @@ const App = ({ Component, pageProps }: AppProps) => {
 		<ApolloProvider client={client}>
 			<ThemeProvider theme={theme}>
 				<CssBaseline />
+				<style jsx global>{`
+					:root {
+						--font-text: ${fontText};
+						--font-display: ${fontDisplay};
+					}
+				`}</style>
 				<RouteProgress />
 				<Component {...pageProps} />
 				{!isPanel && <BackToTop />}

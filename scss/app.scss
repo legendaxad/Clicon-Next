@@ -2,7 +2,7 @@
 @import 'variables.scss';
 @import 'reset.scss';
 
-/** store colors: light follows the Figma, dark is picked in the top bar (html.dark-store, set in _document and Top) **/
+/** store colors: light by default, dark is picked in the top bar (html.dark-store, set in _document and Top) **/
 :root {
 	--page: #{$fixed-white};
 	--white: #{$fixed-white};
@@ -15,20 +15,36 @@
 	--gray-700: #{$fixed-gray-700};
 	--gray-800: #{$fixed-gray-800};
 	--gray-900: #{$fixed-gray-900};
+	--tile: #{$fixed-gray-50};
+	--accent: #{$primary};
+	--positive: #{$success};
+	--negative: #{$danger};
+	--accent-soft: #eaf0ff;
+	--positive-soft: #e6f5ed;
+	--negative-soft: #fdecec;
+	--warning-soft: #fdf4dc;
 }
 html.dark-store {
 	color-scheme: dark;
-	--page: #121519;
-	--white: #191c20;
-	--gray-50: #22272c;
-	--gray-100: #2f353a;
-	--gray-300: #4d565c;
-	--gray-400: #6e797f;
-	--gray-500: #8d989e;
-	--gray-600: #a5afb4;
-	--gray-700: #bcc5c9;
-	--gray-800: #d3d9dc;
-	--gray-900: #eef1f2;
+	--page: #0b0d11;
+	--white: #14171c;
+	--gray-50: #1b1f26;
+	--gray-100: #2a2f38;
+	--gray-300: #4a515d;
+	--gray-400: #6c7482;
+	--gray-500: #8f97a5;
+	--gray-600: #a8afbb;
+	--gray-700: #c0c6d0;
+	--gray-800: #d8dce3;
+	--gray-900: #f2f4f7;
+	--tile: #e6e9ee;
+	--accent: #86a6ff;
+	--positive: #4fd08d;
+	--negative: #ff8a8f;
+	--accent-soft: #1a2542;
+	--positive-soft: #14291f;
+	--negative-soft: #321a1d;
+	--warning-soft: #30270f;
 }
 
 // next/image pictures size like a plain <img>: page rules set the box, the width and height only keep the shape
@@ -42,6 +58,9 @@ a {
 	text-decoration: none;
 	color: inherit;
 }
+:focus-visible {
+	@include focus-ring;
+}
 button {
 	text-transform: none;
 	box-shadow: none;
@@ -53,6 +72,8 @@ p {
 }
 body {
 	font-family: $font;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
 	color: $gray-900;
 	background: var(--page);
 	transition: background 0.2s ease;

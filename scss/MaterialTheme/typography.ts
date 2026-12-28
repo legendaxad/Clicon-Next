@@ -1,5 +1,7 @@
+import { fontText } from '../../libs/fonts';
+
 export default {
-	fontFamily: "'Public Sans', sans-serif",
+	fontFamily: fontText,
 	h1: {
 		fontSize: 40,
 		fontWeight: 600,
@@ -46,7 +48,7 @@ export default {
 	},
 	button: {
 		fontSize: 14,
-		fontWeight: 700,
-		letterSpacing: '0.012em',
+		fontWeight: 600,
+		letterSpacing: '0',
 	},
 };
