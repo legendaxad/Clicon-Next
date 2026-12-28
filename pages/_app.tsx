@@ -1,8 +1,9 @@
 import type { AppProps } from 'next/app';
+import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { CssBaseline } from '@mui/material';
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ApolloProvider, useReactiveVar } from '@apollo/client';
 import { appWithTranslation } from 'next-i18next/pages';
 import moment from 'moment';
@@ -11,7 +12,7 @@ import 'moment/locale/ru';
 import { koKR, ruRU, enUS } from '@mui/material/locale';
 import { light, dark } from '../scss/MaterialTheme';
 import { useApollo } from '../apollo/client';
-import { storeThemeVar, themeVar } from '../apollo/store';
+import { assistantVar, storeThemeVar, themeVar } from '../apollo/store';
 import { restoreShopState } from '../libs/shop';
 import { fontDisplay, fontText } from '../libs/fonts';
 import nextI18NextConfig from '../next-i18next.config';
@@ -22,6 +23,9 @@ import '../scss/app.scss';
 import '../scss/pc/main.scss';
 import '../scss/mobile/main.scss';
 import '../scss/dark.scss';
+
+/** loads with the first question, not with the page **/
+const AssistantDrawer = dynamic(() => import('../libs/components/assistant/AssistantDrawer'), { ssr: false });
 
 /** our locale codes follow nestar-client (kr), moment names Korean "ko" **/
 const momentLocales: { [key: string]: string } = { en: 'en', kr: 'ko', ru: 'ru' };
@@ -34,6 +38,8 @@ const App = ({ Component, pageProps }: AppProps) => {
 	const client = useApollo(pageProps.initialApolloState);
 	const themeMode = useReactiveVar(themeVar);
 	const storeTheme = useReactiveVar(storeThemeVar);
+	const [assistantUsed, setAssistantUsed] = useState<boolean>(false);
+	const assistant = useReactiveVar(assistantVar);
 	const isPanel = router.pathname.startsWith('/_admin') || router.pathname.startsWith('/_seller');
 
 	/** LIFECYCLES **/
@@ -56,6 +62,10 @@ const App = ({ Component, pageProps }: AppProps) => {
 		document.documentElement.classList.toggle('dark-store', !isPanel && storeTheme.mode === 'dark');
 	}, [isPanel, storeTheme.mode]);
 
+	useEffect(() => {
+		if (assistant.open) setAssistantUsed(true);
+	}, [assistant.open]);
+
 	const theme = useMemo(
 		// @ts-ignore
 		() => createTheme(mode === 'dark' ? dark : light, muiLocales[router.locale ?? 'en'] ?? enUS),
@@ -76,6 +86,7 @@ const App = ({ Component, pageProps }: AppProps) => {
 				<Component {...pageProps} />
 				{!isPanel && <BackToTop />}
 				{!isPanel && <LiveActivityToast />}
+				{!isPanel && assistantUsed && <AssistantDrawer />}
 			</ThemeProvider>
 		</ApolloProvider>
 	);

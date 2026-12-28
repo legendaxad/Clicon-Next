@@ -76,7 +76,7 @@ const CartDrawer = () => {
 								{item.itemOptions.length > 0 && (
 									<span className={'options'}>{item.itemOptions.map((ele) => ele.optionValue).join(' / ')}</span>
 								)}
-								{line?.problem && <span className={'problem-text'}>{line.problem}</span>}
+								{line?.problem && <span className={'problem-text'}>{t(line.problem)}</span>}
 								<Box className={'row'}>
 									<QuantityStepper
 										value={item.itemQuantity}

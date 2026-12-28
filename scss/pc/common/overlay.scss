@@ -319,6 +319,183 @@ a:hover .clicon-logo {
 	}
 }
 
+/** the shopping assistant, same panel as the cart **/
+.MuiDrawer-paper.assistant-drawer {
+	width: 520px;
+	.drawer-body {
+		padding-bottom: 24px;
+	}
+	.new-chat {
+		color: $gray-600;
+	}
+	.assistant-start,
+	.assistant-off {
+		padding: 40px 0 8px;
+		h4 {
+			@include display(30px);
+		}
+		p {
+			margin-top: 12px;
+			font-size: 16px;
+			line-height: 1.55;
+			color: $gray-600;
+		}
+		> .MuiButton-root {
+			margin-top: 20px;
+			height: 44px;
+		}
+	}
+	.admin-note {
+		padding: 12px 16px;
+		border-radius: $radius-s;
+		background: $gray-50;
+	}
+	.suggestions {
+		margin-top: 32px;
+		display: flex;
+		flex-direction: column;
+		button {
+			@include plain-button;
+			min-height: 52px;
+			padding: 12px 0;
+			border-top: 1px solid $gray-100;
+			text-align: left;
+			font-size: 16px;
+			font-weight: 500;
+			&:hover {
+				color: $accent;
+			}
+		}
+	}
+	.message {
+		margin-top: 24px;
+		scroll-margin-top: 12px;
+		p {
+			font-size: 16px;
+			line-height: 1.6;
+			overflow-wrap: anywhere;
+			& + p {
+				margin-top: 8px;
+			}
+		}
+		&.user {
+			width: fit-content;
+			max-width: 85%;
+			margin-left: auto;
+			padding: 12px 18px;
+			border-radius: $radius-l $radius-l $radius-s $radius-l;
+			background: $gray-50;
+		}
+	}
+	.answer-products {
+		margin-top: 16px;
+		border-top: 1px solid $gray-100;
+	}
+	.answer-product {
+		padding: 12px 0;
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		border-bottom: 1px solid $gray-100;
+		.product-row {
+			flex: 1;
+		}
+		.MuiButton-root {
+			height: 38px;
+			flex-shrink: 0;
+		}
+	}
+	.compare-link {
+		@include plain-button;
+		min-height: 44px;
+		font-size: 15px;
+		font-weight: 600;
+		color: $accent;
+	}
+	.thinking {
+		display: flex;
+		align-items: center;
+		gap: 5px;
+		span {
+			width: 7px;
+			height: 7px;
+			border-radius: 50%;
+			background: $gray-400;
+			animation: thinking 1.2s ease-in-out infinite;
+			&:nth-child(2) {
+				animation-delay: 0.15s;
+			}
+			&:nth-child(3) {
+				animation-delay: 0.3s;
+			}
+		}
+		em {
+			margin-left: 8px;
+			font-size: 14px;
+			font-style: normal;
+			color: $gray-600;
+		}
+	}
+	.assistant-form {
+		padding: 14px 24px calc(14px + env(safe-area-inset-bottom));
+		border-top: 1px solid $gray-100;
+		.problem-text {
+			margin-bottom: 10px;
+		}
+		.input-line {
+			display: flex;
+			align-items: flex-end;
+			gap: 8px;
+			padding: 6px 6px 6px 18px;
+			border-radius: 26px;
+			background: $gray-50;
+			&:focus-within {
+				box-shadow: 0 0 0 2px $accent;
+			}
+		}
+		textarea {
+			flex: 1;
+			min-height: 40px;
+			max-height: 140px;
+			padding: 9px 0;
+			border: none;
+			outline: none;
+			background: none;
+			resize: none;
+			field-sizing: content;
+			font: inherit;
+			font-size: 16px;
+			line-height: 1.4;
+			color: $gray-900;
+		}
+		.MuiIconButton-root {
+			width: 40px;
+			height: 40px;
+			background: $primary;
+			color: $fixed-white;
+			&.Mui-disabled {
+				background: $gray-100;
+				color: $gray-400;
+			}
+		}
+		.fine {
+			margin-top: 10px;
+			font-size: 12px;
+			color: $gray-500;
+		}
+	}
+}
+@keyframes thinking {
+	0%,
+	60%,
+	100% {
+		transform: none;
+	}
+	30% {
+		transform: translateY(-5px);
+	}
+}
+
 /** bell menu, the account page lists the same notes **/
 .MuiPaper-root.notification-menu {
 	width: 380px;

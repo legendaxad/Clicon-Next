@@ -194,3 +194,11 @@ export const assistantQuestions: string[] = [
 	'What does refresh rate mean?',
 	'A gift for a gamer, up to $100',
 ];
+
+/** the same on a product page **/
+export const productQuestions: string[] = [
+	'Is this right for me?',
+	'What do the specs mean in plain words?',
+	'Is there something cheaper that is as good?',
+	'What do buyers say about it?',
+];

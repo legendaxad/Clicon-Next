@@ -94,6 +94,11 @@ export const getDefaultOptions = (product: Product): { [group: string]: string }
 };
 
 /** COMPARE **/
+export const saveCompare = (list: string[]) => {
+	compareVar(list);
+	localStorage.setItem(COMPARE_KEY, JSON.stringify(list));
+};
+
 export const toggleCompare = async (productId: string) => {
 	const list = [...compareVar()];
 	const index = list.indexOf(productId);
@@ -109,8 +114,7 @@ export const toggleCompare = async (productId: string) => {
 		}
 		list.push(productId);
 	}
-	compareVar(list);
-	localStorage.setItem(COMPARE_KEY, JSON.stringify(list));
+	saveCompare(list);
 	if (index < 0) await sweetTopSmallSuccessAlert('Added to compare', 800);
 };
 
@@ -148,7 +152,8 @@ export const moveToCart = (key: string) => {
 	const item = savedVar().find((ele) => cartItemKey(ele) === key);
 	if (!item) return;
 	const exist = cartVar().some((ele) => cartItemKey(ele) === key);
-	if (exist) updateCartQuantity(key, cartVar().find((ele) => cartItemKey(ele) === key)!.itemQuantity + item.itemQuantity);
+	if (exist)
+		updateCartQuantity(key, cartVar().find((ele) => cartItemKey(ele) === key)!.itemQuantity + item.itemQuantity);
 	else saveCart([...cartVar(), item]);
 	removeSaved(key);
 };
