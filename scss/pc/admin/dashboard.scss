@@ -494,3 +494,48 @@
 		opacity: 0.3;
 	}
 }
+
+#pc-wrap.panel .recent-orders {
+	display: flex;
+	flex-direction: column;
+	.recent-order {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto minmax(96px, auto);
+		align-items: center;
+		gap: 16px;
+		padding: 12px 0;
+		border: none;
+		border-bottom: 1px solid var(--panel-border);
+		background: none;
+		font: inherit;
+		color: inherit;
+		text-align: left;
+		cursor: pointer;
+		&:last-child {
+			border-bottom: none;
+		}
+		&:hover strong {
+			color: $primary;
+		}
+	}
+	.who,
+	.money {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		font-size: 14px;
+	}
+	.money {
+		align-items: flex-end;
+	}
+	em {
+		font-size: 12px;
+		font-style: normal;
+		color: var(--panel-muted);
+	}
+}
+
+/** the narrow column has no room for long names next to the bars **/
+#pc-wrap.panel .dash-grid.two-one .bar-list .bar-row {
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}

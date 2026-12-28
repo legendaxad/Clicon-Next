@@ -24,7 +24,13 @@ export const getStaticProps = async ({ locale }: any) => ({
 
 const statusTabs = ['ALL', CouponStatus.ACTIVE, CouponStatus.PAUSE];
 
-const AdminCoupons: NextPage = ({ initialInquiry, ...props }: any) => {
+const initialInquiry: CouponsInquiry = {
+	page: 1,
+	limit: 10,
+	search: {},
+};
+
+const AdminCoupons: NextPage = () => {
 	const { t } = useTranslation('common');
 	const [couponsInquiry, setCouponsInquiry] = useState<CouponsInquiry>(initialInquiry);
 	const [coupons, setCoupons] = useState<Coupon[]>([]);
@@ -160,14 +166,6 @@ const AdminCoupons: NextPage = ({ initialInquiry, ...props }: any) => {
 			/>
 		</Stack>
 	);
-};
-
-AdminCoupons.defaultProps = {
-	initialInquiry: {
-		page: 1,
-		limit: 10,
-		search: {},
-	},
 };
 
 export default withAdminLayout(AdminCoupons, 'Coupons');

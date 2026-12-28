@@ -147,7 +147,12 @@ const SearchBox = () => {
 			<span className={'group-title'}>{t('Popular searches')}</span>
 			<Box className={'chips'}>
 				{popularTags.slice(0, 8).map((ele) => (
-					<Link key={ele.key} href={`/shop?tag=${encodeURIComponent(ele.key)}`} className={'chip'} onClick={closeHandler}>
+					<Link
+						key={ele.key}
+						href={`/shop?tag=${encodeURIComponent(ele.key)}`}
+						className={'chip'}
+						onClick={closeHandler}
+					>
 						{t(ele.key)}
 					</Link>
 				))}

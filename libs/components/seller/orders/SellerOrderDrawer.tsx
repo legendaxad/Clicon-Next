@@ -4,6 +4,7 @@ import { Avatar, Box, Button, Chip, Divider, Drawer, IconButton, Typography } fr
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 import { Order } from '../../../types/order/order';
 import { OrderStatus } from '../../../enums/order.enum';
+import { paymentStatusLabels } from '../../../order';
 import { getImageUrl } from '../../../utils';
 import { formatMoney } from '../../common/PriceTag';
 import { paymentLabel } from '../../order/PaymentOptions';
@@ -108,7 +109,8 @@ export const SellerOrderDrawer = ({ order, onClose, moveOrderHandler }: SellerOr
 					<Box className={'drawer-section'}>
 						<h4>{t('Payment')}</h4>
 						<p>
-							{t(paymentLabel(order.paymentMethod))} {order.orderPaymentCard ?? ''} · {t(order.paymentStatus)}
+							{t(paymentLabel(order.paymentMethod))} {order.orderPaymentCard ?? ''} ·{' '}
+							{t(paymentStatusLabels[order.paymentStatus])}
 						</p>
 					</Box>
 

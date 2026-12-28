@@ -14,6 +14,7 @@ import {
 } from '@mui/material';
 import { Order } from '../../../types/order/order';
 import { PaymentStatus } from '../../../enums/order.enum';
+import { paymentStatusLabels } from '../../../order';
 import { getImageUrl } from '../../../utils';
 import { formatMoney } from '../../common/PriceTag';
 import { paymentLabel } from '../../order/PaymentOptions';
@@ -98,7 +99,7 @@ export const AdminOrderList = ({ orders, freshIds, openOrderHandler }: AdminOrde
 										<Chip
 											size="small"
 											variant="outlined"
-											label={t(order.paymentStatus)}
+											label={t(paymentStatusLabels[order.paymentStatus])}
 											color={
 												order.paymentStatus === PaymentStatus.PAID
 													? 'success'

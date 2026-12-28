@@ -75,7 +75,8 @@ export const createHeroScene = (canvas: HTMLCanvasElement): HeroSceneHandle => {
 				actor.animate?.(delta * life);
 			});
 
-			const settled = Math.abs(target.x - now.x) + Math.abs(target.y - now.y) + Math.abs(target.open - now.open) < 0.004;
+			const settled =
+				Math.abs(target.x - now.x) + Math.abs(target.y - now.y) + Math.abs(target.open - now.open) < 0.004;
 			if (awake <= 0 && settled && !busy) {
 				running = false;
 				stage.stop();

@@ -47,7 +47,9 @@ export const createAssembly = (model: THREE.Object3D): Assembly => {
 			.clone()
 			.add(new THREE.Vector3(pick(index, 1) - 0.5, pick(index, 2) - 0.5, pick(index, 3) - 0.5).multiplyScalar(0.5))
 			.normalize();
-		const goal = center.clone().add(direction.multiplyScalar(SHELL * (1 - heavy * 0.5) * (0.55 + pick(index, 4) * 0.5)));
+		const goal = center
+			.clone()
+			.add(direction.multiplyScalar(SHELL * (1 - heavy * 0.5) * (0.55 + pick(index, 4) * 0.5)));
 
 		const parent = object.parent!;
 		const away = parent.worldToLocal(goal).sub(parent.worldToLocal(center.clone()));

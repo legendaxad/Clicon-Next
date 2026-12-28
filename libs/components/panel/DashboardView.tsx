@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/router';
-import { Box, Skeleton, Stack, ToggleButton, ToggleButtonGroup } from '@mui/material';
+import { Box, Button, Chip, Skeleton, Stack, ToggleButton, ToggleButtonGroup } from '@mui/material';
 import PaymentsOutlinedIcon from '@mui/icons-material/PaymentsOutlined';
 import ReceiptLongOutlinedIcon from '@mui/icons-material/ReceiptLongOutlined';
 import ShoppingBasketOutlinedIcon from '@mui/icons-material/ShoppingBasketOutlined';
@@ -16,6 +16,8 @@ import TrendChart from './charts/TrendChart';
 import BarList from './charts/BarList';
 import SegmentBar from './charts/SegmentBar';
 import { compactMoney, compactNumber, formatMoney, orderStatusSeries } from './charts/chartUtils';
+import { paymentStatusLabels } from '../../order';
+import { orderStatusColor } from '../seller/orders/SellerOrderList';
 import { DashboardStats } from '../../types/statistic/statistic';
 import { getImageUrl } from '../../utils';
 import { useTranslation } from 'next-i18next/pages';
@@ -61,7 +63,7 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 				>
 					{dashboardRanges.map((range) => (
 						<ToggleButton key={range} value={range}>
-							{t('Last')} {range} {t('days')}
+							{t('{{days}} days', { days: range })}
 						</ToggleButton>
 					))}
 				</ToggleButtonGroup>
@@ -146,7 +148,7 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 						loading={loading && !stats}
 						icon={<WarningAmberRoundedIcon />}
 						tone="red"
-						note={t('5 or fewer left')}
+						note={t('{{n}} sold out', { n: stats?.outOfStockProducts ?? 0 })}
 						onClick={() => router.push('/_seller/products')}
 					/>
 				</Box>
@@ -276,6 +278,44 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 				</Stack>
 			</Box>
 
+			<Box className={'dash-grid two-one'}>
+				<Stack className={'panel-card chart-card'}>
+					<Box className={'chart-head'}>
+						<div>
+							<h3>{t('Recent orders')}</h3>
+							<span>{t('The newest orders, whatever the period above.')}</span>
+						</div>
+						<Button size="small" onClick={() => router.push(`${base}/orders`)}>
+							{t('All orders')}
+						</Button>
+					</Box>
+					<RecentOrders stats={stats} onOpen={(code) => router.push(`${base}/orders?text=${code}`)} />
+				</Stack>
+				<Stack className={'panel-card chart-card'}>
+					<Box className={'chart-head'}>
+						<div>
+							<h3>{t('Customers')}</h3>
+							<span>
+								{t('{{n}} people ordered, {{back}}% of them more than once.', {
+									n: stats?.customers ?? 0,
+									back: stats?.returningCustomers ?? 0,
+								})}
+							</span>
+						</div>
+					</Box>
+					<BarList
+						items={(stats?.topCustomers ?? []).map((ele) => ({
+							key: ele._id,
+							label: ele.memberFullName,
+							image: getImageUrl(ele.memberImage),
+							value: ele.revenue,
+							display: formatMoney(ele.revenue),
+							detail: `${t('{{n}} orders', { n: ele.orders })} · ${formatMoney(ele.revenue)}`,
+						}))}
+					/>
+				</Stack>
+			</Box>
+
 			<Box className={'dash-grid halves'}>
 				<Stack className={'panel-card chart-card'}>
 					<Box className={'chart-head'}>
@@ -293,7 +333,7 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 							image: getImageUrl(ele.productImage),
 							value: ele.revenue,
 							display: formatMoney(ele.revenue),
-							detail: `${ele.sold} sold · ${formatMoney(ele.revenue)}`,
+							detail: `${t('{{n}} sold', { n: ele.sold })} · ${formatMoney(ele.revenue)}`,
 						}))}
 					/>
 				</Stack>
@@ -315,7 +355,7 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 								image: getImageUrl(ele.memberImage),
 								value: ele.revenue,
 								display: formatMoney(ele.revenue),
-								detail: `${ele.orders} orders · ${formatMoney(ele.revenue)}`,
+								detail: `${t('{{n}} orders', { n: ele.orders })} · ${formatMoney(ele.revenue)}`,
 							}))}
 						/>
 					</Stack>
@@ -325,8 +365,10 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 							<div>
 								<h3>{t('Low stock')}</h3>
 								<span>
-									{stats?.lowStockProducts ?? 0} {t('active product')}
-									{stats?.lowStockProducts === 1 ? '' : t('s')} {t('with 5 or fewer left')}
+									{t('{{n}} with 5 or fewer left, {{out}} sold out.', {
+										n: stats?.lowStockProducts ?? 0,
+										out: stats?.outOfStockProducts ?? 0,
+									})}
 								</span>
 							</div>
 						</Box>
@@ -351,7 +393,7 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 							label: ele.key,
 							value: ele.amount ?? 0,
 							display: compactMoney(ele.amount ?? 0),
-							detail: `${ele.count} items · ${formatMoney(ele.amount ?? 0)}`,
+							detail: `${t('{{n}} items', { n: ele.count })} · ${formatMoney(ele.amount ?? 0)}`,
 						}))}
 					/>
 				</Stack>
@@ -370,7 +412,7 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 							label: paymentLabels[ele.key] ?? ele.key,
 							value: ele.count,
 							display: `${ele.count}`,
-							detail: `${ele.count} ${t('orders')} · ${formatMoney(ele.amount ?? 0)}`,
+							detail: `${t('{{n}} orders', { n: ele.count })} · ${formatMoney(ele.amount ?? 0)}`,
 						}))}
 					/>
 				</Stack>
@@ -382,7 +424,10 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 						<div>
 							<h3>{t('Low stock')}</h3>
 							<span>
-								{stats?.lowStockProducts ?? 0} {t('active products with 5 or fewer left, all sellers')}
+								{t('{{n}} with 5 or fewer left, {{out}} sold out. All sellers.', {
+									n: stats?.lowStockProducts ?? 0,
+									out: stats?.outOfStockProducts ?? 0,
+								})}
 							</span>
 						</div>
 					</Box>
@@ -390,6 +435,32 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 				</Stack>
 			)}
 		</Stack>
+	);
+};
+
+const RecentOrders = ({ stats, onOpen }: { stats?: DashboardStats; onOpen: (orderCode: string) => void }) => {
+	const { t } = useTranslation('common');
+	const list = stats?.recentOrders ?? [];
+	if (!stats) return <Skeleton variant="rounded" height={200} />;
+	if (!list.length) return <p className={'chart-empty'}>{t('No orders yet.')}</p>;
+	return (
+		<Box className={'recent-orders'}>
+			{list.map((ele) => (
+				<button key={ele._id} type={'button'} className={'recent-order'} onClick={() => onOpen(ele.orderCode)}>
+					<span className={'who'}>
+						<strong>{ele.buyerName}</strong>
+						<em>
+							#{ele.orderCode} · {moment(ele.createdAt).fromNow()}
+						</em>
+					</span>
+					<Chip size="small" label={t(orderStatusSeries[ele.orderStatus].label)} color={orderStatusColor[ele.orderStatus]} />
+					<span className={'money'}>
+						<strong>{formatMoney(ele.orderTotal)}</strong>
+						<em>{t(paymentStatusLabels[ele.paymentStatus])}</em>
+					</span>
+				</button>
+			))}
+		</Box>
 	);
 };
 

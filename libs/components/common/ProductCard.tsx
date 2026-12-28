@@ -82,7 +82,13 @@ const ProductCard = ({
 			onPointerLeave={layout === 'grid' ? resetTilt : undefined}
 		>
 			<div className={'photo-box'}>
-				<a href={link} className={`image-box ${loaded ? '' : 'pending'}`} tabIndex={-1} aria-hidden onClick={openHandler}>
+				<a
+					href={link}
+					className={`image-box ${loaded ? '' : 'pending'}`}
+					tabIndex={-1}
+					aria-hidden
+					onClick={openHandler}
+				>
 					<AppImage
 						src={product.productImages[0]}
 						alt={''}

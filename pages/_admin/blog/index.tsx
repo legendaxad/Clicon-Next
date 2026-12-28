@@ -33,7 +33,15 @@ const statusTabs = [
 	{ value: BoardArticleStatus.DELETE, label: 'TRASH' },
 ];
 
-const AdminBlog: NextPage = ({ initialInquiry, ...props }: any) => {
+const initialInquiry: AllBoardArticlesInquiry = {
+	page: 1,
+	limit: 10,
+	sort: 'createdAt',
+	direction: Direction.DESC,
+	search: { articleStatus: BoardArticleStatus.ACTIVE },
+};
+
+const AdminBlog: NextPage = () => {
 	const { t } = useTranslation('common');
 	const [articlesInquiry, setArticlesInquiry] = useState<AllBoardArticlesInquiry>(initialInquiry);
 	const [articles, setArticles] = useState<BoardArticle[]>([]);
@@ -194,16 +202,6 @@ const AdminBlog: NextPage = ({ initialInquiry, ...props }: any) => {
 			/>
 		</Stack>
 	);
-};
-
-AdminBlog.defaultProps = {
-	initialInquiry: {
-		page: 1,
-		limit: 10,
-		sort: 'createdAt',
-		direction: Direction.DESC,
-		search: { articleStatus: BoardArticleStatus.ACTIVE },
-	},
 };
 
 export default withAdminLayout(AdminBlog, 'Blog');

@@ -28,7 +28,13 @@ const statusColor: Record<string, 'warning' | 'success' | 'default'> = {
 	CLOSED: 'default',
 };
 
-const AdminSupport: NextPage = ({ initialInquiry, ...props }: any) => {
+const initialInquiry: T = {
+	page: 1,
+	limit: 10,
+	search: { inquiryStatus: InquiryStatus.NEW },
+};
+
+const AdminSupport: NextPage = () => {
 	const { t } = useTranslation('common');
 	const [inquiriesInquiry, setInquiriesInquiry] = useState<T>(initialInquiry);
 	const [inquiries, setInquiries] = useState<Inquiry[]>([]);
@@ -187,14 +193,6 @@ const AdminSupport: NextPage = ({ initialInquiry, ...props }: any) => {
 			</Stack>
 		</Stack>
 	);
-};
-
-AdminSupport.defaultProps = {
-	initialInquiry: {
-		page: 1,
-		limit: 10,
-		search: { inquiryStatus: InquiryStatus.NEW },
-	},
 };
 
 export default withAdminLayout(AdminSupport, 'Support inbox');

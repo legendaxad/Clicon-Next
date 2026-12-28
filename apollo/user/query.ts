@@ -842,6 +842,26 @@ export const GET_SELLER_DASHBOARD = gql`
 				productImage
 				productStock
 			}
+			customers
+			returningCustomers
+			outOfStockProducts
+			topCustomers {
+				_id
+				memberFullName
+				memberImage
+				orders
+				revenue
+			}
+			recentOrders {
+				_id
+				orderCode
+				orderStatus
+				paymentStatus
+				buyerName
+				items
+				orderTotal
+				createdAt
+			}
 		}
 	}
 `;

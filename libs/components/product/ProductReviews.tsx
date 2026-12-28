@@ -66,7 +66,8 @@ const ProductReviews = ({ product }: { product: Product }) => {
 
 			{rating && (
 				<p className={'filter-note'}>
-					{t('Showing')} {rating} {t('star reviews.')} <button type="button" onClick={() => filterHandler(undefined)}>
+					{t('Showing')} {rating} {t('star reviews.')}{' '}
+					<button type="button" onClick={() => filterHandler(undefined)}>
 						{t('Show all')}
 					</button>
 				</p>
@@ -96,9 +97,7 @@ const ProductReviews = ({ product }: { product: Product }) => {
 						</Box>
 					</Box>
 				))}
-				{!loading && list.length === 0 && (
-					<p className={'box-empty'}>{t('No reviews yet.')}</p>
-				)}
+				{!loading && list.length === 0 && <p className={'box-empty'}>{t('No reviews yet.')}</p>}
 			</Box>
 
 			{total > list.length && (

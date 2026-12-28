@@ -20,7 +20,6 @@ import MenuRoundedIcon from '@mui/icons-material/MenuRounded';
 import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined';
 import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined';
-import NotificationsNoneRoundedIcon from '@mui/icons-material/NotificationsNoneRounded';
 import StorefrontOutlinedIcon from '@mui/icons-material/StorefrontOutlined';
 import PanelMenuList, { PanelMenuItem } from './PanelMenuList';
 import { themeVar, userVar } from '../../../apollo/store';
@@ -47,6 +46,8 @@ const PanelFrame = ({ title, roleLabel, menu, children }: PanelFrameProps) => {
 	const theme = useReactiveVar(themeVar);
 	const [collapsed, setCollapsed] = useState<boolean>(false);
 	const [anchorElUser, setAnchorElUser] = useState<null | HTMLElement>(null);
+	const [searchText, setSearchText] = useState<string>('');
+	const base = router.pathname.startsWith('/_admin') ? '/_admin' : '/_seller';
 	const width = collapsed ? collapsedWidth : drawerWidth;
 
 	/** LIFECYCLES **/
@@ -69,6 +70,16 @@ const PanelFrame = ({ title, roleLabel, menu, children }: PanelFrameProps) => {
 		const mode = theme.mode === 'dark' ? 'light' : 'dark';
 		localStorage.setItem('panelTheme', mode);
 		themeVar({ mode });
+	};
+
+	/** an order number opens the orders, any other text the products **/
+	const searchHandler = async (event: React.FormEvent) => {
+		event.preventDefault();
+		const text = searchText.trim().replace(/^#/, '');
+		if (!text) return;
+		const target = /^\d{6,}$/.test(text) ? 'orders' : 'products';
+		await router.push({ pathname: `${base}/${target}`, query: { text } });
+		setSearchText('');
 	};
 
 	const logoutHandler = async () => {
@@ -111,9 +122,15 @@ const PanelFrame = ({ title, roleLabel, menu, children }: PanelFrameProps) => {
 							<IconButton onClick={toggleCollapseHandler}>
 								{collapsed ? <MenuRoundedIcon /> : <MenuOpenRoundedIcon />}
 							</IconButton>
-							<Box className={'panel-search'}>
+							<Box component={'form'} className={'panel-search'} role={'search'} onSubmit={searchHandler}>
 								<SearchRoundedIcon />
-								<input type="text" placeholder={t('Search...')} />
+								<input
+									type="search"
+									value={searchText}
+									onChange={(e) => setSearchText(e.target.value)}
+									placeholder={t('Product name or order number')}
+									aria-label={t('Product name or order number') as string}
+								/>
 							</Box>
 							<Stack direction="row" alignItems="center" gap={1} sx={{ marginLeft: 'auto' }}>
 								<Tooltip title={t('Go to store')}>
@@ -126,9 +143,6 @@ const PanelFrame = ({ title, roleLabel, menu, children }: PanelFrameProps) => {
 										{theme.mode === 'dark' ? <LightModeOutlinedIcon /> : <DarkModeOutlinedIcon />}
 									</IconButton>
 								</Tooltip>
-								<IconButton>
-									<NotificationsNoneRoundedIcon />
-								</IconButton>
 								<IconButton onClick={(e) => setAnchorElUser(e.currentTarget)} sx={{ p: 0.5 }}>
 									<Avatar src={getImageUrl(user?.memberImage)} sx={{ width: 36, height: 36 }} />
 								</IconButton>

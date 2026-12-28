@@ -40,8 +40,16 @@ const readFilter = (query: T, initialInput: BoardArticlesInquiry): BoardArticles
 	return { ...initialInput, search };
 };
 
+const initialInput = {
+	page: 1,
+	limit: 6,
+	sort: 'createdAt',
+	direction: Direction.DESC,
+	search: {},
+};
+
 /** screen 25 Blog List **/
-const BlogList: NextPage = ({ initialInput, ...props }: any) => {
+const BlogList: NextPage = () => {
 	const { t } = useTranslation('common');
 	const router = useRouter();
 	const [searchFilter, setSearchFilter] = useState<BoardArticlesInquiry>(readFilter(router.query, initialInput));
@@ -188,16 +196,6 @@ const BlogList: NextPage = ({ initialInput, ...props }: any) => {
 			</Stack>
 		</Stack>
 	);
-};
-
-BlogList.defaultProps = {
-	initialInput: {
-		page: 1,
-		limit: 6,
-		sort: 'createdAt',
-		direction: Direction.DESC,
-		search: {},
-	},
 };
 
 export default withLayoutBasic(BlogList);

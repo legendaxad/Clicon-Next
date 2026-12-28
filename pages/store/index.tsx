@@ -43,8 +43,16 @@ const sortOptions = [
 	{ label: 'Price: High to Low', sort: 'productFinalPrice', direction: Direction.DESC },
 ];
 
+const initialInput = {
+	page: 1,
+	limit: 20,
+	sort: 'createdAt',
+	direction: Direction.DESC,
+	search: {},
+};
+
 /** public store page: who sells it, follow the store, all its products **/
-const StorePage: NextPage = ({ initialInput, ...props }: any) => {
+const StorePage: NextPage = () => {
 	const { t } = useTranslation('common');
 	const router = useRouter();
 	const storeId = `${router.query.id ?? ''}`;
@@ -247,16 +255,6 @@ const StorePage: NextPage = ({ initialInput, ...props }: any) => {
 			<QuickView product={quickView} onClose={() => setQuickId('')} likeProductHandler={likeProductHandler} />
 		</Stack>
 	);
-};
-
-StorePage.defaultProps = {
-	initialInput: {
-		page: 1,
-		limit: 20,
-		sort: 'createdAt',
-		direction: Direction.DESC,
-		search: {},
-	},
 };
 
 export default withLayoutBasic(StorePage);

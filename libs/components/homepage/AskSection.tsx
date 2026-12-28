@@ -21,7 +21,11 @@ const AskSection = () => {
 		<Stack className={'ask-section'} component={'section'}>
 			<Box className={'container'}>
 				<AnimatedTitle text={t('Say what you need')} />
-				<p>{t('Describe it in your own words. Clicon looks through the products we have in stock and explains its picks.')}</p>
+				<p>
+					{t(
+						'Describe it in your own words. Clicon looks through the products we have in stock and explains its picks.',
+					)}
+				</p>
 				<form
 					className={'ask-field'}
 					onSubmit={(e) => {

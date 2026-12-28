@@ -276,7 +276,11 @@ const Top = () => {
 					<SearchBox />
 					<Box className={'icons'}>
 						<Tooltip title={t('Compare')}>
-							<IconButton className={'icon'} aria-label={t('Compare') as string} onClick={() => router.push('/compare')}>
+							<IconButton
+								className={'icon'}
+								aria-label={t('Compare') as string}
+								onClick={() => router.push('/compare')}
+							>
 								<Badge badgeContent={compareList.length} className={'count-badge'}>
 									<SyncAltRoundedIcon />
 								</Badge>

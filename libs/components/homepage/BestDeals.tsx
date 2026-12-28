@@ -51,7 +51,11 @@ const BestDeals = () => {
 				<Box className={'deals-grid'}>
 					<Box className={'deal-main'}>
 						<Link href={`/shop/detail?id=${first._id}`} className={'photo'}>
-							<AppImage src={first.productImages[0]} alt={first.productTitle} sizes={'(max-width: 1199px) 90vw, 520px'} />
+							<AppImage
+								src={first.productImages[0]}
+								alt={first.productTitle}
+								sizes={'(max-width: 1199px) 90vw, 520px'}
+							/>
 						</Link>
 						<Box className={'text'}>
 							<Box className={'ends'}>

@@ -125,8 +125,7 @@ const ProductInfo = ({
 				{product.productReviews > 0 && (
 					<a href={short ? `/shop/detail?id=${product._id}#reviews` : '#reviews'}>
 						<RatingStars value={product.productRating} />
-						{product.productRating.toFixed(1)}{' '}
-						<em>{t('{{n}} reviews', { n: product.productReviews })}</em>
+						{product.productRating.toFixed(1)} <em>{t('{{n}} reviews', { n: product.productReviews })}</em>
 					</a>
 				)}
 			</Box>
@@ -220,9 +219,7 @@ const ProductInfo = ({
 				</button>
 				<button
 					type="button"
-					onClick={() =>
-						assistantVar({ open: true, productId: product._id, productTitle: product.productTitle })
-					}
+					onClick={() => assistantVar({ open: true, productId: product._id, productTitle: product.productTitle })}
 				>
 					<AutoAwesomeRoundedIcon />
 					{t('Ask about it')}

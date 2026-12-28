@@ -38,7 +38,15 @@ export const getStaticProps = async ({ locale }: any) => ({
 
 const statusTabs = ['ALL', ProductStatus.ACTIVE, ProductStatus.PAUSE, ProductStatus.BLOCK];
 
-const SellerProducts: NextPage = ({ initialInquiry, ...props }: any) => {
+const initialInquiry: SellerProductsInquiry = {
+	page: 1,
+	limit: 10,
+	sort: 'createdAt',
+	direction: Direction.DESC,
+	search: {},
+};
+
+const SellerProducts: NextPage = () => {
 	const { t } = useTranslation('common');
 	const router = useRouter();
 	const [productsInquiry, setProductsInquiry] = useState<SellerProductsInquiry>(initialInquiry);
@@ -61,6 +69,11 @@ const SellerProducts: NextPage = ({ initialInquiry, ...props }: any) => {
 	});
 
 	/** LIFECYCLES **/
+	useEffect(() => {
+		// the search box in the top bar brings its text along
+		if (router.query.text) setSearchText(`${router.query.text}`);
+	}, [router.query.text]);
+
 	useEffect(() => {
 		const timer = setTimeout(() => {
 			setProductsInquiry((prev) => {
@@ -175,16 +188,6 @@ const SellerProducts: NextPage = ({ initialInquiry, ...props }: any) => {
 			</Stack>
 		</Stack>
 	);
-};
-
-SellerProducts.defaultProps = {
-	initialInquiry: {
-		page: 1,
-		limit: 10,
-		sort: 'createdAt',
-		direction: Direction.DESC,
-		search: {},
-	},
 };
 
 export default withSellerLayout(SellerProducts);

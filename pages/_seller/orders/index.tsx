@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import type { NextPage } from 'next';
+import { useRouter } from 'next/router';
 import { useMutation, useQuery, useSubscription } from '@apollo/client';
 import {
 	Alert,
@@ -44,8 +45,17 @@ const statusTabs = [
 	OrderStatus.CANCELLED,
 ];
 
-const SellerOrders: NextPage = ({ initialInquiry, ...props }: any) => {
+const initialInquiry: OrdersInquiry = {
+	page: 1,
+	limit: 10,
+	sort: 'createdAt',
+	direction: Direction.DESC,
+	search: {},
+};
+
+const SellerOrders: NextPage = () => {
 	const { t } = useTranslation('common');
+	const router = useRouter();
 	const [ordersInquiry, setOrdersInquiry] = useState<OrdersInquiry>(initialInquiry);
 	const [orders, setOrders] = useState<Order[]>([]);
 	const [ordersTotal, setOrdersTotal] = useState<number>(0);
@@ -83,6 +93,11 @@ const SellerOrders: NextPage = ({ initialInquiry, ...props }: any) => {
 	});
 
 	/** LIFECYCLES **/
+	useEffect(() => {
+		// the search box in the top bar brings its text along
+		if (router.query.text) setSearchText(`${router.query.text}`);
+	}, [router.query.text]);
+
 	useEffect(() => {
 		const timer = setTimeout(() => {
 			setOrdersInquiry((prev) => {
@@ -209,16 +224,6 @@ const SellerOrders: NextPage = ({ initialInquiry, ...props }: any) => {
 			</Snackbar>
 		</Stack>
 	);
-};
-
-SellerOrders.defaultProps = {
-	initialInquiry: {
-		page: 1,
-		limit: 10,
-		sort: 'createdAt',
-		direction: Direction.DESC,
-		search: {},
-	},
 };
 
 export default withSellerLayout(SellerOrders);

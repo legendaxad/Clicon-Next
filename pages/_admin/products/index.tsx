@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import type { NextPage } from 'next';
+import { useRouter } from 'next/router';
 import { useMutation, useQuery } from '@apollo/client';
 import {
 	Box,
@@ -43,8 +44,17 @@ const sortOptions = [
 	{ value: 'productStock', label: 'Lowest stock' },
 ];
 
-const AdminProducts: NextPage = ({ initialInquiry, ...props }: any) => {
+const initialInquiry: AllProductsInquiry = {
+	page: 1,
+	limit: 10,
+	sort: 'createdAt',
+	direction: Direction.DESC,
+	search: {},
+};
+
+const AdminProducts: NextPage = () => {
 	const { t } = useTranslation('common');
+	const router = useRouter();
 	const [productsInquiry, setProductsInquiry] = useState<AllProductsInquiry>(initialInquiry);
 	const [products, setProducts] = useState<Product[]>([]);
 	const [productsTotal, setProductsTotal] = useState<number>(0);
@@ -72,6 +82,11 @@ const AdminProducts: NextPage = ({ initialInquiry, ...props }: any) => {
 	});
 
 	/** LIFECYCLES **/
+	useEffect(() => {
+		// the search box in the top bar brings its text along
+		if (router.query.text) setSearchText(`${router.query.text}`);
+	}, [router.query.text]);
+
 	useEffect(() => {
 		const timer = setTimeout(() => {
 			setProductsInquiry((prev) => {
@@ -235,16 +250,6 @@ const AdminProducts: NextPage = ({ initialInquiry, ...props }: any) => {
 			</Stack>
 		</Stack>
 	);
-};
-
-AdminProducts.defaultProps = {
-	initialInquiry: {
-		page: 1,
-		limit: 10,
-		sort: 'createdAt',
-		direction: Direction.DESC,
-		search: {},
-	},
 };
 
 export default withAdminLayout(AdminProducts, 'Products');
