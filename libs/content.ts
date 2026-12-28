@@ -182,11 +182,11 @@ const categoryGroups: { label: string; slugs: string[] }[] = [
 	{ label: 'Work & Create', slugs: ['computer-laptop', 'computer-accessories', 'camera-photo'] },
 	{
 		label: 'Phones & Wearables',
-		slugs: ['smartphone', 'headphone', 'mobile-accessories', 'warable-technology', 'watchs-accessories'],
+		slugs: ['smartphone', 'headphone', 'mobile-accessories', 'wearable-technology', 'watches-accessories'],
 	},
 	{
 		label: 'Home & Entertainment',
-		slugs: ['gaming-console', 'electronics-devices', 'tv-homes-appliances', 'gps-navigation'],
+		slugs: ['gaming-console', 'electronics-devices', 'tv-home-appliances', 'gps-navigation'],
 	},
 ];
 

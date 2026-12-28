@@ -74,6 +74,14 @@ const AboutUs: NextPage = () => {
 			<Reveal>
 				<NewsletterSection />
 			</Reveal>
+
+			<Box className={'container photo-credit'} component={'p'}>
+				{t('Many product photos come from Amazon Berkeley Objects, (c) Amazon.com, cropped and resized.')}{' '}
+				<a href={'https://creativecommons.org/licenses/by/4.0/'} target={'_blank'} rel={'noreferrer'}>
+					CC BY 4.0
+				</a>
+				. {t('Amazon does not sponsor or endorse this store.')}
+			</Box>
 		</Stack>
 	);
 };

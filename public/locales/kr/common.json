@@ -769,10 +769,10 @@
 	"Mobile Accessories": "모바일 액세서리",
 	"Gaming Console": "게임 콘솔",
 	"Camera & Photo": "카메라 및 사진",
-	"TV & Homes Appliances": "TV 및 가전",
-	"Watchs & Accessories": "시계 및 액세서리",
+	"TV & Home Appliances": "TV 및 가전",
+	"Watches & Accessories": "시계 및 액세서리",
 	"GPS & Navigation": "GPS 및 내비게이션",
-	"Warable Technology": "웨어러블 기기",
+	"Wearable Technology": "웨어러블 기기",
 	"Accessories": "액세서리",
 	"Game": "게임",
 	"Smart TV": "스마트 TV",
@@ -898,7 +898,7 @@
 	"Everything": "전체 상품",
 	"Browse the whole store": "스토어 전체 둘러보기",
 	"Every part of the game": "게임의 모든 순간",
-	"Consoles, controllers, curved monitors and big screens, picked for people who play.": "게이머를 위해 고른 콘솔, 컨트롤러, 커브드 모니터와 대형 화면.",
+	"Consoles, controllers, keyboards and headsets, picked for people who play.": "게이머를 위해 고른 콘솔, 컨트롤러, 키보드와 헤드셋.",
 	"Shop gaming": "게임 상품 보기",
 	"A game controller taken apart": "분해된 게임 컨트롤러",
 	"Discover the next generation of electronics, innovation and everyday technology.": "차세대 전자제품과 혁신, 매일 쓰는 기술을 만나보세요.",
@@ -1233,5 +1233,7 @@
 	"h": "시간",
 	"m": "분",
 	"New order #{{code}} for {{amount}}": "새 주문 #{{code}}, {{amount}}",
-	"New order #{{code}}": "새 주문 #{{code}}"
+	"New order #{{code}}": "새 주문 #{{code}}",
+	"Many product photos come from Amazon Berkeley Objects, (c) Amazon.com, cropped and resized.": "많은 제품 사진은 Amazon Berkeley Objects((c) Amazon.com)에서 가져와 자르고 크기를 조정했습니다.",
+	"Amazon does not sponsor or endorse this store.": "Amazon은 이 스토어를 후원하거나 보증하지 않습니다."
 }

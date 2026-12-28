@@ -769,10 +769,10 @@
 	"Mobile Accessories": "Аксессуары для телефонов",
 	"Gaming Console": "Игровые консоли",
 	"Camera & Photo": "Фото и видео",
-	"TV & Homes Appliances": "ТВ и бытовая техника",
-	"Watchs & Accessories": "Часы и аксессуары",
+	"TV & Home Appliances": "ТВ и бытовая техника",
+	"Watches & Accessories": "Часы и аксессуары",
 	"GPS & Navigation": "GPS и навигация",
-	"Warable Technology": "Носимые устройства",
+	"Wearable Technology": "Носимые устройства",
 	"Accessories": "Аксессуары",
 	"Game": "Игры",
 	"Smart TV": "Smart TV",
@@ -898,7 +898,7 @@
 	"Everything": "Все товары",
 	"Browse the whole store": "Посмотреть весь магазин",
 	"Every part of the game": "Всё для игры",
-	"Consoles, controllers, curved monitors and big screens, picked for people who play.": "Консоли, контроллеры, изогнутые мониторы и большие экраны для тех, кто играет.",
+	"Consoles, controllers, keyboards and headsets, picked for people who play.": "Консоли, контроллеры, клавиатуры и гарнитуры для тех, кто играет.",
 	"Shop gaming": "Игровые товары",
 	"A game controller taken apart": "Разобранный игровой контроллер",
 	"Discover the next generation of electronics, innovation and everyday technology.": "Откройте новое поколение электроники, инноваций и технологий на каждый день.",
@@ -1233,5 +1233,7 @@
 	"h": "ч",
 	"m": "мин",
 	"New order #{{code}} for {{amount}}": "Новый заказ №{{code}} на {{amount}}",
-	"New order #{{code}}": "Новый заказ №{{code}}"
+	"New order #{{code}}": "Новый заказ №{{code}}",
+	"Many product photos come from Amazon Berkeley Objects, (c) Amazon.com, cropped and resized.": "Многие фотографии товаров взяты из набора Amazon Berkeley Objects, (c) Amazon.com, обрезаны и уменьшены.",
+	"Amazon does not sponsor or endorse this store.": "Amazon не спонсирует и не поддерживает этот магазин."
 }

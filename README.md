@@ -97,7 +97,7 @@ The admin and seller panels have a light and a dark theme (toggle in the panel h
 | SELLER              | `/_seller` (stays PENDING until a super admin approves the store) |
 | ADMIN (super admin) | `/_admin`                                                         |
 
-Demo logins come from `npm run seed` in the clicon project (see its README).
+Demo logins come from `npm run seed` in the clicon project (see its README). The seeded product photos are from Amazon Berkeley Objects (CC BY 4.0), the about page carries the credit.
 
 ## Live features
 

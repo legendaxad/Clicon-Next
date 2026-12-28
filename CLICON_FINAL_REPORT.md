@@ -100,7 +100,7 @@ The work is already committed on `develop` in small steps, under your name, so t
 
 1. `npm install` in both folders.
 2. Your `clicon/.env` already has a Claude key, so the assistant will be on. For card payment add `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET`. While they are empty, checkout offers cash on delivery only. `WEB_URL` is only needed when the website is not on `http://localhost:3000`.
-3. In `clicon` run `npm run seed` for the new demo data. **This wipes the local clicon database.** Skip it to keep your data.
+3. In `clicon` run `npm run seed` for the new demo data. **This wipes the database in `MONGO_DEV`**, so it must not be the live one. The seed checks this and stops when the address is wrong.
 4. `npm run start:dev` in `clicon` and `npm run dev` in `clicon-web`.
 
 **On the server, only when you approve**

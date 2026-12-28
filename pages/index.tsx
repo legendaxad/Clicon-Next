@@ -37,7 +37,7 @@ const discoverTabs: ProductTab[] = [
 const phoneTabs: ProductTab[] = [
 	{ label: 'Phones', link: '/shop', categorySlug: 'smartphone' },
 	{ label: 'Audio', link: '/shop', categorySlug: 'headphone' },
-	{ label: 'Accessories', link: '/shop?tag=Webcam', search: { tagList: ['Keyboard', 'Webcam', 'Mouse', 'Earbuds'] } },
+	{ label: 'Accessories', link: '/shop?tag=Charger', search: { tagList: ['Charger', 'Keyboard', 'Mouse', 'Earbuds'] } },
 ];
 
 /** home page: a dark opening, light shelves, one dark showcase in the middle **/

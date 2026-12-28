@@ -432,6 +432,18 @@
 			color: $gray-600;
 		}
 	}
+	.photo-credit {
+		display: block;
+		padding-top: 24px;
+		padding-bottom: 24px;
+		font-size: 13px;
+		line-height: 1.5;
+		color: $gray-600;
+		a {
+			color: inherit;
+			text-decoration: underline;
+		}
+	}
 }
 
 /** 22 404 Error Page **/

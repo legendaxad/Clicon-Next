@@ -34,7 +34,7 @@ const GamingShowcase = () => {
 			<Box className={'container'}>
 				<Box className={'copy'}>
 					<AnimatedTitle text={t('Every part of the game')} />
-					<p>{t('Consoles, controllers, curved monitors and big screens, picked for people who play.')}</p>
+					<p>{t('Consoles, controllers, keyboards and headsets, picked for people who play.')}</p>
 					<Link href={'/shop?tag=Game'}>
 						<Button variant="contained" component={'span'}>
 							{t('Shop gaming')}

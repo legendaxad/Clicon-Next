@@ -769,10 +769,10 @@
 	"Mobile Accessories": "Mobile Accessories",
 	"Gaming Console": "Gaming Consoles",
 	"Camera & Photo": "Camera & Photo",
-	"TV & Homes Appliances": "TV & Home Appliances",
-	"Watchs & Accessories": "Watches & Accessories",
+	"TV & Home Appliances": "TV & Home Appliances",
+	"Watches & Accessories": "Watches & Accessories",
 	"GPS & Navigation": "GPS & Navigation",
-	"Warable Technology": "Wearable Technology",
+	"Wearable Technology": "Wearable Technology",
 	"Accessories": "Accessories",
 	"Game": "Game",
 	"Smart TV": "Smart TV",
@@ -898,7 +898,7 @@
 	"Everything": "Everything",
 	"Browse the whole store": "Browse the whole store",
 	"Every part of the game": "Every part of the game",
-	"Consoles, controllers, curved monitors and big screens, picked for people who play.": "Consoles, controllers, curved monitors and big screens, picked for people who play.",
+	"Consoles, controllers, keyboards and headsets, picked for people who play.": "Consoles, controllers, keyboards and headsets, picked for people who play.",
 	"Shop gaming": "Shop gaming",
 	"A game controller taken apart": "A game controller taken apart",
 	"Discover the next generation of electronics, innovation and everyday technology.": "Discover the next generation of electronics, innovation and everyday technology.",
@@ -1233,5 +1233,7 @@
 	"h": "h",
 	"m": "m",
 	"New order #{{code}} for {{amount}}": "New order #{{code}} for {{amount}}",
-	"New order #{{code}}": "New order #{{code}}"
+	"New order #{{code}}": "New order #{{code}}",
+	"Many product photos come from Amazon Berkeley Objects, (c) Amazon.com, cropped and resized.": "Many product photos come from Amazon Berkeley Objects, (c) Amazon.com, cropped and resized.",
+	"Amazon does not sponsor or endorse this store.": "Amazon does not sponsor or endorse this store."
 }
