@@ -22,7 +22,7 @@ const BarList = ({ items, emptyText = 'No data for this period' }: BarListProps)
 	const [hover, setHover] = useState<string>('');
 	const max = Math.max(...items.map((ele) => ele.value), 0) || 1;
 
-	if (!items.length) return <p className={'chart-empty'}>{emptyText}</p>;
+	if (!items.length) return <p className={'chart-empty'}>{t(emptyText)}</p>;
 
 	return (
 		<Box className={'bar-list'}>

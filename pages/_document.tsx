@@ -1,18 +1,21 @@
-import { Html, Head, Main, NextScript } from 'next/document';
+import { DocumentProps, Html, Head, Main, NextScript } from 'next/document';
 
-export default function Document() {
+/** our folder for Korean is called kr, browsers and screen readers know the language as ko **/
+const languages: { [locale: string]: string } = { en: 'en', kr: 'ko', ru: 'ru' };
+
+export default function Document({ locale }: DocumentProps) {
 	return (
-		<Html lang="en">
+		<Html lang={languages[locale ?? 'en'] ?? 'en'}>
 			<Head>
 				<meta name="robots" content="index,follow" />
 				<link rel="icon" type="image/svg+xml" href="/img/logo/favicon.svg" />
 
 				{/* SEO */}
-				<meta name="keyword" content={'clicon, ecommerce, marketplace, electronics, nestjs, nextjs, graphql'} />
+				<meta name="keywords" content={'clicon, electronics, phones, laptops, headphones, gaming, smart home'} />
 				<meta
 					name={'description'}
 					content={
-						'Clicon online eCommerce store. Buy computers, smartphones, headphones and accessories from trusted sellers.'
+						'Phones, laptops, audio, gaming and home electronics from approved sellers. Clear prices, live order tracking and free standard shipping from $100.'
 					}
 				/>
 			</Head>

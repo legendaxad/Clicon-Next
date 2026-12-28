@@ -60,7 +60,7 @@ const TrendChart = ({ data, height = 320, axisFormat, valueFormat, valueLabel }:
 
 	return (
 		<Box className={'trend-chart'} ref={boxRef}>
-			<svg width={width} height={height} role="img" aria-label={`${valueLabel} by day`}>
+			<svg width={width} height={height} role="img" aria-label={valueLabel}>
 				{chart.ticks.map((tick) => (
 					<g key={tick} className={'grid'}>
 						<line x1={PAD.left} x2={width - PAD.right} y1={chart.y(tick)} y2={chart.y(tick)} />

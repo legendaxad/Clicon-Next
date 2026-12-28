@@ -244,6 +244,7 @@
 	.word,
 	.piece {
 		display: inline-block;
+		line-height: inherit;
 	}
 	@media (prefers-reduced-motion: no-preference) {
 		.word {

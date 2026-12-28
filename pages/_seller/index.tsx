@@ -52,7 +52,9 @@ const SellerHome: NextPage = () => {
 		onData: async ({ data: live }: T) => {
 			const order = live?.data?.sellerOrderArrived;
 			if (!order) return;
-			setArrived(`New order #${order.orderCode} for ${formatMoney(order.orderTotal)}`);
+			setArrived(
+				t('New order #{{code}} for {{amount}}', { code: order.orderCode, amount: formatMoney(order.orderTotal) }),
+			);
 			await getSellerDashboardRefetch({ input: { days } });
 		},
 	});

@@ -85,7 +85,9 @@ const SellerOrders: NextPage = () => {
 		onData: async ({ data }: T) => {
 			const order = data?.data?.sellerOrderArrived;
 			if (!order) return;
-			setArrived(`New order #${order.orderCode} · ${order.orderItems.map((ele: T) => ele.itemTitle).join(', ')}`);
+			setArrived(
+				`${t('New order #{{code}}', { code: order.orderCode })} · ${order.orderItems.map((ele: T) => ele.itemTitle).join(', ')}`,
+			);
 			setFreshIds((list) => [...list, order._id]);
 			setTimeout(() => setFreshIds((list) => list.filter((id) => id !== order._id)), 6000);
 			await getSellerOrdersRefetch({ input: ordersInquiry });

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'next-i18next/pages';
 
 const pad = (value: number) => String(value).padStart(2, '0');
 
@@ -13,6 +14,7 @@ const getLeft = (endsAt: Date | string) => {
 };
 
 const CountdownTimer = ({ endsAt }: { endsAt?: Date | string }) => {
+	const { t } = useTranslation('common');
 	const [left, setLeft] = useState(endsAt ? getLeft(endsAt) : null);
 
 	/** LIFECYCLES **/
@@ -25,15 +27,15 @@ const CountdownTimer = ({ endsAt }: { endsAt?: Date | string }) => {
 
 	if (!left) return null;
 	const parts = [
-		{ value: String(left.days), unit: 'd' },
-		{ value: pad(left.hours), unit: 'h' },
-		{ value: pad(left.minutes), unit: 'm' },
-		{ value: pad(left.seconds), unit: 's' },
+		{ value: String(left.days), unit: t('d') },
+		{ value: pad(left.hours), unit: t('h') },
+		{ value: pad(left.minutes), unit: t('m') },
+		{ value: pad(left.seconds), unit: t('s') },
 	];
 	return (
 		<span className={'countdown'}>
 			{parts.map((part, index) => (
-				<React.Fragment key={part.unit}>
+				<React.Fragment key={index}>
 					{index > 0 && <span className={'sep'}> : </span>}
 					{/* the key changes with the value, so each change replays the tick animation */}
 					<span key={part.value} className={'tick'}>

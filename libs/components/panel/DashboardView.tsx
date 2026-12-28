@@ -200,7 +200,7 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 								{metric === 'revenue' ? t('Revenue') : t('Orders')} {t('by day')}
 							</h3>
 							<span>
-								{metric === 'revenue' ? formatMoney(stats?.revenue ?? 0) : `${stats?.orders ?? 0} orders`}{' '}
+								{metric === 'revenue' ? formatMoney(stats?.revenue ?? 0) : t('{{n}} orders', { n: stats?.orders ?? 0 })}{' '}
 								{t('in the last')} {days} {t('days')}
 							</span>
 						</div>
@@ -247,7 +247,7 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 							data={daily.map((ele) => ({ date: ele.date, value: metric === 'revenue' ? ele.revenue : ele.orders }))}
 							axisFormat={metric === 'revenue' ? compactMoney : compactNumber}
 							valueFormat={metric === 'revenue' ? formatMoney : (value) => `${value}`}
-							valueLabel={metric === 'revenue' ? 'revenue' : 'orders'}
+							valueLabel={(metric === 'revenue' ? t('Revenue') : t('Orders')) as string}
 						/>
 					)}
 				</Stack>
@@ -263,7 +263,7 @@ const DashboardView = ({ stats, loading, days, daysHandler, isAdmin, side }: Das
 					</Box>
 					{stats ? (
 						<SegmentBar
-							unit={'orders'}
+							unit={t('Orders by status') as string}
 							segments={Object.keys(orderStatusSeries).map((key) => ({
 								key,
 								label: orderStatusSeries[key].label,
@@ -453,7 +453,11 @@ const RecentOrders = ({ stats, onOpen }: { stats?: DashboardStats; onOpen: (orde
 							#{ele.orderCode} · {moment(ele.createdAt).fromNow()}
 						</em>
 					</span>
-					<Chip size="small" label={t(orderStatusSeries[ele.orderStatus].label)} color={orderStatusColor[ele.orderStatus]} />
+					<Chip
+						size="small"
+						label={t(orderStatusSeries[ele.orderStatus].label)}
+						color={orderStatusColor[ele.orderStatus]}
+					/>
 					<span className={'money'}>
 						<strong>{formatMoney(ele.orderTotal)}</strong>
 						<em>{t(paymentStatusLabels[ele.paymentStatus])}</em>

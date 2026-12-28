@@ -43,7 +43,7 @@ const AlertButton = ({ productId, alertType, big = false }: AlertButtonProps) =>
 			if (alert) await removeAlert({ variables: { input: alert._id } });
 			else {
 				await createAlert({ variables: { input: { productId, alertType } } });
-				await sweetTopSmallSuccessAlert('We will tell you under the bell and by email', 1600);
+				await sweetTopSmallSuccessAlert('We will tell you in your notifications', 1600);
 			}
 		} catch (err: any) {
 			await sweetMixinErrorAlert(getErrorMessage(err));

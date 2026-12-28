@@ -6,7 +6,7 @@ import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
 import { useTranslation } from 'next-i18next/pages';
 import { Order, OrderItem } from '../../types/order/order';
 import { OrderStatus, PaymentStatus } from '../../enums/order.enum';
-import { orderStatusLabels, paymentStatusLabels } from '../../order';
+import { activityPhrase, orderStatusLabels, paymentStatusLabels } from '../../order';
 import AppImage from '../common/AppImage';
 import { useMoney } from '../common/PriceTag';
 import { paymentLabel } from './PaymentOptions';
@@ -119,7 +119,7 @@ const OrderTracker = ({ order, index, count, itemAction }: OrderTrackerProps) =>
 					<ul>
 						{[...order.orderActivities].reverse().map((activity, activityIndex) => (
 							<li key={activityIndex}>
-								<p>{t(activity.activityText)}</p>
+								<p>{t(activityPhrase(activity.activityText).key, activityPhrase(activity.activityText).values)}</p>
 								<span>{moment(activity.createdAt).format('D MMM YYYY, HH:mm')}</span>
 							</li>
 						))}
