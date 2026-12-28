@@ -54,6 +54,7 @@ const SellerProducts: NextPage = () => {
 	const [productsTotal, setProductsTotal] = useState<number>(0);
 	const [statusTab, setStatusTab] = useState<string>('ALL');
 	const [searchText, setSearchText] = useState<string>('');
+	const [ready, setReady] = useState<boolean>(false);
 
 	/** APOLLO REQUESTS **/
 	const [updateProduct] = useMutation(UPDATE_PRODUCT);
@@ -61,6 +62,7 @@ const SellerProducts: NextPage = () => {
 	const { loading, refetch: getSellerProductsRefetch } = useQuery(GET_SELLER_PRODUCTS, {
 		fetchPolicy: 'network-only',
 		variables: { input: productsInquiry },
+		skip: !ready,
 		notifyOnNetworkStatusChange: true,
 		onCompleted: (data: T) => {
 			setProducts(data?.getSellerProducts?.list ?? []);
@@ -71,8 +73,14 @@ const SellerProducts: NextPage = () => {
 	/** LIFECYCLES **/
 	useEffect(() => {
 		// the search box in the top bar brings its text along
-		if (router.query.text) setSearchText(`${router.query.text}`);
-	}, [router.query.text]);
+		if (!router.isReady) return;
+		const text = `${router.query.text ?? ''}`.trim();
+		if (text) {
+			setSearchText(text);
+			setProductsInquiry((prev) => ({ ...prev, page: 1, search: { ...prev.search, text } }));
+		}
+		setReady(true);
+	}, [router.isReady, router.query.text]);
 
 	useEffect(() => {
 		const timer = setTimeout(() => {
@@ -172,7 +180,7 @@ const SellerProducts: NextPage = () => {
 					</Box>
 				</Box>
 
-				<Box className={loading ? 'loading' : ''}>
+				<Box className={loading || !ready ? 'loading' : ''}>
 					<SellerProductList products={products} updateProductHandler={updateProductHandler} />
 				</Box>
 

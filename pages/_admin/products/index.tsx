@@ -61,6 +61,7 @@ const AdminProducts: NextPage = () => {
 	const [categories, setCategories] = useState<Category[]>([]);
 	const [statusTab, setStatusTab] = useState<string>('ALL');
 	const [searchText, setSearchText] = useState<string>('');
+	const [ready, setReady] = useState<boolean>(false);
 
 	/** APOLLO REQUESTS **/
 	const [updateProductByAdmin] = useMutation(UPDATE_PRODUCT_BY_ADMIN);
@@ -69,6 +70,7 @@ const AdminProducts: NextPage = () => {
 	const { loading, refetch: getAllProductsRefetch } = useQuery(GET_ALL_PRODUCTS_BY_ADMIN, {
 		fetchPolicy: 'network-only',
 		variables: { input: productsInquiry },
+		skip: !ready,
 		notifyOnNetworkStatusChange: true,
 		onCompleted: (data: T) => {
 			setProducts(data?.getAllProductsByAdmin?.list ?? []);
@@ -84,8 +86,14 @@ const AdminProducts: NextPage = () => {
 	/** LIFECYCLES **/
 	useEffect(() => {
 		// the search box in the top bar brings its text along
-		if (router.query.text) setSearchText(`${router.query.text}`);
-	}, [router.query.text]);
+		if (!router.isReady) return;
+		const text = `${router.query.text ?? ''}`.trim();
+		if (text) {
+			setSearchText(text);
+			setProductsInquiry((prev) => ({ ...prev, page: 1, search: { ...prev.search, text } }));
+		}
+		setReady(true);
+	}, [router.isReady, router.query.text]);
 
 	useEffect(() => {
 		const timer = setTimeout(() => {
@@ -230,7 +238,7 @@ const AdminProducts: NextPage = () => {
 					</Box>
 				</Box>
 
-				<Box className={loading ? 'loading' : ''}>
+				<Box className={loading || !ready ? 'loading' : ''}>
 					<AdminProductList
 						products={products}
 						updateProductHandler={updateProductHandler}
