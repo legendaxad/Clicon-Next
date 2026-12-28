@@ -1,30 +1,21 @@
 import React from 'react';
 import { Box, Stack } from '@mui/material';
-import NewsletterForm from '../common/NewsletterForm';
 import { useTranslation } from 'next-i18next/pages';
+import NewsletterForm from '../common/NewsletterForm';
 import AnimatedTitle from '../common/AnimatedTitle';
 
-const brands = ['Google', 'amazon', 'PHILIPS', 'TOSHIBA', 'SAMSUNG'];
-
-/** "Subscribe to our newsletter" band at the bottom of the home page (01) **/
+/** newsletter above the footer; the coupon in the answer comes from the server **/
 const NewsletterSection = () => {
 	const { t } = useTranslation('common');
 	return (
-		<Stack className={'newsletter-section'}>
-			<Stack className={'container'}>
-				<AnimatedTitle tag={'h3'} text={t('Subscribe to our newsletter')} />
-				<p>
-					{t('Get the best deals, new arrivals and tech news first. Subscribe now and get 5% off your first order.')}
-				</p>
-				<NewsletterForm />
-				<Box className={'brands'}>
-					{brands.map((brand) => (
-						<span key={brand} className={`brand ${brand.toLowerCase()}`}>
-							{brand}
-						</span>
-					))}
+		<Stack className={'newsletter-section'} component={'section'}>
+			<Box className={'container'}>
+				<Box>
+					<AnimatedTitle text={t('First to know')} />
+					<p>{t('New arrivals and price drops by email. Your first order gets 5% off.')}</p>
 				</Box>
-			</Stack>
+				<NewsletterForm />
+			</Box>
 		</Stack>
 	);
 };

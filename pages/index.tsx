@@ -3,13 +3,16 @@ import { NextPage } from 'next';
 import { Stack } from '@mui/material';
 import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import withLayoutMain from '../libs/components/layout/LayoutHome';
-import HomeBanner from '../libs/components/homepage/HomeBanner';
-import BestDeals from '../libs/components/homepage/BestDeals';
-import CategorySlider from '../libs/components/homepage/CategorySlider';
+import Hero from '../libs/components/homepage/Hero';
+import Categories from '../libs/components/homepage/Categories';
 import TabbedProducts, { ProductTab } from '../libs/components/homepage/TabbedProducts';
-import ProductLists from '../libs/components/homepage/ProductLists';
-import { AccessoriesSide, DoubleBanner, FeaturedSide, MacbookBanner } from '../libs/components/homepage/PromoBanners';
+import BestDeals from '../libs/components/homepage/BestDeals';
+import GamingShowcase from '../libs/components/homepage/GamingShowcase';
+import AskSection from '../libs/components/homepage/AskSection';
+import BrandWall from '../libs/components/homepage/BrandWall';
+import LatestReviews from '../libs/components/homepage/LatestReviews';
 import Reveal from '../libs/components/common/Reveal';
+import RecommendedProducts from '../libs/components/product/RecommendedProducts';
 import NewsletterSection from '../libs/components/homepage/NewsletterSection';
 import LatestNews from '../libs/components/homepage/LatestNews';
 import NewsletterPopup from '../libs/components/common/NewsletterPopup';
@@ -24,23 +27,20 @@ export const getStaticProps = async ({ locale }: any) => ({
 	},
 });
 
-const featuredTabs: ProductTab[] = [
-	{ label: 'All Product' },
-	{ label: 'Smart Phone', categorySlug: 'smartphone' },
-	{ label: 'Laptop', categorySlug: 'computer-laptop' },
-	{ label: 'Headphone', categorySlug: 'headphone' },
-	{ label: 'TV', categorySlug: 'tv-homes-appliances' },
+const discoverTabs: ProductTab[] = [
+	{ label: 'Trending', link: '/shop', sort: 'productRank' },
+	{ label: 'Best sellers', link: '/shop?sort=bestselling', sort: 'productSold' },
+	{ label: 'New arrivals', link: '/shop?sort=newest', sort: 'createdAt' },
+	{ label: 'Top rated', link: '/shop?sort=rating', sort: 'productRating' },
 ];
 
-const accessoriesTabs: ProductTab[] = [
-	{ label: 'All Product', tag: 'Monitor,Keyboard,Webcam,Printer' },
-	{ label: 'Monitor', tag: 'Monitor' },
-	{ label: 'Keyboard', tag: 'Keyboard' },
-	{ label: 'Webcam', tag: 'Webcam' },
-	{ label: 'Printer', tag: 'Printer' },
+const phoneTabs: ProductTab[] = [
+	{ label: 'Phones', link: '/shop', categorySlug: 'smartphone' },
+	{ label: 'Audio', link: '/shop', categorySlug: 'headphone' },
+	{ label: 'Accessories', link: '/shop?tag=Webcam', search: { tagList: ['Keyboard', 'Webcam', 'Mouse', 'Earbuds'] } },
 ];
 
-/** screen 01 Homepage **/
+/** home page: a dark opening, light shelves, one dark showcase in the middle **/
 const Home: NextPage = () => {
 	const { t } = useTranslation('common');
 	const [quickView, setQuickView] = useState<Product | null>(null);
@@ -48,46 +48,42 @@ const Home: NextPage = () => {
 
 	return (
 		<Stack className={'home-page'}>
-			<HomeBanner />
+			<Hero />
 			<Reveal>
-				<BestDeals quickViewHandler={setQuickView} />
-			</Reveal>
-			<Reveal>
-				<CategorySlider />
+				<Categories />
 			</Reveal>
 			<Reveal>
 				<TabbedProducts
-					title={t('Featured Products')}
-					tabs={featuredTabs}
-					side={<FeaturedSide />}
-					sidePosition={'left'}
+					id={'discover'}
+					title={t('Right now at Clicon')}
+					tabs={discoverTabs}
 					quickViewHandler={setQuickView}
 				/>
 			</Reveal>
 			<Reveal>
-				<DoubleBanner />
+				<BestDeals />
 			</Reveal>
+			<GamingShowcase />
 			<Reveal>
 				<TabbedProducts
-					title={t('Computer Accessories')}
-					tabs={accessoriesTabs}
-					side={<AccessoriesSide />}
-					sidePosition={'right'}
+					title={t('Phones and what goes with them')}
+					tabs={phoneTabs}
+					count={4}
 					quickViewHandler={setQuickView}
 				/>
 			</Reveal>
+			<AskSection />
+			<RecommendedProducts title={t('Picked for you')} onlyPersonal quickViewHandler={setQuickView} />
 			<Reveal>
-				<MacbookBanner />
+				<BrandWall />
 			</Reveal>
 			<Reveal>
-				<ProductLists />
+				<LatestReviews />
 			</Reveal>
 			<Reveal>
 				<LatestNews />
 			</Reveal>
-			<Reveal>
-				<NewsletterSection />
-			</Reveal>
+			<NewsletterSection />
 			<NewsletterPopup />
 			<QuickView product={quickView} onClose={() => setQuickView(null)} likeProductHandler={likeProductHandler} />
 		</Stack>

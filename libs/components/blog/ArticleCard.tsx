@@ -1,7 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { Box, Button } from '@mui/material';
-import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
+import { Box } from '@mui/material';
 import { BoardArticle } from '../../types/board-article/board-article';
 import { articleCategoryLabels } from '../../content';
 import ArticleMeta from './ArticleMeta';
@@ -12,7 +11,7 @@ interface ArticleCardProps {
 	article: BoardArticle;
 }
 
-/** blog card on screens 01 (Latest News) and 25 (Blog List) **/
+/** story card on the home page and the stories page **/
 const ArticleCard = ({ article }: ArticleCardProps) => {
 	const { t } = useTranslation('common');
 	const href = `/blog/detail?id=${article._id}`;
@@ -35,11 +34,6 @@ const ArticleCard = ({ article }: ArticleCardProps) => {
 					<h3>{article.articleTitle}</h3>
 				</Link>
 				<p>{article.articleSummary}</p>
-				<Link href={href}>
-					<Button variant="outlined" className={'read-more'} endIcon={<ArrowForwardRoundedIcon />}>
-						{t('READ MORE')}
-					</Button>
-				</Link>
 			</Box>
 		</Box>
 	);

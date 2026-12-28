@@ -9,38 +9,36 @@
 			height: 420px;
 		}
 	}
+	#mobile-wrap .products-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
 	#mobile-wrap .home-page {
-		.home-banner {
-			.main-widget {
-				height: 420px;
-				img {
-					height: 240px;
-					max-width: 50%;
-				}
-			}
-			.features {
-				grid-template-columns: repeat(4, minmax(0, 1fr));
-			}
+		.deal-main {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 		}
-		.best-deals .small-grid,
-		.tabbed-products .products-grid {
+		.latest-news .news-grid,
+		.brand-grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
+		.newsletter-section .container {
+			flex-direction: row;
+			align-items: center;
+		}
 	}
-	#mobile-wrap .shop-page .shop-grid,
+	#mobile-wrap .shop-page .shop-grid.grid,
 	#mobile-wrap .store-page .shop-grid {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 }
 
 @media (min-width: 900px) {
-	#mobile-wrap .home-page {
-		.best-deals .small-grid,
-		.tabbed-products .products-grid {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
-		}
+	#mobile-wrap .products-grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
-	#mobile-wrap .shop-page .shop-grid,
+	#mobile-wrap .home-page .category-grid {
+		grid-auto-columns: 168px;
+	}
+	#mobile-wrap .shop-page .shop-grid.grid,
 	#mobile-wrap .store-page .shop-grid {
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}

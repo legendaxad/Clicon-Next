@@ -67,13 +67,12 @@ const NewsletterPopup = () => {
 				<CloseRoundedIcon />
 			</IconButton>
 			<Box className={'popup-image'}>
-				<AppImage src="/img/banner/headphone.jpg" sizes={'400px'} />
+				<AppImage src="/img/hero/controller.webp" alt={''} width={1200} height={1200} sizes={'400px'} />
 				<span className={'off-badge'}>{t('5% OFF')}</span>
 			</Box>
 			<Box className={'popup-content'}>
-				<span className={'eyebrow'}>{t('Newsletter')}</span>
-				<h3>{t('Subscribe to our newsletter')}</h3>
-				<p>{t('Be the first to hear about new arrivals and deals. Subscribe and get 5% off your first order.')}</p>
+				<h3>{t('First to know')}</h3>
+				<p>{t('New arrivals and price drops by email. Your first order gets 5% off.')}</p>
 				<NewsletterForm className={'stacked'} onSubscribed={() => setTimeout(() => setOpen(false), 2500)} />
 				<FormControlLabel
 					className={'dont-show'}

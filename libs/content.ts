@@ -1,5 +1,6 @@
 import { BoardArticleCategory } from './enums/board-article.enum';
 import type { ModelName } from './three/models';
+import type { Category } from './types/category/category';
 
 /** static text for the blog, help center, FAQ and about pages (screens 21-26) **/
 
@@ -22,6 +23,7 @@ export const articleSortOptions = [
 export const productModels: { [productSku: string]: ModelName } = {
 	'PS5-DISC': 'playstation',
 	'DRN-4K-W': 'drone',
+	'XBX-ELITE2': 'controller',
 };
 
 export interface FaqItem {
@@ -143,26 +145,52 @@ export const teamMembers: { name: string; role: string; color: string }[] = [
 	{ name: 'Darrell Steward', role: 'Customer Support Lead', color: '#475156' },
 ];
 
-export const aboutFeatures: string[] = [
-	'Great 24/7 customer services.',
-	'600+ Dedicated employe.',
-	'50+ Branches all over the world.',
-	'Over 1 Million Electronics Products',
+/** groups of the "All products" menu, by categorySlug. Categories an admin adds later land in the last group **/
+const categoryGroups: { label: string; slugs: string[] }[] = [
+	{ label: 'Work & Create', slugs: ['computer-laptop', 'computer-accessories', 'camera-photo'] },
+	{
+		label: 'Phones & Wearables',
+		slugs: ['smartphone', 'headphone', 'mobile-accessories', 'warable-technology', 'watchs-accessories'],
+	},
+	{
+		label: 'Home & Entertainment',
+		slugs: ['gaming-console', 'electronics-devices', 'tv-homes-appliances', 'gps-navigation'],
+	},
 ];
 
-/** footer tags and the search box suggestions **/
-export const popularTags = [
-	'Game',
-	'iPhone',
-	'TV',
-	'Asus Laptops',
-	'Macbook',
-	'SSD',
-	'Graphics Card',
-	'Power Bank',
-	'Smart TV',
-	'Speaker',
-	'Tablet',
-	'Microwave',
-	'Samsung',
+export const groupCategories = (categories: Category[]): { label: string; categories: Category[] }[] => {
+	const known = categoryGroups.flatMap((ele) => ele.slugs);
+	const groups = categoryGroups.map((group) => ({
+		label: group.label,
+		categories: group.slugs
+			.map((slug) => categories.find((ele) => ele.categorySlug === slug))
+			.filter((ele): ele is Category => !!ele),
+	}));
+	const rest = categories.filter((ele) => !known.includes(ele.categorySlug));
+	if (rest.length) groups.push({ label: 'More', categories: rest });
+	return groups.filter((ele) => ele.categories.length > 0);
+};
+
+/** ready-made views of the shop, each one is a real filter **/
+export const collections: { label: string; href: string }[] = [
+	{ label: 'New arrivals', href: '/shop?sort=newest' },
+	{ label: 'Best sellers', href: '/shop?sort=bestselling' },
+	{ label: 'Deals', href: '/shop?onSale=true' },
+	{ label: 'Top rated', href: '/shop?rating=4&sort=rating' },
+	{ label: 'Under $100', href: '/shop?max=100' },
+];
+
+/** the home hero: catalog products that have a 3D model. The picture is the same model, drawn once **/
+export const heroProducts: { sku: string; label: string; model: ModelName; image: string }[] = [
+	{ sku: 'PS5-DISC', label: 'Console', model: 'playstation', image: '/img/hero/playstation.webp' },
+	{ sku: 'XBX-ELITE2', label: 'Controller', model: 'controller', image: '/img/hero/controller.webp' },
+	{ sku: 'DRN-4K-W', label: 'Drone', model: 'drone', image: '/img/hero/drone.webp' },
+];
+
+/** first questions the assistant offers **/
+export const assistantQuestions: string[] = [
+	'A laptop for video editing',
+	'Compare two phones under $400',
+	'What does refresh rate mean?',
+	'A gift for a gamer, up to $100',
 ];
