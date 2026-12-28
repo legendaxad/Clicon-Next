@@ -28,7 +28,8 @@ export const createProductViewer = (canvas: HTMLCanvasElement, name: ModelName, 
 		const follow = 1 - Math.exp(-delta * 14);
 		model.group.rotation.y += (goal.y - model.group.rotation.y) * follow;
 		model.group.rotation.x += (goal.x - model.group.rotation.x) * follow;
-		model.animate?.(delta);
+		// a visitor who asked for less motion gets a still model
+		if (idle) model.animate?.(delta);
 	});
 	model.group.rotation.y = goal.y;
 	stage.scene.add(model.group);

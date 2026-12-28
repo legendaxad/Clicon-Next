@@ -1,41 +1,11 @@
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { createHeadphones, createLaptop } from './devices';
+import { add, box, disc, FRONT, glossy, glow, metal, plastic, Point, ProductModel } from './parts';
+import { createPhone, PhoneName, phoneNames } from './phones';
 
 /** 3D products drawn in code, so there are no model files to download. Every model is about 4 units big around 0,0,0 **/
 
-export type ModelName = 'controller' | 'playstation' | 'drone';
-export interface ProductModel {
-	group: THREE.Group;
-	/** moving parts, called on every frame with the seconds since the last one **/
-	animate?: (delta: number) => void;
-}
-
-type Point = [number, number, number];
-
-const plastic = (color: string, roughness = 0.42) => new THREE.MeshStandardMaterial({ color, roughness });
-const glossy = (color: string) =>
-	new THREE.MeshPhysicalMaterial({ color, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.12 });
-const metal = (color: string) => new THREE.MeshStandardMaterial({ color, roughness: 0.3, metalness: 0.85 });
-const glow = (color: string, intensity = 1.6) =>
-	new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: intensity, roughness: 0.5 });
-
-const add = (
-	parent: THREE.Object3D,
-	geometry: THREE.BufferGeometry,
-	material: THREE.Material,
-	position: Point = [0, 0, 0],
-	rotation: Point = [0, 0, 0],
-) => {
-	const mesh = new THREE.Mesh(geometry, material);
-	mesh.position.set(...position);
-	mesh.rotation.set(...rotation);
-	parent.add(mesh);
-	return mesh;
-};
-const box = (x: number, y: number, z: number, radius = 0.04) => new RoundedBoxGeometry(x, y, z, 4, radius);
-const disc = (radius: number, height: number, top = radius) => new THREE.CylinderGeometry(top, radius, height, 40);
-/** a cylinder that points at the viewer instead of up **/
-const FRONT: Point = [Math.PI / 2, 0, 0];
+export type ModelName = 'controller' | 'playstation' | 'drone' | 'laptop' | 'headphones' | PhoneName;
 
 /** GAMEPAD **/
 const padShape = () => {
@@ -261,5 +231,8 @@ const createDrone = (): ProductModel => {
 export const createModel = (name: ModelName): ProductModel => {
 	if (name === 'controller') return createController();
 	if (name === 'playstation') return createPlaystation();
-	return createDrone();
+	if (name === 'laptop') return createLaptop();
+	if (name === 'headphones') return createHeadphones();
+	const phone = phoneNames.find((ele) => ele === name);
+	return phone ? createPhone(phone) : createDrone();
 };

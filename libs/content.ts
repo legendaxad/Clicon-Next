@@ -24,6 +24,23 @@ export const productModels: { [productSku: string]: ModelName } = {
 	'PS5-DISC': 'playstation',
 	'DRN-4K-W': 'drone',
 	'XBX-ELITE2': 'controller',
+	'IPH-11-64': 'iphone11',
+	'IPH-15P-128': 'iphone15pro',
+	'SAM-A71': 'galaxyA71',
+	'SAM-S21': 'galaxyS21',
+	'SAM-S24U-256': 'galaxyS24ultra',
+	'SAM-ZF5-256': 'galaxyZflip5',
+	'GGL-PX6P': 'pixel6pro',
+	'GGL-PX8-128': 'pixel8',
+	'OP-9PRO': 'oneplus9pro',
+	'VIVO-Y51': 'vivoY51',
+	'SNY-XP1': 'xperia1',
+	'SNY-XP1-256': 'xperia1',
+	'MI-14-256': 'xiaomi14',
+	'NTH-P2-256': 'nothing2',
+	'MBA-M2-256': 'laptop',
+	'BEATS-SOLO3': 'headphones',
+	'AMZ-HP-01': 'headphones',
 };
 
 export interface FaqItem {

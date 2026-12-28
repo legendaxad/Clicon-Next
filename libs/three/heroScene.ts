@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { Assembly, createAssembly } from './assembly';
-import { createModel, ModelName, ProductModel } from './models';
+import { createModel, ModelName } from './models';
+import { ProductModel } from './parts';
 import { createStage } from './stage';
 
 export interface HeroSceneHandle {

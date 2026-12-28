@@ -127,6 +127,7 @@ export const createStage = (
 				object.geometry.dispose();
 				(Array.isArray(object.material) ? object.material : [object.material]).forEach((material) => {
 					material.map?.dispose();
+					material.emissiveMap?.dispose();
 					material.dispose();
 				});
 			});

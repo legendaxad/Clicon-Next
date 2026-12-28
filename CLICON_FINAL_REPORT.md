@@ -13,6 +13,7 @@ Clicon has a new design (graphite, one electric blue, own fonts and logo), a hom
 - **Account:** overview, order timeline, points history, notifications, buy again.
 - **Assistant:** answers questions with products from the real catalog.
 - **Admin:** brands, customer numbers, recent orders, sold out counts, a working search in the top bar.
+- **3D:** a 360° view on 20 products: 13 different phones (the Galaxy Z Flip5 folds, the Nothing Phone lights up), laptop, headphones, console, controller and drone.
 - **Languages:** every new page in English, Korean and Russian.
 
 ## 3. Modified files

@@ -52,7 +52,7 @@ The admin and seller panels have a light and a dark theme (toggle in the panel h
 
 - Home page: a console, a controller and a drone drawn in code (`libs/three/models.ts`) that come apart into their pieces and close again (`assembly.ts`, `heroScene.ts`). There are no model files. The picture shows first, and stays when the visitor asked for less motion or data, or the browser has no WebGL. On phones the 3D starts with the first touch, scroll or the "Take it apart" button.
 - `libs/three/stage.ts` stops drawing when the scene is out of view and lowers the sharpness on slow devices.
-- 360° view: a button on the product page and in quick view for the products in `productModels` (`libs/content.ts`, by SKU). To add one, draw it in `libs/three/models.ts` and add its SKU.
+- 360° view: a button on the product page and in quick view for the 20 products in `productModels` (`libs/content.ts`, by SKU). The 13 phones are in `libs/three/phones.ts` (real sizes in millimeters, no logos), the laptop and headphones in `devices.ts`, the rest in `models.ts`, shared pieces in `parts.ts`. To add a phone, copy one of the functions, change its sizes, colors and cameras, and add its SKU.
 - three.js loads after the home page is done, or when a buyer opens a 360° view, never on other pages.
 - Section titles use `AnimatedTitle` (word by word, banner titles letter by letter).
 - `libs/motion.ts` has the card tilt, fly to cart and `openProduct`, which makes the card photo grow into the product page. Browsers without View Transitions just open the page.
