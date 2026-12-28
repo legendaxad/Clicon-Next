@@ -1,24 +1,28 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { NextPage } from 'next';
 import Head from 'next/head';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useQuery, useSubscription } from '@apollo/client';
-import { Box, CircularProgress, Stack } from '@mui/material';
+import { Button, CircularProgress, Stack } from '@mui/material';
 import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import withLayoutFull from '../../libs/components/layout/LayoutFull';
 import Breadcrumb from '../../libs/components/common/Breadcrumb';
 import ProductGallery from '../../libs/components/product/ProductGallery';
 import ProductInfo from '../../libs/components/product/ProductInfo';
 import ProductTabs from '../../libs/components/product/ProductTabs';
-import ProductRow from '../../libs/components/common/ProductRow';
+import BoughtTogether from '../../libs/components/product/BoughtTogether';
+import RelatedProducts from '../../libs/components/product/RelatedProducts';
+import RecentlyViewed from '../../libs/components/product/RecentlyViewed';
+import QuickView from '../../libs/components/product/QuickView';
 import { PRODUCT_STOCK_CHANGED } from '../../apollo/user/subscription';
-import { GET_PRODUCT, GET_PRODUCTS } from '../../apollo/user/query';
+import { GET_PRODUCT } from '../../apollo/user/query';
 import { Product } from '../../libs/types/product/product';
-import { Direction } from '../../libs/enums/common.enum';
 import { T } from '../../libs/types/common';
 import useLikeProduct from '../../libs/hooks/useLikeProduct';
 import { productModels } from '../../libs/content';
 import { getOpenedProduct } from '../../libs/motion';
+import { rememberViewed } from '../../libs/shop';
 import useDeviceDetect from '../../libs/hooks/useDeviceDetect';
 import { useTranslation } from 'next-i18next/pages';
 
@@ -28,27 +32,7 @@ export const getStaticProps = async ({ locale }: any) => ({
 	},
 });
 
-const RelatedColumn = ({ title, search, exclude }: { title: string; search: T; exclude: string }) => {
-	const { t } = useTranslation('common');
-	/** APOLLO REQUESTS **/
-	const { data } = useQuery(GET_PRODUCTS, {
-		fetchPolicy: 'cache-and-network',
-		variables: { input: { page: 1, limit: 4, sort: 'productRank', direction: Direction.DESC, search } },
-	});
-	const list: Product[] = (data?.getProducts?.list ?? []).filter((ele: Product) => ele._id !== exclude).slice(0, 3);
-
-	return (
-		<Box className={'product-column'}>
-			<h3>{title}</h3>
-			{list.map((product) => (
-				<ProductRow key={product._id} product={product} />
-			))}
-			{!list.length && <p className={'empty'}>{t('Nothing here yet.')}</p>}
-		</Box>
-	);
-};
-
-/** screen 08 Product details **/
+/** product page: photos on the left, the buying panel follows on the right **/
 const ProductDetail: NextPage = () => {
 	const { t } = useTranslation('common');
 	const device = useDeviceDetect();
@@ -72,6 +56,13 @@ const ProductDetail: NextPage = () => {
 	const opened = getOpenedProduct(productId);
 	const product = loaded ?? (loading && opened ? opened.product : null);
 	const likeProductHandler = useLikeProduct(() => getProductRefetch({ input: productId }));
+
+	const [quickView, setQuickView] = useState<Product | null>(null);
+
+	/** LIFECYCLES **/
+	useEffect(() => {
+		if (loaded?._id) rememberViewed(loaded._id);
+	}, [loaded?._id]);
 
 	/** live stock: another buyer's order or the seller's restock shows up without a reload **/
 	const [stockFlash, setStockFlash] = useState<boolean>(false);
@@ -108,6 +99,11 @@ const ProductDetail: NextPage = () => {
 			<Stack className={'detail-page'}>
 				<div className={'no-data'}>
 					<p>{t('This product is not available anymore.')}</p>
+					<Link href={'/shop'}>
+						<Button variant="contained" component={'span'}>
+							{t('See other products')}
+						</Button>
+					</Link>
 				</div>
 			</Stack>
 		);
@@ -146,31 +142,30 @@ const ProductDetail: NextPage = () => {
 							stickyBar={device === 'mobile'}
 						/>
 					</Stack>
-					{loaded && <ProductTabs product={loaded} />}
-					<Stack className={'related'}>
-						<RelatedColumn
-							title={t('RELATED PRODUCT')}
-							search={{ categoryId: product.productCategoryId }}
-							exclude={product._id}
-						/>
-						<RelatedColumn
-							title={t('PRODUCT ACCESSORIES')}
-							search={{ tagList: ['Keyboard', 'Webcam', 'Controller', 'Headphone'] }}
-							exclude={product._id}
-						/>
-						<RelatedColumn
-							title={`${product.productBrand.toUpperCase()} ${t('PRODUCT')}`}
-							search={{ brandList: [product.productBrand] }}
-							exclude={product._id}
-						/>
-						<RelatedColumn
-							title={t('FEATURED PRODUCTS')}
-							search={{ memberId: product.memberId }}
-							exclude={product._id}
-						/>
-					</Stack>
+					{loaded && (
+						<>
+							<BoughtTogether product={loaded} />
+							<ProductTabs key={loaded._id} product={loaded} />
+							<RelatedProducts
+								title={t('More like this')}
+								href={`/shop?category=${loaded.productCategoryId}`}
+								search={{ categoryId: loaded.productCategoryId }}
+								exceptId={loaded._id}
+								quickViewHandler={setQuickView}
+							/>
+							<RelatedProducts
+								title={t('More from {{name}}', { name: loaded.productBrand })}
+								href={`/shop?brand=${encodeURIComponent(loaded.productBrand)}`}
+								search={{ brandList: [loaded.productBrand] }}
+								exceptId={loaded._id}
+								quickViewHandler={setQuickView}
+							/>
+						</>
+					)}
 				</Stack>
+				{loaded && <RecentlyViewed exceptId={loaded._id} />}
 			</Stack>
+			<QuickView product={quickView} onClose={() => setQuickView(null)} likeProductHandler={likeProductHandler} />
 		</>
 	);
 };

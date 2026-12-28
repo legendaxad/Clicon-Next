@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'next-i18next/pages';
 import { Dialog, IconButton, Stack } from '@mui/material';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 import { Product } from '../../types/product/product';
@@ -13,13 +14,14 @@ interface QuickViewProps {
 	likeProductHandler?: (user: T, id: string) => void;
 }
 
-/** screen 06: product quick view popup **/
+/** look at a product and buy it without leaving the list **/
 const QuickView = ({ product, onClose, likeProductHandler }: QuickViewProps) => {
+	const { t } = useTranslation('common');
 	return (
 		<Dialog open={!!product} onClose={onClose} maxWidth={false} className={'quick-view'}>
 			{product && (
 				<Stack className={'quick-view-body'}>
-					<IconButton className={'close'} onClick={onClose}>
+					<IconButton className={'close'} onClick={onClose} aria-label={t('Close') as string}>
 						<CloseRoundedIcon />
 					</IconButton>
 					<ProductGallery
@@ -27,7 +29,7 @@ const QuickView = ({ product, onClose, likeProductHandler }: QuickViewProps) => 
 						title={product.productTitle}
 						model={productModels[product.productSku]}
 					/>
-					<ProductInfo product={product} likeProductHandler={likeProductHandler} />
+					<ProductInfo product={product} likeProductHandler={likeProductHandler} short />
 				</Stack>
 			)}
 		</Dialog>

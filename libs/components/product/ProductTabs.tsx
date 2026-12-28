@@ -1,124 +1,101 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { Box, Stack } from '@mui/material';
-import WorkspacePremiumOutlinedIcon from '@mui/icons-material/WorkspacePremiumOutlined';
-import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
-import HandshakeOutlinedIcon from '@mui/icons-material/HandshakeOutlined';
-import HeadsetMicOutlinedIcon from '@mui/icons-material/HeadsetMicOutlined';
-import CreditCardOutlinedIcon from '@mui/icons-material/CreditCardOutlined';
+import { useTranslation } from 'next-i18next/pages';
 import { Product } from '../../types/product/product';
 import { ProductOptionGroup } from '../../enums/product.enum';
 import ProductReviews from './ProductReviews';
-import { useTranslation } from 'next-i18next/pages';
 
-const tabs = ['DESCRIPTION', 'ADDITIONAL INFORMATION', 'SPECIFICATION', 'REVIEW'];
-const features = [
-	{ icon: <WorkspacePremiumOutlinedIcon />, text: 'Free 1 Year Warranty' },
-	{ icon: <LocalShippingOutlinedIcon />, text: 'Free Shipping & Fasted Delivery' },
-	{ icon: <HandshakeOutlinedIcon />, text: '100% Money-back guarantee' },
-	{ icon: <HeadsetMicOutlinedIcon />, text: '24/7 Customer support' },
-	{ icon: <CreditCardOutlinedIcon />, text: 'Secure payment method' },
-];
+type TabKey = 'about' | 'specs' | 'reviews';
 
+const groupLabel: { [key: string]: string } = {
+	[ProductOptionGroup.COLOR]: 'Color',
+	[ProductOptionGroup.SIZE]: 'Size',
+	[ProductOptionGroup.MEMORY]: 'Memory',
+	[ProductOptionGroup.STORAGE]: 'Storage',
+};
+
+/** description, specifications and reviews. #reviews in the address opens the reviews **/
 const ProductTabs = ({ product }: { product: Product }) => {
 	const { t } = useTranslation('common');
-	const [active, setActive] = useState<number>(0);
+	const [active, setActive] = useState<TabKey>('about');
+	const boxRef = useRef<HTMLDivElement>(null);
 	const groups = Array.from(new Set(product.productOptions.map((ele) => ele.optionGroup)));
+	const tabs: { key: TabKey; label: string }[] = [
+		{ key: 'about', label: t('Description') },
+		{ key: 'specs', label: t('Specifications') },
+		{ key: 'reviews', label: t('Reviews ({{n}})', { n: product.productReviews }) },
+	];
+	const specs: { name: string; value: string }[] = [
+		{ name: t('Brand'), value: product.productBrand },
+		{ name: t('Category'), value: t(product.categoryData?.categoryName ?? '-') },
+		...product.productSpecs.map((ele) => ({ name: ele.specName, value: ele.specValue })),
+		...groups.map((group) => ({
+			name: t(groupLabel[group]) as string,
+			value: product.productOptions
+				.filter((ele) => ele.optionGroup === group)
+				.map((ele) => ele.optionValue)
+				.join(', '),
+		})),
+		{ name: t('Sku'), value: product.productSku },
+	];
+
+	/** LIFECYCLES **/
+	useEffect(() => {
+		const hashHandler = () => {
+			if (window.location.hash !== '#reviews') return;
+			setActive('reviews');
+			boxRef.current?.scrollIntoView({ behavior: 'smooth' });
+		};
+		hashHandler();
+		window.addEventListener('hashchange', hashHandler);
+		return () => window.removeEventListener('hashchange', hashHandler);
+	}, []);
 
 	return (
-		<Stack className={'product-tabs'}>
-			<Box className={'tab-head'}>
-				{tabs.map((tab, index) => (
-					<span key={tab} className={`tab ${index === active ? 'active' : ''}`} onClick={() => setActive(index)}>
-						{t(tab)}
-					</span>
+		<Stack className={'product-tabs'} ref={boxRef}>
+			<Box className={'tab-head'} role={'tablist'}>
+				{tabs.map((tab) => (
+					<button
+						key={tab.key}
+						type="button"
+						role={'tab'}
+						id={`tab-${tab.key}`}
+						aria-controls={`panel-${tab.key}`}
+						aria-selected={tab.key === active}
+						className={tab.key === active ? 'active' : ''}
+						onClick={() => setActive(tab.key)}
+					>
+						{tab.label}
+					</button>
 				))}
 			</Box>
-			<Box className={'tab-body'}>
-				{active === 0 && (
+			<Box className={'tab-body'} role={'tabpanel'} id={`panel-${active}`} aria-labelledby={`tab-${active}`}>
+				{active === 'about' && (
 					<Box className={'description'}>
-						<Box className={'text'}>
-							<h4>{t('Description')}</h4>
-							<p>{product.productDesc ?? t('No description yet.')}</p>
-						</Box>
-						<Box className={'feature'}>
-							<h4>{t('Feature')}</h4>
-							{features.map((ele) => (
-								<p key={ele.text}>
-									{ele.icon}
-									{t(ele.text)}
-								</p>
-							))}
-						</Box>
-						<Box className={'shipping'}>
-							<h4>{t('Shipping Information')}</h4>
-							<p>
-								<strong>{t('Courier:')}</strong> {t('2 - 4 days, free shipping')}
-							</p>
-							<p>
-								<strong>{t('Local Shipping:')}</strong> {t('up to one week, $19.00')}
-							</p>
-							<p>
-								<strong>{t('UPS Ground Shipping:')}</strong> {t('4 - 6 days, $29.00')}
-							</p>
-							<p>
-								<strong>{t('Unishop Global Export:')}</strong> {t('3 - 4 days, $39.00')}
-							</p>
-						</Box>
+						<p>{product.productDesc || t('No description yet.')}</p>
+						{product.productTags.length > 0 && (
+							<Box className={'tags'}>
+								{product.productTags.map((tag) => (
+									<Link key={tag} href={`/shop?tag=${encodeURIComponent(tag)}`}>
+										{t(tag)}
+									</Link>
+								))}
+							</Box>
+						)}
 					</Box>
 				)}
-				{active === 1 && (
-					<table className={'info-table'}>
-						<tbody>
-							<tr>
-								<td>{t('Brand')}</td>
-								<td>{product.productBrand}</td>
-							</tr>
-							<tr>
-								<td>{t('Category')}</td>
-								<td>{t(product.categoryData?.categoryName ?? '')}</td>
-							</tr>
-							<tr>
-								<td>{t('Sold by')}</td>
-								<td>{product.memberData?.memberStoreName}</td>
-							</tr>
-							{groups.map((group) => (
-								<tr key={group}>
-									<td>
-										{group === ProductOptionGroup.COLOR ? t('Colors') : group.charAt(0) + group.slice(1).toLowerCase()}
-									</td>
-									<td>
-										{product.productOptions
-											.filter((ele) => ele.optionGroup === group)
-											.map((ele) => ele.optionValue)
-											.join(', ')}
-									</td>
-								</tr>
-							))}
-							<tr>
-								<td>{t('Tags')}</td>
-								<td>{product.productTags.join(', ')}</td>
-							</tr>
-						</tbody>
-					</table>
+				{active === 'specs' && (
+					<dl className={'specs'}>
+						{specs.map((ele) => (
+							<div key={ele.name}>
+								<dt>{ele.name}</dt>
+								<dd>{ele.value}</dd>
+							</div>
+						))}
+					</dl>
 				)}
-				{active === 2 && (
-					<table className={'info-table'}>
-						<tbody>
-							{product.productSpecs.map((spec) => (
-								<tr key={spec.specName}>
-									<td>{spec.specName}</td>
-									<td>{spec.specValue}</td>
-								</tr>
-							))}
-							{!product.productSpecs.length && (
-								<tr>
-									<td colSpan={2}>{t('No specification yet.')}</td>
-								</tr>
-							)}
-						</tbody>
-					</table>
-				)}
-				{active === 3 && <ProductReviews product={product} />}
+				{active === 'reviews' && <ProductReviews product={product} />}
 			</Box>
 		</Stack>
 	);
