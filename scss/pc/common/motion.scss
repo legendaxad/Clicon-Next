@@ -162,30 +162,12 @@
 #pc-wrap,
 #mobile-wrap {
 	#main {
-		animation: fadeIn 0.35s ease both;
+		// not "both": a kept last frame would trap drawers and dialogs of the page under the header
+		animation: fadeIn 0.35s ease backwards;
 	}
 
 	.cart-target.bump {
 		animation: bump 0.5s ease;
-	}
-
-	/** sticky main bar **/
-	#top .navbar {
-		.main-bar-space {
-			height: 88px;
-		}
-		.main-bar.fixed {
-			position: fixed;
-			top: 0;
-			left: 0;
-			right: 0;
-			z-index: 1100;
-			box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
-			animation: slideDown 0.3s ease both;
-		}
-		.cart-badge .MuiBadge-badge {
-			transition: transform 0.2s ease;
-		}
 	}
 
 	/** reveal on scroll, cards inside follow one after another **/
@@ -199,15 +181,13 @@
 			opacity: 1;
 			transform: none;
 			.product-card,
-			.category-item,
-			.product-row {
+			.category-item {
 				// not "both": a kept last frame would block the hover and tilt transforms
 				animation: fadeUp 0.5s ease backwards;
 			}
 			@for $i from 1 through 12 {
 				.product-card:nth-child(#{$i}),
-				.category-item:nth-child(#{$i}),
-				.product-row:nth-child(#{$i}) {
+				.category-item:nth-child(#{$i}) {
 					animation-delay: #{$i * 50}ms;
 				}
 			}
@@ -215,138 +195,16 @@
 	}
 
 	/** 3D tilt: tiltCard in libs/motion.ts sets the variables while the mouse moves over a card **/
-	.product-card.tilt {
-		&::after {
-			content: '';
-			position: absolute;
-			inset: 0;
-			z-index: 3;
-			border-radius: inherit;
-			pointer-events: none;
-			background: radial-gradient(
-				circle 220px at var(--light-x, 50%) var(--light-y, 50%),
-				rgba($primary, 0.16),
-				transparent
-			);
-			opacity: 0;
-			transition: opacity 0.3s ease;
-		}
+	.product-card.tilt .photo-box {
 		@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-			&:hover {
-				z-index: 2;
-				transform: perspective(900px) translateY(-4px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-				transform-style: preserve-3d;
-				// short, so the card keeps up with the mouse
-				transition:
-					box-shadow 0.25s ease,
-					transform 0.12s ease-out,
-					border-color 0.25s ease;
-				&::after {
-					opacity: 1;
-				}
-				// the photo and the badges stand a little in front of the card
-				.image-box {
-					transform: translateZ(28px);
-				}
-				.product-badges {
-					transform: translateZ(40px);
-				}
-			}
-			.image-box,
-			.product-badges {
-				transition: transform 0.25s ease;
-			}
+			transition: transform 0.4s $ease;
 		}
 	}
-
-	/** product card hover **/
-	.product-card {
-		transition:
-			box-shadow 0.25s ease,
-			transform 0.25s ease,
-			border-color 0.25s ease;
-		.image-box {
-			overflow: hidden;
-			&.pending {
-				border-radius: 3px;
-				background: linear-gradient(90deg, $gray-50 0%, $gray-100 50%, $gray-50 100%);
-				background-size: 800px 100%;
-				animation: shimmer 1.2s linear infinite;
-			}
-			img {
-				opacity: 0;
-				transform: scale(0.96);
-				transition:
-					opacity 0.4s ease,
-					transform 0.4s ease;
-				&.loaded {
-					opacity: 1;
-					transform: none;
-				}
-			}
-			.hover-actions .card-action {
-				transform: translateY(16px);
-				opacity: 0;
-				transition:
-					transform 0.25s ease,
-					opacity 0.25s ease,
-					background 0.2s ease,
-					color 0.2s ease;
-				@for $i from 1 through 3 {
-					&:nth-child(#{$i}) {
-						transition-delay: #{($i - 1) * 50}ms;
-					}
-				}
-			}
-		}
-		.card-action.liked svg {
-			animation: heartPop 0.35s ease;
-		}
-		&:hover {
-			transform: translateY(-4px);
-			border-color: transparent;
-			.image-box {
-				img.loaded {
-					transform: scale(1.06);
-				}
-				.hover-actions .card-action {
-					transform: none;
-					opacity: 1;
-				}
-			}
-			.title {
-				color: $secondary-500;
-			}
-		}
-		.title {
-			transition: color 0.2s ease;
-		}
-		&.skeleton {
-			cursor: default;
-			pointer-events: none;
-			.image-box {
-				width: 100%;
-				height: 172px;
-				border-radius: 3px;
-			}
-			&.big .image-box {
-				height: 268px;
-			}
-		}
-	}
-
-	.product-row {
-		transition:
-			box-shadow 0.25s ease,
-			transform 0.25s ease;
-		img {
-			transition: transform 0.3s ease;
-		}
-		&:hover {
-			transform: translateX(4px);
-			img {
-				transform: scale(1.08);
-			}
+	.product-card.tilt:hover .photo-box {
+		@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+			transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+			// short, so the plate keeps up with the mouse
+			transition: transform 0.14s ease-out;
 		}
 	}
 
@@ -361,7 +219,8 @@
 			box-shadow 0.2s ease,
 			transform 0.2s ease;
 		&:hover:not(.Mui-disabled) {
-			box-shadow: 0 8px 20px rgba($primary, 0.3);
+			box-shadow: none;
+			background: $primary-700;
 		}
 		&:active:not(.Mui-disabled) {
 			transform: scale(0.98);
@@ -373,211 +232,34 @@
 			transform: translateX(4px);
 		}
 	}
-
-	/** home banner slider **/
-	.home-page .home-banner {
-		.main-widget {
-			animation: fadeUp 0.6s ease both;
-			/** 3D products (BannerScene): the canvas covers the photo side of the banner **/
-			.banner-scene {
-				position: absolute;
-				top: 0;
-				right: 0;
-				width: 60%;
-				height: 100%;
-				pointer-events: none;
-				opacity: 0;
-				transition: opacity 0.4s ease;
-			}
-			&.has-scene {
-				.banner-scene {
-					opacity: 1;
-				}
-				.slide .slide-image,
-				.slide.active .slide-image {
-					opacity: 0;
-					animation: none;
-				}
-			}
-			.slide {
-				position: absolute;
-				inset: 0;
-				display: flex;
-				align-items: center;
-				padding: 0 56px;
-				opacity: 0;
-				visibility: hidden;
-				transition:
-					opacity 0.6s ease,
-					visibility 0.6s;
-				.content > *:not(h2) {
-					opacity: 0;
-					transform: translateY(20px);
-					transition:
-						opacity 0.5s ease,
-						transform 0.5s ease;
-				}
-				.slide-image {
-					opacity: 0;
-					transform: translateX(60px);
-					transition:
-						opacity 0.7s ease,
-						transform 0.7s ease;
-					&[src$='.jpg'] {
-						mix-blend-mode: multiply;
-					}
-				}
-				.price-circle {
-					transform: scale(0);
-					transition: transform 0.4s ease 0.5s;
-				}
-				&.active {
-					opacity: 1;
-					visibility: visible;
-					.content > *:not(h2) {
-						opacity: 1;
-						transform: none;
-						@for $i from 1 through 4 {
-							&:nth-child(#{$i}) {
-								transition-delay: #{100 + $i * 90}ms;
-							}
-						}
-					}
-					.slide-image {
-						opacity: 1;
-						transform: none;
-						animation: float 5s ease-in-out 0.8s infinite;
-					}
-					.price-circle {
-						transform: scale(1);
-						animation: pulse 2.4s ease-out 1s infinite;
-					}
-				}
-			}
-			.dots {
-				z-index: 2;
-				span {
-					cursor: pointer;
-					transition:
-						width 0.3s ease,
-						background 0.3s ease;
-					&.active {
-						width: 24px;
-						border-radius: 5px;
-					}
-				}
-			}
-			.slide-timer {
-				position: absolute;
-				left: 0;
-				bottom: 0;
-				height: 3px;
-				background: $primary;
-				animation: timer 6s linear both;
-				&.paused {
-					animation-play-state: paused;
-				}
-			}
-		}
-		.small-widget {
-			animation: fadeUp 0.6s ease both;
-			transition:
-				transform 0.3s ease,
-				box-shadow 0.3s ease;
-			&:nth-child(1) {
-				animation-delay: 0.12s;
-			}
-			&:nth-child(2) {
-				animation-delay: 0.24s;
-			}
-			img {
-				transition: transform 0.4s ease;
-			}
-			&:hover {
-				box-shadow: $dropdown-shadow;
-				img {
-					transform: scale(1.06) rotate(-2deg);
-				}
-			}
-		}
-		.features .feature svg {
-			transition: transform 0.3s ease;
-		}
-		.features .feature:hover svg {
-			transform: translateY(-4px);
-			color: $primary;
-		}
-	}
-
-	.home-page .category-item {
-		transition:
-			transform 0.25s ease,
-			box-shadow 0.25s ease;
-		img {
-			transition: transform 0.3s ease;
-		}
-		&:hover {
-			transform: translateY(-4px);
-			img {
-				transform: scale(1.08);
-			}
-		}
-	}
 }
 
-/** HEADER TEXT (AnimatedTitle). The hidden start only exists for people who want motion **/
+/** SECTION TITLES (AnimatedTitle). The hidden start only exists for people who want motion **/
 @keyframes wordRise {
 	from {
-		transform: translateY(110%) rotate(5deg);
-		color: $primary;
-	}
-	60% {
-		color: $primary;
-	}
-}
-@keyframes letterFlip {
-	from {
-		opacity: 0;
-		transform: translateY(0.5em) rotateX(-100deg);
-	}
-	60% {
-		opacity: 1;
+		transform: translateY(105%);
 	}
 }
 .animated-title {
 	.word,
 	.piece {
 		display: inline-block;
+		line-height: inherit;
 	}
 	@media (prefers-reduced-motion: no-preference) {
-		&.by-word .word {
+		.word {
 			// clips the words below their line, with room for letters like g and й
 			overflow: hidden;
 			padding: 0.15em 0;
 			margin: -0.15em 0;
 			vertical-align: bottom;
 		}
-		&.by-word .piece {
-			transform-origin: 0 100%;
-		}
-		&.by-letter .word {
-			perspective: 400px;
-		}
-		&.by-letter .piece {
-			transform-origin: 50% 100%;
-		}
 		&:not(.play) .piece {
 			visibility: hidden;
-			// a banner title stays while its slide fades out
-			transition: visibility 0s 0.6s;
 		}
-		&.play.by-word .piece {
-			animation: wordRise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-			animation-delay: calc(120ms + var(--order) * 90ms);
-		}
-		&.play.by-letter .piece {
-			animation: letterFlip 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-			animation-delay: calc(150ms + var(--order) * 32ms);
+		&.play .piece {
+			animation: wordRise 0.7s $ease backwards;
+			animation-delay: calc(var(--order) * 60ms);
 		}
 	}
 }

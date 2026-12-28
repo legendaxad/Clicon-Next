@@ -1,5 +1,5 @@
 import { gql } from '@apollo/client';
-import { ADDRESS_FIELDS } from './query';
+import { ADDRESS_FIELDS, ORDER_FIELDS, PRODUCT_CARD_FIELDS } from './query';
 
 /**************************
  *         MEMBER         *
@@ -177,10 +177,26 @@ export const CREATE_ORDER = gql`
 		createOrder(input: $input) {
 			orderGroupCode
 			groupTotal
+			paymentUrl
 			orders {
 				_id
 				orderCode
 				orderTotal
+			}
+		}
+	}
+`;
+
+/** the server asks the payment provider what really happened, the page only shows the answer **/
+export const CONFIRM_PAYMENT = gql`
+	mutation ConfirmPayment($input: String!) {
+		confirmPayment(orderGroupCode: $input) {
+			orderGroupCode
+			groupTotal
+			paymentUrl
+			createdAt
+			orders {
+				${ORDER_FIELDS}
 			}
 		}
 	}
@@ -277,14 +293,6 @@ const MEMBER_PRIVATE_FIELDS = `
 	memberShippingAddress {
 		${ADDRESS_FIELDS}
 	}
-	memberCards {
-		_id
-		cardBrand
-		cardLast4
-		cardName
-		cardExpiry
-		createdAt
-	}
 `;
 
 export const UPDATE_MEMBER_ADDRESS = gql`
@@ -295,18 +303,14 @@ export const UPDATE_MEMBER_ADDRESS = gql`
 	}
 `;
 
-export const ADD_MEMBER_CARD = gql`
-	mutation AddMemberCard($input: MemberCardInput!) {
-		addMemberCard(input: $input) {
-			${MEMBER_PRIVATE_FIELDS}
-		}
-	}
-`;
-
 export const REMOVE_MEMBER_CARD = gql`
 	mutation RemoveMemberCard($input: String!) {
 		removeMemberCard(cardId: $input) {
-			${MEMBER_PRIVATE_FIELDS}
+			_id
+			cardBrand
+			cardLast4
+			cardName
+			cardExpiry
 		}
 	}
 `;
@@ -439,6 +443,50 @@ export const UNSUBSCRIBE = gql`
 				followingId
 				followerId
 				myFollowing
+			}
+		}
+	}
+`;
+
+/**************************
+ *  ALERT, NOTIFICATION   *
+ *************************/
+
+export const CREATE_ALERT = gql`
+	mutation CreateAlert($input: AlertInput!) {
+		createAlert(input: $input) {
+			_id
+			alertType
+			alertPrice
+			productId
+		}
+	}
+`;
+
+export const REMOVE_ALERT = gql`
+	mutation RemoveAlert($input: String!) {
+		removeAlert(alertId: $input) {
+			_id
+		}
+	}
+`;
+
+export const READ_MY_NOTIFICATIONS = gql`
+	mutation ReadMyNotifications {
+		readMyNotifications
+	}
+`;
+
+/**************************
+ *       ASSISTANT        *
+ *************************/
+
+export const ASK_ASSISTANT = gql`
+	mutation AskAssistant($input: AssistantInput!) {
+		askAssistant(input: $input) {
+			reply
+			products {
+				${PRODUCT_CARD_FIELDS}
 			}
 		}
 	}

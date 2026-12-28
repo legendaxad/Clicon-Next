@@ -103,6 +103,26 @@ export const GET_ADMIN_DASHBOARD = gql`
 				orders
 				revenue
 			}
+			customers
+			returningCustomers
+			outOfStockProducts
+			topCustomers {
+				_id
+				memberFullName
+				memberImage
+				orders
+				revenue
+			}
+			recentOrders {
+				_id
+				orderCode
+				orderStatus
+				paymentStatus
+				buyerName
+				items
+				orderTotal
+				createdAt
+			}
 		}
 	}
 `;
@@ -191,6 +211,25 @@ export const GET_ALL_CATEGORIES_BY_ADMIN = gql`
 			categoryProducts
 			createdAt
 			updatedAt
+		}
+	}
+`;
+
+/**************************
+ *          BRAND         *
+ *************************/
+
+export const GET_ALL_BRANDS_BY_ADMIN = gql`
+	query GetAllBrandsByAdmin {
+		getAllBrandsByAdmin {
+			_id
+			brandName
+			brandStatus
+			brandLogo
+			brandDesc
+			brandFeatured
+			brandOrder
+			brandProducts
 		}
 	}
 `;

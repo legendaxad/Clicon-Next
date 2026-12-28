@@ -37,6 +37,8 @@ export interface Member {
 	memberBillingAddress?: OrderAddress | null;
 	memberShippingAddress?: OrderAddress | null;
 	memberCards?: MemberCard[];
+	/** only in your own profile **/
+	memberPoints?: number;
 	approvedAt?: Date;
 	deletedAt?: Date;
 	createdAt: Date;

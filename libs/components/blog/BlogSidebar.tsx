@@ -49,7 +49,7 @@ const BlogSidebar = (props: BlogSidebarProps) => {
 		<Box className={'blog-sidebar'}>
 			{withSearch && searchHandler && (
 				<Box className={'side-box'}>
-					<h4>{t('SEARCH')}</h4>
+					<h3>{t('Search')}</h3>
 					<form
 						className={'side-search'}
 						onSubmit={(e) => {
@@ -66,7 +66,7 @@ const BlogSidebar = (props: BlogSidebarProps) => {
 			)}
 
 			<Box className={'side-box'}>
-				<h4>{t('CATEGORY')}</h4>
+				<h3>{t('Topics')}</h3>
 				<RadioGroup
 					value={activeCategory ?? 'ALL'}
 					onChange={(e) =>
@@ -99,7 +99,7 @@ const BlogSidebar = (props: BlogSidebarProps) => {
 			</Box>
 
 			<Box className={'side-box'}>
-				<h4>{t('LATEST BLOG')}</h4>
+				<h3>{t('Latest stories')}</h3>
 				<Box className={'latest-list'}>
 					{latest.slice(0, 3).map((article) => (
 						<Link key={article._id} href={`/blog/detail?id=${article._id}`} className={'latest-item'}>
@@ -114,7 +114,7 @@ const BlogSidebar = (props: BlogSidebarProps) => {
 			</Box>
 
 			<Box className={'side-box'}>
-				<h4>{t('GALLERY')}</h4>
+				<h3>{t('Gallery')}</h3>
 				<Box className={'gallery-grid'}>
 					{latest.map((article) => (
 						<Link key={article._id} href={`/blog/detail?id=${article._id}`} title={article.articleTitle}>
@@ -125,7 +125,7 @@ const BlogSidebar = (props: BlogSidebarProps) => {
 			</Box>
 
 			<Box className={'side-box'}>
-				<h4>{t('POPULAR TAG')}</h4>
+				<h3>{t('Popular tags')}</h3>
 				<Box className={'tag-list'}>
 					{tags.map((tag) => (
 						<button

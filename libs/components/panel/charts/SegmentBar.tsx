@@ -15,16 +15,11 @@ const SegmentBar = ({ segments, unit }: { segments: Segment[]; unit: string }) =
 	const [hover, setHover] = useState<string>('');
 	const total = segments.reduce((sum, ele) => sum + ele.value, 0);
 
-	if (!total)
-		return (
-			<p className={'chart-empty'}>
-				{t('No')} {unit} {t('in this period')}
-			</p>
-		);
+	if (!total) return <p className={'chart-empty'}>{t('No data for this period')}</p>;
 
 	return (
 		<Box className={'segment-chart'}>
-			<Box className={'segment-bar'} role="img" aria-label={`${unit} by status`}>
+			<Box className={'segment-bar'} role="img" aria-label={unit}>
 				{segments
 					.filter((ele) => ele.value > 0)
 					.map((ele) => (

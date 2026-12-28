@@ -19,11 +19,12 @@ interface AddressModalProps {
 	onSaved: () => void;
 }
 
-/** edit the billing or shipping address from screens 27 and 31 **/
+/** edit the billing or the shipping address **/
 const AddressModal = ({ addressType, address, fallback, onClose, onSaved }: AddressModalProps) => {
 	const { t } = useTranslation('common');
 	const [form, setForm] = useState<OrderAddress>(emptyAddress);
 	const [saving, setSaving] = useState<boolean>(false);
+	const [checked, setChecked] = useState<boolean>(false);
 
 	/** APOLLO REQUESTS **/
 	const [updateMemberAddress] = useMutation(UPDATE_MEMBER_ADDRESS);
@@ -31,6 +32,7 @@ const AddressModal = ({ addressType, address, fallback, onClose, onSaved }: Addr
 	/** LIFECYCLES **/
 	useEffect(() => {
 		if (!addressType) return;
+		setChecked(false);
 		const { __typename, ...rest } = (address ?? {}) as T;
 		setForm({ ...emptyAddress, ...(address ? rest : fallback) });
 		// only when the dialog opens, so typing is never reset
@@ -40,8 +42,9 @@ const AddressModal = ({ addressType, address, fallback, onClose, onSaved }: Addr
 	/** HANDLERS **/
 	const saveHandler = async () => {
 		if (!addressType || saving) return;
+		setChecked(true);
+		if (!isAddressComplete(form)) return;
 		try {
-			if (!isAddressComplete(form)) throw new Error('Please fill in all fields that are not optional.');
 			setSaving(true);
 			await updateMemberAddress({ variables: { input: { addressType: addressType, address: cleanAddress(form) } } });
 			await sweetTopSmallSuccessAlert('Address saved', 1200);
@@ -68,7 +71,7 @@ const AddressModal = ({ addressType, address, fallback, onClose, onSaved }: Addr
 				</IconButton>
 			</Box>
 			<Box className={'dialog-body'}>
-				<AddressFields address={form} onChange={setForm} />
+				<AddressFields address={form} onChange={setForm} checked={checked} />
 				<Button variant="contained" className={'submit'} disabled={saving} onClick={saveHandler}>
 					{saving ? t('Saving...') : t('Save Changes')}
 				</Button>

@@ -6,101 +6,166 @@
 		justify-content: center;
 	}
 	.detail-page {
-		padding: 32px 0 72px 0;
-		.container {
+		padding: 16px 0 $section;
+		gap: $section;
+		> .container {
 			flex-direction: column;
-			gap: 72px;
+			gap: $section;
+		}
+		.no-data .MuiButton-root {
+			margin-top: 20px;
 		}
 		.detail-top {
 			flex-direction: row;
-			gap: 56px;
-		}
-		.related {
-			flex-direction: row;
-			gap: 24px;
+			align-items: flex-start;
+			gap: 64px;
+			// the longer side scrolls, the other one stays in view
+			.product-gallery,
+			.product-info {
+				position: sticky;
+				top: 100px;
+			}
 		}
 	}
-	.product-tabs {
-		border: 1px solid $gray-100;
-		border-radius: 4px;
-		.tab-head {
-			display: flex;
-			justify-content: center;
-			border-bottom: 1px solid $gray-100;
-			.tab {
-				padding: 20px 24px;
-				font-size: 14px;
-				font-weight: 500;
-				color: $gray-600;
-				cursor: pointer;
-				border-bottom: 3px solid transparent;
-				&.active {
-					color: $gray-900;
-					font-weight: 600;
-					border-bottom-color: $primary;
-				}
-			}
+
+	.bought-together {
+		.bundle {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr)) 260px;
+			gap: 24px;
 		}
-		.tab-body {
-			padding: 40px;
-			h4 {
-				font-size: 18px;
-				font-weight: 600;
-				margin-bottom: 16px;
-			}
-		}
-		.description {
+		.bundle-item {
+			position: relative;
 			display: flex;
-			gap: 40px;
-			.text {
-				flex: 1;
-				p {
-					font-size: 14px;
-					color: $gray-600;
-					line-height: 22px;
-				}
-			}
-			.feature,
-			.shipping {
-				width: 280px;
-				display: flex;
-				flex-direction: column;
-				gap: 12px;
-				p {
-					display: flex;
-					align-items: center;
-					gap: 8px;
-					font-size: 14px;
-					color: $gray-700;
-				}
-				svg {
+			flex-direction: column;
+			gap: 6px;
+			transition: opacity $fast ease;
+			.MuiCheckbox-root {
+				position: absolute;
+				top: 4px;
+				left: 4px;
+				z-index: 2;
+				color: $fixed-gray-500;
+				&.Mui-checked {
 					color: $primary;
 				}
 			}
-			.shipping {
-				padding-left: 24px;
-				p {
-					display: block;
+			.photo {
+				@include photo-tile($radius-m);
+				aspect-ratio: 4 / 3;
+				padding: 24px;
+				margin-bottom: 8px;
+			}
+			.name {
+				font-size: 15px;
+				font-weight: 500;
+				line-height: 1.4;
+				white-space: normal;
+				&:hover {
+					color: $accent;
 				}
-				border-left: 1px solid $gray-100;
-				strong {
-					color: $gray-900;
-					font-weight: 500;
+			}
+			&.left-out {
+				.photo,
+				.name,
+				.price-tag {
+					opacity: 0.4;
 				}
 			}
 		}
-		.info-table {
-			width: 100%;
-			max-width: 720px;
-			border-collapse: collapse;
-			td {
-				padding: 12px 16px;
-				border-bottom: 1px solid $gray-100;
-				font-size: 14px;
-				&:first-child {
-					width: 220px;
-					color: $gray-600;
+		.bundle-total {
+			align-self: center;
+			display: flex;
+			flex-direction: column;
+			gap: 4px;
+			padding-left: 24px;
+			span {
+				font-size: 15px;
+				color: $gray-600;
+			}
+			strong {
+				font-size: 30px;
+				font-weight: 600;
+				letter-spacing: -0.02em;
+				font-variant-numeric: tabular-nums;
+			}
+			.MuiButton-root {
+				margin-top: 12px;
+				height: 50px;
+			}
+		}
+	}
+
+	.product-tabs {
+		scroll-margin-top: 100px;
+		.tab-head {
+			display: flex;
+			gap: 36px;
+			margin-bottom: 36px;
+			border-bottom: 1px solid $gray-100;
+			button {
+				@include plain-button;
+				padding: 0 0 16px;
+				margin-bottom: -1px;
+				font-size: 18px;
+				color: $gray-600;
+				white-space: nowrap;
+				border-bottom: 2px solid transparent;
+				&:hover {
+					color: $gray-900;
 				}
+				&.active {
+					color: $gray-900;
+					font-weight: 600;
+					border-color: $primary;
+				}
+			}
+		}
+		.description {
+			p {
+				max-width: 68ch;
+				font-size: 17px;
+				line-height: 1.65;
+				color: $gray-700;
+				white-space: pre-line;
+			}
+			.tags {
+				margin-top: 24px;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 8px;
+				a {
+					padding: 8px 14px;
+					border-radius: $radius-pill;
+					background: $gray-50;
+					font-size: 14px;
+					color: $gray-700;
+					&:hover {
+						background: $gray-100;
+					}
+				}
+			}
+		}
+		.specs {
+			margin: 0;
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: 64px;
+			div {
+				display: grid;
+				grid-template-columns: 180px minmax(0, 1fr);
+				gap: 16px;
+				padding: 14px 0;
+				border-bottom: 1px solid $gray-100;
+				font-size: 15px;
+				line-height: 1.5;
+			}
+			dt {
+				color: $gray-600;
+			}
+			dd {
+				margin: 0;
+				font-weight: 500;
 			}
 		}
 		.product-reviews {
@@ -118,19 +183,16 @@
 				flex-direction: column;
 				align-items: center;
 				gap: 8px;
-				padding: 24px 40px;
-				border: 1px solid $gray-100;
-				border-radius: 4px;
+				padding-right: 24px;
 				strong {
-					font-size: 48px;
-					font-weight: 600;
+					@include display(64px);
 				}
 				> span {
 					font-size: 14px;
 					color: $gray-600;
 				}
 				.MuiRating-root {
-					color: $primary;
+					color: $warning;
 				}
 			}
 			.bars {
@@ -146,7 +208,7 @@
 				gap: 12px;
 				padding: 4px 8px;
 				border: none;
-				border-radius: 2px;
+				border-radius: $radius-s;
 				background: none;
 				cursor: pointer;
 				transition: background 0.2s ease;
@@ -162,16 +224,16 @@
 				}
 				.MuiLinearProgress-root {
 					height: 8px;
-					border-radius: 4px;
+					border-radius: $radius-s;
 					background: $gray-50;
 					.MuiLinearProgress-bar {
 						background: $primary;
-						border-radius: 4px;
+						border-radius: $radius-s;
 					}
 				}
 				&:hover:not(:disabled),
 				&.active {
-					background: rgba($primary, 0.06);
+					background: $accent-soft;
 				}
 				&:disabled {
 					cursor: default;
@@ -186,9 +248,10 @@
 		.filter-note {
 			font-size: 14px;
 			color: $gray-600;
-			a {
-				color: $secondary-500;
-				cursor: pointer;
+			button {
+				@include plain-button;
+				font-weight: 600;
+				color: $accent;
 			}
 		}
 		.review-list {
@@ -212,7 +275,7 @@
 					color: $gray-700;
 				}
 				.MuiRating-root {
-					color: $primary;
+					color: $warning;
 				}
 			}
 			.review-head {
@@ -225,7 +288,7 @@
 				}
 				.verified {
 					font-size: 12px;
-					color: $success;
+					color: $positive;
 					background: rgba($success, 0.08);
 					padding: 2px 8px;
 					border-radius: 10px;
@@ -242,10 +305,9 @@
 				margin-top: 6px;
 				padding: 12px 16px;
 				background: $gray-50;
-				border-left: 3px solid $secondary-500;
-				border-radius: 2px;
+				border-radius: $radius-s;
 				svg {
-					color: $secondary-500;
+					color: $accent;
 					font-size: 20px;
 				}
 				strong {

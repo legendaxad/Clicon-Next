@@ -34,14 +34,19 @@ const createShadow = () => {
 };
 
 /** throws when the browser has no real graphics support, the caller then keeps the photo **/
-export const createStage = (canvas: HTMLCanvasElement, onFrame: (delta: number) => void): Stage => {
+export const createStage = (
+	canvas: HTMLCanvasElement,
+	onFrame: (delta: number) => void,
+	{ night = false }: { night?: boolean } = {},
+): Stage => {
 	const renderer = new THREE.WebGLRenderer({
 		canvas,
 		alpha: true,
 		antialias: true,
 		failIfMajorPerformanceCaveat: true,
 	});
-	renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+	let sharpness = Math.min(window.devicePixelRatio, 2);
+	renderer.setPixelRatio(sharpness);
 	renderer.toneMapping = THREE.NeutralToneMapping;
 
 	const scene = new THREE.Scene();
@@ -51,7 +56,7 @@ export const createStage = (canvas: HTMLCanvasElement, onFrame: (delta: number) 
 	room.dispose();
 	generator.dispose();
 	scene.environment = environment.texture;
-	scene.environmentIntensity = 0.5;
+	scene.environmentIntensity = night ? 0.58 : 0.5;
 
 	const key = new THREE.DirectionalLight('#ffffff', 1.25);
 	key.position.set(-3, 5, 6);
@@ -59,6 +64,16 @@ export const createStage = (canvas: HTMLCanvasElement, onFrame: (delta: number) 
 	rim.position.set(5, 3, -5);
 	const shadow = createShadow();
 	scene.add(key, rim, shadow);
+	if (night) {
+		// on a dark page the light comes from behind, so black products keep a bright edge
+		key.intensity = 0.85;
+		rim.color.set('#4d7dff');
+		rim.intensity = 7;
+		const edge = new THREE.DirectionalLight('#dfe9ff', 4.5);
+		edge.position.set(-6, 4, -4);
+		scene.add(edge);
+		shadow.visible = false;
+	}
 
 	const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 50);
 	camera.position.set(0, 2.2, 10.4);
@@ -77,11 +92,23 @@ export const createStage = (canvas: HTMLCanvasElement, onFrame: (delta: number) 
 	observer.observe(canvas);
 	resize();
 
+	// a device that can't keep up draws fewer pixels instead of fewer frames
+	let slowFrames = 0;
+	const keepSmooth = (delta: number) => {
+		if (sharpness <= 1) return;
+		slowFrames = delta > 0.026 ? slowFrames + 1 : Math.max(slowFrames - 1, 0);
+		if (slowFrames < 12) return;
+		slowFrames = 0;
+		sharpness = Math.max(sharpness - 0.5, 1);
+		renderer.setPixelRatio(sharpness);
+	};
+
 	let last = 0;
 	const draw = (time: number) => {
 		// a tab that slept does not jump ahead
 		const delta = Math.min((time - last) / 1000, 0.05);
 		last = time;
+		keepSmooth(delta);
 		onFrame(delta);
 		renderer.render(scene, camera);
 	};
@@ -100,6 +127,7 @@ export const createStage = (canvas: HTMLCanvasElement, onFrame: (delta: number) 
 				object.geometry.dispose();
 				(Array.isArray(object.material) ? object.material : [object.material]).forEach((material) => {
 					material.map?.dispose();
+					material.emissiveMap?.dispose();
 					material.dispose();
 				});
 			});

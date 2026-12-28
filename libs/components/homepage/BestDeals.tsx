@@ -1,88 +1,98 @@
-import React, { useState } from 'react';
+import React, { useMemo } from 'react';
 import Link from 'next/link';
 import { useQuery } from '@apollo/client';
-import { Box, Stack } from '@mui/material';
-import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
+import { useTranslation } from 'next-i18next/pages';
+import { Box, Button, Stack } from '@mui/material';
 import { GET_PRODUCTS } from '../../../apollo/user/query';
 import { Product } from '../../types/product/product';
-import { ProductsInquiry } from '../../types/product/product.input';
 import { Direction } from '../../enums/common.enum';
-import { T } from '../../types/common';
-import useLikeProduct from '../../hooks/useLikeProduct';
-import ProductCard from '../common/ProductCard';
+import { addToCart, getDiscountPercent, isDealOn } from '../../shop';
+import AppImage from '../common/AppImage';
 import CountdownTimer from '../common/CountdownTimer';
-import ProductCardSkeleton, { SkeletonList } from '../common/ProductCardSkeleton';
-import { useTranslation } from 'next-i18next/pages';
+import PriceTag, { useMoney } from '../common/PriceTag';
 import AnimatedTitle from '../common/AnimatedTitle';
 
-const BestDeals = ({ quickViewHandler }: { quickViewHandler: (product: Product) => void }) => {
+/** flash deals with an end date set by their seller. Without a running deal the section is not shown **/
+const BestDeals = () => {
 	const { t } = useTranslation('common');
-	const [input] = useState<ProductsInquiry>({
-		page: 1,
-		limit: 9,
-		sort: 'productRank',
-		direction: Direction.DESC,
-		search: { onSale: true },
-	});
-	const [products, setProducts] = useState<Product[]>([]);
+	const money = useMoney();
 
 	/** APOLLO REQUESTS **/
-	const { loading: getProductsLoading, refetch: getProductsRefetch } = useQuery(GET_PRODUCTS, {
+	const { data } = useQuery(GET_PRODUCTS, {
 		fetchPolicy: 'cache-and-network',
-		variables: { input: input },
-		notifyOnNetworkStatusChange: true,
-		onCompleted: (data: T) => setProducts(data?.getProducts?.list ?? []),
+		variables: {
+			input: {
+				page: 1,
+				limit: 40,
+				sort: 'productRank',
+				direction: Direction.DESC,
+				search: { onSale: true, inStock: true },
+			},
+		},
 	});
-	const likeProductHandler = useLikeProduct(() => getProductsRefetch({ input: input }));
-
-	const endsAt = products.find((ele) => ele.productDealEndsAt)?.productDealEndsAt;
-	if (!products.length && !getProductsLoading) return null;
+	const deals: Product[] = useMemo(
+		() =>
+			(data?.getProducts?.list ?? [])
+				.filter((ele: Product) => isDealOn(ele.productDealEndsAt))
+				.sort((a: Product, b: Product) => getDiscountPercent(b) - getDiscountPercent(a))
+				.slice(0, 5),
+		[data],
+	);
+	if (!deals.length) return null;
+	const [first, ...rest] = deals;
 
 	return (
-		<Stack className={'best-deals'}>
-			<Stack className={'container'}>
+		<Stack className={'best-deals'} component={'section'}>
+			<Box className={'container'}>
 				<Box className={'section-head'}>
-					<Box className={'left'}>
-						<AnimatedTitle text={t('Best Deals')} />
-						{endsAt && (
-							<>
-								<span className={'ends'}>{t('Deals ends in')}</span>
-								<CountdownTimer endsAt={endsAt} />
-							</>
-						)}
-					</Box>
-					<Link href={'/shop?sale=true'} className={'browse-link'}>
-						{t('Browse All Product')} <ArrowForwardRoundedIcon />
-					</Link>
+					<AnimatedTitle text={t('Deals on the clock')} />
+					<Link href={'/shop?onSale=true'}>{t('All deals')}</Link>
 				</Box>
-				{!products.length ? (
-					<Box className={'deals-grid'}>
-						<ProductCardSkeleton big />
-						<Box className={'small-grid'}>
-							<SkeletonList count={8} />
+				<Box className={'deals-grid'}>
+					<Box className={'deal-main'}>
+						<Link href={`/shop/detail?id=${first._id}`} className={'photo'}>
+							<AppImage
+								src={first.productImages[0]}
+								alt={first.productTitle}
+								sizes={'(max-width: 1199px) 90vw, 520px'}
+							/>
+						</Link>
+						<Box className={'text'}>
+							<Box className={'ends'}>
+								<span>{t('Ends in')}</span>
+								<CountdownTimer endsAt={first.productDealEndsAt} />
+							</Box>
+							<Link href={`/shop/detail?id=${first._id}`} className={'name'}>
+								{first.productTitle}
+							</Link>
+							<PriceTag price={first.productPrice} salePrice={first.productSalePrice} size="large" />
+							<p className={'save'}>
+								{t('You save {{amount}}', { amount: money(first.productPrice - (first.productSalePrice ?? 0)) })}
+							</p>
+							<Button
+								variant="contained"
+								onClick={(e) => addToCart(first, 1, undefined, e.currentTarget.closest('.deal-main'))}
+							>
+								{t('Add to cart')}
+							</Button>
 						</Box>
 					</Box>
-				) : (
-					<Box className={'deals-grid'}>
-						<ProductCard
-							product={products[0]}
-							big
-							likeProductHandler={likeProductHandler}
-							quickViewHandler={quickViewHandler}
-						/>
-						<Box className={'small-grid'}>
-							{products.slice(1, 9).map((product) => (
-								<ProductCard
-									key={product._id}
-									product={product}
-									likeProductHandler={likeProductHandler}
-									quickViewHandler={quickViewHandler}
-								/>
-							))}
-						</Box>
+					<Box className={'deal-list'}>
+						{rest.map((product) => (
+							<Link key={product._id} href={`/shop/detail?id=${product._id}`} className={'deal-row'}>
+								<span className={'photo'}>
+									<AppImage src={product.productImages[0]} alt={''} sizes={'120px'} />
+								</span>
+								<span className={'text'}>
+									<b>{product.productTitle}</b>
+									<PriceTag price={product.productPrice} salePrice={product.productSalePrice} />
+								</span>
+								<span className={'discount'}>-{getDiscountPercent(product)}%</span>
+							</Link>
+						))}
 					</Box>
-				)}
-			</Stack>
+				</Box>
+			</Box>
 		</Stack>
 	);
 };

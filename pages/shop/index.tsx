@@ -1,27 +1,29 @@
-import React, { ChangeEvent, useEffect, useState } from 'react';
+import React, { ChangeEvent, useEffect, useMemo, useState } from 'react';
 import { NextPage } from 'next';
 import { useRouter } from 'next/router';
 import { useQuery } from '@apollo/client';
 import { Box, Button, Drawer, IconButton, MenuItem, Pagination, Select, Stack } from '@mui/material';
 import TuneRoundedIcon from '@mui/icons-material/TuneRounded';
-import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
+import GridViewRoundedIcon from '@mui/icons-material/GridViewRounded';
+import ViewListRoundedIcon from '@mui/icons-material/ViewListRounded';
 import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
+import { useTranslation } from 'next-i18next/pages';
 import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
-import ShopFilter, { PRICE_MAX } from '../../libs/components/shop/ShopFilter';
+import ShopFilter from '../../libs/components/shop/ShopFilter';
 import { SkeletonList } from '../../libs/components/common/ProductCardSkeleton';
 import ProductCard from '../../libs/components/common/ProductCard';
 import QuickView from '../../libs/components/product/QuickView';
-import { GET_CATEGORIES, GET_PRODUCTS } from '../../apollo/user/query';
-import { Product } from '../../libs/types/product/product';
-import { ProductsInquiry } from '../../libs/types/product/product.input';
+import { useMoney } from '../../libs/components/common/PriceTag';
+import { GET_CATEGORIES, GET_PRODUCT_FACETS, GET_PRODUCTS } from '../../apollo/user/query';
+import { assistantVar } from '../../apollo/store';
+import { Product, ProductFacets } from '../../libs/types/product/product';
+import { PISearch, ProductsInquiry } from '../../libs/types/product/product.input';
 import { Category } from '../../libs/types/category/category';
-import { Direction } from '../../libs/enums/common.enum';
-import { T } from '../../libs/types/common';
+import { changeSearch, PRICE_LIMIT, readFilter, sortKeyOf, sortOptions, writeFilter } from '../../libs/shopFilter';
 import useLikeProduct from '../../libs/hooks/useLikeProduct';
 import useDeviceDetect from '../../libs/hooks/useDeviceDetect';
-import { useTranslation } from 'next-i18next/pages';
-import { useMoney } from '../../libs/components/common/PriceTag';
+import { productCount } from '../../libs/utils';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -29,165 +31,135 @@ export const getStaticProps = async ({ locale }: any) => ({
 	},
 });
 
-const sortOptions = [
-	{ label: 'Most Popular', sort: 'productRank', direction: Direction.DESC },
-	{ label: 'Newest', sort: 'createdAt', direction: Direction.DESC },
-	{ label: 'Price: Low to High', sort: 'productFinalPrice', direction: Direction.ASC },
-	{ label: 'Price: High to Low', sort: 'productFinalPrice', direction: Direction.DESC },
-	{ label: 'Top Rated', sort: 'productRating', direction: Direction.DESC },
-	{ label: 'Best Selling', sort: 'productSold', direction: Direction.DESC },
-];
+const LAYOUT_KEY = 'shopLayout';
+type ShopLayout = 'grid' | 'list';
 
-/** reads ?input= like nestar, plus the short links the top bar uses: ?category= ?text= ?sale= **/
-const readFilter = (query: T, initialInput: ProductsInquiry): ProductsInquiry => {
-	if (query.input) {
-		try {
-			return JSON.parse(query.input as string);
-		} catch (err) {
-			console.log('ERROR, readFilter:', err);
-		}
-	}
-	const search: ProductsInquiry['search'] = {};
-	if (query.category) search.categoryId = query.category as string;
-	if (query.text) search.text = query.text as string;
-	if (query.sale) search.onSale = true;
-	return { ...initialInput, search };
-};
-
-/** screen 07 Shop page **/
-const ShopList: NextPage = ({ initialInput, ...props }: any) => {
+/** product list with search, filters and sorting. The address is the only place that holds the choices **/
+const ShopList: NextPage = () => {
 	const { t } = useTranslation('common');
 	const router = useRouter();
-	const [searchFilter, setSearchFilter] = useState<ProductsInquiry>(readFilter(router.query, initialInput));
-	const [products, setProducts] = useState<Product[]>([]);
-	const [total, setTotal] = useState<number>(0);
-	const [searchText, setSearchText] = useState<string>('');
-	const [quickId, setQuickId] = useState<string>('');
-	const [filterOpen, setFilterOpen] = useState<boolean>(false);
 	const device = useDeviceDetect();
 	const money = useMoney();
+	const [layout, setLayout] = useState<ShopLayout>('grid');
+	const [quickId, setQuickId] = useState<string>('');
+	const [filterOpen, setFilterOpen] = useState<boolean>(false);
+	const filter: ProductsInquiry = useMemo(() => readFilter(router.query), [router.query]);
+	const { search } = filter;
 
 	/** APOLLO REQUESTS **/
 	const { data: getCategoriesData } = useQuery(GET_CATEGORIES, { fetchPolicy: 'cache-first' });
 	const categories: Category[] = getCategoriesData?.getCategories ?? [];
+	const category = categories.find((ele) => ele._id === search.categoryId);
 
-	const { loading: getProductsLoading, refetch: getProductsRefetch } = useQuery(GET_PRODUCTS, {
-		fetchPolicy: 'network-only',
-		variables: { input: searchFilter },
-		notifyOnNetworkStatusChange: true,
-		onCompleted: (data: T) => {
-			setProducts(data?.getProducts?.list ?? []);
-			setTotal(data?.getProducts?.metaCounter[0]?.total ?? 0);
-		},
+	const { data, previousData, loading, error, refetch } = useQuery(GET_PRODUCTS, {
+		// the cached list shows at once, so "back" from a product lands on the same spot
+		fetchPolicy: 'cache-and-network',
+		variables: { input: filter },
+		skip: !router.isReady,
 	});
-	const likeProductHandler = useLikeProduct(() => getProductsRefetch({ input: searchFilter }));
+	const { data: facetsData, previousData: previousFacets } = useQuery(GET_PRODUCT_FACETS, {
+		fetchPolicy: 'cache-and-network',
+		variables: { input: search },
+		skip: !router.isReady,
+	});
+	// the old list stays while a new one is on its way, so the page doesn't jump
+	const result = (data ?? previousData)?.getProducts;
+	const changing = loading && !data && !!previousData;
+	const products: Product[] = result?.list ?? [];
+	const total: number = result?.metaCounter?.[0]?.total ?? 0;
+	const facets: ProductFacets | undefined = (facetsData ?? previousFacets)?.getProductFacets;
+	const likeProductHandler = useLikeProduct(() => refetch());
+	const quickView = products.find((ele) => ele._id === quickId) ?? null;
 
 	/** LIFECYCLES **/
 	useEffect(() => {
-		if (!router.isReady) return;
-		const filter = readFilter(router.query, initialInput);
-		setSearchFilter(filter);
-		setSearchText(filter.search.text ?? '');
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [router.isReady, router.query]);
+		if (localStorage.getItem(LAYOUT_KEY) === 'list') setLayout('list');
+	}, []);
 
 	/** HANDLERS **/
-	const pushFilter = async (filter: ProductsInquiry) => {
-		await router.push(`/shop?input=${JSON.stringify(filter)}`, `/shop?input=${JSON.stringify(filter)}`, {
-			scroll: false,
-		});
-	};
+	const setFilter = (next: ProductsInquiry) => router.push(writeFilter(next), undefined, { scroll: false });
 
-	const paginationHandler = async (event: ChangeEvent<unknown>, value: number) => {
-		await pushFilter({ ...searchFilter, page: value });
+	const pageHandler = async (event: ChangeEvent<unknown>, value: number) => {
+		await setFilter({ ...filter, page: value });
 		window.scrollTo({ top: 0, behavior: 'smooth' });
 	};
 
-	const sortHandler = async (index: number) => {
-		const option = sortOptions[index];
-		await pushFilter({ ...searchFilter, page: 1, sort: option.sort, direction: option.direction });
+	const sortHandler = (key: string) => {
+		const option = sortOptions.find((ele) => ele.key === key) ?? sortOptions[0];
+		setFilter({ ...filter, page: 1, sort: option.sort, direction: option.direction });
 	};
 
-	const textHandler = async () => {
-		const text = searchText.trim();
-		const search = { ...searchFilter.search, text: text || undefined };
-		if (!text) delete search.text;
-		await pushFilter({ ...searchFilter, page: 1, search });
+	const layoutHandler = (value: ShopLayout) => {
+		localStorage.setItem(LAYOUT_KEY, value);
+		setLayout(value);
 	};
 
-	/** active filter chips: one chip per choice, a tap on it removes only that choice **/
-	const s = searchFilter.search;
-	const without = (key: keyof ProductsInquiry['search'], keep?: T) => {
-		const search: T = { ...s };
-		if (keep && keep.length) search[key] = keep;
-		else delete search[key];
-		return search;
-	};
-	const chips: { id: string; label: string; search: T }[] = [];
-	if (s.categoryId)
+	/** one chip per choice, a tap on it takes only that choice back **/
+	const chips: { id: string; label: string; patch: Partial<PISearch> }[] = [];
+	if (search.categoryId)
 		chips.push({
-			id: 'categoryId',
-			label: t(categories.find((ele) => ele._id === s.categoryId)?.categoryName ?? 'Category'),
-			search: without('categoryId'),
+			id: 'category',
+			label: t(category?.categoryName ?? 'Category'),
+			patch: { categoryId: undefined },
 		});
-	if (s.text) chips.push({ id: 'text', label: `"${s.text}"`, search: without('text') });
-	if (s.pricesRange)
+	if (search.text) chips.push({ id: 'text', label: `"${search.text}"`, patch: { text: undefined } });
+	if (search.pricesRange) {
+		const { start, end } = search.pricesRange;
+		const from = t('From {{price}}', { price: money(start) });
+		const to = t('Up to {{price}}', { price: money(end) });
 		chips.push({
-			id: 'pricesRange',
-			label: `${money(s.pricesRange.start)} - ${s.pricesRange.end >= PRICE_MAX ? `${money(PRICE_MAX)}+` : money(s.pricesRange.end)}`,
-			search: without('pricesRange'),
+			id: 'price',
+			label: end >= PRICE_LIMIT ? from : start ? `${money(start)} - ${money(end)}` : to,
+			patch: { pricesRange: undefined },
 		});
-	s.brandList?.forEach((brand) =>
+	}
+	search.brandList?.forEach((brand) =>
 		chips.push({
 			id: `brand-${brand}`,
 			label: brand,
-			search: without(
-				'brandList',
-				s.brandList?.filter((ele) => ele !== brand),
-			),
+			patch: { brandList: search.brandList?.filter((ele) => ele !== brand) },
 		}),
 	);
-	s.tagList?.forEach((tag) =>
-		chips.push({
-			id: `tag-${tag}`,
-			label: `#${t(tag)}`,
-			search: without(
-				'tagList',
-				s.tagList?.filter((ele) => ele !== tag),
-			),
-		}),
+	search.tagList?.forEach((tag) =>
+		chips.push({ id: `tag-${tag}`, label: t(tag), patch: { tagList: search.tagList?.filter((ele) => ele !== tag) } }),
 	);
-	s.labelList?.forEach((label) =>
+	search.labelList?.forEach((label) =>
 		chips.push({
 			id: `label-${label}`,
 			label: t(label),
-			search: without(
-				'labelList',
-				s.labelList?.filter((ele) => ele !== label),
-			),
+			patch: { labelList: search.labelList?.filter((ele) => ele !== label) },
 		}),
 	);
-	if (s.onSale) chips.push({ id: 'onSale', label: t('On sale'), search: without('onSale') });
-	if (s.inStock) chips.push({ id: 'inStock', label: t('In Stock'), search: without('inStock') });
-	if (s.minRating)
-		chips.push({ id: 'minRating', label: t('{{n}} Star Rating', { n: s.minRating }), search: without('minRating') });
+	if (search.onSale) chips.push({ id: 'onSale', label: t('On sale'), patch: { onSale: undefined } });
+	if (search.inStock) chips.push({ id: 'inStock', label: t('In Stock'), patch: { inStock: undefined } });
+	if (search.minRating)
+		chips.push({
+			id: 'rating',
+			label: t('{{n}} stars and up', { n: search.minRating }),
+			patch: { minRating: undefined },
+		});
 
-	const removeFilter = async (search: T) => {
-		await pushFilter({ ...searchFilter, page: 1, search });
-	};
-
-	const sortIndex = Math.max(
-		sortOptions.findIndex((ele) => ele.sort === searchFilter.sort && ele.direction === searchFilter.direction),
-		0,
-	);
-	const quickView = products.find((ele) => ele._id === quickId) ?? null;
+	const title = search.text
+		? t('Results for "{{text}}"', { text: search.text })
+		: category
+			? t(category.categoryName)
+			: search.onSale
+				? t('Deals')
+				: search.brandList?.length === 1
+					? search.brandList[0]
+					: t('All products');
+	const filterPanel = <ShopFilter filter={filter} facets={facets} setFilter={setFilter} />;
 
 	return (
 		<Stack className={'shop-page'}>
+			<Box className={'container shop-head'}>
+				<h1>{title}</h1>
+				<p aria-live={'polite'}>{result ? productCount(t, total) : ' '}</p>
+			</Box>
 			<Stack className={'container'}>
 				{device === 'mobile' ? (
 					<Drawer
-						anchor="left"
+						anchor="bottom"
 						open={filterOpen}
 						disablePortal
 						onClose={() => setFilterOpen(false)}
@@ -195,105 +167,140 @@ const ShopList: NextPage = ({ initialInput, ...props }: any) => {
 					>
 						<Box className={'drawer-head'}>
 							<strong>{t('Filters')}</strong>
-							<IconButton onClick={() => setFilterOpen(false)} aria-label={t('Close filters')}>
+							{chips.length > 0 && (
+								<button type="button" onClick={() => setFilter({ ...filter, page: 1, search: {} })}>
+									{t('Clear all')}
+								</button>
+							)}
+							<IconButton onClick={() => setFilterOpen(false)} aria-label={t('Close filters') as string}>
 								<CloseRoundedIcon />
 							</IconButton>
 						</Box>
-						<ShopFilter searchFilter={searchFilter} setFilter={pushFilter} />
+						{filterPanel}
 						<Button variant="contained" className={'drawer-done'} onClick={() => setFilterOpen(false)}>
-							{t('Show')} {total.toLocaleString('en-US')} {t('results')}
+							{t('Show {{n}} products', { n: total })}
 						</Button>
 					</Drawer>
 				) : (
-					<ShopFilter searchFilter={searchFilter} setFilter={pushFilter} />
+					filterPanel
 				)}
+
 				<Stack className={'shop-main'}>
 					<Box className={'shop-toolbar'}>
-						<Box className={'shop-search'}>
-							<input
-								value={searchText}
-								placeholder={t('Search for anything...')}
-								onChange={(e) => setSearchText(e.target.value)}
-								onKeyDown={(e) => {
-									if (e.key === 'Enter') textHandler();
-								}}
-							/>
-							<SearchRoundedIcon onClick={textHandler} />
-						</Box>
-						<Box className={'sort-by'}>
-							{device === 'mobile' && (
-								<Button
-									variant="outlined"
-									startIcon={<TuneRoundedIcon />}
-									onClick={() => setFilterOpen(true)}
-									className={'filter-btn'}
-								>
-									{t('Filters')}
-									{chips.length ? ` (${chips.length})` : ''}
-								</Button>
-							)}
-							<span>{t('Sort by:')}</span>
-							<Select size="small" value={sortIndex} onChange={(e) => sortHandler(Number(e.target.value))}>
-								{sortOptions.map((option, index) => (
-									<MenuItem key={option.label} value={index}>
-										{t(option.label)}
-									</MenuItem>
-								))}
-							</Select>
-						</Box>
-					</Box>
-
-					<Box className={'active-filters'}>
+						{device === 'mobile' && (
+							<Button
+								variant="outlined"
+								startIcon={<TuneRoundedIcon />}
+								onClick={() => setFilterOpen(true)}
+								className={'filter-btn'}
+							>
+								{chips.length ? t('Filters ({{n}})', { n: chips.length }) : t('Filters')}
+							</Button>
+						)}
 						<Box className={'chips'}>
-							<span className={'label'}>{t('Active Filters:')}</span>
-							{chips.length === 0 && <span className={'none'}>{t('None')}</span>}
 							{chips.map((chip) => (
 								<button
 									key={chip.id}
 									type="button"
 									className={'chip'}
 									aria-label={`${t('Remove')} ${chip.label}`}
-									onClick={() => removeFilter(chip.search)}
+									onClick={() => setFilter(changeSearch(filter, chip.patch))}
 								>
 									{chip.label}
 									<CloseRoundedIcon />
 								</button>
 							))}
 							{chips.length > 1 && (
-								<button type="button" className={'clear-filters'} onClick={() => removeFilter({})}>
+								<button
+									type="button"
+									className={'clear-filters'}
+									onClick={() => setFilter({ ...filter, page: 1, search: {} })}
+								>
 									{t('Clear all')}
 								</button>
 							)}
 						</Box>
-						<span className={'results'}>
-							<strong>{total.toLocaleString('en-US')}</strong> {t('Results found.')}
-						</span>
+						<Select
+							size="small"
+							className={'sort-select'}
+							value={sortKeyOf(filter)}
+							onChange={(e) => sortHandler(e.target.value)}
+							inputProps={{ 'aria-label': t('Sort by') as string }}
+							MenuProps={{ disableScrollLock: true }}
+						>
+							{sortOptions.map((option) => (
+								<MenuItem key={option.key} value={option.key}>
+									{t(option.label)}
+								</MenuItem>
+							))}
+						</Select>
+						<Box className={'layout-switch'} role={'group'} aria-label={t('View') as string}>
+							<button
+								type="button"
+								aria-label={t('Grid') as string}
+								aria-pressed={layout === 'grid'}
+								onClick={() => layoutHandler('grid')}
+							>
+								<GridViewRoundedIcon />
+							</button>
+							<button
+								type="button"
+								aria-label={t('List') as string}
+								aria-pressed={layout === 'list'}
+								onClick={() => layoutHandler('list')}
+							>
+								<ViewListRoundedIcon />
+							</button>
+						</Box>
 					</Box>
 
-					<Box className={`shop-grid ${getProductsLoading ? 'loading' : ''}`}>
-						{getProductsLoading && !products.length && <SkeletonList count={12} />}
-						{products.map((product) => (
+					<Box className={`shop-grid ${layout} ${changing ? 'loading' : ''}`} aria-busy={changing} key={layout}>
+						{!result && !error && <SkeletonList count={12} layout={layout} />}
+						{products.map((product, index) => (
 							<ProductCard
 								key={product._id}
 								product={product}
+								layout={layout}
+								priority={index < 4}
 								likeProductHandler={likeProductHandler}
 								quickViewHandler={(item) => setQuickId(item._id)}
 							/>
 						))}
 					</Box>
-					{!getProductsLoading && products.length === 0 && (
-						<div className={'no-data'}>
-							<img src="/img/icons/empty.svg" alt="" />
-							<p>{t('No products match these filters.')}</p>
-						</div>
+
+					{error && !products.length && (
+						<Box className={'shop-note'}>
+							<h2>{t('The products did not load')}</h2>
+							<p>{t('The shop did not answer. Check your connection and try again.')}</p>
+							<Button variant="contained" onClick={() => refetch()}>
+								{t('Try again')}
+							</Button>
+						</Box>
+					)}
+					{!loading && !!data && total === 0 && (
+						<Box className={'shop-note'}>
+							<h2>{t('Nothing matches all of that')}</h2>
+							<p>{t('Take back one of your choices, or tell the assistant what you are looking for.')}</p>
+							<Box className={'row'}>
+								<Button variant="contained" onClick={() => setFilter({ ...filter, page: 1, search: {} })}>
+									{t('Clear all filters')}
+								</Button>
+								<Button
+									variant="outlined"
+									onClick={() => assistantVar({ open: true, question: search.text || undefined })}
+								>
+									{t('Ask Clicon')}
+								</Button>
+							</Box>
+						</Box>
 					)}
 
-					{total > searchFilter.limit && (
+					{total > filter.limit && (
 						<Stack className={'pagination-box'}>
 							<Pagination
-								page={searchFilter.page}
-								count={Math.ceil(total / searchFilter.limit)}
-								onChange={paginationHandler}
+								page={filter.page}
+								count={Math.ceil(total / filter.limit)}
+								onChange={pageHandler}
 								shape="circular"
 								color="primary"
 							/>
@@ -304,16 +311,6 @@ const ShopList: NextPage = ({ initialInput, ...props }: any) => {
 			<QuickView product={quickView} onClose={() => setQuickId('')} likeProductHandler={likeProductHandler} />
 		</Stack>
 	);
-};
-
-ShopList.defaultProps = {
-	initialInput: {
-		page: 1,
-		limit: 24,
-		sort: 'productRank',
-		direction: Direction.DESC,
-		search: {},
-	},
 };
 
 export default withLayoutBasic(ShopList);

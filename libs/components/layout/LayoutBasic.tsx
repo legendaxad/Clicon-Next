@@ -25,27 +25,23 @@ const withLayoutBasic = (Component: any) => {
 			switch (router.pathname) {
 				case '/account/join':
 					title = router.query.tab === 'signup' ? 'Sign Up' : 'Sign In';
-					crumbs = [{ label: 'User Account' }, { label: title }];
+					crumbs = [{ label: title }];
 					break;
 				case '/account/forgot-password':
-					title = 'Forget Password';
-					crumbs = [{ label: 'User Account' }, { label: 'Sign In', href: '/account/join' }, { label: title }];
+					title = 'Forgot password';
+					crumbs = [{ label: 'Sign In', href: '/account/join' }, { label: title }];
 					break;
 				case '/account/reset-password':
 					title = 'Reset Password';
-					crumbs = [{ label: 'User Account' }, { label: 'Sign In', href: '/account/join' }, { label: title }];
+					crumbs = [{ label: 'Sign In', href: '/account/join' }, { label: title }];
 					break;
 				case '/account/verify-email':
 					title = 'Email Verification';
-					crumbs = [
-						{ label: 'User Account' },
-						{ label: 'Sign Up', href: '/account/join?tab=signup' },
-						{ label: title },
-					];
+					crumbs = [{ label: 'Sign Up', href: '/account/join?tab=signup' }, { label: title }];
 					break;
 				case '/shop':
 					title = 'Shop';
-					crumbs = [{ label: 'Shop', href: '/shop' }, { label: 'Shop Grid' }];
+					crumbs = [{ label: 'Shop' }];
 					break;
 				case '/store':
 					title = 'Store';
@@ -68,50 +64,51 @@ const withLayoutBasic = (Component: any) => {
 					crumbs = [{ label: 'Shopping Cart', href: '/cart' }, { label: 'Checkout' }];
 					break;
 				case '/checkout/success':
-					title = 'Order Placed';
+					title = 'Your order';
 					crumbs = [];
 					break;
 				case '/track-order':
 					title = 'Track Order';
-					crumbs = [{ label: 'Pages' }, { label: 'Track Order' }];
+					crumbs = [{ label: 'Track Order' }];
 					break;
 				case '/track-order/detail':
 					title = 'Track Order';
-					crumbs = [{ label: 'User Account' }, { label: 'Track Order', href: '/track-order' }, { label: 'Details' }];
+					crumbs = [{ label: 'Track Order', href: '/track-order' }, { label: 'Details' }];
 					break;
 				case '/mypage': {
 					const labels: { [key: string]: string } = {
-						dashboard: 'Dashboard',
 						orders: 'Order History',
 						order: 'Order Details',
-						cards: 'Cards & Address',
-						history: 'Browsing History',
+						points: 'Points',
+						alerts: 'Notifications',
+						cards: 'Addresses and cards',
+						history: 'Recently viewed',
 						following: 'Following',
-						settings: 'Setting',
+						settings: 'Settings',
 					};
-					title = labels[`${router.query.category ?? 'dashboard'}`] ?? 'Dashboard';
-					crumbs = [{ label: 'User Account' }, { label: 'Dashboard', href: '/mypage' }];
+					title = labels[`${router.query.category ?? 'dashboard'}`] ?? 'My Account';
+					crumbs = [{ label: 'My Account', href: '/mypage' }];
 					if (router.query.category === 'order') {
 						crumbs.push({ label: 'Order History', href: '/mypage?category=orders' });
 					}
-					if (title !== 'Dashboard') crumbs.push({ label: title });
+					if (title !== 'My Account') crumbs.push({ label: title });
 					break;
 				}
 				case '/blog':
-					title = 'Blog';
-					crumbs = [{ label: 'Pages' }, { label: 'Blog' }];
+					title = 'Stories';
+					crumbs = [{ label: 'Stories' }];
 					break;
 				case '/blog/detail':
-					title = 'Blog Details';
-					crumbs = [{ label: 'Pages' }, { label: 'Blog', href: '/blog' }, { label: 'Details' }];
+					title = 'Stories';
+					crumbs = [{ label: 'Stories', href: '/blog' }, { label: 'Details' }];
 					break;
 				case '/cs':
 					title = 'Customer Support';
-					crumbs = [{ label: 'Pages' }, { label: 'Customer Support' }];
+					crumbs = [{ label: 'Customer Support' }];
 					break;
 				case '/cs/faq':
 					title = 'FAQs';
-					crumbs = [{ label: 'Pages' }, { label: 'Customer Support', href: '/cs' }, { label: 'FAQs' }];
+					crumbs = [{ label: 'Customer Support', href: '/cs' }, { label: 'FAQs' }];
 					break;
 				case '/about':
 					title = 'About Us';
@@ -138,14 +135,14 @@ const withLayoutBasic = (Component: any) => {
 					<title>{`${t(memoizedValues.title)} | Clicon`}</title>
 					<meta name={'title'} content={`Clicon`} />
 				</Head>
-				<Stack id={device === 'mobile' ? 'mobile-wrap' : 'pc-wrap'}>
+				<Stack id={device === 'mobile' ? 'mobile-wrap' : 'pc-wrap'} suppressHydrationWarning>
 					<Stack id={'top'}>
 						<Top />
 					</Stack>
 
 					{memoizedValues.crumbs.length > 0 && <Breadcrumb items={memoizedValues.crumbs} />}
 
-					<Stack id={'main'}>
+					<Stack component={'main'} id={'main'}>
 						<Component {...props} />
 					</Stack>
 

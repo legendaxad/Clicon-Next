@@ -2,10 +2,9 @@ import React, { useEffect } from 'react';
 import { NextPage } from 'next';
 import { useRouter } from 'next/router';
 import { useQuery, useReactiveVar } from '@apollo/client';
-import { Box, Stack } from '@mui/material';
+import { Box, Skeleton, Stack } from '@mui/material';
 import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
-import useDeviceDetect from '../../libs/hooks/useDeviceDetect';
 import { GET_MY_PROFILE } from '../../apollo/user/query';
 import { userVar } from '../../apollo/store';
 import { getJwtToken } from '../../libs/auth';
@@ -17,6 +16,8 @@ import OrderDetail from '../../libs/components/mypage/OrderDetail';
 import CardsAddress from '../../libs/components/mypage/CardsAddress';
 import BrowsingHistory from '../../libs/components/mypage/BrowsingHistory';
 import Following from '../../libs/components/mypage/Following';
+import Points from '../../libs/components/mypage/Points';
+import Alerts from '../../libs/components/mypage/Alerts';
 import Settings from '../../libs/components/mypage/Settings';
 
 export const getStaticProps = async ({ locale }: any) => ({
@@ -25,10 +26,9 @@ export const getStaticProps = async ({ locale }: any) => ({
 	},
 });
 
-/** buyer dashboard: screens 27-34 under /mypage?category= **/
+/** the customer's account, one part per ?category= **/
 const MyPage: NextPage = () => {
 	const router = useRouter();
-	const device = useDeviceDetect();
 	const user = useReactiveVar(userVar);
 	const category = `${router.query.category ?? 'dashboard'}`;
 
@@ -51,17 +51,19 @@ const MyPage: NextPage = () => {
 	};
 
 	return (
-		<Stack className={`mypage ${device === 'mobile' ? 'mobile' : ''}`}>
-			<Stack className={'container'}>
+		<Stack className={'mypage'}>
+			<Box className={'container'}>
 				<MyPageMenu category={category} />
 				<Box className={'mypage-content'} key={category}>
-					{!profile ? (
-						<Box className={'mypage-box loading-box'} />
+					{!profile || !router.isReady ? (
+						<Skeleton variant="rounded" height={420} />
 					) : (
 						<>
-							{category === 'dashboard' && <Dashboard profile={profile} refetchProfile={refetchProfile} />}
+							{category === 'dashboard' && <Dashboard profile={profile} />}
 							{category === 'orders' && <OrderHistory />}
 							{category === 'order' && <OrderDetail orderId={`${router.query.orderId ?? ''}`} />}
+							{category === 'points' && <Points />}
+							{category === 'alerts' && <Alerts />}
 							{category === 'cards' && <CardsAddress profile={profile} refetchProfile={refetchProfile} />}
 							{category === 'following' && <Following />}
 							{category === 'history' && <BrowsingHistory />}
@@ -69,7 +71,7 @@ const MyPage: NextPage = () => {
 						</>
 					)}
 				</Box>
-			</Stack>
+			</Box>
 		</Stack>
 	);
 };

@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
 import { useQuery } from '@apollo/client';
 import { Box, Pagination } from '@mui/material';
+import { useTranslation } from 'next-i18next/pages';
 import { GET_VISITED } from '../../../apollo/user/query';
 import { Product } from '../../types/product/product';
 import useLikeProduct from '../../hooks/useLikeProduct';
 import ProductCard from '../common/ProductCard';
 import { SkeletonList } from '../common/ProductCardSkeleton';
-import { useTranslation } from 'next-i18next/pages';
 
-/** screen 33: products the member opened, newest first (View module) **/
+/** products the member opened, newest first **/
 const BrowsingHistory = () => {
 	const { t } = useTranslation('common');
 	const [searchFilter, setSearchFilter] = useState({ page: 1, limit: 12 });
@@ -23,36 +23,30 @@ const BrowsingHistory = () => {
 	const total: number = data?.getVisited?.metaCounter?.[0]?.total ?? 0;
 
 	return (
-		<Box className={'mypage-box'}>
-			<Box className={'box-title row'}>
-				<h4>{t('Browsing History')}</h4>
-				<span className={'muted'}>
-					{total} {t('products')}
-				</span>
+		<>
+			<Box className={'account-head'}>
+				<h1>{t('Recently viewed')}</h1>
 			</Box>
-			<Box className={'history-grid'}>
-				{loading && !products.length ? (
-					<SkeletonList count={8} />
-				) : products.length ? (
-					products.map((product) => (
+			{!loading && !products.length ? (
+				<p className={'box-empty'}>{t('Products you look at will show up here.')}</p>
+			) : (
+				<Box className={'products-grid'}>
+					{!products.length && <SkeletonList count={6} />}
+					{products.map((product) => (
 						<ProductCard key={product._id} product={product} likeProductHandler={likeProductHandler} />
-					))
-				) : (
-					<p className={'box-empty'}>{t('Products you look at will show up here.')}</p>
-				)}
-			</Box>
-			{total > searchFilter.limit && (
-				<Box className={'pagination-box'}>
-					<Pagination
-						count={Math.ceil(total / searchFilter.limit)}
-						page={searchFilter.page}
-						shape="circular"
-						color="primary"
-						onChange={(_, page) => setSearchFilter({ ...searchFilter, page })}
-					/>
+					))}
 				</Box>
 			)}
-		</Box>
+			{total > searchFilter.limit && (
+				<Pagination
+					className={'page-numbers'}
+					count={Math.ceil(total / searchFilter.limit)}
+					page={searchFilter.page}
+					color="primary"
+					onChange={(_, page) => setSearchFilter({ ...searchFilter, page })}
+				/>
+			)}
+		</>
 	);
 };
 

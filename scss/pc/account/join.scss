@@ -1,216 +1,140 @@
-/** SIGN IN, SIGN UP (screens 16, 19) **/
-#pc-wrap,
-#mobile-wrap,
-.sign-in-popup {
-	.join-page {
-		padding: 72px 0 100px 0;
-		&.mobile {
-			padding: 32px 0;
+/** SIGN IN, SIGN UP, PASSWORD AND EMAIL CODE **/
+@mixin auth-form {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+	@include auth-input-box;
+	.input-box .resend {
+		@include plain-button;
+		font-size: 14px;
+		font-weight: 500;
+		color: $accent;
+		&.wait {
+			color: $gray-500;
+			cursor: default;
+			font-variant-numeric: tabular-nums;
 		}
-		.container {
-			justify-content: center;
-		}
-		.auth-card {
-			width: 424px;
-			max-width: 100%;
-			background: $white;
-			border-radius: 4px;
-			box-shadow: $dropdown-shadow;
-			.auth-tabs {
-				display: flex;
-				border-bottom: 1px solid $gray-100;
-				button {
-					flex: 1;
-					height: 60px;
-					background: none;
-					border: none;
-					border-bottom: 3px solid transparent;
-					color: $gray-500;
-					font-size: 20px;
-					font-weight: 600;
-					cursor: pointer;
-					&.active {
-						color: $gray-900;
-						border-bottom-color: $primary;
-					}
-				}
-			}
-			.auth-body {
-				padding: 24px 32px 32px 32px;
-				display: flex;
-				flex-direction: column;
-				gap: 16px;
-			}
-			@include auth-input-box;
-			.check {
-				align-items: flex-start;
-				.MuiCheckbox-root {
-					padding-top: 0;
-					color: $primary;
-				}
-				span {
-					font-size: 14px;
-					color: $gray-700;
-				}
-				a {
-					color: $secondary-500;
-					cursor: pointer;
-				}
-			}
-			.submit {
-				height: 48px;
-				margin-top: 4px;
-				color: $fixed-white;
-				font-weight: 700;
-			}
-			.or {
-				color: $gray-500;
-				font-size: 14px;
-			}
-			.social {
-				position: relative;
-				height: 44px;
-				display: flex;
-				align-items: center;
-				justify-content: center;
-				background: $white;
-				border: 1px solid $gray-100;
-				border-radius: 2px;
-				font-size: 14px;
-				color: $gray-700;
-				cursor: pointer;
-				svg {
-					position: absolute;
-					left: 16px;
-					font-size: 20px;
-					color: $gray-900;
-					&.google {
-						color: #4285f4;
-					}
-				}
-				&:hover {
-					border-color: $gray-300;
-				}
-			}
-
-			/** FORGET, RESET PASSWORD, EMAIL VERIFICATION (screens 17, 18, 20) **/
-			&.single .auth-body {
-				padding: 32px;
-				gap: 20px;
-			}
-			.auth-head {
-				display: flex;
-				flex-direction: column;
-				gap: 12px;
-				text-align: center;
-				h3 {
-					font-size: 20px;
-					font-weight: 600;
-					color: $gray-900;
-				}
-				p {
-					font-size: 14px;
-					line-height: 20px;
-					color: $gray-600;
-					strong {
-						color: $gray-900;
-						font-weight: 600;
-					}
-				}
-			}
-			.input-box {
-				.resend {
-					font-size: 14px;
-					font-weight: 500;
-					color: $secondary-500;
-					cursor: pointer;
-					&.wait {
-						color: $gray-400;
-						cursor: default;
-						font-variant-numeric: tabular-nums;
-					}
-				}
-				input.code-input {
-					font-size: 20px;
-					letter-spacing: 10px;
-					font-weight: 600;
-					text-align: center;
-					&::placeholder {
-						letter-spacing: 6px;
-						font-weight: 400;
-					}
-				}
-			}
-			.auth-links {
-				display: flex;
-				flex-direction: column;
-				gap: 8px;
-				p {
-					font-size: 14px;
-					color: $gray-600;
-				}
-				a {
-					color: $secondary-500;
-					font-weight: 500;
-				}
-			}
-			.auth-foot {
-				padding: 20px 32px;
-				border-top: 1px solid $gray-100;
-				font-size: 14px;
-				line-height: 20px;
-				color: $gray-600;
-				a {
-					color: $secondary-500;
-					font-weight: 500;
-				}
-			}
-			.verified {
-				align-items: center;
-				.verified-icon {
-					font-size: 56px;
-					color: $success;
-					animation: heartPop 0.5s ease;
-				}
-				.submit {
-					width: 100%;
-				}
-			}
-		}
+	}
+	.input-box input.code-input {
+		height: 60px;
+		font-size: 24px;
+		font-weight: 600;
+		letter-spacing: 12px;
+		text-align: center;
+	}
+	.problem-text {
+		font-size: 14px;
+		color: $negative;
+	}
+	.submit {
+		height: 52px;
+		margin-top: 6px;
+		font-size: 16px;
 	}
 }
 
-/** HEADER SIGN IN POPUP (screen 03) **/
-.MuiPopover-paper.sign-in-popup {
-	margin-top: 12px;
-	border-radius: 4px;
-	box-shadow: $dropdown-shadow;
-	.join-page.popup {
-		padding: 0;
-		.auth-card {
-			width: 424px;
-			box-shadow: none;
+#pc-wrap .join-page,
+#mobile-wrap .join-page {
+	padding: 24px 0 $section;
+	.container {
+		display: grid;
+		grid-template-columns: 420px minmax(0, 1fr);
+		align-items: stretch;
+		gap: 100px;
+	}
+	.auth-body {
+		@include auth-form;
+		padding: 40px 0;
+	}
+	.auth-head {
+		margin-bottom: 14px;
+		h1 {
+			@include display(42px);
 		}
-		.auth-body {
-			padding: 32px;
-			gap: 16px;
+		p {
+			margin-top: 14px;
+			font-size: 16px;
+			line-height: 1.55;
+			color: $gray-600;
+			overflow-wrap: anywhere;
 		}
-		.popup-title {
-			font-size: 20px;
+		button {
+			@include plain-button;
 			font-weight: 600;
-			text-align: center;
-			color: $gray-900;
+			color: $accent;
 		}
-		.create {
-			height: 48px;
-			font-weight: 700;
-			border: 2px solid lighten($primary, 30%);
-			color: $primary;
-			&:hover {
-				border-color: $primary;
-				background: rgba($primary, 0.06);
-			}
+	}
+	.checks {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		.MuiFormControlLabel-label {
+			font-size: 15px;
+			color: $gray-700;
 		}
+	}
+	.auth-links {
+		display: flex;
+		gap: 24px;
+		a {
+			font-size: 15px;
+			font-weight: 500;
+			color: $accent;
+		}
+	}
+	.auth-side {
+		position: relative;
+		height: 600px;
+		padding: 44px;
+		border-radius: $radius-l;
+		background: $graphite;
+		overflow: hidden;
+		p {
+			@include display(56px);
+			max-width: 7em;
+			color: $fixed-white;
+		}
+		img {
+			position: absolute;
+			inset: auto 0 -4% auto;
+			width: 100%;
+			height: 72%;
+			object-fit: contain;
+			object-position: 60% 100%;
+		}
+	}
+}
+#mobile-wrap .join-page {
+	padding: 0 0 $section-mobile;
+	.container {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.auth-body {
+		padding: 20px 0;
+	}
+	.auth-head h1 {
+		font-size: 32px;
+	}
+	.auth-side {
+		display: none;
+	}
+}
+
+/** HEADER SIGN IN POPUP **/
+.MuiPopover-paper.sign-in-popup {
+	width: 380px;
+	margin-top: 12px;
+	border-radius: $radius-l;
+	box-shadow: $dropdown-shadow;
+	.auth-body {
+		@include auth-form;
+		padding: 28px;
+		h4 {
+			@include display(22px);
+		}
+	}
+	.create {
+		height: 44px;
 	}
 }
 
@@ -230,7 +154,7 @@
 	}
 }
 .MuiMenu-paper .verify-item {
-	color: $primary;
+	color: $accent;
 	font-weight: 600;
 	display: flex;
 	gap: 8px;
@@ -249,7 +173,7 @@
 	flex-direction: row;
 	width: 872px;
 	max-width: calc(100% - 48px);
-	border-radius: 4px;
+	border-radius: $radius-s;
 	overflow: hidden;
 	animation: fadeUp 0.45s ease;
 	.close {
@@ -282,7 +206,7 @@
 			color: $fixed-gray-900;
 			font-weight: 700;
 			font-size: 16px;
-			border-radius: 2px;
+			border-radius: $radius-s;
 			animation: float 3s ease-in-out infinite;
 		}
 	}
@@ -295,7 +219,7 @@
 		.eyebrow {
 			font-size: 14px;
 			font-weight: 600;
-			color: $secondary-500;
+			color: $accent;
 			text-transform: uppercase;
 			letter-spacing: 1px;
 		}
@@ -315,7 +239,7 @@
 			color: $gray-600;
 		}
 		.dont-show .MuiCheckbox-root {
-			color: $primary;
+			color: $accent;
 		}
 	}
 }
@@ -327,7 +251,7 @@
 	gap: 8px;
 	padding: 8px;
 	background: $white;
-	border-radius: 4px;
+	border-radius: $radius-s;
 	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 	input {
 		flex: 1;
@@ -359,12 +283,12 @@
 		color: $gray-700;
 		animation: fadeIn 0.4s ease;
 		svg {
-			color: $success;
+			color: $positive;
 			font-size: 28px;
 			animation: heartPop 0.5s ease;
 		}
 		strong {
-			color: $primary;
+			color: $accent;
 			font-weight: 700;
 		}
 	}

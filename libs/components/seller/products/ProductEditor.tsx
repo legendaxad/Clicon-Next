@@ -21,17 +21,18 @@ import StarRoundedIcon from '@mui/icons-material/StarRounded';
 import StarOutlineRoundedIcon from '@mui/icons-material/StarOutlineRounded';
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
-import { GET_CATEGORIES, GET_SELLER_PRODUCT } from '../../../../apollo/user/query';
+import { GET_BRANDS, GET_CATEGORIES, GET_PRODUCT_FACETS, GET_SELLER_PRODUCT } from '../../../../apollo/user/query';
 import { CREATE_PRODUCT, IMAGES_UPLOADER, UPDATE_PRODUCT } from '../../../../apollo/user/mutation';
 import { userVar } from '../../../../apollo/store';
 import { Category } from '../../../types/category/category';
+import { Brand } from '../../../types/brand/brand';
+import { FacetCount } from '../../../types/product/product';
 import { ProductInput, ProductOptionInput, ProductSpecInput } from '../../../types/product/product.input';
 import { ProductLabel, ProductOptionGroup } from '../../../enums/product.enum';
 import { MemberStatus } from '../../../enums/member.enum';
 import { getImageUrl } from '../../../utils';
 import { Messages } from '../../../config';
 import { sweetErrorHandling, sweetMixinErrorAlert, sweetTopSmallSuccessAlert } from '../../../sweetAlert';
-import { popularBrands, popularTags } from '../../shop/ShopFilter';
 import { useTranslation } from 'next-i18next/pages';
 
 const MAX_IMAGES = 10;
@@ -76,6 +77,9 @@ const ProductEditor = ({ productId }: { productId?: string }) => {
 	/** APOLLO REQUESTS **/
 	const { data: getCategoriesData } = useQuery(GET_CATEGORIES, { fetchPolicy: 'cache-first' });
 	const categories: Category[] = getCategoriesData?.getCategories ?? [];
+	// names and tags the shop already uses, so one brand doesn't end up under two spellings
+	const { data: brandsData } = useQuery(GET_BRANDS, { fetchPolicy: 'cache-first' });
+	const { data: facetsData } = useQuery(GET_PRODUCT_FACETS, { fetchPolicy: 'cache-first', variables: { input: {} } });
 	const { loading: productLoading, data: getSellerProductData } = useQuery(GET_SELLER_PRODUCT, {
 		fetchPolicy: 'network-only',
 		variables: { input: productId },
@@ -258,7 +262,7 @@ const ProductEditor = ({ productId }: { productId?: string }) => {
 							/>
 							<Autocomplete
 								freeSolo
-								options={popularBrands}
+								options={(brandsData?.getBrands ?? []).map((ele: Brand) => ele.brandName)}
 								value={form.productBrand}
 								onInputChange={(e, value) => changeHandler('productBrand', value)}
 								renderInput={(params) => <TextField {...params} label={t('Brand')} />}
@@ -291,7 +295,7 @@ const ProductEditor = ({ productId }: { productId?: string }) => {
 							<Autocomplete
 								multiple
 								freeSolo
-								options={popularTags}
+								options={(facetsData?.getProductFacets?.tags ?? []).map((ele: FacetCount) => ele.key)}
 								value={form.productTags ?? []}
 								onChange={(e, value) => changeHandler('productTags', (value as string[]).slice(0, 15))}
 								renderInput={(params) => (

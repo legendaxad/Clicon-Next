@@ -1,4 +1,5 @@
 import type { NextRouter } from 'next/router';
+import type { TFunction } from 'i18next';
 import { REACT_APP_API_URL } from './config';
 import { storeThemeVar } from '../apollo/store';
 
@@ -24,3 +25,7 @@ export const changeStoreTheme = (mode: 'light' | 'dark') => {
 	localStorage.setItem('storeTheme', mode);
 	storeThemeVar({ mode });
 };
+
+/** "1 product", "12 products": one text for one, another for the rest **/
+export const productCount = (t: TFunction, n: number): string =>
+	n === 1 ? t('1 product') : t('{{n}} products', { n });

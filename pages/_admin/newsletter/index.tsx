@@ -32,7 +32,12 @@ export const getStaticProps = async ({ locale }: any) => ({
 	},
 });
 
-const AdminNewsletter: NextPage = ({ initialInquiry, ...props }: any) => {
+const initialInquiry: OrdinaryInquiry = {
+	page: 1,
+	limit: 10,
+};
+
+const AdminNewsletter: NextPage = () => {
 	const { t } = useTranslation('common');
 	const [newslettersInquiry, setNewslettersInquiry] = useState<OrdinaryInquiry>(initialInquiry);
 	const [newsletters, setNewsletters] = useState<Newsletter[]>([]);
@@ -139,13 +144,6 @@ const AdminNewsletter: NextPage = ({ initialInquiry, ...props }: any) => {
 			</Stack>
 		</Stack>
 	);
-};
-
-AdminNewsletter.defaultProps = {
-	initialInquiry: {
-		page: 1,
-		limit: 10,
-	},
 };
 
 export default withAdminLayout(AdminNewsletter, 'Newsletter');

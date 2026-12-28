@@ -6,6 +6,7 @@ import Inventory2OutlinedIcon from '@mui/icons-material/Inventory2Outlined';
 import ReceiptLongOutlinedIcon from '@mui/icons-material/ReceiptLongOutlined';
 import CategoryOutlinedIcon from '@mui/icons-material/CategoryOutlined';
 import LocalOfferOutlinedIcon from '@mui/icons-material/LocalOfferOutlined';
+import SellOutlinedIcon from '@mui/icons-material/SellOutlined';
 import StarOutlineRoundedIcon from '@mui/icons-material/StarOutlineRounded';
 import ArticleOutlinedIcon from '@mui/icons-material/ArticleOutlined';
 import HelpOutlineRoundedIcon from '@mui/icons-material/HelpOutlineRounded';
@@ -19,6 +20,7 @@ export const adminMenu: PanelMenuItem[] = [
 	{ label: 'Products', href: '/_admin/products', icon: <Inventory2OutlinedIcon />, ready: true },
 	{ label: 'Orders', href: '/_admin/orders', icon: <ReceiptLongOutlinedIcon />, ready: true },
 	{ label: 'Categories', href: '/_admin/categories', icon: <CategoryOutlinedIcon />, ready: true },
+	{ label: 'Brands', href: '/_admin/brands', icon: <SellOutlinedIcon />, ready: true },
 	{ label: 'Coupons', href: '/_admin/coupons', icon: <LocalOfferOutlinedIcon />, ready: true },
 	{ label: 'Reviews', href: '/_admin/reviews', icon: <StarOutlineRoundedIcon />, ready: true },
 	{ label: 'Blog', href: '/_admin/blog', icon: <ArticleOutlinedIcon />, ready: true },

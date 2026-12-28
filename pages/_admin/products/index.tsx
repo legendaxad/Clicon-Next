@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import type { NextPage } from 'next';
+import { useRouter } from 'next/router';
 import { useMutation, useQuery } from '@apollo/client';
 import {
 	Box,
@@ -43,14 +44,24 @@ const sortOptions = [
 	{ value: 'productStock', label: 'Lowest stock' },
 ];
 
-const AdminProducts: NextPage = ({ initialInquiry, ...props }: any) => {
+const initialInquiry: AllProductsInquiry = {
+	page: 1,
+	limit: 10,
+	sort: 'createdAt',
+	direction: Direction.DESC,
+	search: {},
+};
+
+const AdminProducts: NextPage = () => {
 	const { t } = useTranslation('common');
+	const router = useRouter();
 	const [productsInquiry, setProductsInquiry] = useState<AllProductsInquiry>(initialInquiry);
 	const [products, setProducts] = useState<Product[]>([]);
 	const [productsTotal, setProductsTotal] = useState<number>(0);
 	const [categories, setCategories] = useState<Category[]>([]);
 	const [statusTab, setStatusTab] = useState<string>('ALL');
 	const [searchText, setSearchText] = useState<string>('');
+	const [ready, setReady] = useState<boolean>(false);
 
 	/** APOLLO REQUESTS **/
 	const [updateProductByAdmin] = useMutation(UPDATE_PRODUCT_BY_ADMIN);
@@ -59,6 +70,7 @@ const AdminProducts: NextPage = ({ initialInquiry, ...props }: any) => {
 	const { loading, refetch: getAllProductsRefetch } = useQuery(GET_ALL_PRODUCTS_BY_ADMIN, {
 		fetchPolicy: 'network-only',
 		variables: { input: productsInquiry },
+		skip: !ready,
 		notifyOnNetworkStatusChange: true,
 		onCompleted: (data: T) => {
 			setProducts(data?.getAllProductsByAdmin?.list ?? []);
@@ -72,6 +84,17 @@ const AdminProducts: NextPage = ({ initialInquiry, ...props }: any) => {
 	});
 
 	/** LIFECYCLES **/
+	useEffect(() => {
+		// the search box in the top bar brings its text along
+		if (!router.isReady) return;
+		const text = `${router.query.text ?? ''}`.trim();
+		if (text) {
+			setSearchText(text);
+			setProductsInquiry((prev) => ({ ...prev, page: 1, search: { ...prev.search, text } }));
+		}
+		setReady(true);
+	}, [router.isReady, router.query.text]);
+
 	useEffect(() => {
 		const timer = setTimeout(() => {
 			setProductsInquiry((prev) => {
@@ -215,7 +238,7 @@ const AdminProducts: NextPage = ({ initialInquiry, ...props }: any) => {
 					</Box>
 				</Box>
 
-				<Box className={loading ? 'loading' : ''}>
+				<Box className={loading || !ready ? 'loading' : ''}>
 					<AdminProductList
 						products={products}
 						updateProductHandler={updateProductHandler}
@@ -235,16 +258,6 @@ const AdminProducts: NextPage = ({ initialInquiry, ...props }: any) => {
 			</Stack>
 		</Stack>
 	);
-};
-
-AdminProducts.defaultProps = {
-	initialInquiry: {
-		page: 1,
-		limit: 10,
-		sort: 'createdAt',
-		direction: Direction.DESC,
-		search: {},
-	},
 };
 
 export default withAdminLayout(AdminProducts, 'Products');

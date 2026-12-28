@@ -49,14 +49,7 @@ export const GET_MY_PROFILE = gql`
 			memberShippingAddress {
 				${ADDRESS_FIELDS}
 			}
-			memberCards {
-				_id
-				cardBrand
-				cardLast4
-				cardName
-				cardExpiry
-				createdAt
-			}
+			memberPoints
 		}
 	}
 `;
@@ -136,7 +129,7 @@ export const GET_CATEGORIES = gql`
  *         PRODUCT        *
  *************************/
 
-const PRODUCT_CARD_FIELDS = `
+export const PRODUCT_CARD_FIELDS = `
 	_id
 	productStatus
 	productTitle
@@ -220,6 +213,67 @@ export const GET_PRODUCTS_BY_IDS = gql`
 				specName
 				specValue
 			}
+		}
+	}
+`;
+
+/** how many products every filter would leave, counted from the real catalog **/
+export const GET_PRODUCT_FACETS = gql`
+	query GetProductFacets($input: PISearch!) {
+		getProductFacets(input: $input) {
+			categories {
+				key
+				name
+				count
+			}
+			brands {
+				key
+				count
+			}
+			tags {
+				key
+				count
+			}
+			ratings {
+				key
+				count
+			}
+			minPrice
+			maxPrice
+			inStock
+			onSale
+		}
+	}
+`;
+
+export const GET_RECOMMENDED_PRODUCTS = gql`
+	query GetRecommendedProducts($input: RecommendInquiry!) {
+		getRecommendedProducts(input: $input) {
+			personal
+			list {
+				${PRODUCT_CARD_FIELDS}
+			}
+		}
+	}
+`;
+
+export const GET_BOUGHT_TOGETHER = gql`
+	query GetBoughtTogether($input: String!) {
+		getBoughtTogether(productId: $input) {
+			${PRODUCT_CARD_FIELDS}
+		}
+	}
+`;
+
+export const GET_BRANDS = gql`
+	query GetBrands {
+		getBrands {
+			_id
+			brandName
+			brandLogo
+			brandDesc
+			brandFeatured
+			brandProducts
 		}
 	}
 `;
@@ -357,6 +411,10 @@ export const ORDER_FIELDS = `
 	orderShipping
 	orderTotal
 	orderCoupon
+	orderPoints
+	orderPointsDiscount
+	shippingMethod
+	paidAt
 	orderNote
 	expectedAt
 	deliveredAt
@@ -408,6 +466,17 @@ export const GET_CART_SUMMARY = gql`
 			subtotal
 			discount
 			shipping
+			shippingMethod
+			shippingOptions {
+				shippingMethod
+				shippingFee
+				shippingFreeFrom
+				shippingDays
+				expectedAt
+			}
+			pointsUsable
+			pointsUsed
+			pointsDiscount
 			total
 			sellerCount
 			couponCode
@@ -438,9 +507,52 @@ export const GET_ORDER_GROUP = gql`
 		getOrderGroup(orderGroupCode: $input) {
 			orderGroupCode
 			groupTotal
+			paymentUrl
 			createdAt
 			orders {
 				${ORDER_FIELDS}
+			}
+		}
+	}
+`;
+
+/** a payment method is only offered when the server says it is connected **/
+export const GET_PAYMENT_OPTIONS = gql`
+	query GetPaymentOptions {
+		getPaymentOptions {
+			paymentMethod
+			paymentAvailable
+		}
+	}
+`;
+
+export const GET_MY_CARDS = gql`
+	query GetMyCards {
+		getMyCards {
+			_id
+			cardBrand
+			cardLast4
+			cardName
+			cardExpiry
+		}
+	}
+`;
+
+export const GET_MY_POINTS = gql`
+	query GetMyPoints($input: OrdinaryInquiry!) {
+		getMyPoints(input: $input) {
+			memberPoints
+			pointsValue
+			list {
+				_id
+				pointType
+				pointAmount
+				orderId
+				orderCode
+				createdAt
+			}
+			metaCounter {
+				total
 			}
 		}
 	}
@@ -547,6 +659,27 @@ export const GET_PRODUCT_REVIEWS = gql`
 			ratingCounts {
 				rating
 				count
+			}
+		}
+	}
+`;
+
+export const GET_LATEST_REVIEWS = gql`
+	query GetLatestReviews($input: Int!) {
+		getLatestReviews(limit: $input) {
+			_id
+			reviewRating
+			reviewContent
+			productId
+			createdAt
+			memberData {
+				_id
+				memberFullName
+			}
+			productData {
+				_id
+				productTitle
+				productImages
 			}
 		}
 	}
@@ -709,6 +842,26 @@ export const GET_SELLER_DASHBOARD = gql`
 				productImage
 				productStock
 			}
+			customers
+			returningCustomers
+			outOfStockProducts
+			topCustomers {
+				_id
+				memberFullName
+				memberImage
+				orders
+				revenue
+			}
+			recentOrders {
+				_id
+				orderCode
+				orderStatus
+				paymentStatus
+				buyerName
+				items
+				orderTotal
+				createdAt
+			}
 		}
 	}
 `;
@@ -812,6 +965,68 @@ export const GET_MY_FOLLOWER_STATS = gql`
 				date
 				count
 			}
+		}
+	}
+`;
+
+/**************************
+ *  ALERT, NOTIFICATION   *
+ *************************/
+
+export const GET_MY_ALERTS = gql`
+	query GetMyAlerts {
+		getMyAlerts {
+			_id
+			alertType
+			alertPrice
+			productId
+			createdAt
+			productData {
+				_id
+				productTitle
+				productBrand
+				productImages
+				productPrice
+				productSalePrice
+				productStock
+			}
+		}
+	}
+`;
+
+export const GET_MY_NOTIFICATIONS = gql`
+	query GetMyNotifications($input: OrdinaryInquiry!) {
+		getMyNotifications(input: $input) {
+			list {
+				_id
+				notificationType
+				notificationStatus
+				notificationTitle
+				notificationImage
+				notificationPrice
+				orderStatus
+				productId
+				orderId
+				createdAt
+			}
+			metaCounter {
+				total
+			}
+			waitCounter {
+				total
+			}
+		}
+	}
+`;
+
+/**************************
+ *       ASSISTANT        *
+ *************************/
+
+export const GET_ASSISTANT_STATUS = gql`
+	query GetAssistantStatus {
+		getAssistantStatus {
+			enabled
 		}
 	}
 `;

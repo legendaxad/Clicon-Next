@@ -1,695 +1,525 @@
-/** BUYER DASHBOARD /mypage (screens 27-34) **/
+/** MY ACCOUNT /mypage: a plain list on the left, one part at a time on the right **/
 #pc-wrap .mypage,
 #mobile-wrap .mypage {
-	padding: 40px 0 72px 0;
+	padding: 24px 0 $section;
 	> .container {
-		flex-direction: row;
+		display: grid;
+		grid-template-columns: 200px minmax(0, 1fr);
 		align-items: flex-start;
-		gap: 24px;
+		gap: 80px;
 	}
 
 	.mypage-menu {
-		width: 264px;
-		flex-shrink: 0;
 		position: sticky;
-		top: 112px;
-		padding: 16px 0;
-		background: $white;
-		border-radius: 4px;
-		box-shadow: $dropdown-shadow;
-		.menu-item {
-			width: 100%;
-			height: 40px;
-			display: flex;
-			align-items: center;
-			gap: 12px;
-			padding: 0 24px;
-			border: none;
-			background: none;
+		top: 160px;
+		display: flex;
+		flex-direction: column;
+		a,
+		button {
+			@include plain-button;
+			padding: 9px 0;
+			text-align: left;
+			font-size: 15px;
 			color: $gray-600;
-			font-size: 14px;
-			cursor: pointer;
-			transition:
-				background 0.2s ease,
-				color 0.2s ease;
-			svg {
-				font-size: 20px;
-			}
-			&:hover {
-				background: $gray-50;
+			transition: color $fast ease;
+			&:hover,
+			&.active {
 				color: $gray-900;
 			}
 			&.active {
-				background: $primary;
-				color: $fixed-white;
 				font-weight: 600;
 			}
 		}
 	}
 
 	.mypage-content {
-		flex: 1;
 		min-width: 0;
 		display: flex;
 		flex-direction: column;
-		gap: 24px;
-		animation: fadeUp 0.35s ease both;
-	}
-
-	.mypage-box {
-		background: $white;
-		border: 1px solid $gray-100;
-		border-radius: 4px;
-		&.loading-box {
-			height: 420px;
-			background: linear-gradient(90deg, $gray-50 25%, $white 50%, $gray-50 75%);
-			background-size: 200% 100%;
-			animation: shimmer 1.4s infinite;
-		}
-		.box-title {
-			padding: 16px 24px;
-			border-bottom: 1px solid $gray-100;
-			font-size: 14px;
-			font-weight: 500;
-			text-transform: uppercase;
-			color: $gray-900;
-			&.row {
-				display: flex;
-				align-items: center;
-				justify-content: space-between;
-				gap: 16px;
-				h4 {
-					font-size: 14px;
-					font-weight: 500;
-				}
-				a {
-					display: inline-flex;
-					align-items: center;
-					gap: 6px;
-					color: $primary;
-					font-size: 14px;
-					font-weight: 600;
-					text-transform: none;
-					cursor: pointer;
-					svg {
-						font-size: 18px;
-						transition: transform 0.2s ease;
-					}
-					&:hover svg {
-						transform: translateX(3px);
-					}
-				}
-				.back {
-					color: $gray-900;
-					text-transform: uppercase;
-					font-weight: 500;
-				}
-				.muted {
-					color: $gray-500;
-					font-size: 13px;
-					text-transform: none;
-				}
-			}
-		}
-		.box-body {
-			padding: 20px 24px 24px;
-			display: flex;
-			flex-direction: column;
-			gap: 10px;
-			font-size: 14px;
-			color: $gray-600;
-			strong {
-				color: $gray-900;
-				font-weight: 600;
-			}
-			span {
-				color: $gray-900;
-			}
-			.line {
-				line-height: 20px;
-			}
-			.empty {
-				color: $gray-400;
-			}
-			.outline-btn {
-				align-self: flex-start;
-				margin-top: 8px;
-				height: 44px;
-				padding: 0 24px;
-				border: 2px solid rgba($secondary-500, 0.3);
-				color: $secondary-500;
-				font-weight: 700;
-				&:hover {
-					border-color: $secondary-500;
-					background: rgba($secondary-500, 0.05);
-				}
-			}
-		}
-		.box-empty {
-			padding: 32px 24px;
-			text-align: center;
-			color: $gray-400;
-			font-size: 14px;
-			width: 100%;
-		}
-		.pagination-box {
-			display: flex;
-			justify-content: center;
-			padding: 20px 0 24px;
+		gap: 40px;
+		> .page-numbers {
+			margin: 0 auto;
 		}
 	}
-
-	/** 27 DASHBOARD **/
-	.mypage-dashboard {
-		display: flex;
-		flex-direction: column;
-		gap: 24px;
-		.hello {
-			h2 {
-				font-size: 20px;
-				font-weight: 600;
-				margin-bottom: 12px;
+	.account-head {
+		h1 {
+			@include display(40px);
+		}
+		&.hello {
+			display: flex;
+			align-items: center;
+			gap: 20px;
+			.MuiAvatar-root {
+				width: 72px;
+				height: 72px;
 			}
 			p {
-				max-width: 424px;
-				font-size: 14px;
-				line-height: 20px;
-				color: $gray-700;
-				a {
-					color: $secondary-500;
-					font-weight: 500;
-					cursor: pointer;
-				}
+				margin-top: 6px;
+				font-size: 15px;
+				color: $gray-600;
+			}
+			a {
+				margin-left: 12px;
+				font-weight: 600;
+				color: $accent;
 			}
 		}
-		.dash-row {
-			display: grid;
-			grid-template-columns: 1fr 1fr 312px;
-			gap: 24px;
-		}
-		.account-box .who {
+	}
+	.account-part {
+		display: flex;
+		flex-direction: column;
+		h2 {
+			margin-bottom: 14px;
 			display: flex;
-			align-items: center;
-			gap: 16px;
-			margin-bottom: 6px;
-			> div {
-				display: flex;
-				flex-direction: column;
-				gap: 4px;
-				span {
-					color: $gray-600;
-				}
-			}
-		}
-		.verify-link {
-			margin-left: 8px;
-			color: $primary;
+			align-items: baseline;
+			justify-content: space-between;
+			font-size: 21px;
 			font-weight: 600;
-		}
-		.stat-boxes {
-			display: flex;
-			flex-direction: column;
-			gap: 16px;
-			.stat-box {
-				flex: 1;
-				display: flex;
-				align-items: center;
-				gap: 16px;
-				padding: 16px;
-				border-radius: 4px;
-				transition: transform 0.2s ease;
-				&:hover {
-					transform: translateX(4px);
-				}
-				.stat-icon {
-					width: 56px;
-					height: 56px;
-					display: flex;
-					align-items: center;
-					justify-content: center;
-					background: $white;
-					border-radius: 2px;
-					svg {
-						font-size: 28px;
-					}
-				}
-				strong {
-					display: block;
-					font-size: 20px;
-					font-weight: 600;
-					color: $gray-900;
-				}
-				span {
-					font-size: 14px;
-					color: $gray-700;
-				}
-				&.total {
-					background: #eaf6fe;
-					color: $fixed-gray-900;
-					svg {
-						color: $secondary-500;
-					}
-				}
-				&.pending {
-					background: #fff3eb;
-					color: $fixed-gray-900;
-					svg {
-						color: $primary;
-					}
-				}
-				&.completed {
-					background: #eaf7e9;
-					color: $fixed-gray-900;
-					svg {
-						color: $success;
-					}
-				}
+			a {
+				font-size: 15px;
+				font-weight: 600;
+				color: $accent;
 			}
+		}
+	}
+	.box-empty {
+		padding: 20px 0;
+		font-size: 15px;
+		line-height: 1.55;
+		color: $gray-600;
+		border-top: 1px solid $gray-100;
+		a {
+			font-weight: 600;
+			color: $accent;
+		}
+	}
+	.back-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		width: fit-content;
+		font-size: 15px;
+		color: $gray-600;
+		svg {
+			font-size: 18px;
+		}
+		&:hover {
+			color: $gray-900;
 		}
 	}
 
-	.cards-row {
+	/** overview **/
+	.next-order {
+		padding: 28px;
 		display: flex;
-		gap: 24px;
-		padding: 24px;
-		&.wrap {
-			flex-wrap: wrap;
-		}
-	}
-	.history-grid {
-		display: grid;
-		grid-template-columns: repeat(4, 1fr);
-		gap: 16px;
-		padding: 24px;
-	}
-	/** following: one card per store with its newest products **/
-	.following-list {
-		display: flex;
-		flex-direction: column;
-		gap: 20px;
-		padding: 24px;
-	}
-	.follow-card {
-		border: 1px solid $gray-100;
-		border-radius: 4px;
-		overflow: hidden;
-		.follow-head {
-			display: flex;
-			align-items: center;
-			justify-content: space-between;
-			gap: 16px;
-			padding: 16px 20px;
-			background: $gray-50;
-			border-bottom: 1px solid $gray-100;
-		}
-		.store-name {
-			display: flex;
-			align-items: center;
-			gap: 12px;
-			min-width: 0;
-			white-space: normal;
-			.MuiAvatar-root {
-				width: 48px;
-				height: 48px;
-				font-weight: 700;
-				color: $fixed-white;
-				background: $primary;
-			}
-			span {
-				display: flex;
-				flex-direction: column;
-				gap: 2px;
-				min-width: 0;
-			}
-			strong {
-				font-size: 16px;
-				font-weight: 600;
-				color: $gray-900;
-			}
-			em {
-				font-style: normal;
-				font-size: 13px;
-				color: $gray-500;
-			}
-			&:hover strong {
-				color: $primary;
-			}
-		}
-		.follow-actions {
-			display: flex;
-			align-items: center;
-			gap: 12px;
-			flex-shrink: 0;
-		}
-		.visit-btn {
-			color: $secondary-500;
-			font-weight: 600;
-		}
-		.follow-products {
-			display: grid;
-			grid-template-columns: repeat(4, minmax(0, 1fr));
-			gap: 16px;
-			padding: 20px;
-		}
-	}
-	.following-empty {
-		display: flex;
-		flex-direction: column;
 		align-items: center;
-		gap: 8px;
-		padding: 40px 24px;
-		text-align: center;
-		p {
-			font-size: 18px;
-			font-weight: 500;
-			color: $gray-900;
+		gap: 28px;
+		border-radius: $radius-l;
+		background: $graphite;
+		color: $fixed-white;
+		white-space: normal;
+		.photo {
+			@include photo-tile($radius-m);
+			width: 120px;
+			height: 120px;
+			padding: 12px;
+			flex-shrink: 0;
+			background: #fff;
+		}
+		.text {
+			flex: 1;
+			min-width: 0;
+			display: flex;
+			flex-direction: column;
+			gap: 6px;
+			span {
+				font-size: 14px;
+				color: $silver;
+			}
+		}
+		em {
+			font-size: 14px;
+			font-style: normal;
+			color: $cyan;
+		}
+		b {
+			@include display(26px);
+		}
+		.bar {
+			margin-top: 12px;
+			display: flex;
+			gap: 6px;
+			i {
+				flex: 1;
+				max-width: 120px;
+				height: 4px;
+				border-radius: 2px;
+				background: rgba($fixed-white, 0.18);
+				&.done {
+					background: $cyan;
+				}
+			}
+		}
+	}
+	.account-facts {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 24px;
+		a {
+			padding: 18px 0;
+			display: flex;
+			flex-direction: column;
+			gap: 2px;
+			border-top: 1px solid $gray-100;
+			white-space: normal;
+			transition: border-color $fast ease;
+			&:hover {
+				border-color: $gray-900;
+			}
+		}
+		strong {
+			@include display(34px);
+			font-variant-numeric: tabular-nums;
 		}
 		span {
 			font-size: 14px;
-			color: $gray-500;
-		}
-		.MuiButton-root {
-			margin-top: 12px;
-			color: $fixed-white;
-			box-shadow: none;
+			color: $gray-600;
 		}
 	}
+
+	/** orders **/
+	.status-tabs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		button {
+			@include plain-button;
+			height: 40px;
+			padding: 0 16px;
+			border-radius: $radius-pill;
+			background: $gray-50;
+			font-size: 14px;
+			font-weight: 500;
+			color: $gray-700;
+			&:hover {
+				color: $gray-900;
+			}
+			&.active {
+				background: $gray-900;
+				color: $white;
+			}
+		}
+	}
+	.order-list {
+		border-top: 1px solid $gray-100;
+	}
+	.order-line {
+		padding: 18px 0;
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) 170px 100px;
+		align-items: center;
+		gap: 20px;
+		border-bottom: 1px solid $gray-100;
+		white-space: normal;
+		.photos {
+			display: flex;
+			.photo {
+				@include photo-tile;
+				width: 64px;
+				height: 64px;
+				padding: 7px;
+				& + .photo {
+					margin-left: -28px;
+					box-shadow: 0 0 0 3px $white;
+				}
+			}
+		}
+		.what {
+			min-width: 0;
+			b {
+				display: block;
+				font-size: 16px;
+				font-weight: 500;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+			em {
+				font-style: normal;
+				color: $gray-500;
+			}
+			span {
+				margin-top: 4px;
+				display: block;
+				font-size: 14px;
+				color: $gray-600;
+			}
+		}
+		.state {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			font-size: 14px;
+			font-weight: 500;
+			&::before {
+				content: '';
+				width: 8px;
+				height: 8px;
+				border-radius: 50%;
+				background: $primary;
+			}
+			&.completed::before {
+				background: $success;
+			}
+			&.canceled::before {
+				background: $gray-300;
+			}
+			&.waiting::before {
+				background: $warning;
+			}
+		}
+		strong {
+			text-align: right;
+			font-size: 16px;
+			font-weight: 600;
+			font-variant-numeric: tabular-nums;
+		}
+		&:hover b {
+			color: $accent;
+		}
+	}
+	.rate-btn {
+		@include plain-button;
+		min-height: 32px;
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		font-size: 14px;
+		font-weight: 600;
+		color: $accent;
+	}
+	.order-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		.MuiButton-root {
+			height: 46px;
+			padding: 0 22px;
+		}
+	}
+	.detail-addresses {
+		padding-top: 32px;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 32px;
+		border-top: 1px solid $gray-100;
+		h3 {
+			margin-bottom: 10px;
+			font-size: 16px;
+			font-weight: 600;
+		}
+		p {
+			font-size: 15px;
+			line-height: 1.6;
+			color: $gray-600;
+		}
+	}
+
+	/** points, notifications, cards: photo or not, two lines of text, something at the end **/
+	.points-balance {
+		strong {
+			display: block;
+			@include display(76px);
+			font-variant-numeric: tabular-nums;
+		}
+		p {
+			margin-top: 8px;
+			font-size: 18px;
+			font-weight: 500;
+		}
+		span {
+			margin-top: 12px;
+			display: block;
+			max-width: 520px;
+			font-size: 15px;
+			line-height: 1.55;
+			color: $gray-600;
+		}
+	}
+	.plain-list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-top: 1px solid $gray-100;
+		li {
+			min-height: 72px;
+			padding: 14px 0;
+			display: flex;
+			align-items: center;
+			gap: 16px;
+			border-bottom: 1px solid $gray-100;
+			&.new b::after {
+				content: '';
+				display: inline-block;
+				margin-left: 8px;
+				width: 8px;
+				height: 8px;
+				border-radius: 50%;
+				background: $primary;
+				vertical-align: middle;
+			}
+		}
+		.photo {
+			@include photo-tile;
+			width: 64px;
+			height: 64px;
+			padding: 7px;
+			flex-shrink: 0;
+		}
+		.text {
+			flex: 1;
+			min-width: 0;
+			b {
+				display: block;
+				font-size: 15px;
+				font-weight: 500;
+			}
+			span {
+				margin-top: 2px;
+				display: block;
+				font-size: 14px;
+				color: $gray-600;
+			}
+			span a {
+				color: $accent;
+			}
+		}
+		strong {
+			font-size: 17px;
+			font-weight: 600;
+			font-variant-numeric: tabular-nums;
+			&.plus {
+				color: $positive;
+			}
+		}
+	}
+
+	/** addresses **/
 	.address-row {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
-		gap: 24px;
+		gap: 20px;
 	}
-	.cards-address {
+	.address-box {
+		padding: 28px;
 		display: flex;
 		flex-direction: column;
-		gap: 24px;
-	}
-
-	/** 27, 28 ORDER TABLE **/
-	.status-tabs {
-		display: flex;
-		gap: 8px;
-		padding: 16px 24px 0;
-		flex-wrap: wrap;
-		button {
-			height: 32px;
-			padding: 0 14px;
-			border: 1px solid $gray-100;
-			border-radius: 16px;
-			background: $white;
-			color: $gray-700;
-			font-size: 13px;
-			cursor: pointer;
-			transition: all 0.2s ease;
-			&:hover {
-				border-color: $primary;
-				color: $primary;
-			}
-			&.active {
-				background: $primary;
-				border-color: $primary;
-				color: $fixed-white;
-			}
-		}
-	}
-	.order-table {
-		width: 100%;
-		border-collapse: collapse;
-		margin-top: 8px;
-		th {
-			padding: 10px 24px;
-			background: $gray-50;
-			color: $gray-700;
-			font-size: 12px;
-			font-weight: 500;
-			text-align: left;
-		}
-		td {
-			padding: 12px 24px;
-			font-size: 14px;
-			color: $gray-700;
-			border-bottom: 1px solid $gray-50;
-		}
-		tbody tr {
-			cursor: pointer;
-			transition: background 0.2s ease;
-			&:hover {
-				background: rgba($primary, 0.04);
-			}
-		}
-		.code {
-			color: $gray-900;
-			font-weight: 500;
-		}
-		.status {
-			font-size: 14px;
+		align-items: flex-start;
+		border-radius: $radius-l;
+		background: $gray-50;
+		h3 {
+			margin-bottom: 12px;
+			font-size: 17px;
 			font-weight: 600;
-			&.progress {
-				color: $primary;
-			}
-			&.completed {
-				color: $success;
-			}
-			&.canceled {
-				color: $danger;
+		}
+		p {
+			font-size: 15px;
+			line-height: 1.6;
+			color: $gray-600;
+			&.name {
+				color: $gray-900;
 			}
 		}
-		.view {
-			display: inline-flex;
-			align-items: center;
-			gap: 6px;
-			color: $secondary-500;
-			font-weight: 500;
-			white-space: nowrap;
-			svg {
-				font-size: 16px;
-				transition: transform 0.2s ease;
-			}
+		.MuiButton-root {
+			margin-top: auto;
+			height: 42px;
+			background: $white;
 		}
-		tr:hover .view svg {
-			transform: translateX(3px);
+		p:last-of-type {
+			margin-bottom: 20px;
 		}
 	}
 
-	/** 29 ORDER DETAIL **/
-	.order-detail {
-		.order-tracker {
-			border: none;
-			border-radius: 0;
+	/** followed stores **/
+	.followed-store {
+		padding-top: 24px;
+		border-top: 1px solid $gray-100;
+		gap: 20px;
+	}
+	.store-line {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+	}
+	.store-name {
+		min-width: 0;
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		.MuiAvatar-root {
+			width: 52px;
+			height: 52px;
+			border-radius: $radius-s;
+			background: $graphite;
+			color: $fixed-white;
+			font-weight: 600;
 		}
-		.item {
-			align-items: center;
+		strong {
+			display: block;
+			font-size: 17px;
+			font-weight: 600;
 		}
-		.item-action {
-			margin-left: auto;
-			flex-shrink: 0;
-			button {
-				display: inline-flex;
-				align-items: center;
-				gap: 6px;
-				border: none;
-				background: none;
-				cursor: pointer;
-				font-size: 13px;
-				font-weight: 600;
-			}
-			.rate-btn {
-				color: $primary;
-				padding: 6px 10px;
-				border: 1px solid rgba($primary, 0.4);
-				border-radius: 2px;
-				transition: background 0.2s ease;
-				svg {
-					font-size: 18px;
-				}
-				&:hover {
-					background: rgba($primary, 0.06);
-				}
-			}
-			.rated span {
-				color: $secondary-500;
-			}
-		}
-		.detail-addresses {
-			display: grid;
-			grid-template-columns: repeat(3, 1fr);
-			border-top: 1px solid $gray-100;
-			.address-col {
-				padding: 24px;
-				display: flex;
-				flex-direction: column;
-				gap: 8px;
-				font-size: 14px;
-				color: $gray-600;
-				line-height: 20px;
-				& + .address-col {
-					border-left: 1px solid $gray-100;
-				}
-				h4 {
-					font-size: 16px;
-					font-weight: 500;
-					color: $gray-900;
-					margin-bottom: 4px;
-				}
-				strong {
-					color: $gray-900;
-				}
-				span {
-					color: $gray-900;
-				}
-			}
+		em {
+			font-size: 14px;
+			font-style: normal;
+			color: $gray-600;
 		}
 	}
 
-	/** 34 SETTINGS **/
+	.products-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	/** settings **/
 	.mypage-settings {
 		display: flex;
 		flex-direction: column;
-		gap: 24px;
+		gap: 48px;
 		@include clicon-form-fields;
 		.account-form {
-			flex-direction: row;
-			gap: 48px;
+			display: flex;
 			align-items: flex-start;
+			gap: 40px;
 			.avatar-col {
 				display: flex;
 				flex-direction: column;
 				align-items: center;
-				gap: 16px;
+				gap: 14px;
 			}
 			.grid {
 				flex: 1;
 			}
 		}
-		.address-row .field-row.name,
-		.address-row .field-row.four {
-			grid-template-columns: 1fr 1fr;
-		}
 		.password-form {
+			max-width: 420px;
+			display: flex;
+			flex-direction: column;
 			gap: 16px;
-			max-width: 100%;
 			@include auth-input-box;
 		}
 		.save-btn {
-			height: 44px;
+			height: 46px;
 			padding: 0 24px;
-			color: $fixed-white;
-			font-weight: 700;
 		}
 	}
 }
 
-/** the colored card picture (27, 31) **/
-.payment-card {
-	position: relative;
-	width: 312px;
-	height: 184px;
-	padding: 24px;
-	border-radius: 6px;
-	color: $fixed-white;
-	display: flex;
-	flex-direction: column;
-	overflow: hidden;
-	box-shadow: 0 12px 24px rgba(27, 99, 146, 0.2);
-	transition: transform 0.25s ease;
-	&:hover {
-		transform: translateY(-4px);
-	}
-	&::after {
-		content: '';
-		position: absolute;
-		right: -60px;
-		top: -60px;
-		width: 200px;
-		height: 200px;
-		border-radius: 50%;
-		background: rgba($fixed-white, 0.08);
-	}
-	&.visa,
-	&.other {
-		background: linear-gradient(135deg, #1b6392, #124261);
-	}
-	&.mastercard {
-		background: linear-gradient(135deg, #2db224, #1d7b17);
-	}
-	&.amex {
-		background: linear-gradient(135deg, #303639, #191c1f);
-	}
-	.card-top {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		strong {
-			font-size: 18px;
-			font-style: italic;
-			letter-spacing: 1px;
-		}
-		button {
-			color: rgba($fixed-white, 0.8);
-			z-index: 1;
-			&:hover {
-				color: $fixed-white;
-			}
-		}
-	}
-	.chip {
-		margin-top: 12px;
-		width: 36px;
-		height: 26px;
-		border-radius: 4px;
-		background: linear-gradient(135deg, #f0d77a, #c9a640);
-		color: $fixed-gray-900;
-	}
-	.number {
-		margin-top: 16px;
-		font-size: 18px;
-		letter-spacing: 2px;
-		font-weight: 500;
-	}
-	.card-bottom {
-		margin-top: auto;
-		display: flex;
-		justify-content: space-between;
-		span {
-			font-size: 11px;
-			opacity: 0.7;
-		}
-		p {
-			font-size: 14px;
-			font-weight: 500;
-		}
-	}
-}
-.add-card-tile {
-	width: 312px;
-	height: 184px;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	gap: 8px;
-	border: 2px dashed $gray-100;
-	border-radius: 6px;
-	background: $white;
-	color: $gray-500;
-	font-size: 14px;
-	cursor: pointer;
-	transition: all 0.2s ease;
-	svg {
-		font-size: 32px;
-	}
-	&:hover {
-		border-color: $primary;
-		color: $primary;
-	}
-}
-
-/** dialogs: review (30), add card (32), address **/
+/** dialogs: review, address **/
 .MuiDialog-paper.mypage-dialog {
 	width: 536px;
 	max-width: calc(100% - 32px);
-	border-radius: 4px;
-	animation: fadeUp 0.3s ease;
+	border-radius: $radius-l;
 	@include clicon-form-fields;
 	&.address-dialog {
 		width: 760px;
@@ -698,12 +528,9 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		padding: 12px 12px 12px 24px;
-		border-bottom: 1px solid $gray-100;
+		padding: 20px 16px 4px 24px;
 		h3 {
-			font-size: 16px;
-			font-weight: 500;
-			text-transform: uppercase;
+			@include display(22px);
 		}
 	}
 	.dialog-body {
@@ -715,30 +542,25 @@
 	.review-product {
 		display: flex;
 		align-items: center;
-		gap: 12px;
-		padding: 12px;
-		background: $gray-50;
-		border-radius: 4px;
+		gap: 16px;
 		img {
-			width: 56px;
-			height: 56px;
+			width: 64px;
+			height: 64px;
+			padding: 6px;
 			object-fit: contain;
-			background: $white;
-			border-radius: 2px;
+			border-radius: $radius-s;
+			background: $tile;
 		}
 		p {
-			font-size: 14px;
-			color: $gray-900;
+			font-size: 15px;
+			font-weight: 500;
 		}
 	}
 	.rating-pick {
 		display: flex;
 		align-items: center;
 		gap: 12px;
-		padding: 8px 12px;
-		border: 1px solid $gray-100;
-		border-radius: 2px;
-		span {
+		> span:last-child {
 			font-size: 14px;
 			color: $gray-700;
 		}
@@ -747,7 +569,7 @@
 		width: 100%;
 		padding: 12px 16px;
 		border: 1px solid $gray-100;
-		border-radius: 2px;
+		border-radius: $radius-s;
 		font-family: $font;
 		font-size: 14px;
 		resize: vertical;
@@ -760,13 +582,6 @@
 		align-self: flex-end;
 		font-size: 12px;
 		color: $gray-400;
-	}
-	.note {
-		font-size: 13px;
-		color: $gray-600;
-		background: rgba($secondary-500, 0.08);
-		padding: 10px 12px;
-		border-radius: 3px;
 	}
 	.submit {
 		align-self: flex-start;

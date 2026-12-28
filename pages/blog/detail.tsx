@@ -23,6 +23,7 @@ import { Message } from '../../libs/enums/common.enum';
 import { T } from '../../libs/types/common';
 import { getErrorMessage } from '../../libs/auth';
 import { sweetMixinErrorAlert, sweetTopSmallSuccessAlert } from '../../libs/sweetAlert';
+import EmptyState from '../../libs/components/common/EmptyState';
 import ArticleMeta from '../../libs/components/blog/ArticleMeta';
 import BlogSidebar from '../../libs/components/blog/BlogSidebar';
 import CommentSection from '../../libs/components/blog/CommentSection';
@@ -84,13 +85,11 @@ const BlogDetail: NextPage = () => {
 		return (
 			<Stack className={'blog-detail-page'}>
 				<Stack className={'container'}>
-					<Box className={'no-data'}>
-						<img src={'/img/icons/empty.svg'} alt={''} />
-						<p>{t('This article was removed or does not exist.')}</p>
+					<EmptyState title={t('This story is not here any more')}>
 						<Link href={'/blog'}>
-							<Button variant="contained">{t('BACK TO BLOG')}</Button>
+							<Button variant="contained">{t('All stories')}</Button>
 						</Link>
-					</Box>
+					</EmptyState>
 				</Stack>
 			</Stack>
 		);
@@ -142,6 +141,7 @@ const BlogDetail: NextPage = () => {
 											</Button>
 										</Tooltip>
 										<IconButton
+											aria-label={t('Share on Facebook') as string}
 											component="a"
 											target="_blank"
 											rel="noopener noreferrer"
@@ -150,6 +150,7 @@ const BlogDetail: NextPage = () => {
 											<FacebookRoundedIcon />
 										</IconButton>
 										<IconButton
+											aria-label={t('Share on X') as string}
 											component="a"
 											target="_blank"
 											rel="noopener noreferrer"
@@ -158,6 +159,7 @@ const BlogDetail: NextPage = () => {
 											<TwitterIcon />
 										</IconButton>
 										<IconButton
+											aria-label={t('Share on LinkedIn') as string}
 											component="a"
 											target="_blank"
 											rel="noopener noreferrer"

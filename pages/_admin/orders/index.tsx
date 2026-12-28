@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import type { NextPage } from 'next';
+import { useRouter } from 'next/router';
 import { useMutation, useQuery, useSubscription } from '@apollo/client';
 import {
 	Alert,
@@ -44,13 +45,23 @@ const statusTabs = [
 	OrderStatus.CANCELLED,
 ];
 
-const AdminOrders: NextPage = ({ initialInquiry, ...props }: any) => {
+const initialInquiry: OrdersInquiry = {
+	page: 1,
+	limit: 10,
+	sort: 'createdAt',
+	direction: Direction.DESC,
+	search: {},
+};
+
+const AdminOrders: NextPage = () => {
 	const { t } = useTranslation('common');
+	const router = useRouter();
 	const [ordersInquiry, setOrdersInquiry] = useState<OrdersInquiry>(initialInquiry);
 	const [orders, setOrders] = useState<Order[]>([]);
 	const [ordersTotal, setOrdersTotal] = useState<number>(0);
 	const [statusTab, setStatusTab] = useState<string>('ALL');
 	const [searchText, setSearchText] = useState<string>('');
+	const [ready, setReady] = useState<boolean>(false);
 	const [openOrder, setOpenOrder] = useState<Order | null>(null);
 	const [freshIds, setFreshIds] = useState<string[]>([]);
 	const [arrived, setArrived] = useState<string>('');
@@ -61,6 +72,7 @@ const AdminOrders: NextPage = ({ initialInquiry, ...props }: any) => {
 	const { loading, refetch: getAllOrdersRefetch } = useQuery(GET_ALL_ORDERS_BY_ADMIN, {
 		fetchPolicy: 'network-only',
 		variables: { input: ordersInquiry },
+		skip: !ready,
 		notifyOnNetworkStatusChange: true,
 		onCompleted: (data: T) => {
 			const list: Order[] = data?.getAllOrdersByAdmin?.list ?? [];
@@ -93,6 +105,17 @@ const AdminOrders: NextPage = ({ initialInquiry, ...props }: any) => {
 	});
 
 	/** LIFECYCLES **/
+	useEffect(() => {
+		// the search box in the top bar brings its text along
+		if (!router.isReady) return;
+		const text = `${router.query.text ?? ''}`.trim();
+		if (text) {
+			setSearchText(text);
+			setOrdersInquiry((prev) => ({ ...prev, page: 1, search: { ...prev.search, text } }));
+		}
+		setReady(true);
+	}, [router.isReady, router.query.text]);
+
 	useEffect(() => {
 		const timer = setTimeout(() => {
 			setOrdersInquiry((prev) => {
@@ -186,7 +209,7 @@ const AdminOrders: NextPage = ({ initialInquiry, ...props }: any) => {
 					</Box>
 				</Box>
 
-				<Box className={loading ? 'loading' : ''}>
+				<Box className={loading || !ready ? 'loading' : ''}>
 					<AdminOrderList orders={orders} freshIds={freshIds} openOrderHandler={setOpenOrder} />
 				</Box>
 
@@ -214,16 +237,6 @@ const AdminOrders: NextPage = ({ initialInquiry, ...props }: any) => {
 			</Snackbar>
 		</Stack>
 	);
-};
-
-AdminOrders.defaultProps = {
-	initialInquiry: {
-		page: 1,
-		limit: 10,
-		sort: 'createdAt',
-		direction: Direction.DESC,
-		search: {},
-	},
 };
 
 export default withAdminLayout(AdminOrders, 'Orders');

@@ -38,7 +38,15 @@ export const getStaticProps = async ({ locale }: any) => ({
 
 const statusTabs = ['ALL', ProductStatus.ACTIVE, ProductStatus.PAUSE, ProductStatus.BLOCK];
 
-const SellerProducts: NextPage = ({ initialInquiry, ...props }: any) => {
+const initialInquiry: SellerProductsInquiry = {
+	page: 1,
+	limit: 10,
+	sort: 'createdAt',
+	direction: Direction.DESC,
+	search: {},
+};
+
+const SellerProducts: NextPage = () => {
 	const { t } = useTranslation('common');
 	const router = useRouter();
 	const [productsInquiry, setProductsInquiry] = useState<SellerProductsInquiry>(initialInquiry);
@@ -46,6 +54,7 @@ const SellerProducts: NextPage = ({ initialInquiry, ...props }: any) => {
 	const [productsTotal, setProductsTotal] = useState<number>(0);
 	const [statusTab, setStatusTab] = useState<string>('ALL');
 	const [searchText, setSearchText] = useState<string>('');
+	const [ready, setReady] = useState<boolean>(false);
 
 	/** APOLLO REQUESTS **/
 	const [updateProduct] = useMutation(UPDATE_PRODUCT);
@@ -53,6 +62,7 @@ const SellerProducts: NextPage = ({ initialInquiry, ...props }: any) => {
 	const { loading, refetch: getSellerProductsRefetch } = useQuery(GET_SELLER_PRODUCTS, {
 		fetchPolicy: 'network-only',
 		variables: { input: productsInquiry },
+		skip: !ready,
 		notifyOnNetworkStatusChange: true,
 		onCompleted: (data: T) => {
 			setProducts(data?.getSellerProducts?.list ?? []);
@@ -61,6 +71,17 @@ const SellerProducts: NextPage = ({ initialInquiry, ...props }: any) => {
 	});
 
 	/** LIFECYCLES **/
+	useEffect(() => {
+		// the search box in the top bar brings its text along
+		if (!router.isReady) return;
+		const text = `${router.query.text ?? ''}`.trim();
+		if (text) {
+			setSearchText(text);
+			setProductsInquiry((prev) => ({ ...prev, page: 1, search: { ...prev.search, text } }));
+		}
+		setReady(true);
+	}, [router.isReady, router.query.text]);
+
 	useEffect(() => {
 		const timer = setTimeout(() => {
 			setProductsInquiry((prev) => {
@@ -159,7 +180,7 @@ const SellerProducts: NextPage = ({ initialInquiry, ...props }: any) => {
 					</Box>
 				</Box>
 
-				<Box className={loading ? 'loading' : ''}>
+				<Box className={loading || !ready ? 'loading' : ''}>
 					<SellerProductList products={products} updateProductHandler={updateProductHandler} />
 				</Box>
 
@@ -175,16 +196,6 @@ const SellerProducts: NextPage = ({ initialInquiry, ...props }: any) => {
 			</Stack>
 		</Stack>
 	);
-};
-
-SellerProducts.defaultProps = {
-	initialInquiry: {
-		page: 1,
-		limit: 10,
-		sort: 'createdAt',
-		direction: Direction.DESC,
-		search: {},
-	},
 };
 
 export default withSellerLayout(SellerProducts);

@@ -1,4 +1,4 @@
-import { OrderStatus, PaymentMethod } from '../../enums/order.enum';
+import { OrderStatus, PaymentMethod, ShippingMethod } from '../../enums/order.enum';
 import { Direction } from '../../enums/common.enum';
 import { OrderAddress, OrderItemOption } from './order';
 
@@ -11,20 +11,18 @@ export interface OrderItemInput {
 export interface CartInput {
 	items: OrderItemInput[];
 	couponCode?: string;
-}
-
-export interface CardInput {
-	cardName: string;
-	cardNumber: string;
-	cardExpiry: string;
-	cardCvc: string;
+	shippingMethod?: ShippingMethod;
+	/** true spends as many loyalty points as the cart allows **/
+	usePoints?: boolean;
 }
 
 export interface OrderInput {
 	items: OrderItemInput[];
 	couponCode?: string;
+	shippingMethod?: ShippingMethod;
+	/** true spends as many loyalty points as the cart allows **/
+	usePoints?: boolean;
 	paymentMethod: PaymentMethod;
-	card?: CardInput;
 	orderAddress: OrderAddress;
 	orderNote?: string;
 }

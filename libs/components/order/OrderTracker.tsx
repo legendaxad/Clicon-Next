@@ -1,140 +1,129 @@
 import React from 'react';
+import Link from 'next/link';
 import moment from 'moment';
 import { Box } from '@mui/material';
-import ReceiptLongOutlinedIcon from '@mui/icons-material/ReceiptLongOutlined';
-import Inventory2OutlinedIcon from '@mui/icons-material/Inventory2Outlined';
-import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
-import HandshakeOutlinedIcon from '@mui/icons-material/HandshakeOutlined';
-import CheckCircleOutlineRoundedIcon from '@mui/icons-material/CheckCircleOutlineRounded';
-import CancelOutlinedIcon from '@mui/icons-material/CancelOutlined';
+import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
+import { useTranslation } from 'next-i18next/pages';
 import { Order, OrderItem } from '../../types/order/order';
-import { OrderStatus } from '../../enums/order.enum';
+import { OrderStatus, PaymentStatus } from '../../enums/order.enum';
+import { activityPhrase, orderStatusLabels, paymentStatusLabels } from '../../order';
 import AppImage from '../common/AppImage';
 import { useMoney } from '../common/PriceTag';
 import { paymentLabel } from './PaymentOptions';
-import { useTranslation } from 'next-i18next/pages';
 
-const steps = [
-	{ status: OrderStatus.PLACED, label: 'Order Placed', icon: <ReceiptLongOutlinedIcon /> },
-	{ status: OrderStatus.PACKAGING, label: 'Packaging', icon: <Inventory2OutlinedIcon /> },
-	{ status: OrderStatus.ON_THE_ROAD, label: 'On The Road', icon: <LocalShippingOutlinedIcon /> },
-	{ status: OrderStatus.DELIVERED, label: 'Delivered', icon: <HandshakeOutlinedIcon /> },
-];
+const steps = [OrderStatus.PLACED, OrderStatus.PACKAGING, OrderStatus.ON_THE_ROAD, OrderStatus.DELIVERED];
 
-const activityIcon = (status: OrderStatus) => {
-	if (status === OrderStatus.CANCELLED) return <CancelOutlinedIcon />;
-	if (status === OrderStatus.DELIVERED) return <CheckCircleOutlineRoundedIcon />;
-	return steps.find((ele) => ele.status === status)?.icon;
-};
-
-/** screen 18 Track Order detail, one block per seller order **/
 interface OrderTrackerProps {
 	order: Order;
 	index: number;
 	count: number;
-	/** /mypage order detail (29) adds "Leave a Rating" to each product **/
+	/** the account page adds "Rate it" to each product **/
 	itemAction?: (item: OrderItem) => React.ReactNode;
 }
 
+/** where one package is. An order from two stores has two of these **/
 const OrderTracker = ({ order, index, count, itemAction }: OrderTrackerProps) => {
 	const { t } = useTranslation('common');
 	const money = useMoney();
 	const cancelled = order.orderStatus === OrderStatus.CANCELLED;
-	const current = steps.findIndex((ele) => ele.status === order.orderStatus);
-	const itemCount = order.orderItems.reduce((sum, ele) => sum + ele.itemQuantity, 0);
-	const progress = cancelled ? 0 : (Math.max(current, 0) / (steps.length - 1)) * 100;
+	const waiting = order.paymentStatus === PaymentStatus.PENDING;
+	const current = steps.indexOf(order.orderStatus);
+
+	const headline = () => {
+		if (cancelled) return t('This order was cancelled');
+		if (waiting) return t('Waiting for your payment');
+		if (order.orderStatus === OrderStatus.DELIVERED)
+			return t('Delivered on {{date}}', { date: moment(order.deliveredAt).format('D MMMM') });
+		return t('Arrives by {{date}}', { date: moment(order.expectedAt).format('dddd, D MMMM') });
+	};
+
+	const sums = [
+		{ label: t('Products'), value: order.orderSubtotal },
+		{ label: order.orderCoupon ? `${t('Coupon')} ${order.orderCoupon}` : t('Coupon'), value: -order.orderDiscount },
+		{ label: t('Points'), value: -(order.orderPointsDiscount ?? 0) },
+		{ label: t('Shipping'), value: order.orderShipping },
+	].filter((ele) => ele.value);
 
 	return (
-		<Box className={`order-tracker ${cancelled ? 'cancelled' : ''}`}>
-			{count > 1 && (
-				<p className={'package-label'}>
-					{t('Package')} {index + 1} {t('of')} {count} {t('· sold by')}{' '}
-					<strong>{order.sellerData?.memberStoreName}</strong>
-				</p>
-			)}
+		<Box className={`order-tracker ${cancelled ? 'cancelled' : ''}`} component={'section'}>
 			<Box className={'tracker-head'}>
 				<Box>
-					<h3>#{order.orderCode}</h3>
+					{count > 1 && (
+						<span className={'package-label'}>{t('Package {{n}} of {{count}}', { n: index + 1, count })}</span>
+					)}
+					<h2>{headline()}</h2>
 					<p>
-						{itemCount} {t('Products • Order Placed in')} {moment(order.createdAt).format('D MMM, YYYY [at] h:mm A')}
+						#{order.orderCode}, {moment(order.createdAt).format('D MMM YYYY')}
+						{order.sellerData?.memberStoreName && (
+							<>
+								, {t('Sold by')} <Link href={`/store?id=${order.sellerId}`}>{order.sellerData.memberStoreName}</Link>
+							</>
+						)}
 					</p>
 				</Box>
-				<strong className={'total'}>{money(order.orderTotal)}</strong>
 			</Box>
 
-			<p className={'expected'}>
-				{cancelled ? (
-					<>
-						{t('This order was cancelled')} {order.cancelledAt && moment(order.cancelledAt).format('D MMM, YYYY')}.
-					</>
-				) : order.orderStatus === OrderStatus.DELIVERED ? (
-					<>
-						{t('Delivered on')} <strong>{moment(order.deliveredAt).format('D MMM, YYYY')}</strong>
-					</>
-				) : (
-					<>
-						{t('Order expected arrival')} <strong>{moment(order.expectedAt).format('D MMM, YYYY')}</strong>
-					</>
-				)}
-			</p>
-
 			{!cancelled && (
-				<Box className={'steps'}>
-					<Box className={'bar'}>
-						<span style={{ width: `${progress}%` }} />
-					</Box>
-					{steps.map((step, stepIndex) => (
-						<Box
-							key={step.status}
-							className={`step ${stepIndex <= current ? 'done' : ''} ${stepIndex === current ? 'current' : ''}`}
-						>
-							<span className={'dot'} />
-							<span className={'icon'}>{step.icon}</span>
-							<span className={'label'}>{t(step.label)}</span>
-						</Box>
-					))}
-				</Box>
+				<ol className={'track-steps'}>
+					{steps.map((status, stepIndex) => {
+						const done = !waiting && stepIndex <= current;
+						return (
+							<li
+								key={status}
+								className={`${done ? 'done' : ''} ${!waiting && stepIndex === current ? 'current' : ''}`}
+								aria-current={!waiting && stepIndex === current ? 'step' : undefined}
+							>
+								<span className={'dot'}>{done && <CheckRoundedIcon />}</span>
+								<span className={'label'}>{t(orderStatusLabels[status])}</span>
+							</li>
+						);
+					})}
+				</ol>
 			)}
 
 			<Box className={'tracker-body'}>
-				<Box className={'activity'}>
-					<h4>{t('Order Activity')}</h4>
-					{[...order.orderActivities].reverse().map((activity, activityIndex) => (
-						<Box key={activityIndex} className={`activity-row ${activity.activityStatus.toLowerCase()}`}>
-							<span className={'icon'}>{activityIcon(activity.activityStatus)}</span>
-							<Box>
-								<p>{activity.activityText}</p>
-								<span>{moment(activity.createdAt).format('D MMM, YYYY [at] h:mm A')}</span>
-							</Box>
-						</Box>
-					))}
-				</Box>
 				<Box className={'items'}>
-					<h4>
-						{t('Product')} <span>({String(order.orderItems.length).padStart(2, '0')})</span>
-					</h4>
 					{order.orderItems.map((item, itemIndex) => (
-						<Box key={itemIndex} className={'item'}>
-							<AppImage src={item.itemImage} alt={item.itemTitle} sizes={'80px'} />
+						<Box key={itemIndex} className={'summary-item'}>
+							<Link href={`/shop/detail?id=${item.productId}`} className={'photo'}>
+								<AppImage src={item.itemImage} alt={''} sizes={'64px'} />
+							</Link>
 							<Box className={'info'}>
 								<p>{item.itemTitle}</p>
-								{item.itemOptions.length > 0 && (
-									<span className={'options'}>{item.itemOptions.map((ele) => ele.optionValue).join(' · ')}</span>
-								)}
-								<span>
-									{item.itemQuantity} {t('x')} {money(item.itemPrice)}
-								</span>
+								<span>{[...item.itemOptions.map((ele) => ele.optionValue), `x ${item.itemQuantity}`].join(' / ')}</span>
+								{itemAction?.(item)}
 							</Box>
-							{itemAction && <Box className={'item-action'}>{itemAction(item)}</Box>}
+							<strong>{money(item.itemPrice * item.itemQuantity)}</strong>
 						</Box>
 					))}
-					<Box className={'payment'}>
-						<span>
+					<Box className={'cart-totals'}>
+						{sums.map((ele) => (
+							<Box key={ele.label} className={'line'}>
+								<span>{ele.label}</span>
+								<strong>{ele.value < 0 ? `-${money(-ele.value)}` : money(ele.value)}</strong>
+							</Box>
+						))}
+						<Box className={'line total'}>
+							<span>{t('Total')}</span>
+							<strong>{money(order.orderTotal)}</strong>
+						</Box>
+						<p className={'charge-note'}>
 							{t(paymentLabel(order.paymentMethod))}
-							{order.orderPaymentCard ? ` ${order.orderPaymentCard}` : ''}
-						</span>
-						<span className={`pay-status ${order.paymentStatus.toLowerCase()}`}>{t(order.paymentStatus)}</span>
+							{order.orderPaymentCard ? ` ${order.orderPaymentCard}` : ''},{' '}
+							{t(paymentStatusLabels[order.paymentStatus])}
+						</p>
 					</Box>
+				</Box>
+				<Box className={'activity'}>
+					<h3>{t('Order Activity')}</h3>
+					<ul>
+						{[...order.orderActivities].reverse().map((activity, activityIndex) => (
+							<li key={activityIndex}>
+								<p>{t(activityPhrase(activity.activityText).key, activityPhrase(activity.activityText).values)}</p>
+								<span>{moment(activity.createdAt).format('D MMM YYYY, HH:mm')}</span>
+							</li>
+						))}
+					</ul>
 				</Box>
 			</Box>
 		</Box>

@@ -11,7 +11,7 @@ import { useTranslation } from 'next-i18next/pages';
 
 const PAGE_SIZE = 5;
 
-/** REVIEW tab of product detail (08): summary, 5 to 1 star bars and the buyer reviews **/
+/** summary, 5 to 1 star bars and the buyer reviews **/
 const ProductReviews = ({ product }: { product: Product }) => {
 	const { t } = useTranslation('common');
 	const [rating, setRating] = useState<number | undefined>(undefined);
@@ -66,7 +66,10 @@ const ProductReviews = ({ product }: { product: Product }) => {
 
 			{rating && (
 				<p className={'filter-note'}>
-					{t('Showing')} {rating} {t('star reviews.')} <a onClick={() => filterHandler(undefined)}>{t('Show all')}</a>
+					{t('Showing')} {rating} {t('star reviews.')}{' '}
+					<button type="button" onClick={() => filterHandler(undefined)}>
+						{t('Show all')}
+					</button>
 				</p>
 			)}
 
@@ -94,9 +97,7 @@ const ProductReviews = ({ product }: { product: Product }) => {
 						</Box>
 					</Box>
 				))}
-				{!loading && list.length === 0 && (
-					<p className={'box-empty'}>{t('No reviews yet. Be the first to rate it!')}</p>
-				)}
+				{!loading && list.length === 0 && <p className={'box-empty'}>{t('No reviews yet.')}</p>}
 			</Box>
 
 			{total > list.length && (

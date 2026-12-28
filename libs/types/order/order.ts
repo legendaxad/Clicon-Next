@@ -1,4 +1,4 @@
-import { OrderStatus, PaymentMethod, PaymentStatus } from '../../enums/order.enum';
+import { OrderStatus, PaymentMethod, PaymentStatus, ShippingMethod } from '../../enums/order.enum';
 import { Member } from '../member/member';
 import { TotalCounter } from '../common';
 
@@ -50,6 +50,10 @@ export interface Order {
 	orderShipping: number;
 	orderTotal: number;
 	orderCoupon?: string;
+	orderPoints?: number;
+	orderPointsDiscount?: number;
+	shippingMethod?: ShippingMethod;
+	paidAt?: Date;
 	orderAddress: OrderAddress;
 	orderNote?: string;
 	orderActivities: OrderActivity[];
@@ -73,6 +77,8 @@ export interface OrderGroup {
 	orderGroupCode: string;
 	groupTotal: number;
 	orders: Order[];
+	/** where the buyer pays by card, only while the payment is open **/
+	paymentUrl?: string | null;
 	createdAt: Date;
 }
 
@@ -91,11 +97,30 @@ export interface CartLine {
 	problem?: string;
 }
 
+export interface ShippingOption {
+	shippingMethod: ShippingMethod;
+	shippingFee: number;
+	shippingFreeFrom?: number | null;
+	shippingDays: number;
+	expectedAt: Date;
+}
+
+export interface PaymentOption {
+	paymentMethod: PaymentMethod;
+	paymentAvailable: boolean;
+}
+
 export interface CartSummary {
 	lines: CartLine[];
 	subtotal: number;
 	discount: number;
 	shipping: number;
+	shippingMethod: ShippingMethod;
+	shippingOptions: ShippingOption[];
+	/** the most this buyer could use here, 0 for guests **/
+	pointsUsable: number;
+	pointsUsed: number;
+	pointsDiscount: number;
 	total: number;
 	sellerCount: number;
 	couponCode?: string;

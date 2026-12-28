@@ -97,6 +97,38 @@ export const UPDATE_CATEGORY_BY_ADMIN = gql`
 `;
 
 /**************************
+ *          BRAND         *
+ *************************/
+
+export const CREATE_BRAND_BY_ADMIN = gql`
+	mutation CreateBrandByAdmin($input: BrandInput!) {
+		createBrandByAdmin(input: $input) {
+			_id
+			brandName
+		}
+	}
+`;
+
+export const UPDATE_BRAND_BY_ADMIN = gql`
+	mutation UpdateBrandByAdmin($input: BrandUpdate!) {
+		updateBrandByAdmin(input: $input) {
+			_id
+			brandName
+			brandStatus
+		}
+	}
+`;
+
+export const REMOVE_BRAND_BY_ADMIN = gql`
+	mutation RemoveBrandByAdmin($input: String!) {
+		removeBrandByAdmin(brandId: $input) {
+			_id
+			brandName
+		}
+	}
+`;
+
+/**************************
  *         COUPON         *
  *************************/
 

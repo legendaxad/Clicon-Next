@@ -15,6 +15,8 @@ import { T } from '../../libs/types/common';
 import { articleCategoryLabels, articleSortOptions } from '../../libs/content';
 import ArticleCard from '../../libs/components/blog/ArticleCard';
 import BlogSidebar from '../../libs/components/blog/BlogSidebar';
+import AnimatedTitle from '../../libs/components/common/AnimatedTitle';
+import EmptyState from '../../libs/components/common/EmptyState';
 import Reveal from '../../libs/components/common/Reveal';
 import { useTranslation } from 'next-i18next/pages';
 
@@ -40,8 +42,16 @@ const readFilter = (query: T, initialInput: BoardArticlesInquiry): BoardArticles
 	return { ...initialInput, search };
 };
 
+const initialInput = {
+	page: 1,
+	limit: 6,
+	sort: 'createdAt',
+	direction: Direction.DESC,
+	search: {},
+};
+
 /** screen 25 Blog List **/
-const BlogList: NextPage = ({ initialInput, ...props }: any) => {
+const BlogList: NextPage = () => {
 	const { t } = useTranslation('common');
 	const router = useRouter();
 	const [searchFilter, setSearchFilter] = useState<BoardArticlesInquiry>(readFilter(router.query, initialInput));
@@ -66,7 +76,6 @@ const BlogList: NextPage = ({ initialInput, ...props }: any) => {
 		const filter = readFilter(router.query, initialInput);
 		setSearchFilter(filter);
 		setSearchText(filter.search.text ?? '');
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [router.isReady, router.query]);
 
 	/** HANDLERS **/
@@ -111,6 +120,10 @@ const BlogList: NextPage = ({ initialInput, ...props }: any) => {
 				/>
 
 				<Stack className={'blog-main'}>
+					<Box className={'blog-title'}>
+						<AnimatedTitle tag={'h1'} text={t('Stories')} />
+						<p>{t('Guides, reviews and news to help you choose well.')}</p>
+					</Box>
 					<Box className={'blog-toolbar'}>
 						<form
 							className={'search-input'}
@@ -168,10 +181,7 @@ const BlogList: NextPage = ({ initialInput, ...props }: any) => {
 							))}
 						</Box>
 					) : (
-						<Box className={'no-data'}>
-							<img src={'/img/icons/empty.svg'} alt={''} />
-							<p>{t('No articles found. Try another word or category.')}</p>
-						</Box>
+						<EmptyState title={t('No stories found')} text={t('Try another word or category.') as string} />
 					)}
 
 					{total > searchFilter.limit && (
@@ -188,16 +198,6 @@ const BlogList: NextPage = ({ initialInput, ...props }: any) => {
 			</Stack>
 		</Stack>
 	);
-};
-
-BlogList.defaultProps = {
-	initialInput: {
-		page: 1,
-		limit: 6,
-		sort: 'createdAt',
-		direction: Direction.DESC,
-		search: {},
-	},
 };
 
 export default withLayoutBasic(BlogList);

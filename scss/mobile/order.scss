@@ -3,282 +3,274 @@
 	.cart-page,
 	.checkout-page,
 	.success-page,
+	.wishlist-page,
+	.compare-page,
 	.track-page {
-		padding: 16px 0 40px;
+		padding: 16px 0 $section-mobile;
 	}
-	.cart-page .container,
-	.checkout-page .container {
-		flex-direction: column;
-		gap: 16px;
-	}
-	.cart-page {
-		.cart-box {
-			width: 100%;
-		}
-		.cart-side {
-			width: 100%;
-		}
-		.cart-actions {
-			flex-wrap: wrap;
-			gap: 10px;
-			padding: 16px;
-			> * {
-				flex: 1 1 auto;
-			}
+	.cart-page,
+	.wishlist-page {
+		gap: 56px;
+		.page-title {
+			margin-bottom: -32px;
 		}
 	}
-
-	/** tables turn into stacked cards **/
-	.wish-table,
-	.cart-table {
-		thead {
-			display: none;
+	.page-title {
+		flex-direction: row;
+		gap: 12px;
+		h1 {
+			font-size: 28px;
 		}
-		tbody,
-		tr,
-		td {
-			display: block;
-			width: 100%;
-		}
-		tr {
-			display: grid;
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-			align-items: center;
-			gap: 10px;
-			padding: 14px 16px;
-			border-bottom: 1px solid $gray-100;
-			td {
-				padding: 0 !important;
-				border: none !important;
-			}
-			td:first-child {
-				grid-column: 1 / -1;
-			}
-		}
-		.product-cell {
-			align-items: flex-start;
-			img {
-				width: 64px !important;
-				height: 64px !important;
-			}
-			.texts {
-				max-width: none !important;
-				min-width: 0;
-				white-space: normal;
-			}
-		}
-		.quantity {
-			width: 112px !important;
-			height: 40px;
-		}
-		.line-total {
-			text-align: right;
-			display: block;
+		p {
+			font-size: 14px;
 		}
 	}
-	.wish-table tr {
-		grid-template-columns: auto minmax(0, 1fr);
-		td:last-child {
-			grid-column: 1 / -1;
-			display: flex;
-			gap: 8px;
-			> * {
-				flex: 1;
-			}
+	.checkout-page .page-title {
+		margin-bottom: 16px;
+	}
+	.empty-state {
+		padding: 48px 0;
+		h2 {
+			font-size: 24px;
 		}
 	}
-
-	/** checkout **/
-	.checkout-page {
-		.checkout-main {
-			width: 100%;
-			gap: 24px;
+	.cart-columns {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 32px;
+	}
+	.cart-item {
+		grid-template-columns: 96px minmax(0, 1fr) auto;
+		gap: 12px 16px;
+		padding: 18px 0;
+		.photo {
+			grid-row: 1 / 3;
+			align-self: start;
+			width: 96px;
+			height: 96px;
+			padding: 10px;
+		}
+		.info {
+			grid-column: 2 / -1;
+		}
+		.name {
+			font-size: 15px;
+		}
+		.quantity-stepper {
+			justify-self: start;
+		}
+	}
+	.cart-page .links button {
+		min-height: 32px;
+	}
+	.cart-side {
+		position: static;
+		margin: 0 -16px;
+		padding: 24px 16px;
+		border-radius: 0;
+	}
+	.checkout-steps {
+		.step-head {
+			min-height: 68px;
+			gap: 12px;
+		}
+		.step-body {
+			padding: 0 0 28px;
+			> .big-btn {
+				width: 100%;
+			}
 		}
 		.field-row.name,
 		.field-row.four,
 		.field-row.two {
 			grid-template-columns: minmax(0, 1fr);
 		}
-		.payment-options {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-			.payment-option {
-				border-left: none !important;
-				border-bottom: 1px solid $gray-100;
-				padding: 14px 4px 6px;
-				.label {
-					font-size: 12px;
-				}
+	}
+	.success-page {
+		padding-top: 24px;
+		.container {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 40px;
+		}
+		.success-box h1 {
+			font-size: 32px;
+		}
+		.success-orders {
+			margin: 0 -16px;
+			padding: 24px 16px;
+			border-radius: 0;
+		}
+	}
+
+	/** compare: the row names stay on the left while the products scroll **/
+	.compare-table {
+		width: auto;
+		min-width: 100%;
+		tr > :first-child {
+			position: sticky;
+			left: 0;
+			z-index: 1;
+			width: 96px;
+			padding-right: 10px;
+			background: $white;
+			font-size: 13px;
+		}
+		th,
+		td {
+			width: 172px;
+			padding: 12px 12px 12px 0;
+			font-size: 14px;
+		}
+		.compare-head {
+			.photo {
+				height: 130px;
+				padding: 14px;
 			}
-		}
-		.saved-cards {
-			padding: 0 16px;
-			.saved-card .muted {
-				display: none;
+			.title {
+				font-size: 14px;
 			}
-		}
-		.card-fields {
-			padding: 0 16px;
-		}
-		.section.boxed h3 {
-			padding: 16px 16px 0;
-		}
-		.checkout-side {
-			width: 100%;
+			.MuiButton-root {
+				width: 100%;
+				padding: 0 8px;
+				white-space: nowrap;
+			}
 		}
 	}
 
 	/** track order **/
-	.track-page {
-		.track-form {
+	.track-page .track-form {
+		gap: 16px;
+		h1 {
+			font-size: 32px;
+		}
+		p {
+			font-size: 15px;
+		}
+		.fields {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		> .MuiButton-root {
 			width: 100%;
-			gap: 16px;
-			h2 {
-				font-size: 24px;
-			}
-			.fields {
-				grid-template-columns: minmax(0, 1fr);
-			}
 		}
 	}
 	.order-tracker {
-		.tracker-head {
-			flex-direction: column;
-			align-items: flex-start;
-			gap: 8px;
+		.tracker-head h2 {
+			font-size: 25px;
 		}
-		.steps {
-			margin: 28px 8px 16px;
-			.step {
-				width: 64px;
-				gap: 8px;
-				font-size: 11px;
-				text-align: center;
-				svg {
-					font-size: 22px;
-				}
+		.track-steps {
+			margin: 24px 0 32px;
+			.label {
+				padding-right: 6px;
+				font-size: 13px;
 			}
 		}
 		.tracker-body {
 			grid-template-columns: minmax(0, 1fr);
-			padding: 16px;
-		}
-		.activity-row,
-		.timeline-row {
-			font-size: 13px;
+			gap: 36px;
 		}
 	}
 
-	/** my page: menu becomes a scrollable chip row **/
+	/** my account: the menu becomes a row that scrolls sideways **/
 	.mypage {
-		padding: 12px 0 40px;
-		.container {
-			flex-direction: column;
-			gap: 16px;
+		padding: 0 0 $section-mobile;
+		> .container {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 28px;
 		}
 		.mypage-menu {
-			width: 100%;
 			position: static;
-			display: flex;
+			margin: 0 -16px;
+			padding: 0 16px;
 			flex-direction: row;
+			gap: 22px;
 			overflow-x: auto;
-			box-shadow: none;
-			border: none;
-			padding: 0;
-			gap: 8px;
-			.menu-item {
-				width: auto;
-				flex-shrink: 0;
+			border-bottom: 1px solid $gray-100;
+			scrollbar-width: none;
+			a,
+			button {
+				padding: 13px 0;
 				white-space: nowrap;
-				padding: 8px 14px;
-				border: 1px solid $gray-100;
-				border-radius: 20px;
+			}
+			.active {
+				box-shadow: inset 0 -2px 0 $gray-900;
 			}
 		}
 		.mypage-content {
-			width: 100%;
+			gap: 28px;
 		}
-		.mypage-box {
-			.box-title {
-				padding: 14px 16px;
+		.account-head h1 {
+			font-size: 30px;
+		}
+		.next-order {
+			padding: 16px;
+			gap: 16px;
+			.photo {
+				width: 84px;
+				height: 84px;
+				padding: 8px;
 			}
-			.box-body {
-				padding: 16px;
+			b {
+				font-size: 19px;
 			}
 		}
-		.mypage-dashboard {
-			.hello p {
-				max-width: none;
+		.account-facts {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 0 16px;
+			strong {
+				font-size: 26px;
 			}
-			.dash-row {
-				grid-template-columns: minmax(0, 1fr);
-			}
-			.stat-boxes {
-				display: grid;
-				grid-template-columns: repeat(3, minmax(0, 1fr));
-				gap: 8px;
-				.stat-box {
-					flex-direction: column;
-					align-items: flex-start;
-					padding: 12px;
-					gap: 8px;
+		}
+		.order-line {
+			grid-template-columns: 64px minmax(0, 1fr) auto;
+			gap: 4px 14px;
+			.photos {
+				grid-row: 1 / 3;
+				.photo + .photo {
+					display: none;
 				}
 			}
-		}
-		.cards-row {
-			flex-wrap: nowrap;
-			overflow-x: auto;
-		}
-		.payment-card,
-		.add-card-tile {
-			width: 280px;
-			flex-shrink: 0;
-		}
-		.history-grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			.what {
+				grid-column: 2 / -1;
+			}
+			.state {
+				justify-self: start;
+			}
 		}
 		.address-row,
-		.order-detail .detail-addresses,
-		.mypage-settings .account-form {
+		.detail-addresses,
+		.password-form {
 			grid-template-columns: minmax(0, 1fr);
 		}
-		.status-tabs {
-			overflow-x: auto;
-			white-space: nowrap;
-		}
-		.order-table-wrap,
-		.order-table {
-			display: block;
-			overflow-x: auto;
-			white-space: nowrap;
-		}
-		.order-detail .item {
-			flex-wrap: wrap;
-		}
-	}
-}
-
-/** MOBILE: my account following list **/
-#mobile-wrap .mypage {
-	.following-list {
-		padding: 16px;
-		gap: 16px;
-	}
-	.follow-card {
-		.follow-head {
-			flex-direction: column;
-			align-items: stretch;
-			gap: 12px;
-			padding: 14px;
-		}
-		.follow-actions {
-			justify-content: space-between;
-			flex-wrap: wrap;
-			gap: 8px;
-		}
-		.follow-products {
+		.products-grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
-			gap: 10px;
-			padding: 12px;
+		}
+		.status-tabs {
+			margin: 0 -16px;
+			padding: 0 16px;
+			flex-wrap: nowrap;
+			overflow-x: auto;
+			scrollbar-width: none;
+			button {
+				flex-shrink: 0;
+			}
+		}
+		.points-balance strong {
+			font-size: 52px;
+		}
+		.account-form {
+			flex-direction: column;
+			gap: 20px;
+			.field-row.two {
+				grid-template-columns: minmax(0, 1fr);
+			}
+			.grid {
+				width: 100%;
+			}
+		}
+		.order-actions .MuiButton-root {
+			width: 100%;
+		}
+		.order-actions > a {
+			width: 100%;
 		}
 	}
 }

@@ -20,7 +20,6 @@ import MenuRoundedIcon from '@mui/icons-material/MenuRounded';
 import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined';
 import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined';
-import NotificationsNoneRoundedIcon from '@mui/icons-material/NotificationsNoneRounded';
 import StorefrontOutlinedIcon from '@mui/icons-material/StorefrontOutlined';
 import PanelMenuList, { PanelMenuItem } from './PanelMenuList';
 import { themeVar, userVar } from '../../../apollo/store';
@@ -39,21 +38,27 @@ interface PanelFrameProps {
 	children: React.ReactNode;
 }
 
+/** icons only on tablets and small windows, or when the user closed the menu; the panels render in the browser only **/
+const isMenuSmall = () =>
+	window.matchMedia(`(max-width: ${MOBILE_MAX_WIDTH}px)`).matches || localStorage.getItem('panelCollapsed') === 'true';
+
 /** shared frame of the super admin (/_admin) and seller (/_seller) panels **/
 const PanelFrame = ({ title, roleLabel, menu, children }: PanelFrameProps) => {
 	const { t } = useTranslation('common');
 	const router = useRouter();
 	const user = useReactiveVar(userVar);
 	const theme = useReactiveVar(themeVar);
-	const [collapsed, setCollapsed] = useState<boolean>(false);
+	const [collapsed, setCollapsed] = useState<boolean>(isMenuSmall);
 	const [anchorElUser, setAnchorElUser] = useState<null | HTMLElement>(null);
+	const [searchText, setSearchText] = useState<string>('');
+	const base = router.pathname.startsWith('/_admin') ? '/_admin' : '/_seller';
 	const width = collapsed ? collapsedWidth : drawerWidth;
 
 	/** LIFECYCLES **/
 	useEffect(() => {
 		// on tablets and small windows the menu shows icons only, so the tables keep their room
 		const query = window.matchMedia(`(max-width: ${MOBILE_MAX_WIDTH}px)`);
-		const changeHandler = () => setCollapsed(query.matches || localStorage.getItem('panelCollapsed') === 'true');
+		const changeHandler = () => setCollapsed(isMenuSmall());
 		changeHandler();
 		query.addEventListener('change', changeHandler);
 		return () => query.removeEventListener('change', changeHandler);
@@ -69,6 +74,16 @@ const PanelFrame = ({ title, roleLabel, menu, children }: PanelFrameProps) => {
 		const mode = theme.mode === 'dark' ? 'light' : 'dark';
 		localStorage.setItem('panelTheme', mode);
 		themeVar({ mode });
+	};
+
+	/** an order number opens the orders, any other text the products **/
+	const searchHandler = async (event: React.FormEvent) => {
+		event.preventDefault();
+		const text = searchText.trim().replace(/^#/, '');
+		if (!text) return;
+		const target = /^\d{6,}$/.test(text) ? 'orders' : 'products';
+		await router.push({ pathname: `${base}/${target}`, query: { text } });
+		setSearchText('');
 	};
 
 	const logoutHandler = async () => {
@@ -111,9 +126,15 @@ const PanelFrame = ({ title, roleLabel, menu, children }: PanelFrameProps) => {
 							<IconButton onClick={toggleCollapseHandler}>
 								{collapsed ? <MenuRoundedIcon /> : <MenuOpenRoundedIcon />}
 							</IconButton>
-							<Box className={'panel-search'}>
+							<Box component={'form'} className={'panel-search'} role={'search'} onSubmit={searchHandler}>
 								<SearchRoundedIcon />
-								<input type="text" placeholder={t('Search...')} />
+								<input
+									type="search"
+									value={searchText}
+									onChange={(e) => setSearchText(e.target.value)}
+									placeholder={t('Product name or order number')}
+									aria-label={t('Product name or order number') as string}
+								/>
 							</Box>
 							<Stack direction="row" alignItems="center" gap={1} sx={{ marginLeft: 'auto' }}>
 								<Tooltip title={t('Go to store')}>
@@ -126,9 +147,6 @@ const PanelFrame = ({ title, roleLabel, menu, children }: PanelFrameProps) => {
 										{theme.mode === 'dark' ? <LightModeOutlinedIcon /> : <DarkModeOutlinedIcon />}
 									</IconButton>
 								</Tooltip>
-								<IconButton>
-									<NotificationsNoneRoundedIcon />
-								</IconButton>
 								<IconButton onClick={(e) => setAnchorElUser(e.currentTarget)} sx={{ p: 0.5 }}>
 									<Avatar src={getImageUrl(user?.memberImage)} sx={{ width: 36, height: 36 }} />
 								</IconButton>

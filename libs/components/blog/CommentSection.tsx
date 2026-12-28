@@ -20,7 +20,7 @@ interface CommentSectionProps {
 
 const PAGE_SIZE = 5;
 
-/** "Leave a Comments" form and the comment list at the bottom of screen 26 **/
+/** comment form and the comment list at the bottom of screen 26 **/
 const CommentSection = ({ articleId, onChanged }: CommentSectionProps) => {
 	const { t } = useTranslation('common');
 	const user = useReactiveVar(userVar);
@@ -83,7 +83,7 @@ const CommentSection = ({ articleId, onChanged }: CommentSectionProps) => {
 	return (
 		<Stack>
 			<Box className={'comment-form-box'}>
-				<h3>{t('Leave a Comments')}</h3>
+				<h3>{t('Leave a comment')}</h3>
 				{user?._id ? (
 					<form className={'comment-form'} onSubmit={submitHandler}>
 						<div className={'row'}>
@@ -106,14 +106,14 @@ const CommentSection = ({ articleId, onChanged }: CommentSectionProps) => {
 							/>
 						</label>
 						<Button type="submit" variant="contained" disabled={!content.trim() || sending}>
-							{sending ? <CircularProgress size={18} color="inherit" /> : t('POST COMMENTS')}
+							{sending ? <CircularProgress size={18} color="inherit" /> : t('Post comment')}
 						</Button>
 					</form>
 				) : (
 					<Box className={'comment-login'}>
 						<p>{t('Sign in to join the conversation.')}</p>
 						<Link href={'/account/join'}>
-							<Button variant="contained">{t('SIGN IN')}</Button>
+							<Button variant="contained">{t('Sign In')}</Button>
 						</Link>
 					</Box>
 				)}

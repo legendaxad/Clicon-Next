@@ -20,7 +20,7 @@ interface ReviewModalProps {
 	onSaved: () => void;
 }
 
-/** screen 30 "Leave a Rating" (also edits an earlier rating) **/
+/** stars and a few words for a delivered product, also edits an earlier rating **/
 const ReviewModal = ({ orderId, item, review, onClose, onSaved }: ReviewModalProps) => {
 	const { t } = useTranslation('common');
 	const [rating, setRating] = useState<number>(5);
@@ -79,19 +79,23 @@ const ReviewModal = ({ orderId, item, review, onClose, onSaved }: ReviewModalPro
 						<p>{item.itemTitle}</p>
 					</Box>
 					<Box className={'field'}>
-						<label>{t('Rating')}</label>
+						<label id={'rating-label'}>{t('Rating')}</label>
 						<Box className={'rating-pick'}>
-							<Rating value={rating} onChange={(_, value) => setRating(value ?? 1)} size="large" />
-							<span>
-								{rating} {t('Star Rating ·')} {ratingWords[rating]}
-							</span>
+							<Rating
+								name={'review-rating'}
+								value={rating}
+								onChange={(_, value) => setRating(value ?? 1)}
+								size="large"
+							/>
+							<span>{t(ratingWords[rating])}</span>
 						</Box>
 					</Box>
 					<Box className={'field'}>
-						<label>{t('Feedback')}</label>
+						<label htmlFor={'review-content'}>{t('Your review')}</label>
 						<textarea
+							id={'review-content'}
 							rows={5}
-							placeholder={t('Write down your feedback about our product & services')}
+							placeholder={t('What do you like, what could be better?')}
 							value={content}
 							maxLength={1000}
 							onChange={(e) => setContent(e.target.value)}

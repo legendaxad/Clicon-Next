@@ -30,7 +30,7 @@
 			}
 		}
 		.MuiOutlinedInput-root {
-			border-radius: 2px;
+			border-radius: $radius-s;
 		}
 		.MuiOutlinedInput-input:not(textarea) {
 			height: 28px;
@@ -54,19 +54,20 @@
 			a {
 				font-size: 14px;
 				font-weight: 500;
-				color: $secondary-500;
+				color: $accent;
 			}
 		}
 		input {
 			width: 100%;
-			height: 44px;
+			height: 48px;
 			padding: 0 16px;
-			border: 1px solid $gray-100;
-			border-radius: 2px;
+			border: 1px solid $gray-300;
+			border-radius: $radius-s;
 			outline: none;
-			font-size: 14px;
+			font-size: 16px;
 			&:focus {
 				border-color: $primary;
+				box-shadow: 0 0 0 1px $primary;
 			}
 			&::placeholder {
 				color: $gray-500;
@@ -79,7 +80,7 @@
 			}
 			button {
 				position: absolute;
-				top: 6px;
+				top: 7px;
 				right: 8px;
 				color: $gray-900;
 			}

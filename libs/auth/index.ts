@@ -20,6 +20,12 @@ export const getErrorMessage = (err: any): string => {
 	return err?.graphQLErrors?.[0]?.message ?? err?.message ?? 'Something went wrong!';
 };
 
+/** where to go after sign in: only pages of this website, never an address someone put into the link **/
+export const getReferrer = (value: string | string[] | undefined): string | null => {
+	const path = Array.isArray(value) ? value[0] : value;
+	return path && /^\/(?![/\\])/.test(path) ? path : null;
+};
+
 export const logIn = async (email: string, password: string): Promise<void> => {
 	try {
 		const { jwtToken } = await requestJwtToken({ email, password });

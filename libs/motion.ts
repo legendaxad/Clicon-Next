@@ -61,6 +61,18 @@ export const can3d = (): boolean => {
 	return !(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
 };
 
+/** phones: runs with the first touch or scroll, so a page that is only read costs no graphics work and no battery **/
+export const whenTouched = (callback: () => void): (() => void) => {
+	const events = ['pointerdown', 'scroll', 'keydown'];
+	const stop = () => events.forEach((name) => window.removeEventListener(name, start));
+	const start = () => {
+		stop();
+		callback();
+	};
+	events.forEach((name) => window.addEventListener(name, start, { passive: true }));
+	return stop;
+};
+
 /** runs once the page is loaded and the browser has nothing else to do, returns a cancel function **/
 export const whenIdle = (callback: () => void): (() => void) => {
 	let timer: ReturnType<typeof setTimeout>;

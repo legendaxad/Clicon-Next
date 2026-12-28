@@ -9,7 +9,7 @@ interface CodeFieldProps {
 	onResend: () => void;
 }
 
-/** the 6 digit code from the email, with the "Resend Code" link (screens 18, 20) **/
+/** the 6 digit code from the email, with the "Resend Code" link **/
 const CodeField = (props: CodeFieldProps) => {
 	const { t } = useTranslation('common');
 	const { value, onChange, onEnter, resendSeconds, onResend } = props;
@@ -17,19 +17,17 @@ const CodeField = (props: CodeFieldProps) => {
 	return (
 		<div className={'input-box'}>
 			<div className={'label-row'}>
-				<label>{t('Verification Code')}</label>
+				<label htmlFor={'verify-code'}>{t('Verification Code')}</label>
 				{resendSeconds > 0 ? (
-					<span className={'resend wait'}>
-						{t('Resend Code in')} {resendSeconds}
-						{t('s')}
-					</span>
+					<span className={'resend wait'}>{t('Resend Code in {{n}} s', { n: resendSeconds })}</span>
 				) : (
-					<a className={'resend'} onClick={onResend}>
+					<button type="button" className={'resend'} onClick={onResend}>
 						{t('Resend Code')}
-					</a>
+					</button>
 				)}
 			</div>
 			<input
+				id={'verify-code'}
 				className={'code-input'}
 				type="text"
 				inputMode="numeric"

@@ -3,12 +3,12 @@ import { NextPage } from 'next';
 import { useRouter } from 'next/router';
 import { Accordion, AccordionDetails, AccordionSummary, Box, Stack } from '@mui/material';
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
-import RemoveRoundedIcon from '@mui/icons-material/RemoveRounded';
 import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
 import { faqs, faqTopics } from '../../libs/content';
 import AskSupportForm from '../../libs/components/content/AskSupportForm';
+import EmptyState from '../../libs/components/common/EmptyState';
 import { useTranslation } from 'next-i18next/pages';
 import AnimatedTitle from '../../libs/components/common/AnimatedTitle';
 
@@ -39,26 +39,40 @@ const Faq: NextPage = () => {
 	const keyword = text.trim().toLowerCase();
 	const list = faqs.filter(
 		(faq) =>
-			(!topic || faq.topic === topic) && (!keyword || `${faq.question} ${faq.answer}`.toLowerCase().includes(keyword)),
+			(!topic || faq.topic === topic) &&
+			(!keyword || `${faq.question} ${t(faq.question)} ${t(faq.answer)}`.toLowerCase().includes(keyword)),
 	);
 
 	return (
 		<Stack className={'faq-page'}>
 			<Stack className={'container'}>
 				<Stack className={'faq-main'}>
-					<AnimatedTitle tag={'h1'} text={t('Frequently Asked Questions')} />
+					<AnimatedTitle tag={'h1'} text={t('Questions and answers')} />
 					<Box className={'faq-tools'}>
 						<Box className={'faq-search'}>
 							<SearchRoundedIcon />
-							<input value={text} placeholder={t('Search questions...')} onChange={(e) => setText(e.target.value)} />
+							<input
+								type="search"
+								value={text}
+								aria-label={t('Search questions...') as string}
+								placeholder={t('Search questions...') as string}
+								onChange={(e) => setText(e.target.value)}
+							/>
 						</Box>
 						<Box className={'topic-chips'}>
-							<button className={!topic ? 'active' : ''} onClick={() => setTopic('')}>
+							<button
+								type="button"
+								aria-pressed={!topic}
+								className={!topic ? 'active' : ''}
+								onClick={() => setTopic('')}
+							>
 								{t('All')}
 							</button>
 							{faqTopics.map((ele) => (
 								<button
 									key={ele.key}
+									type="button"
+									aria-pressed={topic === ele.key}
 									className={topic === ele.key ? 'active' : ''}
 									onClick={() => setTopic(topic === ele.key ? '' : ele.key)}
 								>
@@ -77,17 +91,15 @@ const Faq: NextPage = () => {
 								expanded={expanded === faq.question}
 								onChange={(e, open) => setExpanded(open ? faq.question : false)}
 							>
-								<AccordionSummary expandIcon={expanded === faq.question ? <RemoveRoundedIcon /> : <AddRoundedIcon />}>
-									{t(faq.question)}
-								</AccordionSummary>
+								<AccordionSummary expandIcon={<AddRoundedIcon />}>{t(faq.question)}</AccordionSummary>
 								<AccordionDetails>{t(faq.answer)}</AccordionDetails>
 							</Accordion>
 						))}
 						{!list.length && (
-							<Box className={'no-data'}>
-								<img src={'/img/icons/empty.svg'} alt={''} />
-								<p>{t('No question matches your search. Ask our support team on the right.')}</p>
-							</Box>
+							<EmptyState
+								title={t('No question matches your search')}
+								text={t('Try another word, or write to our support team.') as string}
+							/>
 						)}
 					</Box>
 				</Stack>

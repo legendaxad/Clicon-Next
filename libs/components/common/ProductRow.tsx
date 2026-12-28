@@ -4,11 +4,13 @@ import { Product } from '../../types/product/product';
 import PriceTag from './PriceTag';
 import AppImage from './AppImage';
 
-/** small horizontal item: "Flash sale today", "Best sellers", related products **/
+/** small horizontal item: recently viewed, related products **/
 const ProductRow = ({ product }: { product: Product }) => {
 	return (
 		<Link href={`/shop/detail?id=${product._id}`} className={'product-row'}>
-			<AppImage src={product.productImages[0]} alt={product.productTitle} sizes={'80px'} />
+			<span className={'photo'}>
+				<AppImage src={product.productImages[0]} alt={''} sizes={'84px'} />
+			</span>
 			<div className={'info'}>
 				<p className={'title'}>{product.productTitle}</p>
 				<PriceTag price={product.productPrice} salePrice={product.productSalePrice} />

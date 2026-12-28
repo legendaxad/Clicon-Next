@@ -10,7 +10,7 @@ import { useTranslation } from 'next-i18next/pages';
 
 interface ImageUploadFieldProps {
 	value: string;
-	target: 'category' | 'article';
+	target: 'category' | 'article' | 'brand';
 	label: string;
 	wide?: boolean;
 	onChange: (path: string) => void;

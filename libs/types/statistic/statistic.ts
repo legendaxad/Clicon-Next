@@ -1,3 +1,5 @@
+import { OrderStatus, PaymentStatus } from '../../enums/order.enum';
+
 export interface StatPoint {
 	date: string;
 	revenue: number;
@@ -33,6 +35,25 @@ export interface LowStockProduct {
 	productStock: number;
 }
 
+export interface TopCustomer {
+	_id: string;
+	memberFullName: string;
+	memberImage?: string;
+	orders: number;
+	revenue: number;
+}
+
+export interface RecentOrder {
+	_id: string;
+	orderCode: string;
+	orderStatus: OrderStatus;
+	paymentStatus: PaymentStatus;
+	buyerName: string;
+	items: number;
+	orderTotal: number;
+	createdAt: Date;
+}
+
 export interface DashboardStats {
 	days: number;
 	revenue: number;
@@ -59,4 +80,9 @@ export interface DashboardStats {
 	topProducts: TopProduct[];
 	topSellers?: TopSeller[] | null;
 	lowStockList: LowStockProduct[];
+	customers: number;
+	returningCustomers: number;
+	outOfStockProducts: number;
+	topCustomers: TopCustomer[];
+	recentOrders: RecentOrder[];
 }

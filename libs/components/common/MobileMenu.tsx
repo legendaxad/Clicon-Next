@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
 import { useReactiveVar } from '@apollo/client';
 import { Avatar, Box, Button, Chip, Collapse, Divider, Drawer, IconButton, List, ListItemButton } from '@mui/material';
@@ -12,34 +12,35 @@ import { saveCurrency } from '../../shop';
 import { logOut } from '../../auth';
 import { changeLanguage, getImageUrl } from '../../utils';
 import { languages, supportPhone } from '../../config';
+import { collections, groupCategories } from '../../content';
 import { useTranslation } from 'next-i18next/pages';
 
 interface MobileMenuProps {
 	open: boolean;
 	categories: Category[];
 	rates: CurrencyRate[];
+	themeButton: React.ReactNode;
 	onClose: () => void;
 }
 
 const links = [
-	{ label: 'Home', href: '/' },
-	{ label: 'Shop', href: '/shop' },
 	{ label: 'Track Order', href: '/track-order' },
 	{ label: 'Compare', href: '/compare' },
 	{ label: 'Wishlist', href: '/wishlist' },
-	{ label: 'Blog', href: '/blog' },
-	{ label: 'Customer Support', href: '/cs' },
+	{ label: 'Stories', href: '/blog' },
+	{ label: 'Support', href: '/cs' },
 	{ label: 'FAQs', href: '/cs/faq' },
 	{ label: 'About Us', href: '/about' },
 ];
 
 /** mobile side menu: account, every page, categories and the currency switch **/
-const MobileMenu = ({ open, categories, rates, onClose }: MobileMenuProps) => {
+const MobileMenu = ({ open, categories, rates, themeButton, onClose }: MobileMenuProps) => {
 	const { t } = useTranslation('common');
 	const router = useRouter();
 	const user = useReactiveVar(userVar);
 	const currency = useReactiveVar(currencyVar);
-	const [categoriesOpen, setCategoriesOpen] = useState<boolean>(false);
+	const groups = useMemo(() => groupCategories(categories), [categories]);
+	const [openGroup, setOpenGroup] = useState<string>('');
 
 	/** HANDLERS **/
 	const goHandler = async (href: string) => {
@@ -75,19 +76,37 @@ const MobileMenu = ({ open, categories, rates, onClose }: MobileMenuProps) => {
 			</Box>
 
 			<List className={'menu-list'}>
-				<ListItemButton onClick={() => setCategoriesOpen(!categoriesOpen)}>
-					<span>{t('All Category')}</span>
-					<ExpandMoreRoundedIcon className={categoriesOpen ? 'turned' : ''} />
-				</ListItemButton>
-				<Collapse in={categoriesOpen}>
-					<List className={'sub-list'}>
-						{categories.map((category) => (
-							<ListItemButton key={category._id} onClick={() => goHandler(`/shop?category=${category._id}`)}>
-								{t(category.categoryName)}
-							</ListItemButton>
-						))}
-					</List>
-				</Collapse>
+				<ListItemButton onClick={() => goHandler('/shop')}>{t('All products')}</ListItemButton>
+				{groups.map((group) => (
+					<React.Fragment key={group.label}>
+						<ListItemButton
+							aria-expanded={openGroup === group.label}
+							onClick={() => setOpenGroup(openGroup === group.label ? '' : group.label)}
+						>
+							<span>{t(group.label)}</span>
+							<ExpandMoreRoundedIcon className={openGroup === group.label ? 'turned' : ''} />
+						</ListItemButton>
+						<Collapse in={openGroup === group.label}>
+							<List className={'sub-list'}>
+								{group.categories.map((category) => (
+									<ListItemButton key={category._id} onClick={() => goHandler(`/shop?category=${category._id}`)}>
+										{t(category.categoryName)}
+									</ListItemButton>
+								))}
+							</List>
+						</Collapse>
+					</React.Fragment>
+				))}
+			</List>
+			<Box className={'menu-collections'}>
+				{collections.map((ele) => (
+					<button key={ele.href} type="button" onClick={() => goHandler(ele.href)}>
+						{t(ele.label)}
+					</button>
+				))}
+			</Box>
+			<Divider />
+			<List className={'menu-list'}>
 				{links.map((link) => (
 					<ListItemButton key={link.href} selected={router.pathname === link.href} onClick={() => goHandler(link.href)}>
 						{t(link.label)}
@@ -95,7 +114,7 @@ const MobileMenu = ({ open, categories, rates, onClose }: MobileMenuProps) => {
 				))}
 			</List>
 
-			<Divider />
+			{user?._id && <Divider />}
 			{user?._id && (
 				<List className={'menu-list'}>
 					<ListItemButton onClick={() => goHandler('/mypage')}>{t('My Account')}</ListItemButton>
@@ -111,6 +130,10 @@ const MobileMenu = ({ open, categories, rates, onClose }: MobileMenuProps) => {
 			)}
 
 			<Box className={'menu-foot'}>
+				<Box className={'menu-theme'}>
+					<span>{t('Appearance')}</span>
+					{themeButton}
+				</Box>
 				<span>{t('Currency')}</span>
 				<Box className={'chips'}>
 					{rates.map((rate) => (

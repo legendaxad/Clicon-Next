@@ -21,7 +21,13 @@ export const getStaticProps = async ({ locale }: any) => ({
 	},
 });
 
-const SellerReviews: NextPage = ({ initialInquiry, ...props }: any) => {
+const initialInquiry: T = {
+	page: 1,
+	limit: 10,
+	notReplied: false,
+};
+
+const SellerReviews: NextPage = () => {
 	const { t } = useTranslation('common');
 	const [reviewsInquiry, setReviewsInquiry] = useState<T>(initialInquiry);
 	const [reviews, setReviews] = useState<Review[]>([]);
@@ -177,14 +183,6 @@ const SellerReviews: NextPage = ({ initialInquiry, ...props }: any) => {
 			</Stack>
 		</Stack>
 	);
-};
-
-SellerReviews.defaultProps = {
-	initialInquiry: {
-		page: 1,
-		limit: 10,
-		notReplied: false,
-	},
 };
 
 export default withSellerLayout(SellerReviews);

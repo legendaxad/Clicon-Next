@@ -2,11 +2,7 @@ import { common } from '@mui/material/colors';
 import shadow from './shadow';
 import typography from './typography';
 
-/**
- * CLICON COLORS (Figma variables)
- * Primary/500 #FA8232, Secondary/700 #1B6392, Secondary/500 #2DA5F3, Warning/500 #EBC80C
- * Gray/900 #191C1F, Gray/700 #475156, Gray/600 #5F6C72, Gray/500 #77878F, Gray/100 #E4E7E9, Gray/50 #F2F4F5
- */
+/** CLICON COLORS: same values as scss/variables.scss (MUI needs plain hex for its own color math) **/
 const components = {
 	MuiTypography: {
 		styleOverrides: {
@@ -39,9 +35,9 @@ const components = {
 			root: {
 				minWidth: 'auto',
 				lineHeight: '1.2',
-				borderRadius: '2px',
+				borderRadius: '10px',
 				boxShadow: 'none',
-				textTransform: 'uppercase' as const,
+				textTransform: 'none' as const,
 				'&:hover': { boxShadow: 'none' },
 			},
 		},
@@ -49,7 +45,7 @@ const components = {
 	MuiOutlinedInput: {
 		styleOverrides: {
 			root: {
-				borderRadius: '2px',
+				borderRadius: '10px',
 			},
 		},
 	},
@@ -65,6 +61,26 @@ const components = {
 			root: {
 				marginRight: '0',
 			},
+		},
+	},
+	MuiPaper: {
+		styleOverrides: {
+			rounded: { borderRadius: '14px' },
+		},
+	},
+	MuiDialog: {
+		styleOverrides: {
+			paper: { borderRadius: '20px' },
+		},
+	},
+	MuiMenuItem: {
+		styleOverrides: {
+			root: { borderRadius: '8px', fontSize: 14, minHeight: 40 },
+		},
+	},
+	MuiTooltip: {
+		styleOverrides: {
+			tooltip: { backgroundColor: '#262A31', fontSize: 12, borderRadius: '8px', padding: '6px 10px' },
 		},
 	},
 	MuiChip: {
@@ -88,20 +104,20 @@ export const light = {
 		},
 		primary: {
 			contrastText: '#ffffff',
-			main: '#FA8232',
+			main: '#1F5BFF',
 		},
 		secondary: {
-			main: '#1B6392',
-			light: '#2DA5F3',
+			main: '#14171C',
+			light: '#1F5BFF',
 		},
 		warning: {
-			main: '#EBC80C',
+			main: '#F2B01E',
 		},
 		text: {
-			primary: '#191C1F',
-			secondary: '#5F6C72',
+			primary: '#0F1216',
+			secondary: '#565D69',
 		},
-		divider: '#E4E7E9',
+		divider: '#E3E6EB',
 	},
 	components,
 	shadow,
@@ -115,24 +131,24 @@ export const dark = {
 	palette: {
 		mode: 'dark',
 		background: {
-			default: '#111418',
-			paper: '#191C1F',
+			default: '#0B0D11',
+			paper: '#14171C',
 		},
 		primary: {
 			contrastText: '#ffffff',
-			main: '#FA8232',
+			main: '#346AFF',
 		},
 		secondary: {
-			main: '#2DA5F3',
+			main: '#86A6FF',
 		},
 		warning: {
-			main: '#EBC80C',
+			main: '#F2B01E',
 		},
 		text: {
-			primary: '#F2F4F5',
-			secondary: '#ADB7BC',
+			primary: '#F2F4F7',
+			secondary: '#A8AFBB',
 		},
-		divider: '#303639',
+		divider: '#2A2F38',
 	},
 	components,
 	shadow,

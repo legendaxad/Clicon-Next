@@ -36,9 +36,11 @@ export interface PricesRange {
 	end: number;
 }
 
-interface PISearch {
+export interface PISearch {
 	categoryId?: string;
 	memberId?: string;
+	/** exact products, used by the home hero **/
+	skuList?: string[];
 	brandList?: string[];
 	tagList?: string[];
 	labelList?: ProductLabel[];

@@ -69,3 +69,21 @@ export interface CurrencyRate {
 	currencySymbol: string;
 	currencyRate: number;
 }
+
+export interface FacetCount {
+	key: string;
+	name?: string;
+	count: number;
+}
+
+export interface ProductFacets {
+	categories: FacetCount[];
+	brands: FacetCount[];
+	tags: FacetCount[];
+	/** key 4 = "4 stars and up" **/
+	ratings: FacetCount[];
+	minPrice: number;
+	maxPrice: number;
+	inStock: number;
+	onSale: number;
+}

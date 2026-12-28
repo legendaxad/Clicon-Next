@@ -1,15 +1,8 @@
 #pc-wrap,
 #mobile-wrap {
-	.wishlist-page,
-	.compare-page {
-		padding: 72px 0;
-		.container {
-			flex-direction: column;
-		}
-	}
 	.panel-box {
 		border: 1px solid $gray-100;
-		border-radius: 4px;
+		border-radius: $radius-s;
 		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
 		overflow-x: auto;
 		h3 {
@@ -33,124 +26,95 @@
 		}
 	}
 	.in-stock {
-		color: $success;
+		color: $positive;
 		font-size: 14px;
 		font-weight: 600;
 	}
 	.out-stock {
-		color: $danger;
+		color: $negative;
 		font-size: 14px;
 		font-weight: 600;
 	}
-	.wish-table {
-		width: 100%;
-		border-collapse: collapse;
-		th {
-			text-align: left;
-			padding: 10px 24px;
-			background: $gray-50;
-			font-size: 12px;
-			font-weight: 500;
-			color: $gray-700;
+	.compare-page {
+		.page-title {
+			justify-content: space-between;
+			flex-wrap: wrap;
+			margin-bottom: 32px;
 		}
-		td {
-			padding: 16px 24px;
-			border-bottom: 1px solid $gray-100;
-		}
-		.product-cell {
+		.compare-tools {
 			display: flex;
 			align-items: center;
-			gap: 16px;
-			white-space: normal;
-			img {
-				width: 72px;
-				height: 72px;
-				object-fit: contain;
-			}
-			span {
-				font-size: 14px;
-				max-width: 420px;
-			}
-		}
-		.actions {
-			display: flex;
-			align-items: center;
-			gap: 16px;
-			.MuiButton-root {
-				height: 48px;
-				font-weight: 700;
-				border-radius: 2px;
-				box-shadow: none;
-			}
-			.MuiIconButton-root {
-				color: $gray-400;
+			gap: 12px;
+			.MuiFormControlLabel-label {
+				font-size: 15px;
 			}
 		}
 	}
+	.compare-scroll {
+		width: 100%;
+		overflow-x: auto;
+	}
 	.compare-table {
-		width: auto;
+		width: 100%;
 		border-collapse: collapse;
 		table-layout: fixed;
-		th:not(:first-child),
-		td:not(.label) {
-			width: 275px;
-		}
 		th,
 		td {
-			padding: 16px 24px;
+			padding: 16px 20px 16px 0;
 			border-bottom: 1px solid $gray-100;
-			border-left: 1px solid $gray-100;
 			vertical-align: top;
-			font-size: 14px;
 			text-align: left;
+			font-size: 15px;
+			line-height: 1.5;
+			color: $gray-600;
 		}
-		th:first-child,
-		td.label {
-			width: 220px;
-			border-left: none;
-			color: $gray-700;
+		tr > :first-child {
+			width: 180px;
+			font-weight: 400;
+			color: $gray-500;
 		}
-		tr:nth-child(even) td {
-			background: $gray-50;
+		.different td {
+			font-weight: 500;
+			color: $gray-900;
 		}
 		.compare-head {
 			position: relative;
 			display: flex;
 			flex-direction: column;
-			gap: 16px;
+			align-items: flex-start;
+			gap: 10px;
+			.photo {
+				@include photo-tile($radius-l);
+				width: 100%;
+				height: 220px;
+				padding: 24px;
+			}
 			.remove {
 				position: absolute;
-				top: -8px;
-				left: -8px;
-				color: $gray-300;
-			}
-			img {
-				height: 200px;
-				object-fit: contain;
+				top: 6px;
+				right: 6px;
+				color: $gray-600;
 			}
 			.title {
-				font-weight: 400;
+				margin-top: 6px;
+				font-size: 16px;
+				font-weight: 500;
+				line-height: 1.4;
 				white-space: normal;
-				line-height: 20px;
+				color: $gray-900;
+				display: -webkit-box;
+				-webkit-line-clamp: 3;
+				-webkit-box-orient: vertical;
+				overflow: hidden;
+				min-height: 4.2em;
 			}
-			.buttons {
-				display: flex;
-				gap: 8px;
-				.MuiButton-root {
-					flex: 1;
-					height: 48px;
-					font-weight: 700;
-					border-radius: 2px;
-					box-shadow: none;
-				}
-				.heart {
-					width: 48px;
-					height: 48px;
-					border: 1px solid $gray-100;
-					border-radius: 2px;
-					color: $primary;
-				}
+			.MuiButton-root {
+				height: 44px;
+				padding: 0 20px;
 			}
 		}
+	}
+	.page-numbers {
+		margin: 56px auto 0;
 	}
 }

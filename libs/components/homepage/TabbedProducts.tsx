@@ -1,115 +1,109 @@
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useQuery } from '@apollo/client';
-import { Box, Stack } from '@mui/material';
-import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
+import { Box, Button, Stack } from '@mui/material';
+import { useTranslation } from 'next-i18next/pages';
 import { GET_CATEGORIES, GET_PRODUCTS } from '../../../apollo/user/query';
 import { Product } from '../../types/product/product';
 import { ProductsInquiry } from '../../types/product/product.input';
 import { Category } from '../../types/category/category';
 import { Direction } from '../../enums/common.enum';
-import { T } from '../../types/common';
 import useLikeProduct from '../../hooks/useLikeProduct';
 import ProductCard from '../common/ProductCard';
 import { SkeletonList } from '../common/ProductCardSkeleton';
-import { useTranslation } from 'next-i18next/pages';
 import AnimatedTitle from '../common/AnimatedTitle';
 
 export interface ProductTab {
 	label: string;
+	link: string;
+	sort?: string;
 	categorySlug?: string;
-	tag?: string;
+	search?: ProductsInquiry['search'];
 }
 
 interface TabbedProductsProps {
+	id?: string;
 	title: string;
 	tabs: ProductTab[];
-	baseSearch?: ProductsInquiry['search'];
-	side: React.ReactNode;
-	sidePosition: 'left' | 'right';
+	count?: number;
 	quickViewHandler: (product: Product) => void;
 }
 
-/** "Featured Products" and "Computer Accessories" blocks: a banner column and 8 products with tabs **/
-const TabbedProducts = ({
-	title,
-	tabs,
-	baseSearch = {},
-	side,
-	sidePosition,
-	quickViewHandler,
-}: TabbedProductsProps) => {
+/** a title, tabs and one page of real products per tab **/
+const TabbedProducts = ({ id, title, tabs, count = 8, quickViewHandler }: TabbedProductsProps) => {
 	const { t } = useTranslation('common');
 	const [activeTab, setActiveTab] = useState<number>(0);
-	const [products, setProducts] = useState<Product[]>([]);
+	const tab = tabs[activeTab];
 
 	/** APOLLO REQUESTS **/
 	const { data: getCategoriesData } = useQuery(GET_CATEGORIES, { fetchPolicy: 'cache-first' });
-	const categories: Category[] = getCategoriesData?.getCategories ?? [];
+	const categories: Category[] | undefined = getCategoriesData?.getCategories;
+	const category = categories?.find((ele) => ele.categorySlug === tab.categorySlug);
 
-	const input: ProductsInquiry = useMemo(() => {
-		const tab = tabs[activeTab];
-		const search: ProductsInquiry['search'] = { ...baseSearch };
-		const category = categories.find((ele) => ele.categorySlug === tab.categorySlug);
-		if (category) search.categoryId = category._id;
-		if (tab.tag) search.tagList = tab.tag.split(',');
-		return { page: 1, limit: 8, sort: 'productRank', direction: Direction.DESC, search };
-	}, [activeTab, categories]);
-
-	const { loading: getProductsLoading, refetch: getProductsRefetch } = useQuery(GET_PRODUCTS, {
+	const input: ProductsInquiry = useMemo(
+		() => ({
+			page: 1,
+			limit: count,
+			sort: tab.sort ?? 'productRank',
+			direction: Direction.DESC,
+			search: { ...tab.search, ...(category ? { categoryId: category._id } : {}) },
+		}),
+		[tab, category, count],
+	);
+	const { data, loading, error, refetch } = useQuery(GET_PRODUCTS, {
 		fetchPolicy: 'cache-and-network',
-		variables: { input: input },
-		skip: !categories.length,
-		notifyOnNetworkStatusChange: true,
-		onCompleted: (data: T) => setProducts(data?.getProducts?.list ?? []),
+		variables: { input },
+		skip: !!tab.categorySlug && !categories,
 	});
-	const likeProductHandler = useLikeProduct(() => getProductsRefetch({ input: input }));
-
-	const browseLink = input.search.categoryId ? `/shop?category=${input.search.categoryId}` : '/shop';
+	const products: Product[] = data?.getProducts?.list ?? [];
+	const likeProductHandler = useLikeProduct(() => refetch());
 
 	return (
-		<Stack className={'tabbed-products'}>
-			<Stack className={`container ${sidePosition}`}>
-				{sidePosition === 'left' && <Box className={'side'}>{side}</Box>}
-				<Box className={'products-box'}>
-					<Box className={'section-head'}>
-						<AnimatedTitle text={title} />
-						<Box className={'right'}>
-							<Box className={'tabs'}>
-								{tabs.map((tab, index) => (
-									<span
-										key={tab.label}
-										className={`tab ${index === activeTab ? 'active' : ''}`}
-										onClick={() => setActiveTab(index)}
-									>
-										{t(tab.label)}
-									</span>
-								))}
-							</Box>
-							<Link href={browseLink} className={'browse-link'}>
-								{t('Browse All Product')} <ArrowForwardRoundedIcon />
-							</Link>
-						</Box>
-					</Box>
-					<Box className={'products-grid'} key={activeTab}>
-						{(getProductsLoading || !categories.length) && !products.length && <SkeletonList count={8} />}
-						{products.map((product) => (
-							<ProductCard
-								key={product._id}
-								product={product}
-								likeProductHandler={likeProductHandler}
-								quickViewHandler={quickViewHandler}
-							/>
+		<Stack className={'tabbed-products'} component={'section'} id={id}>
+			<Box className={'container'}>
+				<Box className={'section-head'}>
+					<AnimatedTitle text={title} />
+					<Box className={'tabs'} role={'tablist'}>
+						{tabs.map((ele, index) => (
+							<button
+								key={ele.label}
+								type="button"
+								role={'tab'}
+								aria-selected={index === activeTab}
+								className={index === activeTab ? 'active' : ''}
+								onClick={() => setActiveTab(index)}
+							>
+								{t(ele.label)}
+							</button>
 						))}
-						{!getProductsLoading && !!categories.length && !products.length && (
-							<Box className={'no-data'}>
-								<p>{t('No products in this tab yet.')}</p>
-							</Box>
-						)}
 					</Box>
+					<Link href={category ? `/shop?category=${category._id}` : tab.link}>{t('See all')}</Link>
 				</Box>
-				{sidePosition === 'right' && <Box className={'side'}>{side}</Box>}
-			</Stack>
+				<Box className={'products-grid'} key={activeTab} role={'tabpanel'}>
+					{!products.length && !error && (loading || !data) && <SkeletonList count={count} />}
+					{products.map((product) => (
+						<ProductCard
+							key={product._id}
+							product={product}
+							likeProductHandler={likeProductHandler}
+							quickViewHandler={quickViewHandler}
+						/>
+					))}
+				</Box>
+				{error && !products.length && (
+					<Box className={'section-note'}>
+						<p>{t('The products did not load.')}</p>
+						<Button variant="outlined" onClick={() => refetch()}>
+							{t('Try again')}
+						</Button>
+					</Box>
+				)}
+				{!loading && !!data && !products.length && (
+					<Box className={'section-note'}>
+						<p>{t('No products here yet.')}</p>
+					</Box>
+				)}
+			</Box>
 		</Stack>
 	);
 };

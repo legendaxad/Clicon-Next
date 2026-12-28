@@ -47,8 +47,14 @@ export const getStaticProps = async ({ locale }: any) => ({
 	},
 });
 
+const initialInquiry: FollowInquiry = {
+	page: 1,
+	limit: 10,
+	search: {},
+};
+
 /** seller panel: who follows the store and how the number grows **/
-const SellerFollowers: NextPage = ({ initialInquiry, ...props }: any) => {
+const SellerFollowers: NextPage = () => {
 	const { t } = useTranslation('common');
 	const user = useReactiveVar(userVar);
 	const [followersInquiry, setFollowersInquiry] = useState<FollowInquiry>(initialInquiry);
@@ -300,14 +306,6 @@ const SellerFollowers: NextPage = ({ initialInquiry, ...props }: any) => {
 			</Stack>
 		</Stack>
 	);
-};
-
-SellerFollowers.defaultProps = {
-	initialInquiry: {
-		page: 1,
-		limit: 10,
-		search: {},
-	},
 };
 
 export default withSellerLayout(SellerFollowers);

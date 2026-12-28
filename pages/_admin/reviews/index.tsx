@@ -25,7 +25,13 @@ const statusTabs = [
 	{ value: ReviewStatus.DELETE, label: 'HIDDEN' },
 ];
 
-const AdminReviews: NextPage = ({ initialInquiry, ...props }: any) => {
+const initialInquiry: T = {
+	page: 1,
+	limit: 10,
+	search: {},
+};
+
+const AdminReviews: NextPage = () => {
 	const { t } = useTranslation('common');
 	const [reviewsInquiry, setReviewsInquiry] = useState<T>(initialInquiry);
 	const [reviews, setReviews] = useState<Review[]>([]);
@@ -135,14 +141,6 @@ const AdminReviews: NextPage = ({ initialInquiry, ...props }: any) => {
 			</Stack>
 		</Stack>
 	);
-};
-
-AdminReviews.defaultProps = {
-	initialInquiry: {
-		page: 1,
-		limit: 10,
-		search: {},
-	},
 };
 
 export default withAdminLayout(AdminReviews, 'Reviews');

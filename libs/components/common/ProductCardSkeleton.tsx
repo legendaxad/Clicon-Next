@@ -1,23 +1,23 @@
 import React from 'react';
-import { Skeleton, Stack } from '@mui/material';
 
 /** placeholder card while products load, same size as ProductCard **/
-const ProductCardSkeleton = ({ big = false }: { big?: boolean }) => {
-	return (
-		<Stack className={`product-card skeleton ${big ? 'big' : ''}`}>
-			<Skeleton variant="rectangular" className={'image-box'} animation="wave" />
-			<Skeleton variant="text" width={90} animation="wave" />
-			<Skeleton variant="text" animation="wave" />
-			<Skeleton variant="text" width="60%" animation="wave" />
-			<Skeleton variant="text" width={70} animation="wave" />
-		</Stack>
-	);
-};
+const ProductCardSkeleton = ({ layout = 'grid' }: { layout?: 'grid' | 'list' }) => (
+	<div className={`product-card skeleton ${layout === 'list' ? 'list' : ''}`} aria-hidden>
+		<div className={'photo-box'}>
+			<span className={'image-box pending'} />
+		</div>
+		<div className={'card-text'}>
+			<span className={'bone short'} />
+			<span className={'bone'} />
+			<span className={'bone half'} />
+		</div>
+	</div>
+);
 
-export const SkeletonList = ({ count }: { count: number }) => (
+export const SkeletonList = ({ count, layout }: { count: number; layout?: 'grid' | 'list' }) => (
 	<>
 		{Array.from({ length: count }).map((_, index) => (
-			<ProductCardSkeleton key={index} />
+			<ProductCardSkeleton key={index} layout={layout} />
 		))}
 	</>
 );
