@@ -84,6 +84,7 @@ const SearchBox = () => {
 			setSearching(false);
 		}, 300);
 		return () => clearTimeout(timer.current);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [word]);
 
 	/** HANDLERS **/

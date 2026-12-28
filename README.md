@@ -37,24 +37,39 @@ changes that pass. Every merge builds an image named after its commit. The store
 | `libs/components`          | `Top`, `Footer`, layouts, `admin/`, `seller/`, `panel/`, `common/`   |
 | `libs/enums`, `libs/types` | mirrors of the clicon-api enums and DTOs                             |
 | `pages/`                   | store pages, `/_admin` super admin panel, `/_seller` seller panel    |
-| `scss/`                    | `MaterialTheme/`, `pc/`, `mobile/`, `variables.scss` (Figma colors)  |
+| `scss/`                    | `MaterialTheme/`, `pc/`, `mobile/`, `variables.scss` (design tokens) |
 
 ## Desktop and mobile
 
 `useDeviceDetect` picks the tree: phones, and any window narrower than 1200px (`MOBILE_MAX_WIDTH`), get `#mobile-wrap`, wider screens get `#pc-wrap`. It follows window resizes.
 Store page styles in `scss/pc` cover both trees, and `scss/mobile` (loaded after them) changes the layout for phones:
-a blue header with a menu drawer and search, a bottom tab bar, a filter drawer on `/shop` and stacked tables on cart, wishlist and my account.
+a header with a menu drawer and search, a bottom tab bar, a filter drawer on `/shop` and stacked tables on cart, wishlist and my account.
 The desktop container is 1320px like the Figma and shrinks on 1200px to 1367px laptops (`scss/pc/laptop.scss`).
 On tablets the mobile tree shows 3 or 4 product columns (`scss/mobile/tablet.scss`).
 The admin and seller panels have a light and a dark theme (toggle in the panel header). Under 1200px their menu shrinks to icons, grids use fewer columns and wide tables scroll inside their card.
 
 ## 3D and motion
 
-- Home banner: real 3D products (three.js) that turn in with their slide and lean toward the mouse. `libs/three/models.ts` draws the models in code, so there are no model files. The photos show first, and stay when the visitor asked for less motion or data, or the browser has no WebGL.
+- Home page: a game controller drawn in code (`libs/three/assembly.ts`, `heroScene.ts`) that comes apart into its pieces and closes again. No model files, no brand logos. The picture shows first, and stays when the visitor asked for less motion or data, or the browser has no WebGL. On phones the 3D starts with the first touch, scroll or the "Take it apart" button.
+- `libs/three/stage.ts` stops drawing when the scene is out of view and lowers the sharpness on slow devices.
 - 360° view: a button on the product page and in quick view for the products in `productModels` (`libs/content.ts`, by SKU). To add one, draw it in `libs/three/models.ts` and add its SKU.
-- three.js is about 145 KB compressed. It loads after the home page is done, or when a buyer opens a 360° view, never on other pages.
+- three.js loads after the home page is done, or when a buyer opens a 360° view, never on other pages.
 - Section titles use `AnimatedTitle` (word by word, banner titles letter by letter).
 - `libs/motion.ts` has the card tilt, fly to cart and `openProduct`, which makes the card photo grow into the product page. Browsers without View Transitions just open the page.
+
+## Speed
+
+- `Reveal` draws the lower parts of the home page only when they come near. Give it `hold`, about the height of the section, so nothing jumps.
+- `libs/prefetch.ts` fetches the texts of each page once, although many links point to it.
+- `AppImage` with `priority` is for the one big picture at the top of a page. Everything else loads lazily.
+- `_document.tsx` picks the phone or desktop tree before the first paint, so the page does not change its layout after loading.
+- Security headers are in `next.config.js`.
+
+## Payments, points and assistant
+
+- The checkout asks clicon-api which payment methods exist (`getPaymentOptions`). Card payment goes to Stripe's own page and comes back to `/checkout/success`, which asks the API for the real state of the payment.
+- Prices, discounts, shipping and points always come from `getCartSummary`, never from the browser.
+- The assistant drawer asks `getAssistantStatus` first and says so when the API has no key for it.
 
 ## Dark mode and store UI
 

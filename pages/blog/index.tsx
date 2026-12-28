@@ -76,7 +76,6 @@ const BlogList: NextPage = () => {
 		const filter = readFilter(router.query, initialInput);
 		setSearchFilter(filter);
 		setSearchText(filter.search.text ?? '');
-		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [router.isReady, router.query]);
 
 	/** HANDLERS **/

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { NextPage } from 'next';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -70,7 +70,7 @@ const Checkout: NextPage = () => {
 	const { data: profileData } = useQuery(GET_MY_PROFILE, { fetchPolicy: 'network-only', skip: !user?._id });
 	const profile: Member | undefined = profileData?.getMyProfile;
 	const { data: paymentData } = useQuery(GET_PAYMENT_OPTIONS, { fetchPolicy: 'network-only' });
-	const paymentOptions: PaymentOption[] = paymentData?.getPaymentOptions ?? [];
+	const paymentOptions: PaymentOption[] = useMemo(() => paymentData?.getPaymentOptions ?? [], [paymentData]);
 	const savedAddresses = [
 		{ key: AddressType.SHIPPING as string, label: 'Delivery address', value: profile?.memberShippingAddress },
 		{ key: AddressType.BILLING as string, label: 'Billing address', value: profile?.memberBillingAddress },

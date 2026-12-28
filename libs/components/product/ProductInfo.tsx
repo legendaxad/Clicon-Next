@@ -13,7 +13,7 @@ import { Product } from '../../types/product/product';
 import { ProductOptionGroup } from '../../enums/product.enum';
 import { AlertType } from '../../enums/notification.enum';
 import { assistantVar, compareVar, userVar } from '../../../apollo/store';
-import { addToCart, getDefaultOptions, getOptionGroups, getVariantState, toggleCompare } from '../../shop';
+import { addToCart, getDefaultOptions, getOptionGroups, getVariantState, isDealOn, toggleCompare } from '../../shop';
 import { T } from '../../types/common';
 import { sweetTopSmallSuccessAlert } from '../../sweetAlert';
 import { getImageUrl } from '../../utils';
@@ -68,10 +68,7 @@ const ProductInfo = ({
 	const compared = compareList.includes(product._id);
 	const soldOut = variant.stock < 1;
 	const saved = variant.salePrice ? variant.price - variant.salePrice : 0;
-	const deal =
-		product.productDealEndsAt && new Date(product.productDealEndsAt).getTime() > Date.now()
-			? product.productDealEndsAt
-			: null;
+	const deal = isDealOn(product.productDealEndsAt) ? product.productDealEndsAt : null;
 	const itemOptions = groups.map((group) => ({ optionGroup: group, optionValue: selected[group] ?? '' }));
 
 	/** LIFECYCLES **/

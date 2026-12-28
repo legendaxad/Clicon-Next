@@ -6,7 +6,7 @@ import { Box, Button, Stack } from '@mui/material';
 import { GET_PRODUCTS } from '../../../apollo/user/query';
 import { Product } from '../../types/product/product';
 import { Direction } from '../../enums/common.enum';
-import { addToCart, getDiscountPercent } from '../../shop';
+import { addToCart, getDiscountPercent, isDealOn } from '../../shop';
 import AppImage from '../common/AppImage';
 import CountdownTimer from '../common/CountdownTimer';
 import PriceTag, { useMoney } from '../common/PriceTag';
@@ -33,7 +33,7 @@ const BestDeals = () => {
 	const deals: Product[] = useMemo(
 		() =>
 			(data?.getProducts?.list ?? [])
-				.filter((ele: Product) => ele.productDealEndsAt && new Date(ele.productDealEndsAt).getTime() > Date.now())
+				.filter((ele: Product) => isDealOn(ele.productDealEndsAt))
 				.sort((a: Product, b: Product) => getDiscountPercent(b) - getDiscountPercent(a))
 				.slice(0, 5),
 		[data],

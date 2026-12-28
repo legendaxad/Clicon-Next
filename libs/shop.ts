@@ -57,6 +57,8 @@ export const getFinalPrice = (product: { productPrice: number; productSalePrice?
 	return product.productSalePrice ?? product.productPrice;
 };
 
+export const isDealOn = (endsAt?: Date | string | null): boolean => !!endsAt && new Date(endsAt).getTime() > Date.now();
+
 export const getDiscountPercent = (product: { productPrice: number; productSalePrice?: number | null }): number => {
 	if (!product.productSalePrice) return 0;
 	return Math.round(((product.productPrice - product.productSalePrice) / product.productPrice) * 100);
