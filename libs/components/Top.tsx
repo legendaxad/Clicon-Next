@@ -182,6 +182,7 @@ const Top = () => {
 								<SyncAltRoundedIcon />
 							</Badge>
 						</IconButton>
+						{user?._id && <NotificationMenu />}
 						<IconButton onClick={() => cartDrawerVar(true)} aria-label={`${t('Cart')} ${cartCount || ''}`.trim()}>
 							<Badge badgeContent={cartCount || null} className={'count-badge cart-target'}>
 								<ShoppingBagOutlinedIcon />
