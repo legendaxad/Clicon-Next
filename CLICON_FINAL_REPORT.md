@@ -87,7 +87,7 @@ Lighthouse on the production build, simulated phone, on a machine without a grap
 5. **Removed because they were not real:** Google and Apple sign in buttons that did nothing, the invented team and company numbers, courier prices, the simulated card form.
 6. **Emails** are off on the server, so alerts only appear in the notifications.
 7. `docs/clicon.postman_collection.json` does not have the new operations. I left it alone because you have changes in it.
-8. The assistant uses Claude Opus 5.6. Anthropic keeps those requests for 30 days, so a real shop should say that in its privacy text.
+8. The assistant uses the model, effort and daily limit from your `.env` (`AI_ASSISTANT_MODEL`, `AI_ASSISTANT_EFFORT`, `ASSISTANT_DAILY_LIMIT`). Questions cost money on your Claude account.
 
 ## 11. Git commits
 
@@ -98,7 +98,7 @@ The work is already committed on `develop` in small steps, under your name, so t
 **On your Mac**
 
 1. `npm install` in both folders.
-2. In `clicon/.env` add the new lines from `.env.example` (`WEB_URL`, `STRIPE_...`, `ANTHROPIC_API_KEY`, `ASSISTANT_...`). They may stay empty: then checkout offers cash on delivery and the assistant says it is off.
+2. Your `clicon/.env` already has a Claude key, so the assistant will be on. For card payment add `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET`. While they are empty, checkout offers cash on delivery only. `WEB_URL` is only needed when the website is not on `http://localhost:3000`.
 3. In `clicon` run `npm run seed` for the new demo data. **This wipes the local clicon database.** Skip it to keep your data.
 4. `npm run start:dev` in `clicon` and `npm run dev` in `clicon-web`.
 
