@@ -483,3 +483,18 @@
 		}
 	}
 }
+
+/** the footer starts below the first screen, so it does not jump when the products arrive **/
+#pc-wrap #main,
+#mobile-wrap #main {
+	min-height: 100vh;
+}
+
+/** the first page carries the bar of both layouts until the browser says which one it needs **/
+.top-tree {
+	display: contents;
+}
+#pc-wrap .top-tree.for-mobile,
+#mobile-wrap .top-tree.for-desktop {
+	display: none;
+}

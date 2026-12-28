@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useQuery } from '@apollo/client';
@@ -7,7 +7,7 @@ import { Box, Button, Stack } from '@mui/material';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import { GET_PRODUCTS } from '../../../apollo/user/query';
 import { Product } from '../../types/product/product';
-import { can3d, whenIdle } from '../../motion';
+import { can3d, whenIdle, whenTouched } from '../../motion';
 import { heroProducts } from '../../content';
 import AppImage from '../common/AppImage';
 import PriceTag from '../common/PriceTag';
@@ -24,6 +24,7 @@ const Hero = () => {
 	const [open, setOpen] = useState<boolean>(false);
 	const [sceneOn, setSceneOn] = useState<boolean>(false);
 	const [sceneReady, setSceneReady] = useState<boolean>(false);
+	const [canOpen, setCanOpen] = useState<boolean>(false);
 
 	/** APOLLO REQUESTS **/
 	const { data } = useQuery(GET_PRODUCTS, {
@@ -36,10 +37,23 @@ const Hero = () => {
 	useEffect(() => {
 		// the picture shows first, the 3D product takes its place once the page has finished its own work
 		if (!can3d()) return;
-		return whenIdle(() => setSceneOn(true));
+		setCanOpen(true);
+		const isTouch = window.matchMedia('(pointer: coarse)').matches;
+		return (isTouch ? whenTouched : whenIdle)(() => setSceneOn(true));
 	}, []);
 
 	/** HANDLERS **/
+	// false: no 3D on this device, so the button that needs it goes too
+	const readyHandler = useCallback((ready: boolean) => {
+		setSceneReady(ready);
+		setCanOpen(ready);
+	}, []);
+
+	const openHandler = () => {
+		setSceneOn(true);
+		setOpen(!open);
+	};
+
 	const pickHandler = (index: number) => {
 		setOpen(false);
 		setActive(index);
@@ -61,7 +75,7 @@ const Hero = () => {
 						className={`hero-photo ${index === active ? 'active' : ''}`}
 					/>
 				))}
-				{sceneOn && <HeroCanvas model={heroProducts[active].model} open={open} onReady={setSceneReady} />}
+				{sceneOn && <HeroCanvas model={heroProducts[active].model} open={open} onReady={readyHandler} />}
 			</Box>
 
 			<Box className={'container hero-body'}>
@@ -109,8 +123,8 @@ const Hero = () => {
 								<PriceTag price={product.productPrice} salePrice={product.productSalePrice} />
 							</>
 						)}
-						{sceneReady && (
-							<button type="button" className={'apart-btn'} aria-pressed={open} onClick={() => setOpen(!open)}>
+						{canOpen && (
+							<button type="button" className={'apart-btn'} aria-pressed={open} onClick={openHandler}>
 								{open ? t('Put it together') : t('Take it apart')}
 							</button>
 						)}

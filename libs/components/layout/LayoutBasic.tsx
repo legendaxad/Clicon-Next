@@ -135,14 +135,14 @@ const withLayoutBasic = (Component: any) => {
 					<title>{`${t(memoizedValues.title)} | Clicon`}</title>
 					<meta name={'title'} content={`Clicon`} />
 				</Head>
-				<Stack id={device === 'mobile' ? 'mobile-wrap' : 'pc-wrap'}>
+				<Stack id={device === 'mobile' ? 'mobile-wrap' : 'pc-wrap'} suppressHydrationWarning>
 					<Stack id={'top'}>
 						<Top />
 					</Stack>
 
 					{memoizedValues.crumbs.length > 0 && <Breadcrumb items={memoizedValues.crumbs} />}
 
-					<Stack id={'main'}>
+					<Stack component={'main'} id={'main'}>
 						<Component {...props} />
 					</Stack>
 

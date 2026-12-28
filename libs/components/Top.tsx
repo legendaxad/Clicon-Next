@@ -40,7 +40,7 @@ import { getJwtToken, logOut, updateUserInfo } from '../auth';
 import { MemberType } from '../enums/member.enum';
 import { FREE_SHIPPING_FROM, languages } from '../config';
 import { changeLanguage, changeStoreTheme, getImageUrl } from '../utils';
-import useDeviceDetect from '../hooks/useDeviceDetect';
+import useDeviceDetect, { isDeviceKnown } from '../hooks/useDeviceDetect';
 
 /** categories that get their own place next to "All products" **/
 const mainCategories = ['smartphone', 'computer-laptop', 'headphone', 'gaming-console', 'camera-photo'];
@@ -48,6 +48,7 @@ const MENU_WAIT = 140; // the mouse may cross the bar without opening the panel
 
 const Top = () => {
 	const device = useDeviceDetect();
+	const [deviceKnown, setDeviceKnown] = useState<boolean>(isDeviceKnown);
 	const router = useRouter();
 	const { t } = useTranslation('common');
 	const money = useMoney();
@@ -78,6 +79,10 @@ const Top = () => {
 		.filter((ele): ele is Category => !!ele);
 
 	/** LIFECYCLES **/
+	useEffect(() => {
+		setDeviceKnown(true);
+	}, []);
+
 	useEffect(() => {
 		const jwt = getJwtToken();
 		if (jwt) updateUserInfo(jwt);
@@ -150,78 +155,80 @@ const Top = () => {
 	);
 	const shippingNote = t('Free standard shipping on orders over {{amount}}', { amount: money(FREE_SHIPPING_FROM) });
 
-	if (device === 'mobile') {
-		const tabs = [
-			{ label: 'Home', href: '/', icon: <HomeOutlinedIcon /> },
-			{ label: 'Shop', href: '/shop', icon: <GridViewRoundedIcon /> },
-			{ label: 'Wishlist', href: '/wishlist', icon: <FavoriteBorderRoundedIcon /> },
-			{ label: 'Account', href: user?._id ? '/mypage' : '/account/join', icon: <PersonOutlineRoundedIcon /> },
-		];
-		return (
-			<>
-				<Box className={'top-note'}>{shippingNote}</Box>
-				<Stack className={`navbar-main ${isHome ? 'on-dark' : ''}`}>
-					<Box className={'bar-row'}>
-						<IconButton onClick={() => setMenuOpen(true)} aria-label={t('Open menu') as string} className={'menu-btn'}>
-							<MenuRoundedIcon />
+	const tabs = [
+		{ label: 'Home', href: '/', icon: <HomeOutlinedIcon /> },
+		{ label: 'Shop', href: '/shop', icon: <GridViewRoundedIcon /> },
+		{ label: 'Wishlist', href: '/wishlist', icon: <FavoriteBorderRoundedIcon /> },
+		{ label: 'Account', href: user?._id ? '/mypage' : '/account/join', icon: <PersonOutlineRoundedIcon /> },
+	];
+
+	const mobileTop = (
+		<div key={'mobile'} className={'top-tree for-mobile'}>
+			<Box className={'top-note'}>{shippingNote}</Box>
+			<Stack className={`navbar-main ${isHome ? 'on-dark' : ''}`}>
+				<Box className={'bar-row'}>
+					<IconButton onClick={() => setMenuOpen(true)} aria-label={t('Open menu') as string} className={'menu-btn'}>
+						<MenuRoundedIcon />
+					</IconButton>
+					<Link href={'/'} className={'logo-box'}>
+						<Logo />
+					</Link>
+					<Box className={'icons'}>
+						<IconButton
+							onClick={() => router.push('/compare')}
+							aria-label={`${t('Compare')} ${compareList.length || ''}`.trim()}
+						>
+							<Badge badgeContent={compareList.length || null} className={'count-badge'}>
+								<SyncAltRoundedIcon />
+							</Badge>
 						</IconButton>
-						<Link href={'/'} className={'logo-box'}>
-							<Logo />
-						</Link>
-						<Box className={'icons'}>
-							<IconButton onClick={() => router.push('/compare')} aria-label={t('Compare') as string}>
-								<Badge badgeContent={compareList.length} className={'count-badge'}>
-									<SyncAltRoundedIcon />
-								</Badge>
-							</IconButton>
-							<IconButton onClick={() => cartDrawerVar(true)} aria-label={t('Cart') as string}>
-								<Badge badgeContent={cartCount} className={'count-badge cart-target'}>
-									<ShoppingBagOutlinedIcon />
-								</Badge>
-							</IconButton>
-						</Box>
+						<IconButton onClick={() => cartDrawerVar(true)} aria-label={`${t('Cart')} ${cartCount || ''}`.trim()}>
+							<Badge badgeContent={cartCount || null} className={'count-badge cart-target'}>
+								<ShoppingBagOutlinedIcon />
+							</Badge>
+						</IconButton>
 					</Box>
-					<SearchBox />
-				</Stack>
-				<MobileMenu
-					open={menuOpen}
-					categories={categories}
-					rates={rates}
-					themeButton={themeButton}
-					onClose={() => setMenuOpen(false)}
-				/>
-				<CartDrawer />
+				</Box>
+				<SearchBox />
+			</Stack>
+			<MobileMenu
+				open={menuOpen}
+				categories={categories}
+				rates={rates}
+				themeButton={themeButton}
+				onClose={() => setMenuOpen(false)}
+			/>
+			<CartDrawer />
 
-				{/* bottom tab bar, always in thumb reach */}
-				<nav className={'bottom-nav'} aria-label={t('Main menu') as string}>
-					{tabs.map((tab, index) => {
-						const active = tab.href === '/' ? isHome : router.pathname.startsWith(tab.href);
-						return (
-							<React.Fragment key={tab.label}>
-								{index === 2 && (
-									<button type="button" className={'tab'} onClick={() => assistantVar({ open: true })}>
-										<AutoAwesomeOutlinedIcon />
-										<span>{t('Ask')}</span>
-									</button>
-								)}
-								<Link
-									href={tab.href}
-									className={`tab ${active ? 'active' : ''}`}
-									aria-current={active ? 'page' : undefined}
-								>
-									{tab.icon}
-									<span>{t(tab.label)}</span>
-								</Link>
-							</React.Fragment>
-						);
-					})}
-				</nav>
-			</>
-		);
-	}
+			{/* bottom tab bar, always in thumb reach */}
+			<nav className={'bottom-nav'} aria-label={t('Main menu') as string}>
+				{tabs.map((tab, index) => {
+					const active = tab.href === '/' ? isHome : router.pathname.startsWith(tab.href);
+					return (
+						<React.Fragment key={tab.label}>
+							{index === 2 && (
+								<button type="button" className={'tab'} onClick={() => assistantVar({ open: true })}>
+									<AutoAwesomeOutlinedIcon />
+									<span>{t('Ask')}</span>
+								</button>
+							)}
+							<Link
+								href={tab.href}
+								className={`tab ${active ? 'active' : ''}`}
+								aria-current={active ? 'page' : undefined}
+							>
+								{tab.icon}
+								<span>{t(tab.label)}</span>
+							</Link>
+						</React.Fragment>
+					);
+				})}
+			</nav>
+		</div>
+	);
 
-	return (
-		<>
+	const desktopTop = (
+		<div key={'desktop'} className={'top-tree for-desktop'}>
 			{/* ANNOUNCEMENT */}
 			<Stack className={'top-bar'}>
 				<Stack className={'container'}>
@@ -278,10 +285,10 @@ const Top = () => {
 						<Tooltip title={t('Compare')}>
 							<IconButton
 								className={'icon'}
-								aria-label={t('Compare') as string}
+								aria-label={`${t('Compare')} ${compareList.length || ''}`.trim()}
 								onClick={() => router.push('/compare')}
 							>
-								<Badge badgeContent={compareList.length} className={'count-badge'}>
+								<Badge badgeContent={compareList.length || null} className={'count-badge'}>
 									<SyncAltRoundedIcon />
 								</Badge>
 							</IconButton>
@@ -308,10 +315,10 @@ const Top = () => {
 						</Tooltip>
 						<IconButton
 							className={'icon cart-btn'}
-							aria-label={t('Cart') as string}
+							aria-label={`${t('Cart')} ${cartCount || ''}`.trim()}
 							onClick={() => cartDrawerVar(true)}
 						>
-							<Badge badgeContent={cartCount} className={'count-badge cart-target'}>
+							<Badge badgeContent={cartCount || null} className={'count-badge cart-target'}>
 								<ShoppingBagOutlinedIcon />
 							</Badge>
 						</IconButton>
@@ -397,6 +404,14 @@ const Top = () => {
 			</Stack>
 			{megaOpen && <Box className={'mega-shade'} onClick={() => setMegaOpen(false)} />}
 			<CartDrawer />
+		</div>
+	);
+
+	// the first page comes with both bars and CSS shows the right one, so phones do not see the page jump
+	return (
+		<>
+			{(!deviceKnown || device === 'mobile') && mobileTop}
+			{(!deviceKnown || device === 'desktop') && desktopTop}
 		</>
 	);
 };

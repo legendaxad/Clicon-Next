@@ -60,11 +60,13 @@ const Home: NextPage = () => {
 					quickViewHandler={setQuickView}
 				/>
 			</Reveal>
-			<Reveal>
+			<Reveal hold={560}>
 				<BestDeals />
 			</Reveal>
-			<GamingShowcase />
-			<Reveal>
+			<Reveal hold={760}>
+				<GamingShowcase />
+			</Reveal>
+			<Reveal hold={620}>
 				<TabbedProducts
 					title={t('Phones and what goes with them')}
 					tabs={phoneTabs}
@@ -74,13 +76,13 @@ const Home: NextPage = () => {
 			</Reveal>
 			<AskSection />
 			<RecommendedProducts title={t('Picked for you')} onlyPersonal quickViewHandler={setQuickView} />
-			<Reveal>
+			<Reveal hold={420}>
 				<BrandWall />
 			</Reveal>
-			<Reveal>
+			<Reveal hold={480}>
 				<LatestReviews />
 			</Reveal>
-			<Reveal>
+			<Reveal hold={620}>
 				<LatestNews />
 			</Reveal>
 			<NewsletterSection />

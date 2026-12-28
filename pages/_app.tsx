@@ -13,6 +13,7 @@ import { koKR, ruRU, enUS } from '@mui/material/locale';
 import { light, dark } from '../scss/MaterialTheme';
 import { useApollo } from '../apollo/client';
 import { assistantVar, storeThemeVar, themeVar } from '../apollo/store';
+import { prefetchPagesOnce } from '../libs/prefetch';
 import { restoreShopState } from '../libs/shop';
 import { fontDisplay, fontText } from '../libs/fonts';
 import nextI18NextConfig from '../next-i18next.config';
@@ -48,6 +49,7 @@ const App = ({ Component, pageProps }: AppProps) => {
 		if (saved === 'dark' || saved === 'light') themeVar({ mode: saved });
 		if (localStorage.getItem('storeTheme') === 'dark') storeThemeVar({ mode: 'dark' });
 		restoreShopState();
+		prefetchPagesOnce();
 		// open the store in the language picked last time
 		const locale = localStorage.getItem('locale');
 		if (locale && locale !== router.locale && nextI18NextConfig.i18n.locales.includes(locale)) {

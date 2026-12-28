@@ -45,7 +45,8 @@ export const createStage = (
 		antialias: true,
 		failIfMajorPerformanceCaveat: true,
 	});
-	renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+	let sharpness = Math.min(window.devicePixelRatio, 2);
+	renderer.setPixelRatio(sharpness);
 	renderer.toneMapping = THREE.NeutralToneMapping;
 
 	const scene = new THREE.Scene();
@@ -91,11 +92,23 @@ export const createStage = (
 	observer.observe(canvas);
 	resize();
 
+	// a device that can't keep up draws fewer pixels instead of fewer frames
+	let slowFrames = 0;
+	const keepSmooth = (delta: number) => {
+		if (sharpness <= 1) return;
+		slowFrames = delta > 0.026 ? slowFrames + 1 : Math.max(slowFrames - 1, 0);
+		if (slowFrames < 12) return;
+		slowFrames = 0;
+		sharpness = Math.max(sharpness - 0.5, 1);
+		renderer.setPixelRatio(sharpness);
+	};
+
 	let last = 0;
 	const draw = (time: number) => {
 		// a tab that slept does not jump ahead
 		const delta = Math.min((time - last) / 1000, 0.05);
 		last = time;
+		keepSmooth(delta);
 		onFrame(delta);
 		renderer.render(scene, camera);
 	};

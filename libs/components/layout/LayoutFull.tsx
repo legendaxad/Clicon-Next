@@ -24,14 +24,14 @@ const withLayoutFull = (Component: any) => {
 			<>
 				<Head>
 					<title>Clicon</title>
-					<meta name={'title'} content={`Clicon`} />
+					<meta name={'title'} content={'CLICON. Beyond shopping.'} />
 				</Head>
-				<Stack id={device === 'mobile' ? 'mobile-wrap' : 'pc-wrap'}>
+				<Stack id={device === 'mobile' ? 'mobile-wrap' : 'pc-wrap'} suppressHydrationWarning>
 					<Stack id={'top'}>
 						<Top />
 					</Stack>
 
-					<Stack id={'main'} className={'full'}>
+					<Stack component={'main'} id={'main'} className={'full'}>
 						<Component {...props} />
 					</Stack>
 

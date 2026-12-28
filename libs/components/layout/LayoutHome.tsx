@@ -22,15 +22,15 @@ const withLayoutMain = (Component: any) => {
 		return (
 			<>
 				<Head>
-					<title>Clicon - Online eCommerce Store</title>
-					<meta name={'title'} content={`Clicon`} />
+					<title>CLICON. Beyond shopping.</title>
+					<meta name={'title'} content={'CLICON. Beyond shopping.'} />
 				</Head>
-				<Stack id={device === 'mobile' ? 'mobile-wrap' : 'pc-wrap'}>
+				<Stack id={device === 'mobile' ? 'mobile-wrap' : 'pc-wrap'} suppressHydrationWarning>
 					<Stack id={'top'}>
 						<Top />
 					</Stack>
 
-					<Stack id={'main'}>
+					<Stack component={'main'} id={'main'}>
 						<Component {...props} />
 					</Stack>
 

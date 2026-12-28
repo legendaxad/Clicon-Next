@@ -69,7 +69,7 @@ const NotificationMenu = () => {
 		<>
 			<Tooltip title={t('Notifications')}>
 				<IconButton className={'icon'} aria-label={t('Notifications') as string} onClick={openHandler}>
-					<Badge badgeContent={waiting} className={'count-badge'}>
+					<Badge badgeContent={waiting || null} className={'count-badge'}>
 						<NotificationsNoneRoundedIcon />
 					</Badge>
 				</IconButton>

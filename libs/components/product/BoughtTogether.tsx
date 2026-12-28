@@ -59,7 +59,7 @@ const BoughtTogether = ({ product }: { product: Product }) => {
 							onChange={() => pickHandler(ele._id)}
 							inputProps={{ 'aria-label': ele.productTitle }}
 						/>
-						<Link href={`/shop/detail?id=${ele._id}`} className={'photo'}>
+						<Link href={`/shop/detail?id=${ele._id}`} className={'photo'} aria-label={ele.productTitle}>
 							<AppImage src={ele.productImages[0]} alt={''} sizes={'240px'} />
 						</Link>
 						<Link href={`/shop/detail?id=${ele._id}`} className={'name'}>
