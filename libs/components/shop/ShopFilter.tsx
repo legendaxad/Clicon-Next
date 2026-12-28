@@ -1,206 +1,184 @@
 import React, { useEffect, useState } from 'react';
-import Link from 'next/link';
-import { useQuery } from '@apollo/client';
-import { Box, Button, Checkbox, Divider, FormControlLabel, Radio, Slider, Stack } from '@mui/material';
-import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
-import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
-import { GET_CATEGORIES } from '../../../apollo/user/query';
-import { Category } from '../../types/category/category';
-import { ProductsInquiry } from '../../types/product/product.input';
-import { useMoney } from '../common/PriceTag';
+import { Box, Checkbox, Slider, Stack, Switch } from '@mui/material';
+import StarRoundedIcon from '@mui/icons-material/StarRounded';
 import { useTranslation } from 'next-i18next/pages';
-import AppImage from '../common/AppImage';
+import { FacetCount, ProductFacets } from '../../types/product/product';
+import { ProductsInquiry } from '../../types/product/product.input';
+import { changeSearch, PRICE_LIMIT, toggleValue } from '../../shopFilter';
+import { useMoney } from '../common/PriceTag';
 
-export const PRICE_MAX = 10000;
-export const popularBrands = [
-	'Apple',
-	'Google',
-	'Microsoft',
-	'Samsung',
-	'Dell',
-	'HP',
-	'Symphony',
-	'Xiaomi',
-	'Sony',
-	'Panasonic',
-	'LG',
-	'Intel',
-	'One Plus',
-];
-export const popularTags = [
-	'Game',
-	'iPhone',
-	'TV',
-	'Asus Laptops',
-	'Macbook',
-	'SSD',
-	'Graphics Card',
-	'Power Bank',
-	'Smart TV',
-	'Speaker',
-	'Tablet',
-	'Microwave',
-	'Samsung',
-];
-const priceRanges = [
-	{ label: 'All Price', start: 0, end: PRICE_MAX },
-	{ label: 'Under $20', start: 0, end: 20 },
-	{ label: '$25 to $100', start: 25, end: 100 },
-	{ label: '$100 to $300', start: 100, end: 300 },
-	{ label: '$300 to $500', start: 300, end: 500 },
-	{ label: '$500 to $1,000', start: 500, end: 1000 },
-	{ label: '$1,000 to $10,000', start: 1000, end: 10000 },
-];
+const SHORT_LIST = 7;
 
 interface ShopFilterProps {
-	searchFilter: ProductsInquiry;
+	filter: ProductsInquiry;
+	facets?: ProductFacets;
 	setFilter: (filter: ProductsInquiry) => void;
 }
 
-/** left column of screen 07 **/
-const ShopFilter = ({ searchFilter, setFilter }: ShopFilterProps) => {
+interface FacetListProps {
+	title: string;
+	list: FacetCount[];
+	chosen: string[];
+	pickHandler: (key: string) => void;
+}
+
+/** check boxes with counts; long lists start short, the chosen ones are always there **/
+const FacetList = ({ title, list, chosen, pickHandler }: FacetListProps) => {
+	const { t } = useTranslation('common');
+	const [all, setAll] = useState<boolean>(false);
+	const missing = chosen.filter((key) => !list.some((ele) => ele.key === key)).map((key) => ({ key, count: 0 }));
+	const full: FacetCount[] = [...missing, ...list];
+	const shown = all ? full : full.filter((ele, index) => index < SHORT_LIST || chosen.includes(ele.key));
+	if (!full.length) return null;
+
+	return (
+		<fieldset className={'filter-block'}>
+			<legend>{title}</legend>
+			{shown.map((ele) => (
+				<label key={ele.key} className={'facet'}>
+					<Checkbox size="small" checked={chosen.includes(ele.key)} onChange={() => pickHandler(ele.key)} />
+					<span>{t(ele.key)}</span>
+					<em>{ele.count}</em>
+				</label>
+			))}
+			{full.length > SHORT_LIST && (
+				<button type="button" className={'more'} aria-expanded={all} onClick={() => setAll(!all)}>
+					{all ? t('Show less') : t('Show all {{n}}', { n: full.length })}
+				</button>
+			)}
+		</fieldset>
+	);
+};
+
+/** left column of the shop. Every choice and number comes from the products that match right now **/
+const ShopFilter = ({ filter, facets, setFilter }: ShopFilterProps) => {
 	const { t } = useTranslation('common');
 	const money = useMoney();
-	const search = searchFilter.search;
-	const range = search.pricesRange ?? { start: 0, end: PRICE_MAX };
-	const [sliderValue, setSliderValue] = useState<number[]>([range.start, range.end]);
-
-	/** APOLLO REQUESTS **/
-	const { data } = useQuery(GET_CATEGORIES, { fetchPolicy: 'cache-first' });
-	const categories: Category[] = data?.getCategories ?? [];
+	const { search } = filter;
+	const low = Math.floor(facets?.minPrice ?? 0);
+	const high = Math.max(Math.ceil(facets?.maxPrice ?? 0), low + 1);
+	const start = Math.min(Math.max(search.pricesRange?.start ?? low, low), high);
+	const end = Math.min(Math.max(search.pricesRange?.end ?? high, low), high);
+	const [price, setPrice] = useState<number[]>([start, end]);
 
 	/** LIFECYCLES **/
 	useEffect(() => {
-		setSliderValue([range.start, range.end]);
-	}, [range.start, range.end]);
+		setPrice([start, end]);
+	}, [start, end]);
 
 	/** HANDLERS **/
-	const changeSearch = (patch: Partial<ProductsInquiry['search']>) => {
-		const next = { ...search, ...patch };
-		Object.keys(next).forEach((key) => {
-			// @ts-ignore
-			const value = next[key];
-			// @ts-ignore
-			if (value === undefined || (Array.isArray(value) && !value.length)) delete next[key];
-		});
-		setFilter({ ...searchFilter, page: 1, search: next });
-	};
-
-	const priceHandler = (start: number, end: number) => {
-		if (start <= 0 && end >= PRICE_MAX) changeSearch({ pricesRange: undefined });
-		else changeSearch({ pricesRange: { start, end } });
-	};
-
-	const toggleList = (list: string[] | undefined, value: string) => {
-		const current = list ?? [];
-		return current.includes(value) ? current.filter((ele) => ele !== value) : [...current, value];
+	const priceHandler = (from: number, to: number) => {
+		const pricesRange =
+			from <= low && to >= high ? undefined : { start: Math.max(from, 0), end: to >= high ? PRICE_LIMIT : to };
+		setFilter(changeSearch(filter, { pricesRange }));
 	};
 
 	return (
 		<Stack className={'shop-filter'}>
-			<Box className={'filter-block'}>
-				<h4>{t('CATEGORY')}</h4>
-				<FormControlLabel
-					control={<Radio size="small" checked={!search.categoryId} />}
-					label={t('All Category')}
-					onChange={() => changeSearch({ categoryId: undefined })}
-				/>
-				{categories.map((category) => (
-					<FormControlLabel
-						key={category._id}
-						control={<Radio size="small" checked={search.categoryId === category._id} />}
-						label={t(category.categoryName)}
-						onChange={() => changeSearch({ categoryId: category._id })}
-					/>
-				))}
-			</Box>
-			<Divider />
-
-			<Box className={'filter-block'}>
-				<h4>{t('PRICE RANGE')}</h4>
-				<Slider
-					value={sliderValue}
-					min={0}
-					max={PRICE_MAX}
-					step={10}
-					onChange={(e, value) => setSliderValue(value as number[])}
-					onChangeCommitted={(e, value) => priceHandler((value as number[])[0], (value as number[])[1])}
-				/>
-				<Box className={'price-inputs'}>
-					<input
-						type="number"
-						placeholder={t('Min price')}
-						value={range.start || ''}
-						onChange={(e) => priceHandler(Number(e.target.value) || 0, range.end)}
-					/>
-					<input
-						type="number"
-						placeholder={t('Max price')}
-						value={range.end >= PRICE_MAX ? '' : range.end}
-						onChange={(e) => priceHandler(range.start, Number(e.target.value) || PRICE_MAX)}
-					/>
-				</Box>
-				{priceRanges.map((ele) => (
-					<FormControlLabel
-						key={ele.label}
-						control={<Radio size="small" checked={range.start === ele.start && range.end === ele.end} />}
-						label={t(ele.label)}
-						onChange={() => priceHandler(ele.start, ele.end)}
-					/>
-				))}
-			</Box>
-			<Divider />
-
-			<Box className={'filter-block'}>
-				<h4>{t('POPULAR BRANDS')}</h4>
-				<Box className={'brand-grid'}>
-					{popularBrands.map((brand) => (
-						<FormControlLabel
-							key={brand}
-							control={<Checkbox size="small" checked={!!search.brandList?.includes(brand)} />}
-							label={brand}
-							onChange={() => changeSearch({ brandList: toggleList(search.brandList, brand) })}
-						/>
-					))}
-				</Box>
-			</Box>
-			<Divider />
-
-			<Box className={'filter-block'}>
-				<h4>{t('POPULAR TAG')}</h4>
-				<Box className={'tag-list'}>
-					{popularTags.map((tag) => (
-						<span
-							key={tag}
-							className={`tag ${search.tagList?.includes(tag) ? 'active' : ''}`}
-							onClick={() => changeSearch({ tagList: toggleList(search.tagList, tag) })}
+			{!!facets?.categories.length && (
+				<nav className={'filter-block categories'} aria-label={t('Categories') as string}>
+					<h2>{t('Categories')}</h2>
+					<button
+						type="button"
+						className={!search.categoryId ? 'active' : ''}
+						onClick={() => setFilter(changeSearch(filter, { categoryId: undefined }))}
+					>
+						<span>{t('All products')}</span>
+					</button>
+					{facets.categories.map((ele) => (
+						<button
+							key={ele.key}
+							type="button"
+							className={search.categoryId === ele.key ? 'active' : ''}
+							aria-pressed={search.categoryId === ele.key}
+							onClick={() => setFilter(changeSearch(filter, { categoryId: ele.key }))}
 						>
-							{tag}
-						</span>
+							<span>{t(ele.name ?? '')}</span>
+							<em>{ele.count}</em>
+						</button>
 					))}
-				</Box>
+				</nav>
+			)}
+
+			<Box className={'filter-block switches'}>
+				<label>
+					<span>
+						{t('In stock only')} <em>{facets?.inStock ?? ''}</em>
+					</span>
+					<Switch
+						size="small"
+						checked={!!search.inStock}
+						onChange={(e) => setFilter(changeSearch(filter, { inStock: e.target.checked }))}
+					/>
+				</label>
+				<label>
+					<span>
+						{t('On sale')} <em>{facets?.onSale ?? ''}</em>
+					</span>
+					<Switch
+						size="small"
+						checked={!!search.onSale}
+						onChange={(e) => setFilter(changeSearch(filter, { onSale: e.target.checked }))}
+					/>
+				</label>
 			</Box>
 
-			<Box className={'filter-banner'}>
-				<AppImage src="/img/banner/macbook.jpg" alt="Macbook" sizes={'312px'} />
-				<h3>{t('Heavy on Features. Light on Price.')}</h3>
-				<p>
-					{t('Only for:')}{' '}
-					<span className={'yellow'}>
-						{money(1999)} {t('USD')}
-					</span>
-				</p>
-				<Link href={'/shop?text=macbook'}>
-					<Button variant="contained" fullWidth startIcon={<ShoppingCartOutlinedIcon />}>
-						{t('ADD TO CART')}
-					</Button>
-				</Link>
-				<Link href={'/shop?text=macbook'}>
-					<Button variant="outlined" fullWidth endIcon={<ArrowForwardRoundedIcon />}>
-						{t('VIEW DETAILS')}
-					</Button>
-				</Link>
-			</Box>
+			{!!facets && facets.maxPrice > facets.minPrice && (
+				<fieldset className={'filter-block price'}>
+					<legend>{t('Price')}</legend>
+					<p>
+						{money(price[0])} - {money(price[1])}
+					</p>
+					<Slider
+						size="small"
+						value={price}
+						min={low}
+						max={high}
+						getAriaLabel={(index) => (index ? t('Highest price') : t('Lowest price')) as string}
+						getAriaValueText={(value) => money(value)}
+						onChange={(e, value) => setPrice(value as number[])}
+						onChangeCommitted={(e, value) => priceHandler((value as number[])[0], (value as number[])[1])}
+					/>
+				</fieldset>
+			)}
+
+			<FacetList
+				title={t('Brands')}
+				list={facets?.brands ?? []}
+				chosen={search.brandList ?? []}
+				pickHandler={(key) => setFilter(changeSearch(filter, { brandList: toggleValue(search.brandList, key) }))}
+			/>
+
+			{!!facets?.ratings.some((ele) => ele.count > 0) && (
+				<fieldset className={'filter-block ratings'}>
+					<legend>{t('Customer rating')}</legend>
+					{facets.ratings.map((ele) => {
+						const value = Number(ele.key);
+						const active = search.minRating === value;
+						return (
+							<button
+								key={ele.key}
+								type="button"
+								className={active ? 'active' : ''}
+								aria-pressed={active}
+								onClick={() => setFilter(changeSearch(filter, { minRating: active ? undefined : value }))}
+							>
+								<span>
+									{ele.key} <StarRoundedIcon /> {t('and up')}
+								</span>
+								<em>{ele.count}</em>
+							</button>
+						);
+					})}
+				</fieldset>
+			)}
+
+			<FacetList
+				title={t('Popular tags')}
+				list={facets?.tags ?? []}
+				chosen={search.tagList ?? []}
+				pickHandler={(key) => setFilter(changeSearch(filter, { tagList: toggleValue(search.tagList, key) }))}
+			/>
 		</Stack>
 	);
 };
