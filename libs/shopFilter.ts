@@ -5,7 +5,7 @@ import { T } from './types/common';
 
 /** SHOP FILTER: the page address holds every choice, so a filtered list can be shared and "back" finds it again **/
 
-export const SHOP_LIMIT = 24;
+export const SHOP_LIMIT = 12;
 /** stands for "no upper price" **/
 export const PRICE_LIMIT = 1000000;
 
