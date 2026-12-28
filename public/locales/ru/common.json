@@ -829,6 +829,8 @@
 	"Set up this brand": "Настроить бренд",
 	"-": "-",
 	"New chat": "Новый чат",
+	"The store is not answering right now": "Магазин сейчас не отвечает",
+	"Please check your connection and try again in a moment.": "Проверьте подключение и попробуйте ещё раз чуть позже.",
 	"The assistant is not switched on yet": "Помощник ещё не включён",
 	"Until then, the search below finds products by name, brand or category.": "Пока что товары можно найти поиском ниже: по названию, бренду или категории.",
 	"For the admin: set {{name}} in the settings of the API and restart it.": "Для администратора: укажите {{name}} в настройках API и перезапустите его.",

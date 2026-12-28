@@ -41,8 +41,15 @@ const AssistantDrawer = () => {
 	const inputRef = useRef<HTMLTextAreaElement>(null);
 
 	/** APOLLO REQUESTS **/
-	const { data: statusData, loading: statusLoading } = useQuery(GET_ASSISTANT_STATUS);
+	const {
+		data: statusData,
+		loading: statusLoading,
+		error: statusError,
+		refetch: statusRefetch,
+	} = useQuery(GET_ASSISTANT_STATUS, { notifyOnNetworkStatusChange: true });
 	const enabled: boolean = !!statusData?.getAssistantStatus?.enabled;
+	/** no answer from the server is something else than an assistant without a key **/
+	const offline: boolean = !!statusError && !statusData;
 	const [askAssistant, { loading: thinking }] = useMutation(ASK_ASSISTANT);
 
 	/** HANDLERS **/
@@ -98,6 +105,10 @@ const AssistantDrawer = () => {
 		await router.push('/compare');
 	};
 
+	const retryHandler = () => {
+		statusRefetch().catch(() => undefined); // the box below shows the problem
+	};
+
 	/** LIFECYCLES **/
 	useEffect(() => {
 		// a question from the home page, the search or the compare page
@@ -148,7 +159,17 @@ const AssistantDrawer = () => {
 			</Box>
 
 			<div className={'drawer-body'} ref={bodyRef} aria-live={'polite'}>
-				{!statusLoading && !enabled && (
+				{!statusLoading && offline && (
+					<Box className={'assistant-off'}>
+						<h4>{t('The store is not answering right now')}</h4>
+						<p>{t('Please check your connection and try again in a moment.')}</p>
+						<Button variant="outlined" onClick={retryHandler}>
+							{t('Try again')}
+						</Button>
+					</Box>
+				)}
+
+				{!statusLoading && !offline && !enabled && (
 					<Box className={'assistant-off'}>
 						<h4>{t('The assistant is not switched on yet')}</h4>
 						<p>{t('Until then, the search below finds products by name, brand or category.')}</p>

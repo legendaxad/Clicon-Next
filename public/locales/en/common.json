@@ -829,6 +829,8 @@
 	"Set up this brand": "Set up this brand",
 	"-": "-",
 	"New chat": "New chat",
+	"The store is not answering right now": "The store is not answering right now",
+	"Please check your connection and try again in a moment.": "Please check your connection and try again in a moment.",
 	"The assistant is not switched on yet": "The assistant is not switched on yet",
 	"Until then, the search below finds products by name, brand or category.": "Until then, the search below finds products by name, brand or category.",
 	"For the admin: set {{name}} in the settings of the API and restart it.": "For the admin: set {{name}} in the settings of the API and restart it.",
