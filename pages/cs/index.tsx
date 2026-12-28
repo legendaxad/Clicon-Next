@@ -3,24 +3,21 @@ import { NextPage } from 'next';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { Box, Button, Stack } from '@mui/material';
+import AssignmentReturnOutlinedIcon from '@mui/icons-material/AssignmentReturnOutlined';
 import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
+import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
 import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
 import LockResetOutlinedIcon from '@mui/icons-material/LockResetOutlined';
 import CreditCardOutlinedIcon from '@mui/icons-material/CreditCardOutlined';
 import PersonOutlineRoundedIcon from '@mui/icons-material/PersonOutlineRounded';
 import FavoriteBorderRoundedIcon from '@mui/icons-material/FavoriteBorderRounded';
-import ReceiptLongOutlinedIcon from '@mui/icons-material/ReceiptLongOutlined';
-import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
 import StorefrontOutlinedIcon from '@mui/icons-material/StorefrontOutlined';
-import PhoneInTalkOutlinedIcon from '@mui/icons-material/PhoneInTalkOutlined';
-import ChatOutlinedIcon from '@mui/icons-material/ChatOutlined';
-import HeadsetMicOutlinedIcon from '@mui/icons-material/HeadsetMicOutlined';
 import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
+import { assistantVar } from '../../apollo/store';
 import { faqs, supportTopics } from '../../libs/content';
 import { supportEmail, supportPhone } from '../../libs/config';
-import Reveal from '../../libs/components/common/Reveal';
 import { useTranslation } from 'next-i18next/pages';
 import AnimatedTitle from '../../libs/components/common/AnimatedTitle';
 
@@ -31,13 +28,13 @@ export const getStaticProps = async ({ locale }: any) => ({
 });
 
 const topicIcons: { [key: string]: React.ReactNode } = {
-	track: <LocalShippingOutlinedIcon />,
-	password: <LockResetOutlinedIcon />,
+	track: <LocationOnOutlinedIcon />,
+	returns: <AssignmentReturnOutlinedIcon />,
+	shipping: <LocalShippingOutlinedIcon />,
 	payment: <CreditCardOutlinedIcon />,
 	account: <PersonOutlineRoundedIcon />,
+	password: <LockResetOutlinedIcon />,
 	wishlist: <FavoriteBorderRoundedIcon />,
-	shipping: <ReceiptLongOutlinedIcon />,
-	cart: <ShoppingCartOutlinedIcon />,
 	seller: <StorefrontOutlinedIcon />,
 };
 
@@ -56,101 +53,78 @@ const CustomerSupport: NextPage = () => {
 
 	return (
 		<Stack className={'cs-page'}>
-			<Stack className={'cs-header'}>
-				<Stack className={'container'}>
-					<Box className={'cs-search'}>
-						<span className={'badge'}>{t('HELP CENTER')}</span>
-						<AnimatedTitle tag={'h1'} text={t('How we can help you!')} />
-						<form onSubmit={searchHandler}>
-							<SearchRoundedIcon />
-							<input
-								value={text}
-								placeholder={t('Enter your question or keyword')}
-								onChange={(e) => setText(e.target.value)}
-							/>
-							<Button type="submit" variant="contained">
-								{t('SEARCH')}
-							</Button>
-						</form>
-					</Box>
-					<Box className={'cs-art'}>
-						<span className={'bubble one'}>?</span>
-						<span className={'bubble two'}>
-							<ChatOutlinedIcon />
-						</span>
-						<Box className={'art-circle'}>
-							<HeadsetMicOutlinedIcon />
-						</Box>
-					</Box>
-				</Stack>
-			</Stack>
-
-			<Stack className={'container column'}>
-				<Reveal className={'cs-section'}>
-					<AnimatedTitle text={t('What can we assist you with today?')} />
-					<Box className={'topic-grid'}>
+			<Stack className={'cs-header'} component={'section'}>
+				<Box className={'container'}>
+					<AnimatedTitle tag={'h1'} text={t('How can we help?')} />
+					<form className={'cs-search'} role={'search'} onSubmit={searchHandler}>
+						<SearchRoundedIcon />
+						<input
+							type="search"
+							value={text}
+							aria-label={t('Enter your question or keyword') as string}
+							placeholder={t('Enter your question or keyword') as string}
+							onChange={(e) => setText(e.target.value)}
+						/>
+						<Button type="submit" variant="contained">
+							{t('Search')}
+						</Button>
+					</form>
+					<nav className={'topic-grid'} aria-label={t('Help topics') as string}>
 						{supportTopics.map((topic) => (
 							<Link key={topic.key} href={topic.href} className={'topic-button'}>
 								{topicIcons[topic.key]}
 								<span>{t(topic.label)}</span>
 							</Link>
 						))}
-					</Box>
-				</Reveal>
+					</nav>
+				</Box>
+			</Stack>
 
-				<Reveal className={'cs-section popular'}>
-					<AnimatedTitle tag={'h3'} text={t('Popular Topics')} />
+			<Stack className={'cs-popular'} component={'section'}>
+				<Box className={'container'}>
+					<Box className={'section-head'}>
+						<AnimatedTitle text={t('Asked most often')} />
+						<Link href={'/cs/faq'}>{t('All questions')}</Link>
+					</Box>
 					<ul className={'popular-list'}>
 						{faqs.slice(0, 9).map((faq) => (
 							<li key={faq.question}>
-								<Link href={`/cs/faq?search=${encodeURIComponent(faq.question)}`}>{t(faq.question)}</Link>
+								<Link href={`/cs/faq?search=${encodeURIComponent(faq.question)}`}>
+									{t(faq.question)}
+									<ArrowForwardRoundedIcon />
+								</Link>
 							</li>
 						))}
 					</ul>
-				</Reveal>
+				</Box>
 			</Stack>
 
-			<Stack className={'cs-contact'}>
-				<Stack className={'container column'}>
-					<span className={'badge blue'}>{t('CONTACT US')}</span>
-					<AnimatedTitle text={t('Don’t find your answer. Contact with us')} />
-					<Box className={'contact-cards'}>
-						<Reveal className={'contact-card'}>
-							<span className={'icon blue'}>
-								<PhoneInTalkOutlinedIcon />
-							</span>
-							<div>
-								<h4>{t('Call us now')}</h4>
-								<p>{t('We are available online from 9:00 AM to 5:00 PM (GMT-5). Talk with us now.')}</p>
-								<strong>{supportPhone}</strong>
-								<Button
-									component="a"
-									href={`tel:${supportPhone.replace(/[^+\d]/g, '')}`}
-									variant="contained"
-									className={'blue'}
-									endIcon={<ArrowForwardRoundedIcon />}
-								>
-									{t('CALL NOW')}
-								</Button>
-							</div>
-						</Reveal>
-						<Reveal className={'contact-card'} delay={100}>
-							<span className={'icon green'}>
-								<ChatOutlinedIcon />
-							</span>
-							<div>
-								<h4>{t('Chat with us')}</h4>
-								<p>{t('Send us a message and our support team will answer within one business day.')}</p>
-								<strong>{supportEmail}</strong>
-								<Link href={'/cs/faq#ask'}>
-									<Button variant="contained" className={'green'} endIcon={<ArrowForwardRoundedIcon />}>
-										{t('CONTACT US')}
-									</Button>
-								</Link>
-							</div>
-						</Reveal>
+			<Stack className={'cs-contact'} component={'section'}>
+				<Box className={'container'}>
+					<AnimatedTitle text={t('Talk to a person')} />
+					<Box className={'contact-ways'}>
+						<div>
+							<h3>{t('Write to us')}</h3>
+							<p>{t('Our support team answers by email.')}</p>
+							<a href={`mailto:${supportEmail}`}>{supportEmail}</a>
+							<Link href={'/cs/faq#ask'}>
+								<Button variant="contained">{t('Send a message')}</Button>
+							</Link>
+						</div>
+						<div>
+							<h3>{t('Call us')}</h3>
+							<p>{t('Have your order number ready, it saves time.')}</p>
+							<a href={`tel:${supportPhone.replace(/[^+\d]/g, '')}`}>{supportPhone}</a>
+						</div>
+						<div>
+							<h3>{t('Ask Clicon')}</h3>
+							<p>{t('Our shopping assistant helps you choose and compare products.')}</p>
+							<Button variant="outlined" onClick={() => assistantVar({ open: true })}>
+								{t('Open the assistant')}
+							</Button>
+						</div>
 					</Box>
-				</Stack>
+				</Box>
 			</Stack>
 		</Stack>
 	);

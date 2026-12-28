@@ -15,6 +15,8 @@ import { T } from '../../libs/types/common';
 import { articleCategoryLabels, articleSortOptions } from '../../libs/content';
 import ArticleCard from '../../libs/components/blog/ArticleCard';
 import BlogSidebar from '../../libs/components/blog/BlogSidebar';
+import AnimatedTitle from '../../libs/components/common/AnimatedTitle';
+import EmptyState from '../../libs/components/common/EmptyState';
 import Reveal from '../../libs/components/common/Reveal';
 import { useTranslation } from 'next-i18next/pages';
 
@@ -119,6 +121,10 @@ const BlogList: NextPage = () => {
 				/>
 
 				<Stack className={'blog-main'}>
+					<Box className={'blog-title'}>
+						<AnimatedTitle tag={'h1'} text={t('Stories')} />
+						<p>{t('Guides, reviews and news to help you choose well.')}</p>
+					</Box>
 					<Box className={'blog-toolbar'}>
 						<form
 							className={'search-input'}
@@ -176,10 +182,7 @@ const BlogList: NextPage = () => {
 							))}
 						</Box>
 					) : (
-						<Box className={'no-data'}>
-							<img src={'/img/icons/empty.svg'} alt={''} />
-							<p>{t('No articles found. Try another word or category.')}</p>
-						</Box>
+						<EmptyState title={t('No stories found')} text={t('Try another word or category.') as string} />
 					)}
 
 					{total > searchFilter.limit && (

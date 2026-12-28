@@ -73,167 +73,129 @@
 	/** customer support **/
 	.cs-page {
 		.cs-header {
-			padding: 32px 0;
-			.container {
-				flex-direction: column;
-				align-items: stretch;
-				gap: 20px;
-			}
-			.cs-search {
-				width: 100%;
-				form {
-					padding: 8px 8px 8px 14px;
-					gap: 8px;
-					input {
-						min-width: 0;
-						height: 40px;
-						font-size: 14px;
-					}
-					.MuiButton-root {
-						height: 40px;
-						padding: 0 14px;
-						flex-shrink: 0;
-					}
-				}
-				h1,
-				h2 {
-					font-size: 26px;
-					line-height: 34px;
-				}
-			}
-			.cs-art {
-				display: none;
-			}
+			padding: 32px 0 $section-mobile;
 		}
-		.cs-section {
-			padding: 32px 0;
+		.cs-search {
+			margin-top: 24px;
+			padding-left: 14px;
+			gap: 8px;
+			input {
+				font-size: 16px;
+			}
+			.MuiButton-root {
+				padding: 0 16px;
+			}
 		}
 		.topic-grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 8px;
+			margin-top: 28px;
+		}
+		.topic-button {
 			gap: 10px;
-			.topic-button {
-				padding: 14px 10px;
-				font-size: 13px;
-				white-space: normal;
-				text-align: center;
-			}
+			padding: 18px 14px;
+			font-size: 15px;
+			white-space: normal;
 		}
 		.popular-list {
 			grid-template-columns: minmax(0, 1fr);
+			a {
+				min-height: 60px;
+			}
 		}
 		.cs-contact {
-			.contact-cards {
-				grid-template-columns: minmax(0, 1fr);
+			margin-top: $section-mobile;
+			padding: 48px 0;
+			h2 {
+				font-size: 30px;
 			}
-			.contact-card {
-				flex-direction: column;
-				padding: 24px;
-			}
+		}
+		.contact-ways {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 32px;
+			margin-top: 28px;
 		}
 	}
 
 	/** FAQ: the ask form goes under the questions **/
 	.faq-page {
-		padding: 24px 0 40px;
+		padding: 24px 0 $section-mobile;
 		.container {
 			flex-direction: column;
-			gap: 28px;
+			gap: 48px;
 		}
 		.faq-main {
 			width: 100%;
-			h1,
-			h2 {
-				font-size: 26px;
-			}
-		}
-		.faq-tools .faq-search {
-			width: 100%;
+			gap: 20px;
 		}
 		.topic-chips {
 			flex-wrap: nowrap;
+			margin: 0 -16px;
+			padding: 0 16px;
 			overflow-x: auto;
-			padding-bottom: 4px;
+			scrollbar-width: none;
 			> * {
 				flex-shrink: 0;
 			}
 		}
+		.faq-list .MuiAccordionSummary-root {
+			min-height: 64px;
+			font-size: 16px;
+		}
 		.ask-support {
+			position: static;
 			width: 100%;
-			padding: 24px;
+			padding: 24px 20px;
+			input,
+			textarea {
+				font-size: 16px;
+			}
 		}
 	}
 
 	/** about us **/
 	.about-page {
 		.about-intro {
-			padding: 32px 0;
+			.container {
+				min-height: 0;
+				flex-direction: column;
+				gap: 0;
+			}
+			.intro-text {
+				padding: 48px 0 0;
+				gap: 20px;
+				p {
+					font-size: 17px;
+				}
+			}
+			.intro-image {
+				width: min(420px, 100%);
+			}
+		}
+		.about-points {
 			.container {
 				flex-direction: column;
 				gap: 24px;
 			}
-			.intro-text {
-				width: 100%;
-				h1,
-				h2 {
-					font-size: 28px;
-					line-height: 36px;
-				}
-			}
-			.intro-image {
-				width: 100%;
-				height: 260px;
-				object-fit: cover;
-			}
-		}
-		.about-team {
-			padding: 32px 0;
-			h2 {
-				font-size: 24px;
-			}
-			.team-grid {
-				grid-template-columns: repeat(2, minmax(0, 1fr));
-				gap: 10px;
-			}
-			.team-card {
-				flex-direction: column;
-				align-items: flex-start;
-				padding: 14px;
-				min-width: 0;
-				white-space: normal;
-			}
-		}
-		.about-banner {
-			min-height: 360px;
-			background-position: 70% center;
-			.container {
-				padding-top: 40px;
-				padding-bottom: 40px;
-			}
 			h2 {
 				font-size: 30px;
-				line-height: 38px;
+			}
+			.point {
+				grid-template-columns: minmax(0, 1fr);
+				gap: 8px;
+				padding: 22px 0;
 			}
 		}
-		.product-lists .container {
-			flex-direction: column;
-			gap: 28px;
+		.about-sell {
+			padding: 48px 0;
+			h2 {
+				font-size: 30px;
+			}
 		}
 	}
 
 	/** 404 **/
 	.not-found-page {
-		padding: 32px 0 48px;
-		.robot-art {
-			width: 100%;
-			max-width: 320px;
-		}
-		h1 {
-			font-size: 26px;
-			text-align: center;
-		}
-		.actions {
-			flex-wrap: wrap;
-			justify-content: center;
-		}
+		padding: 24px 0 $section-mobile;
 	}
 }

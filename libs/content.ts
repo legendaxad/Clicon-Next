@@ -46,61 +46,67 @@ export const faqs: FaqItem[] = [
 		topic: 'order',
 		question: 'How do I track my order?',
 		answer:
-			'Open Track Order from the top menu and enter your order ID with the email you used at checkout. If you are signed in, Dashboard > Order History shows every order with a live progress bar that updates as soon as the seller changes the status.',
+			'Open Track Order at the top of the page and enter your order number with the email you used at checkout. If you are signed in, My Account > Order History shows all your orders, and each one updates by itself when the seller changes its status.',
 	},
 	{
 		topic: 'order',
 		question: 'How do I cancel a Clicon order?',
 		answer:
-			'You can cancel an order while it is still "Order Placed". Go to Dashboard > Order History, open the order and press Cancel Order. Once the seller starts packaging, please contact support and we will help you.',
+			'You can cancel an order until the seller starts packing it. Go to My Account > Order History, open the order and choose Cancel order. If you already paid, the money goes back the way it came. After that, write to support and we will help you.',
 	},
 	{
 		topic: 'order',
 		question: 'Why was my cart split into several orders?',
 		answer:
-			'Clicon is a marketplace. When your cart has products from different sellers, each seller gets their own order so it can be packed and shipped separately. All of them share one order group code and you pay once.',
+			'Clicon is a marketplace. When your cart has products from different sellers, each seller gets their own order so it can be packed and shipped separately. You still pay only once.',
 	},
 	{
 		topic: 'payment',
 		question: 'Which payment methods can I use?',
 		answer:
-			'You can pay by debit or credit card, PayPal, Venmo, Amazon Pay or cash on delivery. Saved cards in Dashboard > Cards & Address make checkout faster. We only keep the last four digits of a card.',
+			'The checkout shows the ways to pay that are open right now. Card payments happen on a secure page from Stripe, so your card number never reaches Clicon. With cash on delivery you pay when the order arrives.',
 	},
 	{
 		topic: 'payment',
 		question: 'How do coupons work?',
 		answer:
-			'Enter a coupon code in the cart, for example WELCOME5 from our newsletter. The discount is shown before you pay. Some coupons need a minimum order amount and each one has an end date.',
+			'Enter the code in the cart and the discount shows before you pay. Some coupons need a minimum order amount, and each one has an end date.',
+	},
+	{
+		topic: 'payment',
+		question: 'How do points work?',
+		answer:
+			'You earn 1 point for every dollar once an order is delivered. 100 points take $1 off, and points can pay for up to half of an order. Your balance is in My Account > Points.',
 	},
 	{
 		topic: 'shipping',
-		question: "What are the 'Delivery Timelines'?",
+		question: 'How long does delivery take, and what does it cost?',
 		answer:
-			'Most orders are packed within one business day and delivered in 2 to 5 business days. Orders over $100 ship for free. You can follow every step on the order detail page.',
+			'Standard delivery takes about 5 days. It is free from $100 and costs $10 below that. Express delivery takes about 2 days and costs $25. The checkout shows the expected date before you order.',
 	},
 	{
 		topic: 'shipping',
 		question: 'Can I change my delivery address after ordering?',
 		answer:
-			'If the order is still "Order Placed", contact the support team with your order ID and the new address. After the seller ships the order the address cannot be changed.',
+			'Write to support with your order number and the new address before the seller ships the order. After that the address cannot be changed.',
 	},
 	{
 		topic: 'returns',
 		question: 'How do I return my item?',
 		answer:
-			'You can return most items within 30 days of delivery. Send us a message from the FAQ page with your order ID and the reason, and we will send you a return label.',
+			'You can send most items back within 30 days of delivery. Write to support with your order number and the reason, and we will tell you where to send it.',
 	},
 	{
 		topic: 'returns',
 		question: 'How long is the refund process?',
 		answer:
-			'After the seller receives the returned item, refunds are sent within 5 business days. Card refunds can take a few more days to appear on your statement.',
+			'We send the refund once the seller has the item back. Banks can take a few more days to show it on your card statement.',
 	},
 	{
 		topic: 'account',
 		question: 'I forgot my password. What should I do?',
 		answer:
-			'Press "Forget Password" on the sign in page. We email you a 6 digit code that works for 15 minutes. Enter it with your new password and you are signed in again.',
+			'Choose "Forgot password" on the sign in page. We email you a 6 digit code that works for 15 minutes. Enter it with your new password and you can sign in again.',
 	},
 	{
 		topic: 'account',
@@ -122,27 +128,36 @@ export const faqs: FaqItem[] = [
 	},
 ];
 
-/** "What can we assist you with today?" buttons on screen 24 **/
+/** shortcuts on the support page **/
 export const supportTopics: { key: string; label: string; href: string }[] = [
-	{ key: 'track', label: 'Track Order', href: '/track-order' },
+	{ key: 'track', label: 'Track an order', href: '/track-order' },
+	{ key: 'returns', label: 'Returns & Refunds', href: '/cs/faq?topic=returns' },
+	{ key: 'shipping', label: 'Shipping', href: '/cs/faq?topic=shipping' },
+	{ key: 'payment', label: 'Payment', href: '/cs/faq?topic=payment' },
+	{ key: 'account', label: 'Account', href: '/cs/faq?topic=account' },
 	{ key: 'password', label: 'Reset Password', href: '/account/forgot-password' },
-	{ key: 'payment', label: 'Payment Option', href: '/cs/faq?topic=payment' },
-	{ key: 'account', label: 'User & Account', href: '/cs/faq?topic=account' },
 	{ key: 'wishlist', label: 'Wishlist & Compare', href: '/wishlist' },
-	{ key: 'shipping', label: 'Shipping & Billing', href: '/cs/faq?topic=shipping' },
-	{ key: 'cart', label: 'Shopping Cart & Wallet', href: '/cart' },
-	{ key: 'seller', label: 'Sell on Clicon', href: '/cs/faq?topic=seller' },
+	{ key: 'seller', label: 'Selling on Clicon', href: '/cs/faq?topic=seller' },
 ];
 
-export const teamMembers: { name: string; role: string; color: string }[] = [
-	{ name: 'Kevin Gilbert', role: 'Chief Executive Officer', color: '#FA8232' },
-	{ name: 'Kristin Watson', role: 'Assistant of CEO', color: '#2DA5F3' },
-	{ name: 'Jacob Jones', role: 'Head of Designer', color: '#2DB224' },
-	{ name: 'Brooklyn Simmons', role: 'UX Designer', color: '#EBC80C' },
-	{ name: 'Leslie Alexander', role: 'Product Designer', color: '#EE5858' },
-	{ name: 'Cameron Williamson', role: 'Head of Development', color: '#1B6392' },
-	{ name: 'Jenny Wilson', role: 'Head of Marketing', color: '#9B51E0' },
-	{ name: 'Darrell Steward', role: 'Customer Support Lead', color: '#475156' },
+/** how Clicon works, on the about page. Only things the store really does **/
+export const aboutPoints: { title: string; text: string }[] = [
+	{
+		title: 'Every seller is checked first',
+		text: 'A new store waits for our approval before it can list a single product.',
+	},
+	{
+		title: 'The total never surprises you',
+		text: 'Shipping, tax and discounts are on screen before you order, and that is the amount you pay.',
+	},
+	{
+		title: 'Your card stays with the bank',
+		text: 'Card payments happen on a secure page from Stripe. Clicon never sees or keeps your card number.',
+	},
+	{
+		title: 'You always know where it is',
+		text: 'Each order shows its latest step the moment the seller updates it, with or without an account.',
+	},
 ];
 
 /** groups of the "All products" menu, by categorySlug. Categories an admin adds later land in the last group **/

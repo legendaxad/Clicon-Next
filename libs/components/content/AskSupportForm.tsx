@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { useMutation, useReactiveVar } from '@apollo/client';
 import { Box, Button, CircularProgress } from '@mui/material';
 import CheckCircleOutlineRoundedIcon from '@mui/icons-material/CheckCircleOutlineRounded';
-import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import { CREATE_INQUIRY } from '../../../apollo/user/mutation';
 import { userVar } from '../../../apollo/store';
 import { InquiryInput } from '../../types/inquiry/inquiry';
@@ -68,15 +67,13 @@ const AskSupportForm = () => {
 
 	return (
 		<Box className={'ask-support'} id={'ask'}>
-			<h3>{t('Don’t find your answer, Ask for support.')}</h3>
-			<p>{t('Send us your question and our support team will reply to your email within one business day.')}</p>
+			<h2>{t('Write to support')}</h2>
+			<p>{t('Tell us what you need. We answer by email.')}</p>
 			{sent ? (
 				<Box className={'sent-box'}>
 					<CheckCircleOutlineRoundedIcon />
 					<strong>{t('Thank you! Your message was sent.')}</strong>
-					<span>
-						{t('We will answer to')} {input.inquiryEmail} {t('soon.')}
-					</span>
+					<span>{t('We will answer to {{email}}.', { email: input.inquiryEmail })}</span>
 					<Button variant="text" onClick={() => setSent(false)}>
 						{t('Send another message')}
 					</Button>
@@ -85,35 +82,34 @@ const AskSupportForm = () => {
 				<form onSubmit={submitHandler}>
 					<input
 						value={input.inquiryName}
-						placeholder={t('Your name')}
+						placeholder={t('Your name') as string}
+						aria-label={t('Your name') as string}
 						maxLength={50}
 						onChange={(e) => handleInput('inquiryName', e.target.value)}
 					/>
 					<input
 						type="email"
 						value={input.inquiryEmail}
-						placeholder={t('Email address')}
+						placeholder={t('Email address') as string}
+						aria-label={t('Email address') as string}
 						onChange={(e) => handleInput('inquiryEmail', e.target.value)}
 					/>
 					<input
 						value={input.inquirySubject}
-						placeholder={t('Subject')}
+						placeholder={t('Subject') as string}
+						aria-label={t('Subject') as string}
 						maxLength={100}
 						onChange={(e) => handleInput('inquirySubject', e.target.value)}
 					/>
 					<textarea
 						value={input.inquiryMessage}
-						placeholder={t('How can we help? (at least 10 characters)')}
+						placeholder={t('How can we help? (at least 10 characters)') as string}
+						aria-label={t('How can we help? (at least 10 characters)') as string}
 						maxLength={2000}
 						onChange={(e) => handleInput('inquiryMessage', e.target.value)}
 					/>
-					<Button
-						type="submit"
-						variant="contained"
-						disabled={disabled}
-						endIcon={!sending && <ArrowForwardRoundedIcon />}
-					>
-						{sending ? <CircularProgress size={18} color="inherit" /> : t('SEND MESSAGE')}
+					<Button type="submit" variant="contained" disabled={disabled}>
+						{sending ? <CircularProgress size={18} color="inherit" /> : t('Send message')}
 					</Button>
 				</form>
 			)}
