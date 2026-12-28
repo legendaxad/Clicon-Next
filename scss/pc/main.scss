@@ -25,10 +25,10 @@ body {
 	overflow-y: scroll;
 }
 
-#pc-wrap {
-	#main {
-		min-height: 480px;
-	}
+/** the footer starts below the first screen, so it does not jump when the products arrive **/
+#pc-wrap #main,
+#mobile-wrap #main {
+	min-height: 100vh;
 }
 
 .MuiPaper-root.MuiMenu-paper {

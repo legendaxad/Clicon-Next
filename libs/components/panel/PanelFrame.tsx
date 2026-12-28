@@ -38,13 +38,17 @@ interface PanelFrameProps {
 	children: React.ReactNode;
 }
 
+/** icons only on tablets and small windows, or when the user closed the menu; the panels render in the browser only **/
+const isMenuSmall = () =>
+	window.matchMedia(`(max-width: ${MOBILE_MAX_WIDTH}px)`).matches || localStorage.getItem('panelCollapsed') === 'true';
+
 /** shared frame of the super admin (/_admin) and seller (/_seller) panels **/
 const PanelFrame = ({ title, roleLabel, menu, children }: PanelFrameProps) => {
 	const { t } = useTranslation('common');
 	const router = useRouter();
 	const user = useReactiveVar(userVar);
 	const theme = useReactiveVar(themeVar);
-	const [collapsed, setCollapsed] = useState<boolean>(false);
+	const [collapsed, setCollapsed] = useState<boolean>(isMenuSmall);
 	const [anchorElUser, setAnchorElUser] = useState<null | HTMLElement>(null);
 	const [searchText, setSearchText] = useState<string>('');
 	const base = router.pathname.startsWith('/_admin') ? '/_admin' : '/_seller';
@@ -54,7 +58,7 @@ const PanelFrame = ({ title, roleLabel, menu, children }: PanelFrameProps) => {
 	useEffect(() => {
 		// on tablets and small windows the menu shows icons only, so the tables keep their room
 		const query = window.matchMedia(`(max-width: ${MOBILE_MAX_WIDTH}px)`);
-		const changeHandler = () => setCollapsed(query.matches || localStorage.getItem('panelCollapsed') === 'true');
+		const changeHandler = () => setCollapsed(isMenuSmall());
 		changeHandler();
 		query.addEventListener('change', changeHandler);
 		return () => query.removeEventListener('change', changeHandler);

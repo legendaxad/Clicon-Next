@@ -55,7 +55,7 @@ const MyPage: NextPage = () => {
 			<Box className={'container'}>
 				<MyPageMenu category={category} />
 				<Box className={'mypage-content'} key={category}>
-					{!profile ? (
+					{!profile || !router.isReady ? (
 						<Skeleton variant="rounded" height={420} />
 					) : (
 						<>

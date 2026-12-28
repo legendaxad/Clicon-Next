@@ -44,6 +44,7 @@ const Dashboard = ({ profile }: { profile: Member }) => {
 		{ label: 'Products you watch', value: alertsData?.getMyAlerts?.length, category: 'alerts' },
 	];
 
+	if (ordersLoading && !ordersData) return <Skeleton variant="rounded" height={420} />;
 	return (
 		<>
 			<Box className={'account-head hello'}>
@@ -89,14 +90,11 @@ const Dashboard = ({ profile }: { profile: Member }) => {
 					{t('Last orders')} {orders.length > 0 && <Link href={'/mypage?category=orders'}>{t('See all')}</Link>}
 				</h2>
 				{orders.length > 0 && <OrderList orders={orders.slice(0, 5)} />}
-				{!orders.length &&
-					(ordersLoading ? (
-						<Skeleton variant="rounded" height={200} />
-					) : (
-						<p className={'box-empty'}>
-							{t('You have no orders yet.')} <Link href={'/shop'}>{t('Start shopping')}</Link>
-						</p>
-					))}
+				{!orders.length && (
+					<p className={'box-empty'}>
+						{t('You have no orders yet.')} <Link href={'/shop'}>{t('Start shopping')}</Link>
+					</p>
+				)}
 			</Box>
 
 			{visited.length > 0 && (
