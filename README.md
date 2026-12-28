@@ -50,7 +50,7 @@ The admin and seller panels have a light and a dark theme (toggle in the panel h
 
 ## 3D and motion
 
-- Home page: a game controller drawn in code (`libs/three/assembly.ts`, `heroScene.ts`) that comes apart into its pieces and closes again. No model files, no brand logos. The picture shows first, and stays when the visitor asked for less motion or data, or the browser has no WebGL. On phones the 3D starts with the first touch, scroll or the "Take it apart" button.
+- Home page: a console, a controller and a drone drawn in code (`libs/three/models.ts`) that come apart into their pieces and close again (`assembly.ts`, `heroScene.ts`). There are no model files. The picture shows first, and stays when the visitor asked for less motion or data, or the browser has no WebGL. On phones the 3D starts with the first touch, scroll or the "Take it apart" button.
 - `libs/three/stage.ts` stops drawing when the scene is out of view and lowers the sharpness on slow devices.
 - 360° view: a button on the product page and in quick view for the products in `productModels` (`libs/content.ts`, by SKU). To add one, draw it in `libs/three/models.ts` and add its SKU.
 - three.js loads after the home page is done, or when a buyer opens a 360° view, never on other pages.
