@@ -1,126 +1,94 @@
 import React from 'react';
 import Link from 'next/link';
+import { useQuery } from '@apollo/client';
 import { Box, Stack } from '@mui/material';
-import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
-import PlayArrowRoundedIcon from '@mui/icons-material/PlayArrowRounded';
-import AppleIcon from '@mui/icons-material/Apple';
-import useDeviceDetect from '../hooks/useDeviceDetect';
 import { useTranslation } from 'next-i18next/pages';
-import { popularTags } from '../content';
+import { GET_BRANDS } from '../../apollo/user/query';
+import { assistantVar } from '../../apollo/store';
+import { Brand } from '../types/brand/brand';
+import { collections } from '../content';
+import { supportEmail, supportPhone } from '../config';
+import Logo from './common/Logo';
 
-const topCategories = ['Computer & Laptop', 'SmartPhone', 'Headphone', 'Accessories', 'Camera & Photo', 'TV & Homes'];
-const quickLinks = [
-	{ label: 'Shop Product', href: '/shop' },
-	{ label: 'Shoping Cart', href: '/cart' },
-	{ label: 'Wishlist', href: '/wishlist' },
-	{ label: 'Compare', href: '/compare' },
-	{ label: 'Track Order', href: '/track-order' },
-	{ label: 'Customer Help', href: '/cs' },
-	{ label: 'About Us', href: '/about' },
-	{ label: 'Blog', href: '/blog' },
+const columns: { title: string; links: { label: string; href: string }[] }[] = [
+	{ title: 'Shop', links: [{ label: 'All products', href: '/shop' }, ...collections] },
+	{
+		title: 'Your orders',
+		links: [
+			{ label: 'Track Order', href: '/track-order' },
+			{ label: 'Order History', href: '/mypage?category=orders' },
+			{ label: 'Wishlist', href: '/wishlist' },
+			{ label: 'Compare', href: '/compare' },
+			{ label: 'Cart', href: '/cart' },
+		],
+	},
+	{
+		title: 'Help',
+		links: [
+			{ label: 'Support', href: '/cs' },
+			{ label: 'FAQs', href: '/cs/faq' },
+			{ label: 'Returns & Refunds', href: '/cs/faq?topic=returns' },
+			{ label: 'Shipping', href: '/cs/faq?topic=shipping' },
+			{ label: 'Payment', href: '/cs/faq?topic=payment' },
+		],
+	},
+	{
+		title: 'Clicon',
+		links: [
+			{ label: 'About Us', href: '/about' },
+			{ label: 'Stories', href: '/blog' },
+			{ label: 'Sell on Clicon', href: '/cs/faq?topic=seller' },
+		],
+	},
 ];
+
+/** the same footer for every screen, the styles put its columns two by two on phones **/
 const Footer = () => {
 	const { t } = useTranslation('common');
-	const device = useDeviceDetect();
 
-	if (device === 'mobile') {
-		return (
-			<Stack className={'footer-container'}>
-				<img src="/img/logo/logoFooter.svg" alt="Clicon" className={'logo'} />
-				<p className={'phone'}>(629) 555-0129</p>
-				<p className={'address'}>{t('4517 Washington Ave. Manchester, Kentucky 39495')}</p>
-				<Box className={'links'}>
-					{quickLinks.map((link) => (
-						<Link key={link.label} href={link.href}>
-							{t(link.label)}
-						</Link>
-					))}
-				</Box>
-				<Box className={'tags'}>
-					{popularTags.slice(0, 8).map((tag) => (
-						<Link key={tag} href={`/shop?text=${encodeURIComponent(tag)}`} className={'tag'}>
-							{t(tag)}
-						</Link>
-					))}
-				</Box>
-				<span className={'copyright'}>
-					{t('Clicon - eCommerce Template ©')} {new Date().getFullYear()}
-				</span>
-			</Stack>
-		);
-	}
+	/** APOLLO REQUESTS **/
+	const { data } = useQuery(GET_BRANDS, { fetchPolicy: 'cache-first' });
+	const brands: Brand[] = (data?.getBrands ?? []).slice(0, 12);
 
 	return (
 		<Stack className={'footer-container'}>
-			<Stack className={'container main'}>
-				<Box className={'footer-box contact'}>
-					<img src="/img/logo/logoFooter.svg" alt="Clicon" className={'logo'} />
-					<span className={'label'}>{t('Customer Supports:')}</span>
-					<p className={'phone'}>(629) 555-0129</p>
-					<p className={'address'}>
-						{t('4517 Washington Ave.')}
-						<br />
-						{t('Manchester, Kentucky 39495')}
-					</p>
-					<p className={'email'}>{t('info@clicon.com')}</p>
+			<Box className={'container footer-lead'}>
+				<h2>{t('Beyond shopping.')}</h2>
+				<Box className={'contact'}>
+					<p>{t('Questions about a product or an order?')}</p>
+					<button type="button" onClick={() => assistantVar({ open: true })}>
+						{t('Ask Clicon')}
+					</button>
+					<a href={`mailto:${supportEmail}`}>{supportEmail}</a>
+					<a href={`tel:${supportPhone}`}>{supportPhone}</a>
 				</Box>
-
-				<Box className={'footer-box'}>
-					<strong>{t('Top Category')}</strong>
-					{topCategories.map((category) => (
-						<Link key={category} href={'/shop'}>
-							{t(category)}
-						</Link>
-					))}
-					<Link href={'/shop'} className={'browse'}>
-						{t('Browse All Product')} <ArrowForwardRoundedIcon />
-					</Link>
-				</Box>
-
-				<Box className={'footer-box'}>
-					<strong>{t('Quick links')}</strong>
-					{quickLinks.map((link) => (
-						<Link key={link.label} href={link.href}>
-							{t(link.label)}
-						</Link>
-					))}
-				</Box>
-
-				<Box className={'footer-box'}>
-					<strong>{t('Download App')}</strong>
-					<Box className={'app-badge'}>
-						<PlayArrowRoundedIcon />
-						<div>
-							<span>{t('Get it now')}</span>
-							<p>{t('Google Play')}</p>
-						</div>
-					</Box>
-					<Box className={'app-badge'}>
-						<AppleIcon />
-						<div>
-							<span>{t('Get it now')}</span>
-							<p>{t('App Store')}</p>
-						</div>
-					</Box>
-				</Box>
-
-				<Box className={'footer-box tags'}>
-					<strong>{t('Popular Tag')}</strong>
-					<Box className={'tag-list'}>
-						{popularTags.map((tag) => (
-							<Link key={tag} href={`/shop?text=${encodeURIComponent(tag)}`} className={'tag'}>
-								{t(tag)}
+			</Box>
+			<Box className={'container footer-columns'}>
+				{columns.map((column) => (
+					<nav key={column.title} aria-label={t(column.title) as string}>
+						<h3>{t(column.title)}</h3>
+						{column.links.map((link) => (
+							<Link key={link.href} href={link.href}>
+								{t(link.label)}
 							</Link>
 						))}
-					</Box>
-				</Box>
-			</Stack>
-			<Stack className={'second'}>
-				<span>
-					{t('Clicon - eCommerce ©')} {new Date().getFullYear()}
-					{t('. Design by Templatecookie')}
-				</span>
-			</Stack>
+					</nav>
+				))}
+				{brands.length > 0 && (
+					<nav className={'brands'} aria-label={t('Popular brands') as string}>
+						<h3>{t('Popular brands')}</h3>
+						{brands.map((brand) => (
+							<Link key={brand.brandName} href={`/shop?brand=${encodeURIComponent(brand.brandName)}`}>
+								{brand.brandName}
+							</Link>
+						))}
+					</nav>
+				)}
+			</Box>
+			<Box className={'container footer-end'}>
+				<Logo />
+				<span>© {new Date().getFullYear()} Clicon</span>
+			</Box>
 		</Stack>
 	);
 };

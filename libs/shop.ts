@@ -1,4 +1,4 @@
-import { CartItem, cartVar, compareVar, couponVar, currencyVar } from '../apollo/store';
+import { CartItem, cartVar, compareVar, couponVar, currencyVar, savedVar } from '../apollo/store';
 import { Product, ProductOption } from './types/product/product';
 import { ProductOptionGroup } from './enums/product.enum';
 import { sweetMixinErrorAlert, sweetTopSmallSuccessAlert } from './sweetAlert';
@@ -9,6 +9,10 @@ const COMPARE_KEY = 'compareList';
 const CART_KEY = 'cartItems';
 const CURRENCY_KEY = 'currency';
 const COUPON_KEY = 'couponCode';
+const SAVED_KEY = 'savedItems';
+const PENDING_KEY = 'pendingOrder';
+const VIEWED_KEY = 'viewedProducts';
+const VIEWED_MAX = 20;
 export const COMPARE_MAX = 4;
 
 /** called once in _app to bring back what the guest had before **/
@@ -19,6 +23,8 @@ export const restoreShopState = () => {
 		if (compare) compareVar(JSON.parse(compare));
 		const cart = localStorage.getItem(CART_KEY);
 		if (cart) cartVar(JSON.parse(cart));
+		const saved = localStorage.getItem(SAVED_KEY);
+		if (saved) savedVar(JSON.parse(saved));
 		const currency = localStorage.getItem(CURRENCY_KEY);
 		if (currency) currencyVar(JSON.parse(currency));
 		couponVar(localStorage.getItem(COUPON_KEY) ?? '');
@@ -30,6 +36,20 @@ export const restoreShopState = () => {
 export const saveCurrency = (value: { currencyCode: string; currencySymbol: string; currencyRate: number }) => {
 	currencyVar(value);
 	localStorage.setItem(CURRENCY_KEY, JSON.stringify(value));
+};
+
+/** RECENTLY VIEWED: product ids of this browser, the newest first **/
+export const readViewed = (): string[] => {
+	try {
+		return JSON.parse(localStorage.getItem(VIEWED_KEY) ?? '[]');
+	} catch {
+		return [];
+	}
+};
+
+export const rememberViewed = (productId: string) => {
+	const list = [productId, ...readViewed().filter((ele) => ele !== productId)].slice(0, VIEWED_MAX);
+	localStorage.setItem(VIEWED_KEY, JSON.stringify(list));
 };
 
 /** PRICE **/
@@ -111,6 +131,32 @@ export const removeFromCart = (key: string) => {
 	saveCart(cartVar().filter((ele) => cartItemKey(ele) !== key));
 };
 
+/** SAVED FOR LATER **/
+const saveSaved = (list: CartItem[]) => {
+	savedVar(list);
+	localStorage.setItem(SAVED_KEY, JSON.stringify(list));
+};
+
+export const saveForLater = (key: string) => {
+	const item = cartVar().find((ele) => cartItemKey(ele) === key);
+	if (!item) return;
+	saveSaved([item, ...savedVar().filter((ele) => cartItemKey(ele) !== key)]);
+	removeFromCart(key);
+};
+
+export const moveToCart = (key: string) => {
+	const item = savedVar().find((ele) => cartItemKey(ele) === key);
+	if (!item) return;
+	const exist = cartVar().some((ele) => cartItemKey(ele) === key);
+	if (exist) updateCartQuantity(key, cartVar().find((ele) => cartItemKey(ele) === key)!.itemQuantity + item.itemQuantity);
+	else saveCart([...cartVar(), item]);
+	removeSaved(key);
+};
+
+export const removeSaved = (key: string) => {
+	saveSaved(savedVar().filter((ele) => cartItemKey(ele) !== key));
+};
+
 export const saveCoupon = (code: string) => {
 	couponVar(code);
 	if (code) localStorage.setItem(COUPON_KEY, code);
@@ -120,6 +166,13 @@ export const saveCoupon = (code: string) => {
 export const clearCart = () => {
 	saveCart([]);
 	saveCoupon('');
+};
+
+/** the order that is being paid on the provider's page, its products stay in the cart until it is paid **/
+export const getPendingOrder = (): string => localStorage.getItem(PENDING_KEY) ?? '';
+export const setPendingOrder = (orderGroupCode: string) => {
+	if (orderGroupCode) localStorage.setItem(PENDING_KEY, orderGroupCode);
+	else localStorage.removeItem(PENDING_KEY);
 };
 
 /** what getCartSummary and createOrder take **/
@@ -172,17 +225,4 @@ export const addToCart = async (
 
 	saveCart(list);
 	if (!flyToCart(from)) await sweetTopSmallSuccessAlert('Added to cart', 800);
-};
-
-/** 4242424242424242 => "4242 4242 4242 4242" while typing **/
-export const formatCardNumber = (value: string) =>
-	value
-		.replace(/\D/g, '')
-		.slice(0, 19)
-		.replace(/(.{4})/g, '$1 ')
-		.trim();
-
-export const formatExpiry = (value: string) => {
-	const digits = value.replace(/\D/g, '').slice(0, 4);
-	return digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
 };

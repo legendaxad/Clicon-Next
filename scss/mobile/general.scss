@@ -3,99 +3,143 @@
 	padding-bottom: 64px;
 
 	#top {
-		.navbar-main {
-			padding: 8px 12px 12px;
-			gap: 8px;
-			background: $secondary;
-			&.fixed {
-				position: sticky;
-			}
-			.bar-row {
-				display: flex;
-				align-items: center;
-				justify-content: space-between;
-				height: 48px;
-			}
-			.menu-btn {
-				color: $fixed-white;
-			}
-			.logo-box img {
-				height: 32px;
-			}
-			.icons {
-				display: flex;
-				button {
-					color: $fixed-white;
-				}
-				.cart-badge .MuiBadge-badge {
-					background: $white;
-					color: $secondary;
-					font-weight: 600;
-				}
-			}
+		display: contents;
+	}
+	.top-note {
+		padding: 7px 16px;
+		background: $obsidian;
+		color: $fixed-gray-300;
+		font-size: 12px;
+		text-align: center;
+	}
+	.navbar-main {
+		position: sticky;
+		top: 0;
+		z-index: 1100;
+		padding: 4px 8px 10px;
+		background: $white;
+		color: $gray-900;
+		border-bottom: 1px solid $gray-100;
+		&.on-dark {
+			background: $obsidian;
+			color: $fixed-white;
+			border-color: $graphite-2;
 			.search-box {
-				position: relative;
-				width: 100%;
-				height: 44px;
-				padding: 0 14px;
-				display: flex;
-				align-items: center;
-				background: $white;
-				border-radius: 2px;
+				background: $graphite-2;
 				input {
-					flex: 1;
-					min-width: 0;
-					height: 100%;
-					border: none;
-					outline: none;
-					font-size: 14px;
+					color: $fixed-white;
+					&::placeholder {
+						color: $fixed-gray-300;
+					}
 				}
 				> svg {
-					color: $gray-900;
+					color: $fixed-gray-300;
 				}
 			}
 		}
-		.bottom-nav {
-			position: fixed;
-			left: 0;
-			right: 0;
-			bottom: 0;
-			z-index: 1200;
-			height: 60px;
+		.bar-row {
+			height: 52px;
 			display: flex;
-			background: $white;
-			border-top: 1px solid $gray-100;
-			box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
-			padding-bottom: env(safe-area-inset-bottom);
-			.tab {
+			align-items: center;
+			justify-content: space-between;
+			.MuiIconButton-root {
+				width: 44px;
+				height: 44px;
+				color: inherit;
+			}
+		}
+		.logo-box {
+			margin-right: auto;
+			svg {
+				width: 28px;
+				height: 28px;
+			}
+			b {
+				font-size: 18px;
+			}
+		}
+		.icons {
+			display: flex;
+		}
+		.search-box {
+			position: relative;
+			height: 44px;
+			margin: 0 8px;
+			padding: 0 14px 0 18px;
+			display: flex;
+			align-items: center;
+			background: $gray-50;
+			border-radius: $radius-pill;
+			input {
 				flex: 1;
-				display: flex;
-				flex-direction: column;
-				align-items: center;
-				justify-content: center;
-				gap: 2px;
-				font-size: 11px;
+				min-width: 0;
+				height: 100%;
+				border: none;
+				outline: none;
+				background: transparent;
+				// 16px: iPhones zoom in on smaller fields
+				font-size: 16px;
+				color: $gray-900;
+				&::placeholder {
+					color: $gray-600;
+				}
+			}
+			> svg {
 				color: $gray-600;
-				svg {
-					font-size: 24px;
-				}
-				.MuiBadge-badge {
-					font-size: 10px;
-					height: 16px;
-					min-width: 16px;
-					color: $fixed-white;
-				}
-				&.active {
-					color: $primary;
-					font-weight: 600;
+			}
+		}
+		.search-suggestions {
+			max-height: calc(100dvh - 200px);
+		}
+	}
+	.bottom-nav {
+		position: fixed;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 1100;
+		height: calc(60px + env(safe-area-inset-bottom));
+		padding-bottom: env(safe-area-inset-bottom);
+		display: flex;
+		background: $white;
+		border-top: 1px solid $gray-100;
+		.tab {
+			@include plain-button;
+			position: relative;
+			flex: 1;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			gap: 3px;
+			font-size: 11px;
+			font-weight: 500;
+			color: $gray-600;
+			svg {
+				font-size: 23px;
+			}
+			&::before {
+				content: '';
+				position: absolute;
+				top: -1px;
+				left: 30%;
+				right: 30%;
+				height: 2px;
+				background: $primary;
+				transform: scaleX(0);
+				transition: transform $base $ease;
+			}
+			&.active {
+				color: $gray-900;
+				&::before {
+					transform: none;
 				}
 			}
 		}
 	}
 
 	.breadcrumb {
-		height: 48px;
-		background: $gray-50;
+		height: 44px;
 		.container {
 			height: 100%;
 			align-items: center;
@@ -117,7 +161,7 @@
 				overflow: hidden;
 				text-overflow: ellipsis;
 				white-space: nowrap;
-				color: $secondary-500;
+				color: $gray-900;
 			}
 		}
 		.arrow {
@@ -132,54 +176,78 @@
 	}
 
 	#footer {
-		background: $fixed-gray-900;
-		.footer-container {
-			padding: 32px 16px 24px;
-			align-items: flex-start;
-			gap: 14px;
-			color: $fixed-gray-300;
-			font-size: 13px;
-			.logo {
-				height: 36px;
-			}
-			p {
-				margin: 0;
-			}
-			.phone {
-				font-size: 18px;
+		margin-top: auto;
+		background: $obsidian;
+		color: $fixed-gray-300;
+		.container {
+			flex-direction: column;
+		}
+		.footer-lead {
+			padding: 56px 16px 32px;
+			gap: 24px;
+			h2 {
+				@include display(40px);
 				color: $fixed-white;
-				font-weight: 500;
 			}
-			.links {
-				width: 100%;
-				display: grid;
-				grid-template-columns: repeat(2, minmax(0, 1fr));
-				gap: 10px;
-				padding: 14px 0;
-				border-top: 1px solid $fixed-gray-800;
-				border-bottom: 1px solid $fixed-gray-800;
-				a {
-					color: $fixed-gray-300;
-				}
-			}
-			.tags {
+			.contact {
 				display: flex;
-				flex-wrap: wrap;
-				gap: 8px;
-				.tag {
-					padding: 6px 10px;
-					border: 1px solid $fixed-gray-800;
-					border-radius: 2px;
+				flex-direction: column;
+				align-items: flex-start;
+				gap: 10px;
+				font-size: 15px;
+				button {
+					@include plain-button;
+				}
+				a,
+				button {
 					color: $fixed-white;
-					font-size: 12px;
+					font-weight: 500;
+					text-decoration: underline;
+					text-decoration-color: $fixed-gray-600;
+					text-underline-offset: 4px;
 				}
 			}
-			.copyright {
-				width: 100%;
-				text-align: center;
-				color: $fixed-gray-500;
-				font-size: 12px;
-				margin-top: 8px;
+		}
+		.footer-columns {
+			padding: 32px 16px 40px;
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 32px 16px;
+			border-top: 1px solid $graphite-2;
+			nav {
+				display: flex;
+				flex-direction: column;
+				align-items: flex-start;
+				gap: 4px;
+				font-size: 14px;
+				a {
+					padding: 6px 0;
+				}
+			}
+			h3 {
+				margin-bottom: 4px;
+				font-size: 14px;
+				font-weight: 600;
+				color: $fixed-white;
+			}
+			.brands {
+				grid-column: 1 / -1;
+				flex-flow: row wrap;
+				gap: 2px 18px;
+				h3 {
+					width: 100%;
+				}
+			}
+		}
+		.footer-end {
+			padding: 20px 16px 28px;
+			flex-direction: row;
+			align-items: center;
+			justify-content: space-between;
+			border-top: 1px solid $graphite-2;
+			font-size: 13px;
+			.clicon-logo {
+				color: $fixed-white;
 			}
 		}
 	}
@@ -187,7 +255,8 @@
 
 /** mobile side menu (drawer lives outside #mobile-wrap) **/
 .MuiDrawer-paper.mobile-menu {
-	width: 300px;
+	width: 320px;
+	border-radius: 0;
 	max-width: 85vw;
 	.menu-head {
 		display: flex;
@@ -195,7 +264,7 @@
 		justify-content: space-between;
 		gap: 8px;
 		padding: 16px;
-		background: $secondary;
+		background: $obsidian;
 		color: $fixed-white;
 		button.MuiIconButton-root {
 			color: $fixed-white;
@@ -233,13 +302,33 @@
 			font-size: 15px;
 			padding: 10px 20px;
 			&.Mui-selected {
-				color: $primary;
+				color: $accent;
 				font-weight: 600;
 			}
 		}
 		.turned {
 			transform: rotate(180deg);
 		}
+	}
+	.menu-collections {
+		padding: 4px 20px 20px;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		button {
+			@include plain-button;
+			height: 36px;
+			padding: 0 14px;
+			border: 1px solid $gray-100;
+			border-radius: $radius-pill;
+			font-size: 13px;
+			font-weight: 500;
+		}
+	}
+	.menu-theme {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
 	}
 	.sub-list {
 		padding: 0 0 8px;
@@ -267,7 +356,7 @@
 			}
 		}
 		a {
-			color: $secondary-500;
+			color: $accent;
 			font-weight: 600;
 		}
 	}
@@ -279,7 +368,7 @@
 	left: 0;
 	right: 0;
 	bottom: calc(60px + env(safe-area-inset-bottom));
-	z-index: 1150;
+	z-index: 1090;
 	display: flex;
 	align-items: center;
 	gap: 12px;

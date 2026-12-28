@@ -45,7 +45,7 @@ const withLayoutBasic = (Component: any) => {
 					break;
 				case '/shop':
 					title = 'Shop';
-					crumbs = [{ label: 'Shop', href: '/shop' }, { label: 'Shop Grid' }];
+					crumbs = [{ label: 'Shop' }];
 					break;
 				case '/store':
 					title = 'Store';

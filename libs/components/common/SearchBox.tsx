@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useLazyQuery } from '@apollo/client';
 import { useTranslation } from 'next-i18next/pages';
@@ -7,10 +8,9 @@ import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 import HistoryRoundedIcon from '@mui/icons-material/HistoryRounded';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 import TrendingUpRoundedIcon from '@mui/icons-material/TrendingUpRounded';
-import { GET_PRODUCTS, GET_SEARCH_SUGGESTIONS } from '../../../apollo/user/query';
-import { Product, SearchSuggestion } from '../../types/product/product';
+import { GET_PRODUCT_FACETS, GET_PRODUCTS, GET_SEARCH_SUGGESTIONS } from '../../../apollo/user/query';
+import { FacetCount, Product, SearchSuggestion } from '../../types/product/product';
 import { Direction } from '../../enums/common.enum';
-import { popularTags } from '../../content';
 import PriceTag from './PriceTag';
 import AppImage from './AppImage';
 
@@ -55,6 +55,9 @@ const SearchBox = () => {
 	/** APOLLO REQUESTS **/
 	const [getSearchSuggestions] = useLazyQuery(GET_SEARCH_SUGGESTIONS, { fetchPolicy: 'network-only' });
 	const [getTrending, { data: trendingData, called: trendingCalled }] = useLazyQuery(GET_PRODUCTS);
+	const [getTags, { data: tagsData }] = useLazyQuery(GET_PRODUCT_FACETS);
+	// real tags of the catalog, so every suggestion finds something
+	const popularTags: FacetCount[] = tagsData?.getProductFacets?.tags ?? [];
 	const trending: Product[] = trendingData?.getProducts?.list ?? [];
 
 	/** LIFECYCLES **/
@@ -113,11 +116,14 @@ const SearchBox = () => {
 
 	const openHandler = () => {
 		setOpen(true);
-		if (!trendingCalled)
-			getTrending({
-				variables: { input: { page: 1, limit: 4, sort: 'productRank', direction: Direction.DESC, search: {} } },
-			});
+		if (trendingCalled) return;
+		getTags({ variables: { input: {} } });
+		getTrending({
+			variables: { input: { page: 1, limit: 4, sort: 'productRank', direction: Direction.DESC, search: {} } },
+		});
 	};
+
+	const closeHandler = () => setOpen(false);
 
 	const keyDownHandler = (e: React.KeyboardEvent<HTMLInputElement>) => {
 		const count = typing ? suggestions.length : recent.length;
@@ -136,14 +142,14 @@ const SearchBox = () => {
 		}
 	};
 
-	const popularChips = (
+	const popularChips = popularTags.length > 0 && (
 		<Box className={'search-group'}>
 			<span className={'group-title'}>{t('Popular searches')}</span>
 			<Box className={'chips'}>
-				{popularTags.slice(0, 8).map((tag) => (
-					<span key={tag} className={'chip'} onClick={() => searchHandler(t(tag) as string)}>
-						{t(tag)}
-					</span>
+				{popularTags.slice(0, 8).map((ele) => (
+					<Link key={ele.key} href={`/shop?tag=${encodeURIComponent(ele.key)}`} className={'chip'} onClick={closeHandler}>
+						{t(ele.key)}
+					</Link>
 				))}
 			</Box>
 		</Box>

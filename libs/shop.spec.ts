@@ -1,15 +1,15 @@
-import { cartVar, couponVar } from '../apollo/store';
+import { cartVar, couponVar, savedVar } from '../apollo/store';
 import { Product } from './types/product/product';
 import {
 	addToCart,
 	clearCart,
-	formatCardNumber,
-	formatExpiry,
 	getDefaultOptions,
 	getDiscountPercent,
 	getVariantState,
+	moveToCart,
 	restoreShopState,
 	saveCoupon,
+	saveForLater,
 	syncCartPrices,
 	updateCartQuantity,
 	cartItemKey,
@@ -96,9 +96,16 @@ describe('cart', () => {
 	});
 });
 
-describe('card form', () => {
-	it('groups the card number and the expiry date while typing', () => {
-		expect(formatCardNumber('4242-4242 42424242')).toBe('4242 4242 4242 4242');
-		expect(formatExpiry('1229')).toBe('12/29');
+describe('saved for later', () => {
+	it('moves a line out of the cart and back with its quantity', async () => {
+		await addToCart(product, 2);
+		const key = cartItemKey(cartVar()[0]);
+		saveForLater(key);
+		expect(cartVar()).toHaveLength(0);
+		expect(savedVar()).toHaveLength(1);
+
+		moveToCart(key);
+		expect(cartVar()[0]).toMatchObject({ productId: 'laptop', itemQuantity: 2 });
+		expect(savedVar()).toHaveLength(0);
 	});
 });
