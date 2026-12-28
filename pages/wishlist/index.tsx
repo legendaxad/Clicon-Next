@@ -16,6 +16,7 @@ import ProductCard from '../../libs/components/common/ProductCard';
 import { SkeletonList } from '../../libs/components/common/ProductCardSkeleton';
 import QuickView from '../../libs/components/product/QuickView';
 import RecentlyViewed from '../../libs/components/product/RecentlyViewed';
+import { productCount } from '../../libs/utils';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -88,7 +89,7 @@ const Wishlist: NextPage = () => {
 			{total > 0 && (
 				<Box className={'container page-title'}>
 					<h1>{t('Wishlist')}</h1>
-					<p>{t('{{n}} products', { n: total })}</p>
+					<p>{productCount(t, total)}</p>
 				</Box>
 			)}
 			<Box className={'container column'}>

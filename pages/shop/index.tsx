@@ -23,6 +23,7 @@ import { Category } from '../../libs/types/category/category';
 import { changeSearch, PRICE_LIMIT, readFilter, sortKeyOf, sortOptions, writeFilter } from '../../libs/shopFilter';
 import useLikeProduct from '../../libs/hooks/useLikeProduct';
 import useDeviceDetect from '../../libs/hooks/useDeviceDetect';
+import { productCount } from '../../libs/utils';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -153,7 +154,7 @@ const ShopList: NextPage = () => {
 		<Stack className={'shop-page'}>
 			<Box className={'container shop-head'}>
 				<h1>{title}</h1>
-				<p aria-live={'polite'}>{result ? t('{{n}} products', { n: total }) : ' '}</p>
+				<p aria-live={'polite'}>{result ? productCount(t, total) : ' '}</p>
 			</Box>
 			<Stack className={'container'}>
 				{device === 'mobile' ? (
@@ -253,11 +254,7 @@ const ShopList: NextPage = () => {
 						</Box>
 					</Box>
 
-					<Box
-						className={`shop-grid ${layout} ${changing ? 'loading' : ''}`}
-						aria-busy={changing}
-						key={layout}
-					>
+					<Box className={`shop-grid ${layout} ${changing ? 'loading' : ''}`} aria-busy={changing} key={layout}>
 						{!result && !error && <SkeletonList count={12} layout={layout} />}
 						{products.map((product, index) => (
 							<ProductCard

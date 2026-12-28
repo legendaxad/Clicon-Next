@@ -7,6 +7,7 @@ import { GET_BRANDS } from '../../../apollo/user/query';
 import { Brand } from '../../types/brand/brand';
 import AnimatedTitle from '../common/AnimatedTitle';
 import AppImage from '../common/AppImage';
+import { productCount } from '../../utils';
 
 /** the brands an admin marked as featured, or the biggest ones. Names in our own type: we don't own their logos **/
 const BrandWall = () => {
@@ -33,7 +34,7 @@ const BrandWall = () => {
 							) : (
 								<b>{brand.brandName}</b>
 							)}
-							<span>{t('{{n}} products', { n: brand.brandProducts })}</span>
+							<span>{productCount(t, brand.brandProducts)}</span>
 						</Link>
 					))}
 				</Box>

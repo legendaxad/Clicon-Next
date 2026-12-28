@@ -27,6 +27,7 @@ import LiveStockWatch from '../../libs/components/cart/LiveStockWatch';
 import QuantityStepper from '../../libs/components/cart/QuantityStepper';
 import ShippingProgress from '../../libs/components/cart/ShippingProgress';
 import RecommendedProducts from '../../libs/components/product/RecommendedProducts';
+import { productCount } from '../../libs/utils';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -52,7 +53,7 @@ const Cart: NextPage = () => {
 			))}
 			<Box className={'container page-title'}>
 				<h1>{t('Your cart')}</h1>
-				{count > 0 && <p>{t('{{n}} products', { n: count })}</p>}
+				{count > 0 && <p>{productCount(t, count)}</p>}
 			</Box>
 
 			{cart.length === 0 ? (

@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { Box, Button, Divider, Popover } from '@mui/material';
-import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
+import { Button, Popover } from '@mui/material';
 import PasswordField from './PasswordField';
 import { logIn } from '../../auth';
 import { userVar } from '../../../apollo/store';
@@ -15,7 +14,7 @@ interface SignInPopupProps {
 	onClose: () => void;
 }
 
-/** screen 03: the header sign in dropdown for guests **/
+/** the header sign in dropdown for guests **/
 const SignInPopup = (props: SignInPopupProps) => {
 	const { t } = useTranslation('common');
 	const { anchorEl, onClose } = props;
@@ -58,48 +57,42 @@ const SignInPopup = (props: SignInPopupProps) => {
 			transformOrigin={{ vertical: 'top', horizontal: 'right' }}
 			slotProps={{ paper: { className: 'sign-in-popup' } }}
 		>
-			<Box className={'join-page popup'}>
-				<Box className={'auth-card'}>
-					<Box className={'auth-body'}>
-						<h4 className={'popup-title'}>{t('Sign in to your account')}</h4>
-						<div className={'input-box'}>
-							<label>{t('Email Address')}</label>
-							<input
-								type="email"
-								autoComplete="email"
-								value={email}
-								onChange={(e) => setEmail(e.target.value)}
-								onKeyDown={(e) => e.key === 'Enter' && loginHandler()}
-							/>
-						</div>
-						<PasswordField
-							label={t('Password')}
-							labelExtra={
-								<Link href={'/account/forgot-password'} onClick={onClose}>
-									{t('Forget Password')}
-								</Link>
-							}
-							autoComplete={'current-password'}
-							value={password}
-							onChange={setPassword}
-							onEnter={loginHandler}
-						/>
-						<Button
-							variant="contained"
-							className={'submit'}
-							disabled={!email || !password || loading}
-							endIcon={<ArrowForwardRoundedIcon />}
-							onClick={loginHandler}
-						>
-							{loading ? t('Signing in...') : t('Login')}
-						</Button>
-						<Divider className={'or'}>{t("Don't have account")}</Divider>
-						<Button variant="outlined" className={'create'} onClick={() => goTo('/account/join?tab=signup')}>
-							{t('Create Account')}
-						</Button>
-					</Box>
-				</Box>
-			</Box>
+			<form
+				className={'auth-body'}
+				onSubmit={(e) => {
+					e.preventDefault();
+					loginHandler().then();
+				}}
+			>
+				<h4>{t('Sign in to your account')}</h4>
+				<div className={'input-box'}>
+					<label htmlFor={'popup-email'}>{t('Email')}</label>
+					<input
+						id={'popup-email'}
+						type="email"
+						autoComplete="email"
+						value={email}
+						onChange={(e) => setEmail(e.target.value)}
+					/>
+				</div>
+				<PasswordField
+					label={t('Password')}
+					labelExtra={
+						<Link href={'/account/forgot-password'} onClick={onClose}>
+							{t('Forgot password')}
+						</Link>
+					}
+					autoComplete={'current-password'}
+					value={password}
+					onChange={setPassword}
+				/>
+				<Button type="submit" variant="contained" className={'submit'} disabled={!email || !password || loading}>
+					{loading ? t('One moment') : t('Sign In')}
+				</Button>
+				<Button className={'create'} onClick={() => goTo('/account/join?tab=signup')}>
+					{t('Create an account')}
+				</Button>
+			</form>
 		</Popover>
 	);
 };

@@ -6,20 +6,3 @@
 	background-color: transparent;
 	color: inherit;
 }
-
-html.dark-store #pc-wrap,
-html.dark-store #mobile-wrap {
-	// buyer dashboard tiles: soft color tints in place of the pastel boxes
-	.mypage .stat-boxes .stat-box {
-		color: inherit;
-		&.total {
-			background: $accent-soft;
-		}
-		&.pending {
-			background: $accent-soft;
-		}
-		&.completed {
-			background: rgba($success, 0.14);
-		}
-	}
-}

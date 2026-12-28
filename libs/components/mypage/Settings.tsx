@@ -2,37 +2,25 @@ import React, { useEffect, useState } from 'react';
 import { useMutation } from '@apollo/client';
 import { Avatar, Box, Button, TextField } from '@mui/material';
 import CloudUploadOutlinedIcon from '@mui/icons-material/CloudUploadOutlined';
-import { CHANGE_PASSWORD, IMAGE_UPLOADER, UPDATE_MEMBER, UPDATE_MEMBER_ADDRESS } from '../../../apollo/user/mutation';
+import { CHANGE_PASSWORD, IMAGE_UPLOADER, UPDATE_MEMBER } from '../../../apollo/user/mutation';
 import { Member } from '../../types/member/member';
-import { OrderAddress } from '../../types/order/order';
-import { AddressType } from '../../enums/member.enum';
 import { T } from '../../types/common';
 import { Messages } from '../../config';
 import { getImageUrl } from '../../utils';
 import { acceptJwtToken, getErrorMessage } from '../../auth';
 import { sweetMixinErrorAlert, sweetTopSmallSuccessAlert } from '../../sweetAlert';
-import AddressFields, { cleanAddress, emptyAddress, isAddressComplete } from '../order/AddressFields';
 import PasswordField from '../account/PasswordField';
 import { useTranslation } from 'next-i18next/pages';
 
-const toForm = (address?: OrderAddress | null, fallback: Partial<OrderAddress> = {}): OrderAddress => {
-	if (!address) return { ...emptyAddress, ...fallback };
-	const { __typename, ...rest } = address as T;
-	return { ...emptyAddress, ...rest };
-};
-
-/** screen 34: account, billing / shipping address and password **/
+/** name, photo, phone and password. The addresses have their own page **/
 const Settings = ({ profile, refetchProfile }: { profile: Member; refetchProfile: () => void }) => {
 	const { t } = useTranslation('common');
 	const [account, setAccount] = useState({ memberFullName: '', memberPhone: '', memberImage: '', memberDesc: '' });
-	const [billing, setBilling] = useState<OrderAddress>(emptyAddress);
-	const [shipping, setShipping] = useState<OrderAddress>(emptyAddress);
 	const [password, setPassword] = useState({ currentPassword: '', newPassword: '', confirmPassword: '' });
 	const [saving, setSaving] = useState<string>('');
 
 	/** APOLLO REQUESTS **/
 	const [updateMember] = useMutation(UPDATE_MEMBER);
-	const [updateMemberAddress] = useMutation(UPDATE_MEMBER_ADDRESS);
 	const [changePassword] = useMutation(CHANGE_PASSWORD);
 	const [imageUploader, { loading: uploading }] = useMutation(IMAGE_UPLOADER);
 
@@ -44,15 +32,6 @@ const Settings = ({ profile, refetchProfile }: { profile: Member; refetchProfile
 			memberImage: profile.memberImage ?? '',
 			memberDesc: profile.memberDesc ?? '',
 		});
-		const [firstName, ...rest] = profile.memberFullName.split(' ');
-		const fallback = {
-			firstName,
-			lastName: rest.join(' '),
-			email: profile.memberEmail,
-			phone: profile.memberPhone ?? '',
-		};
-		setBilling(toForm(profile.memberBillingAddress, fallback));
-		setShipping(toForm(profile.memberShippingAddress, fallback));
 		// only when another profile arrives, so typing is never reset
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [profile._id]);
@@ -94,14 +73,6 @@ const Settings = ({ profile, refetchProfile }: { profile: Member; refetchProfile
 			await sweetTopSmallSuccessAlert('Account saved', 1200);
 		});
 
-	const saveAddressHandler = (addressType: AddressType, address: OrderAddress) =>
-		run(addressType, async () => {
-			if (!isAddressComplete(address)) throw new Error('Please fill in all fields that are not optional.');
-			await updateMemberAddress({ variables: { input: { addressType, address: cleanAddress(address) } } });
-			refetchProfile();
-			await sweetTopSmallSuccessAlert('Address saved', 1200);
-		});
-
 	const changePasswordHandler = () =>
 		run('password', async () => {
 			if (password.newPassword.length < 8 || password.newPassword.length > 30) throw new Error(Messages.error9);
@@ -114,11 +85,13 @@ const Settings = ({ profile, refetchProfile }: { profile: Member; refetchProfile
 
 	return (
 		<Box className={'mypage-settings'}>
-			<Box className={'mypage-box'}>
-				<h4 className={'box-title'}>{t('Account Setting')}</h4>
-				<Box className={'box-body account-form'}>
+			<Box className={'account-head'}>
+				<h1>{t('Settings')}</h1>
+			</Box>
+			<Box className={'account-part'}>
+				<Box className={'account-form'}>
 					<Box className={'avatar-col'}>
-						<Avatar src={getImageUrl(account.memberImage)} sx={{ width: 176, height: 176 }} />
+						<Avatar src={getImageUrl(account.memberImage)} alt={''} sx={{ width: 112, height: 112 }} />
 						<Button component="label" variant="outlined" startIcon={<CloudUploadOutlinedIcon />} disabled={uploading}>
 							{uploading ? t('Uploading...') : t('Change photo')}
 							<input hidden type="file" accept="image/png,image/jpeg,image/webp" onChange={uploadHandler} />
@@ -127,33 +100,36 @@ const Settings = ({ profile, refetchProfile }: { profile: Member; refetchProfile
 					<Box className={'grid'}>
 						<Box className={'field-row two'}>
 							<Box className={'field'}>
-								<label>{t('Full Name')}</label>
+								<label htmlFor={'memberFullName'}>{t('Full Name')}</label>
 								<TextField
 									size="small"
+									id={'memberFullName'}
 									value={account.memberFullName}
 									onChange={(e) => setAccount({ ...account, memberFullName: e.target.value })}
 								/>
 							</Box>
 							<Box className={'field'}>
-								<label>{t('Email')}</label>
-								<TextField size="small" value={profile.memberEmail} disabled />
+								<label htmlFor={'memberEmail'}>{t('Email')}</label>
+								<TextField id={'memberEmail'} size="small" value={profile.memberEmail} disabled />
 							</Box>
 						</Box>
 						<Box className={'field-row two'}>
 							<Box className={'field'}>
-								<label>{t('Phone Number')}</label>
+								<label htmlFor={'memberPhone'}>{t('Phone Number')}</label>
 								<TextField
 									size="small"
+									id={'memberPhone'}
 									value={account.memberPhone}
 									onChange={(e) => setAccount({ ...account, memberPhone: e.target.value })}
 								/>
 							</Box>
 							<Box className={'field'}>
-								<label>
+								<label htmlFor={'memberDesc'}>
 									{t('About me')} <span className={'optional'}>{t('(Optional)')}</span>
 								</label>
 								<TextField
 									size="small"
+									id={'memberDesc'}
 									value={account.memberDesc}
 									onChange={(e) => setAccount({ ...account, memberDesc: e.target.value.slice(0, 500) })}
 								/>
@@ -173,33 +149,9 @@ const Settings = ({ profile, refetchProfile }: { profile: Member; refetchProfile
 				</Box>
 			</Box>
 
-			<Box className={'address-row'}>
-				{[
-					{ type: AddressType.BILLING, title: 'Billing Address', value: billing, set: setBilling },
-					{ type: AddressType.SHIPPING, title: 'Shipping Address', value: shipping, set: setShipping },
-				].map((ele) => (
-					<Box key={ele.type} className={'mypage-box'}>
-						<h4 className={'box-title'}>{t(ele.title)}</h4>
-						<Box className={'box-body'}>
-							<AddressFields address={ele.value} onChange={ele.set} />
-							<Box>
-								<Button
-									variant="contained"
-									className={'save-btn'}
-									disabled={saving === ele.type}
-									onClick={() => saveAddressHandler(ele.type, ele.value)}
-								>
-									{saving === ele.type ? t('Saving...') : t('Save Changes')}
-								</Button>
-							</Box>
-						</Box>
-					</Box>
-				))}
-			</Box>
-
-			<Box className={'mypage-box'}>
-				<h4 className={'box-title'}>{t('Change Password')}</h4>
-				<Box className={'box-body password-form'}>
+			<Box className={'account-part'}>
+				<h2>{t('Change Password')}</h2>
+				<Box className={'password-form'}>
 					<PasswordField
 						label={t('Current Password')}
 						autoComplete={'current-password'}

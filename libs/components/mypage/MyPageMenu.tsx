@@ -1,41 +1,39 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { Box } from '@mui/material';
-import StorefrontOutlinedIcon from '@mui/icons-material/StorefrontOutlined';
-import ReceiptLongOutlinedIcon from '@mui/icons-material/ReceiptLongOutlined';
-import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
-import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
-import FavoriteBorderRoundedIcon from '@mui/icons-material/FavoriteBorderRounded';
-import CompareArrowsRoundedIcon from '@mui/icons-material/CompareArrowsRounded';
-import CreditCardOutlinedIcon from '@mui/icons-material/CreditCardOutlined';
-import HistoryRoundedIcon from '@mui/icons-material/HistoryRounded';
-import StorefrontRoundedIcon from '@mui/icons-material/StorefrontRounded';
-import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
-import LogoutRoundedIcon from '@mui/icons-material/LogoutRounded';
+import { useTranslation } from 'next-i18next/pages';
 import { logOut } from '../../auth';
 import { sweetConfirmAlert } from '../../sweetAlert';
-import { useTranslation } from 'next-i18next/pages';
 
-export const myPageMenu = [
-	{ label: 'Dashboard', category: 'dashboard', icon: <StorefrontOutlinedIcon /> },
-	{ label: 'Order History', category: 'orders', icon: <ReceiptLongOutlinedIcon /> },
-	{ label: 'Track Order', href: '/track-order', icon: <LocationOnOutlinedIcon /> },
-	{ label: 'Shopping Cart', href: '/cart', icon: <ShoppingCartOutlinedIcon /> },
-	{ label: 'Wishlist', href: '/wishlist', icon: <FavoriteBorderRoundedIcon /> },
-	{ label: 'Compare', href: '/compare', icon: <CompareArrowsRoundedIcon /> },
-	{ label: 'Cards & Address', category: 'cards', icon: <CreditCardOutlinedIcon /> },
-	{ label: 'Following', category: 'following', icon: <StorefrontRoundedIcon /> },
-	{ label: 'Browsing History', category: 'history', icon: <HistoryRoundedIcon /> },
-	{ label: 'Setting', category: 'settings', icon: <SettingsOutlinedIcon /> },
+export const myPageMenu: { label: string; category?: string; href?: string }[] = [
+	{ label: 'Overview', category: 'dashboard' },
+	{ label: 'Order History', category: 'orders' },
+	{ label: 'Points', category: 'points' },
+	{ label: 'Notifications', category: 'alerts' },
+	{ label: 'Wishlist', href: '/wishlist' },
+	{ label: 'Following', category: 'following' },
+	{ label: 'Recently viewed', category: 'history' },
+	{ label: 'Addresses and cards', category: 'cards' },
+	{ label: 'Settings', category: 'settings' },
 ];
 
-/** left menu of every /mypage screen (27-34) **/
+/** a list on the left of the account, on phones a row that scrolls sideways **/
 const MyPageMenu = ({ category }: { category: string }) => {
 	const { t } = useTranslation('common');
 	const router = useRouter();
-	// the order detail screen belongs to Order History
+	const menuRef = useRef<HTMLElement>(null);
+	// the order detail page belongs to the order history
 	const active = category === 'order' ? 'orders' : category;
 
+	/** LIFECYCLES **/
+	useEffect(() => {
+		const menu = menuRef.current;
+		const item = menu?.querySelector<HTMLElement>('.active');
+		if (menu && item) menu.scrollLeft = item.offsetLeft - 16;
+	}, [active]);
+
+	/** HANDLERS **/
 	const logoutHandler = async () => {
 		if (!(await sweetConfirmAlert('Do you want to log out?'))) return;
 		logOut();
@@ -43,24 +41,19 @@ const MyPageMenu = ({ category }: { category: string }) => {
 	};
 
 	return (
-		<Box className={'mypage-menu'}>
+		<Box className={'mypage-menu'} component={'nav'} aria-label={t('My Account') as string} ref={menuRef}>
 			{myPageMenu.map((item) => (
-				<button
+				<Link
 					key={item.label}
-					className={`menu-item ${item.category === active ? 'active' : ''}`}
-					onClick={() =>
-						item.href
-							? router.push(item.href)
-							: router.push({ pathname: '/mypage', query: { category: item.category } })
-					}
+					href={item.href ?? `/mypage?category=${item.category}`}
+					className={item.category === active ? 'active' : ''}
+					aria-current={item.category === active ? 'page' : undefined}
 				>
-					{item.icon}
-					<span>{t(item.label)}</span>
-				</button>
+					{t(item.label)}
+				</Link>
 			))}
-			<button className={'menu-item'} onClick={logoutHandler}>
-				<LogoutRoundedIcon />
-				<span>{t('Log-out')}</span>
+			<button type="button" onClick={logoutHandler}>
+				{t('Log-out')}
 			</button>
 		</Box>
 	);

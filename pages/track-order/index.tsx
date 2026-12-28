@@ -1,14 +1,11 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { NextPage } from 'next';
 import { useRouter } from 'next/router';
 import { useReactiveVar } from '@apollo/client';
 import { Box, Button, Stack, TextField } from '@mui/material';
-import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
-import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
 import { userVar } from '../../apollo/store';
-import { sweetMixinErrorAlert } from '../../libs/sweetAlert';
 import { useTranslation } from 'next-i18next/pages';
 import AnimatedTitle from '../../libs/components/common/AnimatedTitle';
 
@@ -18,63 +15,68 @@ export const getStaticProps = async ({ locale }: any) => ({
 	},
 });
 
-/** screen 17 Track Order **/
+/** find an order with its number and email, no account needed **/
 const TrackOrder: NextPage = () => {
 	const { t } = useTranslation('common');
 	const router = useRouter();
 	const user = useReactiveVar(userVar);
 	const [orderCode, setOrderCode] = useState<string>('');
 	const [email, setEmail] = useState<string>('');
+	const [problem, setProblem] = useState<string>('');
 
-	const trackHandler = async () => {
+	/** LIFECYCLES **/
+	useEffect(() => {
+		if (user?.memberEmail) setEmail((prev) => prev || user.memberEmail);
+	}, [user?.memberEmail]);
+
+	/** HANDLERS **/
+	const trackHandler = async (e: React.FormEvent) => {
+		e.preventDefault();
 		const code = orderCode.replace('#', '').trim();
-		const mail = (email || user?.memberEmail || '').trim();
-		if (!code || !mail) {
-			await sweetMixinErrorAlert('Please enter your order ID and billing email');
+		if (!code || !email.trim()) {
+			setProblem('Please enter the order number and the email of the order');
 			return;
 		}
-		await router.push(`/track-order/detail?code=${encodeURIComponent(code)}&email=${encodeURIComponent(mail)}`);
+		await router.push(`/track-order/detail?code=${encodeURIComponent(code)}&email=${encodeURIComponent(email.trim())}`);
 	};
 
 	return (
 		<Stack className={'track-page'}>
-			<Stack className={'container'}>
-				<Box className={'track-form'}>
-					<AnimatedTitle text={t('Track Order')} />
-					<p>
-						{t(
-							'To track your order please enter your order ID in the input field below and press the "Track Order" button. This was given to you on your receipt and in the confirmation email you should have received.',
-						)}
-					</p>
+			<Box className={'container'}>
+				<form className={'track-form'} onSubmit={trackHandler} noValidate>
+					<AnimatedTitle tag={'h1'} text={t('Where is my order?')} />
+					<p>{t('Enter the number of your order and the email you used for it. You do not need an account.')}</p>
 					<Box className={'fields'}>
 						<Box className={'field'}>
-							<label>{t('Order ID')}</label>
+							<label htmlFor={'track-code'}>{t('Order number')}</label>
 							<TextField
+								id={'track-code'}
 								fullWidth
-								placeholder={t('ID...')}
+								size="small"
+								placeholder={'#96459761'}
 								value={orderCode}
 								onChange={(e) => setOrderCode(e.target.value)}
 							/>
 						</Box>
 						<Box className={'field'}>
-							<label>{t('Billing Email')}</label>
+							<label htmlFor={'track-email'}>{t('Email')}</label>
 							<TextField
+								id={'track-email'}
 								fullWidth
-								placeholder={user?.memberEmail || t('Email address')}
+								size="small"
+								type="email"
+								inputProps={{ autoComplete: 'email' }}
 								value={email}
 								onChange={(e) => setEmail(e.target.value)}
-								onKeyDown={(e) => e.key === 'Enter' && trackHandler()}
 							/>
 						</Box>
 					</Box>
-					<p className={'hint'}>
-						<InfoOutlinedIcon /> {t('Order ID that we sended to your in your email address.')}
-					</p>
-					<Button variant="contained" endIcon={<ArrowForwardRoundedIcon />} onClick={trackHandler}>
-						{t('TRACK ORDER')}
+					{problem && <p className={'problem-text'}>{t(problem)}</p>}
+					<Button type="submit" variant="contained" className={'big-btn'}>
+						{t('Track Order')}
 					</Button>
-				</Box>
-			</Stack>
+				</form>
+			</Box>
 		</Stack>
 	);
 };

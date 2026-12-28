@@ -11,6 +11,7 @@ import { ORDER_STATUS_CHANGED } from '../../apollo/user/subscription';
 import { userVar } from '../../apollo/store';
 import { OrderGroup } from '../../libs/types/order/order';
 import { T } from '../../libs/types/common';
+import EmptyState from '../../libs/components/common/EmptyState';
 import OrderTracker from '../../libs/components/order/OrderTracker';
 import { useTranslation } from 'next-i18next/pages';
 
@@ -20,7 +21,7 @@ export const getStaticProps = async ({ locale }: any) => ({
 	},
 });
 
-/** screen 18 Track Order detail: updates live while the seller moves the order **/
+/** every package of one order, updates live while the seller moves it **/
 const TrackOrderDetail: NextPage = () => {
 	const { t } = useTranslation('common');
 	const router = useRouter();
@@ -51,14 +52,17 @@ const TrackOrderDetail: NextPage = () => {
 						<CircularProgress />
 					</Box>
 				)}
-				{error && (
-					<Box className={'panel-box empty-box'}>
-						<h3>{t('We could not find this order')}</h3>
-						<p>{error.graphQLErrors?.[0]?.message ?? t('Please check the order ID and email.')}</p>
+				{error && !group && (
+					<EmptyState
+						title={t('We could not find this order')}
+						text={t(error.graphQLErrors?.[0]?.message ?? 'Please check the order ID and email.') as string}
+					>
 						<Link href={'/track-order'}>
-							<Button variant="contained">{t('TRY AGAIN')}</Button>
+							<Button variant="contained" component={'span'}>
+								{t('Try again')}
+							</Button>
 						</Link>
-					</Box>
+					</EmptyState>
 				)}
 				{group && (
 					<>

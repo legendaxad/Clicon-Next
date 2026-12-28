@@ -1,22 +1,18 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { NextPage } from 'next';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { Box, Button, Checkbox, Divider, FormControlLabel, IconButton, Stack } from '@mui/material';
-import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
-import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
-import VisibilityOffOutlinedIcon from '@mui/icons-material/VisibilityOffOutlined';
-import GoogleIcon from '@mui/icons-material/Google';
-import AppleIcon from '@mui/icons-material/Apple';
+import { Box, Button, Checkbox, FormControlLabel } from '@mui/material';
 import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
-import useDeviceDetect from '../../libs/hooks/useDeviceDetect';
+import { useTranslation } from 'next-i18next/pages';
 import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
-import { logIn, signUp } from '../../libs/auth';
-import { sweetBasicAlert, sweetMixinErrorAlert } from '../../libs/sweetAlert';
+import AuthLayout from '../../libs/components/account/AuthLayout';
+import PasswordField from '../../libs/components/account/PasswordField';
+import { getReferrer, logIn, signUp } from '../../libs/auth';
+import { sweetBasicAlert } from '../../libs/sweetAlert';
 import { MemberStatus, MemberType } from '../../libs/enums/member.enum';
 import { userVar } from '../../apollo/store';
 import { Messages } from '../../libs/config';
-import { useTranslation } from 'next-i18next/pages';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -37,231 +33,177 @@ const initialInput = {
 const Join: NextPage = () => {
 	const { t } = useTranslation('common');
 	const router = useRouter();
-	const device = useDeviceDetect();
 	const [input, setInput] = useState(initialInput);
-	const [loginView, setLoginView] = useState<boolean>(true);
-	const [showPassword, setShowPassword] = useState<boolean>(false);
-	const [showConfirm, setShowConfirm] = useState<boolean>(false);
+	const [problem, setProblem] = useState<string>('');
+	const [loading, setLoading] = useState<boolean>(false);
+	const loginView = router.query.tab !== 'signup';
+	const referrer = getReferrer(router.query.referrer);
+	const isSeller = input.type === MemberType.SELLER;
 
 	/** LIFECYCLES **/
 	useEffect(() => {
-		setLoginView(router.query.tab !== 'signup');
-	}, [router.query.tab]);
+		// "Sell on Clicon" opens the form with the seller box ticked
+		if (router.query.seller) setInput((prev) => ({ ...prev, type: MemberType.SELLER }));
+	}, [router.query.seller]);
 
 	/** HANDLERS **/
-	const viewChangeHandler = async (state: boolean) => {
-		setLoginView(state);
-		setInput(initialInput);
-		await router.replace({ pathname: '/account/join', query: state ? {} : { tab: 'signup' } }, undefined, {
-			shallow: true,
-		});
+	const handleInput = (name: string, value: any) => {
+		setProblem('');
+		setInput((prev) => ({ ...prev, [name]: value }));
 	};
 
-	const handleInput = useCallback((name: string, value: any) => {
-		setInput((prev) => {
-			return { ...prev, [name]: value };
-		});
-	}, []);
+	const viewChangeHandler = async (login: boolean) => {
+		setProblem('');
+		const query: { [key: string]: string } = {};
+		if (!login) query.tab = 'signup';
+		if (referrer) query.referrer = referrer;
+		await router.replace({ pathname: '/account/join', query }, undefined, { shallow: true });
+	};
 
 	/** after login every role lands on its own home **/
 	const redirectAfterAuth = async () => {
 		const user = userVar();
-		if (router.query.referrer) await router.push(`${router.query.referrer}`);
+		if (referrer) await router.push(referrer);
 		else if (user.memberType === MemberType.ADMIN) await router.push('/_admin');
 		else if (user.memberType === MemberType.SELLER) await router.push('/_seller');
 		else await router.push('/');
 	};
 
-	const doLogin = useCallback(async () => {
-		try {
-			await logIn(input.email, input.password);
-			await redirectAfterAuth();
-		} catch (err: any) {
-			await sweetMixinErrorAlert(err.message);
-		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [input]);
-
-	const doSignUp = useCallback(async () => {
-		try {
-			if (input.password !== input.confirmPassword) throw new Error(Messages.error6);
-			if (!input.agree) throw new Error(Messages.error7);
-
-			await signUp(input.fullName, input.email, input.password, input.type, input.storeName);
-			if (userVar().memberStatus === MemberStatus.PENDING) {
-				await sweetBasicAlert('Your seller account was created. You can sell once the Clicon team approves it.');
-			}
-			// signup sends the first code, so the member goes straight to screen 20
-			const query: { [key: string]: string } = { sent: '1' };
-			if (router.query.referrer) query.referrer = `${router.query.referrer}`;
-			await router.push({ pathname: '/account/verify-email', query: query });
-		} catch (err: any) {
-			await sweetMixinErrorAlert(err.message);
-		}
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [input]);
-
-	const socialLoginHandler = async () => {
-		await sweetBasicAlert('Google and Apple sign in are coming soon. Please use your email for now.');
+	const doLogin = async () => {
+		await logIn(input.email.trim(), input.password);
+		await redirectAfterAuth();
 	};
 
-	const enterHandler = (event: React.KeyboardEvent) => {
-		if (event.key !== 'Enter') return;
-		if (loginView) doLogin();
-		else doSignUp();
+	const doSignUp = async () => {
+		if (!input.fullName.trim() || !input.email.trim() || (isSeller && !input.storeName.trim()))
+			throw new Error(Messages.error3);
+		if (input.password.length < 8 || input.password.length > 30) throw new Error(Messages.error9);
+		if (input.password !== input.confirmPassword) throw new Error(Messages.error6);
+		if (!input.agree) throw new Error(Messages.error7);
+
+		await signUp(input.fullName.trim(), input.email.trim(), input.password, input.type, input.storeName.trim());
+		if (userVar().memberStatus === MemberStatus.PENDING) {
+			await sweetBasicAlert('Your seller account was created. You can sell once the Clicon team approves it.');
+		}
+		// signup sends the first code, so the member goes straight to the email check
+		const query: { [key: string]: string } = { sent: '1' };
+		if (referrer) query.referrer = referrer;
+		await router.push({ pathname: '/account/verify-email', query });
 	};
 
-	const isSeller = input.type === MemberType.SELLER;
-	const loginDisabled = input.email === '' || input.password === '';
-	const signupDisabled =
-		input.fullName === '' ||
-		input.email === '' ||
-		input.password === '' ||
-		input.confirmPassword === '' ||
-		(isSeller && input.storeName === '');
+	const submitHandler = async () => {
+		if (loading) return;
+		try {
+			setLoading(true);
+			setProblem('');
+			if (loginView) await doLogin();
+			else await doSignUp();
+		} catch (err: any) {
+			setProblem(err.message);
+		} finally {
+			setLoading(false);
+		}
+	};
 
 	return (
-		<Stack className={`join-page ${device === 'mobile' ? 'mobile' : ''}`}>
-			<Stack className={'container'}>
-				<Stack className={'auth-card'}>
-					<Box className={'auth-tabs'}>
-						<button className={loginView ? 'active' : ''} onClick={() => viewChangeHandler(true)}>
-							{t('Sign In')}
-						</button>
-						<button className={!loginView ? 'active' : ''} onClick={() => viewChangeHandler(false)}>
-							{t('Sign Up')}
-						</button>
-					</Box>
-
-					<Box className={'auth-body'}>
-						{!loginView && (
+		<AuthLayout
+			title={loginView ? t('Welcome back') : t('Create your account')}
+			text={
+				<>
+					{loginView ? t('New to Clicon?') : t('Already have an account?')}{' '}
+					<button type="button" onClick={() => viewChangeHandler(!loginView)}>
+						{loginView ? t('Create an account') : t('Sign In')}
+					</button>
+				</>
+			}
+			onSubmit={submitHandler}
+		>
+			{!loginView && (
+				<div className={'input-box'}>
+					<label htmlFor={'join-name'}>{t('Full Name')}</label>
+					<input
+						id={'join-name'}
+						type="text"
+						autoComplete="name"
+						value={input.fullName}
+						onChange={(e) => handleInput('fullName', e.target.value)}
+					/>
+				</div>
+			)}
+			<div className={'input-box'}>
+				<label htmlFor={'join-email'}>{t('Email')}</label>
+				<input
+					id={'join-email'}
+					type="email"
+					autoComplete="email"
+					value={input.email}
+					onChange={(e) => handleInput('email', e.target.value)}
+				/>
+			</div>
+			<PasswordField
+				label={t('Password')}
+				labelExtra={loginView ? <Link href={'/account/forgot-password'}>{t('Forgot password')}</Link> : undefined}
+				placeholder={loginView ? '' : t('8+ characters')}
+				autoComplete={loginView ? 'current-password' : 'new-password'}
+				value={input.password}
+				onChange={(value) => handleInput('password', value)}
+			/>
+			{!loginView && (
+				<>
+					<PasswordField
+						label={t('Confirm Password')}
+						autoComplete={'new-password'}
+						value={input.confirmPassword}
+						onChange={(value) => handleInput('confirmPassword', value)}
+					/>
+					<Box className={'checks'}>
+						<FormControlLabel
+							control={
+								<Checkbox
+									size="small"
+									checked={isSeller}
+									onChange={(e) => handleInput('type', e.target.checked ? MemberType.SELLER : MemberType.USER)}
+								/>
+							}
+							label={t('I want to sell on Clicon')}
+						/>
+						{isSeller && (
 							<div className={'input-box'}>
-								<label>{t('Name')}</label>
+								<label htmlFor={'join-store'}>{t('Store Name')}</label>
 								<input
+									id={'join-store'}
 									type="text"
-									value={input.fullName}
-									onChange={(e) => handleInput('fullName', e.target.value)}
-									onKeyDown={enterHandler}
+									value={input.storeName}
+									onChange={(e) => handleInput('storeName', e.target.value)}
 								/>
+								<span className={'hint'}>
+									{t('Seller accounts are reviewed by the Clicon team before you can sell.')}
+								</span>
 							</div>
 						)}
-
-						<div className={'input-box'}>
-							<label>{t('Email Address')}</label>
-							<input
-								type="email"
-								value={input.email}
-								onChange={(e) => handleInput('email', e.target.value)}
-								onKeyDown={enterHandler}
-							/>
-						</div>
-
-						<div className={'input-box'}>
-							<div className={'label-row'}>
-								<label>{t('Password')}</label>
-								{loginView && <Link href={'/account/forgot-password'}>{t('Forget Password')}</Link>}
-							</div>
-							<div className={'password'}>
-								<input
-									type={showPassword ? 'text' : 'password'}
-									value={input.password}
-									placeholder={loginView ? '' : t('8+ characters')}
-									onChange={(e) => handleInput('password', e.target.value)}
-									onKeyDown={enterHandler}
-								/>
-								<IconButton size="small" onClick={() => setShowPassword(!showPassword)}>
-									{showPassword ? <VisibilityOffOutlinedIcon /> : <VisibilityOutlinedIcon />}
-								</IconButton>
-							</div>
-						</div>
-
-						{!loginView && (
-							<>
-								<div className={'input-box'}>
-									<label>{t('Confirm Password')}</label>
-									<div className={'password'}>
-										<input
-											type={showConfirm ? 'text' : 'password'}
-											value={input.confirmPassword}
-											onChange={(e) => handleInput('confirmPassword', e.target.value)}
-											onKeyDown={enterHandler}
-										/>
-										<IconButton size="small" onClick={() => setShowConfirm(!showConfirm)}>
-											{showConfirm ? <VisibilityOffOutlinedIcon /> : <VisibilityOutlinedIcon />}
-										</IconButton>
-									</div>
-								</div>
-
-								<FormControlLabel
-									className={'check'}
-									control={
-										<Checkbox
-											size="small"
-											checked={isSeller}
-											onChange={(e) => handleInput('type', e.target.checked ? MemberType.SELLER : MemberType.USER)}
-										/>
-									}
-									label={t('I want to sell on Clicon')}
-								/>
-
-								{isSeller && (
-									<div className={'input-box'}>
-										<label>{t('Store Name')}</label>
-										<input
-											type="text"
-											value={input.storeName}
-											onChange={(e) => handleInput('storeName', e.target.value)}
-											onKeyDown={enterHandler}
-										/>
-										<span className={'hint'}>
-											{t('Seller accounts are reviewed by the Clicon team before you can sell.')}
-										</span>
-									</div>
-								)}
-
-								<FormControlLabel
-									className={'check'}
-									control={
-										<Checkbox
-											size="small"
-											checked={input.agree}
-											onChange={(e) => handleInput('agree', e.target.checked)}
-										/>
-									}
-									label={
-										<span>
-											{t('Are you agree to Clicon')} <a>{t('Terms of Condition')}</a> {t('and')}{' '}
-											<a>{t('Privacy Policy')}</a>.
-										</span>
-									}
-								/>
-							</>
-						)}
-
-						<Button
-							variant="contained"
-							className={'submit'}
-							disabled={loginView ? loginDisabled : signupDisabled}
-							endIcon={<ArrowForwardRoundedIcon />}
-							onClick={loginView ? doLogin : doSignUp}
-						>
-							{loginView ? t('Sign In') : t('Sign Up')}
-						</Button>
-
-						<Divider className={'or'}>{t('or')}</Divider>
-
-						<button className={'social'} onClick={socialLoginHandler}>
-							<GoogleIcon className={'google'} />
-							<span>{loginView ? t('Login with Google') : t('Sign up with Google')}</span>
-						</button>
-						<button className={'social'} onClick={socialLoginHandler}>
-							<AppleIcon />
-							<span>{loginView ? t('Login with Apple') : t('Sign up with Apple')}</span>
-						</button>
+						<FormControlLabel
+							control={
+								<Checkbox size="small" checked={input.agree} onChange={(e) => handleInput('agree', e.target.checked)} />
+							}
+							label={t('I agree that Clicon stores my details to handle my orders')}
+						/>
 					</Box>
-				</Stack>
-			</Stack>
-		</Stack>
+				</>
+			)}
+			{problem && (
+				<p className={'problem-text'} role={'alert'}>
+					{t(problem)}
+				</p>
+			)}
+			<Button
+				type="submit"
+				variant="contained"
+				className={'submit'}
+				disabled={loading || !input.email || !input.password}
+			>
+				{loading ? t('One moment') : loginView ? t('Sign In') : t('Create Account')}
+			</Button>
+		</AuthLayout>
 	);
 };
 

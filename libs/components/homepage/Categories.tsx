@@ -8,6 +8,7 @@ import { GET_CATEGORIES } from '../../../apollo/user/query';
 import { Category } from '../../types/category/category';
 import AppImage from '../common/AppImage';
 import AnimatedTitle from '../common/AnimatedTitle';
+import { productCount } from '../../utils';
 
 /** every category with its photo and how many products it has now. Phones swipe through them **/
 const Categories = () => {
@@ -29,14 +30,10 @@ const Categories = () => {
 					{categories.map((category) => (
 						<Link key={category._id} href={`/shop?category=${category._id}`} className={'category-item'}>
 							<span className={'photo'}>
-								<AppImage
-									src={category.categoryImage}
-									alt={''}
-									sizes={'(max-width: 1199px) 40vw, 210px'}
-								/>
+								<AppImage src={category.categoryImage} alt={''} sizes={'(max-width: 1199px) 40vw, 210px'} />
 							</span>
 							<b>{t(category.categoryName)}</b>
-							<span>{t('{{n}} products', { n: category.categoryProducts })}</span>
+							<span>{productCount(t, category.categoryProducts)}</span>
 						</Link>
 					))}
 					<Link href={'/shop'} className={'category-item all'}>
