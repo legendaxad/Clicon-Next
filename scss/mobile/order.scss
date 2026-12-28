@@ -3,127 +3,136 @@
 	.cart-page,
 	.checkout-page,
 	.success-page,
+	.wishlist-page,
+	.compare-page,
 	.track-page {
-		padding: 16px 0 40px;
+		padding: 16px 0 $section-mobile;
 	}
-	.cart-page .container,
-	.checkout-page .container {
-		flex-direction: column;
-		gap: 16px;
-	}
-	.cart-page {
-		.cart-box {
-			width: 100%;
-		}
-		.cart-side {
-			width: 100%;
-		}
-		.cart-actions {
-			flex-wrap: wrap;
-			gap: 10px;
-			padding: 16px;
-			> * {
-				flex: 1 1 auto;
-			}
+	.cart-page,
+	.wishlist-page {
+		gap: 56px;
+		.page-title {
+			margin-bottom: -32px;
 		}
 	}
-
-	/** tables turn into stacked cards **/
-	.wish-table,
-	.cart-table {
-		thead {
-			display: none;
+	.page-title {
+		flex-direction: row;
+		gap: 12px;
+		h1 {
+			font-size: 28px;
 		}
-		tbody,
-		tr,
-		td {
-			display: block;
-			width: 100%;
-		}
-		tr {
-			display: grid;
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-			align-items: center;
-			gap: 10px;
-			padding: 14px 16px;
-			border-bottom: 1px solid $gray-100;
-			td {
-				padding: 0 !important;
-				border: none !important;
-			}
-			td:first-child {
-				grid-column: 1 / -1;
-			}
-		}
-		.product-cell {
-			align-items: flex-start;
-			img {
-				width: 64px !important;
-				height: 64px !important;
-			}
-			.texts {
-				max-width: none !important;
-				min-width: 0;
-				white-space: normal;
-			}
-		}
-		.quantity {
-			width: 112px !important;
-			height: 40px;
-		}
-		.line-total {
-			text-align: right;
-			display: block;
+		p {
+			font-size: 14px;
 		}
 	}
-	.wish-table tr {
-		grid-template-columns: auto minmax(0, 1fr);
-		td:last-child {
-			grid-column: 1 / -1;
-			display: flex;
-			gap: 8px;
-			> * {
-				flex: 1;
-			}
+	.checkout-page .page-title {
+		margin-bottom: 16px;
+	}
+	.empty-state {
+		padding: 48px 0;
+		h2 {
+			font-size: 24px;
 		}
 	}
-
-	/** checkout **/
-	.checkout-page {
-		.checkout-main {
-			width: 100%;
-			gap: 24px;
+	.cart-columns {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 32px;
+	}
+	.cart-item {
+		grid-template-columns: 96px minmax(0, 1fr) auto;
+		gap: 12px 16px;
+		padding: 18px 0;
+		.photo {
+			grid-row: 1 / 3;
+			align-self: start;
+			width: 96px;
+			height: 96px;
+			padding: 10px;
+		}
+		.info {
+			grid-column: 2 / -1;
+		}
+		.name {
+			font-size: 15px;
+		}
+		.quantity-stepper {
+			justify-self: start;
+		}
+	}
+	.cart-page .links button {
+		min-height: 32px;
+	}
+	.cart-side {
+		position: static;
+		margin: 0 -16px;
+		padding: 24px 16px;
+		border-radius: 0;
+	}
+	.checkout-steps {
+		.step-head {
+			min-height: 68px;
+			gap: 12px;
+		}
+		.step-body {
+			padding: 0 0 28px;
+			> .big-btn {
+				width: 100%;
+			}
 		}
 		.field-row.name,
 		.field-row.four,
 		.field-row.two {
 			grid-template-columns: minmax(0, 1fr);
 		}
-		.payment-options {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-			.payment-option {
-				border-left: none !important;
-				border-bottom: 1px solid $gray-100;
-				padding: 14px 4px 6px;
-				.label {
-					font-size: 12px;
-				}
+	}
+	.success-page {
+		padding-top: 24px;
+		.container {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 40px;
+		}
+		.success-box h1 {
+			font-size: 32px;
+		}
+		.success-orders {
+			margin: 0 -16px;
+			padding: 24px 16px;
+			border-radius: 0;
+		}
+	}
+
+	/** compare: the row names stay on the left while the products scroll **/
+	.compare-table {
+		width: auto;
+		min-width: 100%;
+		tr > :first-child {
+			position: sticky;
+			left: 0;
+			z-index: 1;
+			width: 96px;
+			padding-right: 10px;
+			background: $white;
+			font-size: 13px;
+		}
+		th,
+		td {
+			width: 172px;
+			padding: 12px 12px 12px 0;
+			font-size: 14px;
+		}
+		.compare-head {
+			.photo {
+				height: 130px;
+				padding: 14px;
 			}
-		}
-		.saved-cards {
-			padding: 0 16px;
-			.saved-card .muted {
-				display: none;
+			.title {
+				font-size: 14px;
 			}
-		}
-		.card-fields {
-			padding: 0 16px;
-		}
-		.section.boxed h3 {
-			padding: 16px 16px 0;
-		}
-		.checkout-side {
-			width: 100%;
+			.MuiButton-root {
+				width: 100%;
+				padding: 0 8px;
+				white-space: nowrap;
+			}
 		}
 	}
 

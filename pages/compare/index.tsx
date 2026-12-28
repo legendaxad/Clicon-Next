@@ -1,24 +1,24 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { NextPage } from 'next';
 import Link from 'next/link';
 import { useQuery, useReactiveVar } from '@apollo/client';
-import { Box, Button, IconButton, Stack } from '@mui/material';
-import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
-import FavoriteBorderRoundedIcon from '@mui/icons-material/FavoriteBorderRounded';
-import FavoriteRoundedIcon from '@mui/icons-material/FavoriteRounded';
-import CancelRoundedIcon from '@mui/icons-material/CancelRounded';
+import { Box, Button, FormControlLabel, IconButton, Stack, Switch } from '@mui/material';
+import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined';
+import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
+import SyncAltRoundedIcon from '@mui/icons-material/SyncAltRounded';
 import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
+import { useTranslation } from 'next-i18next/pages';
 import withLayoutBasic from '../../libs/components/layout/LayoutBasic';
 import { GET_PRODUCTS_BY_IDS } from '../../apollo/user/query';
-import { compareVar, userVar } from '../../apollo/store';
+import { assistantVar, compareVar } from '../../apollo/store';
 import { Product } from '../../libs/types/product/product';
 import { ProductOptionGroup } from '../../libs/enums/product.enum';
+import { COMPARE_MAX, addToCart, toggleCompare } from '../../libs/shop';
 import AppImage from '../../libs/components/common/AppImage';
-import { addToCart, toggleCompare } from '../../libs/shop';
-import useLikeProduct from '../../libs/hooks/useLikeProduct';
+import EmptyState from '../../libs/components/common/EmptyState';
 import PriceTag from '../../libs/components/common/PriceTag';
 import RatingStars from '../../libs/components/common/RatingStars';
-import { useTranslation } from 'next-i18next/pages';
+import RecentlyViewed from '../../libs/components/product/RecentlyViewed';
 
 export const getStaticProps = async ({ locale }: any) => ({
 	props: {
@@ -26,123 +26,160 @@ export const getStaticProps = async ({ locale }: any) => ({
 	},
 });
 
+interface CompareRow {
+	label: string;
+	/** what the row says as plain text, used to find the differences **/
+	text: (product: Product) => string;
+	render?: (product: Product) => React.ReactNode;
+}
+
+const fixedLabels = ['Rating', 'Brand', 'Category', 'Sold by', 'Availability', 'Colors', 'Memory', 'Storage'];
+
 const optionText = (product: Product, group: ProductOptionGroup) =>
 	product.productOptions
 		.filter((ele) => ele.optionGroup === group)
 		.map((ele) => ele.optionValue)
-		.join(', ') || '-';
+		.join(', ');
 
-/** screen 11 Compare, up to 4 products kept in compareVar **/
+/** up to 4 products side by side, kept in compareVar **/
 const Compare: NextPage = () => {
 	const { t } = useTranslation('common');
-	const user = useReactiveVar(userVar);
 	const compareList = useReactiveVar(compareVar);
+	const [onlyDifferences, setOnlyDifferences] = useState<boolean>(false);
 
 	/** APOLLO REQUESTS **/
-	const { data, refetch: getProductsByIdsRefetch } = useQuery(GET_PRODUCTS_BY_IDS, {
-		fetchPolicy: 'network-only',
+	const { data, previousData, loading } = useQuery(GET_PRODUCTS_BY_IDS, {
+		fetchPolicy: 'cache-and-network',
 		variables: { input: compareList },
 		skip: !compareList.length,
 	});
-	const products: Product[] = compareList.length ? (data?.getProductsByIds ?? []) : [];
-	const likeProductHandler = useLikeProduct(() => getProductsByIdsRefetch({ input: compareList }));
-
-	const specNames: string[] = Array.from(
-		new Set(products.flatMap((ele) => ele.productSpecs.map((spec) => spec.specName))),
+	const products: Product[] = ((data ?? previousData)?.getProductsByIds ?? []).filter((ele: Product) =>
+		compareList.includes(ele._id),
 	);
 
-	const rows: { label: string; render: (product: Product) => React.ReactNode }[] = [
-		{ label: 'Customer feedback:', render: (p) => <RatingStars value={p.productRating} count={p.productReviews} /> },
-		{ label: 'Price:', render: (p) => <PriceTag price={p.productPrice} salePrice={p.productSalePrice} /> },
-		{ label: 'Sold by:', render: (p) => p.memberData?.memberStoreName },
-		{ label: 'Brand:', render: (p) => p.productBrand },
-		{ label: 'Model:', render: (p) => p.productSku },
+	const specNames = Array.from(new Set(products.flatMap((ele) => ele.productSpecs.map((spec) => spec.specName))));
+	const allRows: CompareRow[] = [
 		{
-			label: 'Stock status:',
-			render: (p) => (
-				<span className={p.productStock > 0 ? 'in-stock' : 'out-stock'}>
-					{p.productStock > 0 ? t('IN STOCK') : t('OUT OF STOCK')}
-				</span>
-			),
+			label: 'Rating',
+			text: (p) => `${p.productRating}/${p.productReviews}`,
+			render: (p) =>
+				p.productReviews ? <RatingStars value={p.productRating} count={p.productReviews} /> : t('No reviews yet'),
 		},
-		{ label: 'Category:', render: (p) => p.categoryData?.categoryName },
-		{ label: 'Colors:', render: (p) => optionText(p, ProductOptionGroup.COLOR) },
-		{ label: 'Memory:', render: (p) => optionText(p, ProductOptionGroup.MEMORY) },
-		{ label: 'Storage:', render: (p) => optionText(p, ProductOptionGroup.STORAGE) },
-		...specNames.map((name) => ({
-			label: `${name}:`,
-			render: (p: Product) => p.productSpecs.find((spec) => spec.specName === name)?.specValue ?? '-',
-		})),
+		{ label: 'Brand', text: (p) => p.productBrand },
+		{ label: 'Category', text: (p) => t(p.categoryData?.categoryName ?? '') },
+		{ label: 'Sold by', text: (p) => p.memberData?.memberStoreName ?? '' },
+		{
+			label: 'Availability',
+			text: (p) => (p.productStock > 0 ? t('In stock') : t('Sold out')),
+		},
+		{ label: 'Colors', text: (p) => optionText(p, ProductOptionGroup.COLOR) },
+		{ label: 'Memory', text: (p) => optionText(p, ProductOptionGroup.MEMORY) },
+		{ label: 'Storage', text: (p) => optionText(p, ProductOptionGroup.STORAGE) },
+		// some sellers repeat the brand or the storage in their specs
+		...specNames
+			.filter((name) => !fixedLabels.includes(name))
+			.map((name) => ({
+				label: name,
+				text: (p: Product) => p.productSpecs.find((spec) => spec.specName === name)?.specValue ?? '',
+			})),
 	];
+	const rows = allRows.filter((row) => products.some((product) => row.text(product)));
+	const isDifferent = (row: CompareRow) => new Set(products.map((product) => row.text(product))).size > 1;
+	const shownRows = onlyDifferences ? rows.filter(isDifferent) : rows;
 
-	if (!compareList.length) {
+	/** HANDLERS **/
+	const askHandler = () => {
+		const names = products.map((product) => product.productTitle).join(' / ');
+		assistantVar({ open: true, question: t('Which of these should I buy, and why? {{names}}', { names }) });
+	};
+
+	if (!compareList.length || (!loading && !products.length)) {
 		return (
 			<Stack className={'compare-page'}>
-				<Stack className={'container'}>
-					<Box className={'panel-box empty-box'}>
-						<h3>{t('Compare')}</h3>
-						<p>{t('Add up to 4 products with the compare button on any product page.')}</p>
+				<Box className={'container column'}>
+					<EmptyState
+						icon={<SyncAltRoundedIcon />}
+						title={t('Nothing to compare yet')}
+						text={t('Add up to {{n}} products with the compare button on any product.', { n: COMPARE_MAX }) as string}
+					>
 						<Link href={'/shop'}>
-							<Button variant="contained">{t('GO TO SHOP')}</Button>
+							<Button variant="contained" component={'span'}>
+								{t('Start shopping')}
+							</Button>
 						</Link>
-					</Box>
-				</Stack>
+					</EmptyState>
+				</Box>
+				<RecentlyViewed />
 			</Stack>
 		);
 	}
 
 	return (
 		<Stack className={'compare-page'}>
-			<Stack className={'container'}>
-				<Box className={'panel-box'}>
+			<Box className={'container page-title'}>
+				<h1>{t('Compare')}</h1>
+				<Box className={'compare-tools'}>
+					{products.length > 1 && (
+						<>
+							<FormControlLabel
+								control={<Switch checked={onlyDifferences} onChange={(e) => setOnlyDifferences(e.target.checked)} />}
+								label={t('Only show differences')}
+							/>
+							<Button variant="outlined" startIcon={<AutoAwesomeOutlinedIcon />} onClick={askHandler}>
+								{t('Help me choose')}
+							</Button>
+						</>
+					)}
+				</Box>
+			</Box>
+			<Box className={'container'}>
+				<Box className={'compare-scroll'} tabIndex={0} role={'region'} aria-label={t('Compare') as string}>
 					<table className={'compare-table'}>
 						<thead>
 							<tr>
-								<th />
-								{products.map((product) => {
-									const liked = !!product.meLiked?.[0]?.myFavorite;
-									return (
-										<th key={product._id}>
-											<Box className={'compare-head'}>
-												<IconButton className={'remove'} onClick={() => toggleCompare(product._id)}>
-													<CancelRoundedIcon />
-												</IconButton>
-												<AppImage src={product.productImages[0]} alt={product.productTitle} sizes={'200px'} />
-												<Link href={`/shop/detail?id=${product._id}`} className={'title'}>
-													{product.productTitle}
-												</Link>
-												<Box className={'buttons'}>
-													<Button
-														variant="contained"
-														endIcon={<ShoppingCartOutlinedIcon />}
-														disabled={product.productStock < 1}
-														onClick={(e) => addToCart(product, 1, undefined, e.currentTarget.closest('td, th'))}
-													>
-														{t('ADD TO CART')}
-													</Button>
-													<IconButton className={'heart'} onClick={() => likeProductHandler(user, product._id)}>
-														{liked ? <FavoriteRoundedIcon /> : <FavoriteBorderRoundedIcon />}
-													</IconButton>
-												</Box>
-											</Box>
-										</th>
-									);
-								})}
+								<td />
+								{products.map((product) => (
+									<th key={product._id} scope={'col'}>
+										<Box className={'compare-head'}>
+											<Link href={`/shop/detail?id=${product._id}`} className={'photo'}>
+												<AppImage src={product.productImages[0]} alt={''} sizes={'240px'} />
+											</Link>
+											<IconButton
+												className={'remove'}
+												aria-label={t('Remove {{title}}', { title: product.productTitle }) as string}
+												onClick={() => toggleCompare(product._id)}
+											>
+												<CloseRoundedIcon />
+											</IconButton>
+											<Link href={`/shop/detail?id=${product._id}`} className={'title'}>
+												{product.productTitle}
+											</Link>
+											<PriceTag price={product.productPrice} salePrice={product.productSalePrice} />
+											<Button
+												variant="contained"
+												disabled={product.productStock < 1}
+												onClick={(e) => addToCart(product, 1, undefined, e.currentTarget.closest('th'))}
+											>
+												{product.productStock > 0 ? t('Add to cart') : t('Sold out')}
+											</Button>
+										</Box>
+									</th>
+								))}
 							</tr>
 						</thead>
 						<tbody>
-							{rows.map((row) => (
-								<tr key={row.label}>
-									<td className={'label'}>{t(row.label)}</td>
+							{shownRows.map((row) => (
+								<tr key={row.label} className={products.length > 1 && isDifferent(row) ? 'different' : ''}>
+									<th scope={'row'}>{t(row.label)}</th>
 									{products.map((product) => (
-										<td key={product._id}>{row.render(product)}</td>
+										<td key={product._id}>{(row.render ?? row.text)(product) || '-'}</td>
 									))}
 								</tr>
 							))}
 						</tbody>
 					</table>
 				</Box>
-			</Stack>
+			</Box>
 		</Stack>
 	);
 };

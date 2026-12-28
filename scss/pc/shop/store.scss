@@ -10,14 +10,14 @@
 	.store-hero {
 		position: relative;
 		border: 1px solid $gray-100;
-		border-radius: 6px;
+		border-radius: $radius-s;
 		overflow: hidden;
 		background: $white;
 		.store-cover {
 			height: 140px;
 			background:
-				radial-gradient(circle at 85% 20%, rgba(250, 130, 50, 0.35), transparent 45%),
-				linear-gradient(120deg, $secondary 0%, #2484c2 60%, #2da5f3 100%);
+				radial-gradient(circle at 85% 20%, rgba(31, 91, 255, 0.35), transparent 45%),
+				linear-gradient(120deg, $secondary 0%, $primary-700 60%, $primary 100%);
 		}
 		.store-head {
 			display: flex;
@@ -57,7 +57,7 @@
 				color: $gray-900;
 				.verified {
 					font-size: 22px;
-					color: $secondary-500;
+					color: $accent;
 				}
 			}
 			p {
@@ -91,7 +91,7 @@
 				}
 				svg {
 					font-size: 22px;
-					color: $primary;
+					color: $accent;
 				}
 				strong {
 					display: inline-block;
