@@ -45,3 +45,18 @@ export const cartVar = makeVar<CartItem[]>([]);
 
 /** COUPON: applied on the cart page, sent again with the order at checkout **/
 export const couponVar = makeVar<string>('');
+
+/** SAVED FOR LATER: lines taken out of the cart but kept on this device **/
+export const savedVar = makeVar<CartItem[]>([]);
+
+/** the cart drawer opens from the header, the bottom bar and after "Add to cart" **/
+export const cartDrawerVar = makeVar<boolean>(false);
+
+/** the shopping assistant, opened from the header, the home page and the product page **/
+export interface AssistantState {
+	open: boolean;
+	question?: string;
+	productId?: string;
+	productTitle?: string;
+}
+export const assistantVar = makeVar<AssistantState>({ open: false });

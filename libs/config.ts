@@ -30,3 +30,6 @@ export const languages: { code: string; label: string; name: string }[] = [
 
 /** below this window width the store uses the mobile tree (#mobile-wrap); keep in sync with $mobile-max in scss/variables.scss **/
 export const MOBILE_MAX_WIDTH = 1199;
+
+/** same as clicon-api: standard shipping is free from this amount (USD) **/
+export const FREE_SHIPPING_FROM = 100;

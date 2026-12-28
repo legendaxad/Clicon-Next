@@ -16,6 +16,14 @@ export enum PaymentMethod {
 
 export enum PaymentStatus {
 	UNPAID = 'UNPAID',
+	PENDING = 'PENDING',
 	PAID = 'PAID',
+	FAILED = 'FAILED',
+	REFUND_PENDING = 'REFUND_PENDING',
 	REFUNDED = 'REFUNDED',
+}
+
+export enum ShippingMethod {
+	STANDARD = 'STANDARD',
+	EXPRESS = 'EXPRESS',
 }
