@@ -10,7 +10,7 @@
 		font-weight: 600;
 		color: $fixed-gray-900;
 		background: $warning;
-		border-radius: 2px;
+		border-radius: $radius-s;
 		&.blue {
 			align-self: center;
 			color: $fixed-white;
@@ -25,7 +25,7 @@
 	padding-bottom: 0;
 	.cs-header {
 		padding: 72px 0;
-		background: linear-gradient(90deg, #fff7f0 0%, #ffeedd 100%);
+		background: linear-gradient(90deg, $accent-soft 0%, $accent-soft 100%);
 		color: $fixed-gray-900;
 		overflow: hidden;
 		.container {
@@ -49,10 +49,10 @@
 				margin-top: 8px;
 				padding: 12px 12px 12px 20px;
 				background: $fixed-white;
-				border-radius: 4px;
+				border-radius: $radius-s;
 				box-shadow: 0px 8px 40px rgba(0, 0, 0, 0.06);
 				svg {
-					color: $primary;
+					color: $accent;
 				}
 				input {
 					flex: 1;
@@ -79,11 +79,11 @@
 				width: 240px;
 				height: 240px;
 				border-radius: 50%;
-				background: linear-gradient(135deg, $primary 0%, #ffb27a 100%);
+				background: linear-gradient(135deg, $primary 0%, $cyan 100%);
 				display: flex;
 				align-items: center;
 				justify-content: center;
-				box-shadow: 0px 24px 60px rgba(250, 130, 50, 0.35);
+				box-shadow: 0px 24px 60px rgba(31, 91, 255, 0.35);
 				svg {
 					font-size: 120px;
 					color: $fixed-white;
@@ -102,7 +102,7 @@
 				box-shadow: $dropdown-shadow;
 				font-size: 28px;
 				font-weight: 700;
-				color: $secondary-500;
+				color: $accent;
 				animation: float 3s ease-in-out infinite;
 				&.one {
 					left: 20px;
@@ -111,7 +111,7 @@
 				&.two {
 					right: 0;
 					bottom: 10px;
-					color: $success;
+					color: $positive;
 					animation-delay: 1.2s;
 				}
 			}
@@ -145,21 +145,21 @@
 			gap: 16px;
 			height: 80px;
 			padding: 0 24px;
-			border: 2px solid lighten($primary, 30%);
-			border-radius: 4px;
+			border: 2px solid $accent-soft;
+			border-radius: $radius-s;
 			font-size: 16px;
 			font-weight: 500;
 			color: $gray-900;
 			transition: all 0.2s ease;
 			svg {
 				font-size: 32px;
-				color: $primary;
+				color: $accent;
 				transition: transform 0.2s ease;
 			}
 			&:hover {
 				border-color: $primary;
-				background: lighten($primary, 38%);
-				box-shadow: 0px 8px 24px rgba(250, 130, 50, 0.15);
+				background: $accent-soft;
+				box-shadow: 0px 8px 24px rgba(31, 91, 255, 0.15);
 				svg {
 					transform: scale(1.15);
 				}
@@ -189,7 +189,7 @@
 				font-size: 16px;
 				color: $gray-700;
 				&:hover {
-					color: $primary;
+					color: $accent;
 					text-decoration: underline;
 				}
 			}
@@ -222,7 +222,7 @@
 			gap: 24px;
 			padding: 32px;
 			background: $white;
-			border-radius: 4px;
+			border-radius: $radius-s;
 			box-shadow: 0px 8px 40px rgba(0, 0, 0, 0.04);
 			.icon {
 				flex-shrink: 0;
@@ -231,17 +231,17 @@
 				display: flex;
 				align-items: center;
 				justify-content: center;
-				border-radius: 4px;
+				border-radius: $radius-s;
 				svg {
 					font-size: 40px;
 				}
 				&.blue {
-					color: $secondary-500;
-					background: lighten($secondary-500, 38%);
+					color: $accent;
+					background: $accent-soft;
 				}
 				&.green {
-					color: $success;
-					background: lighten($success, 48%);
+					color: $positive;
+					background: $positive-soft;
 				}
 			}
 			h4 {
@@ -304,7 +304,7 @@
 			height: 44px;
 			padding: 0 16px;
 			border: 1px solid $gray-100;
-			border-radius: 2px;
+			border-radius: $radius-s;
 			&:focus-within {
 				border-color: $primary;
 			}
@@ -348,7 +348,7 @@
 		gap: 16px;
 		.MuiAccordion-root {
 			border: 1px solid $gray-100;
-			border-radius: 4px;
+			border-radius: $radius-s;
 			overflow: hidden;
 			&::before {
 				display: none;
@@ -386,9 +386,9 @@
 		width: 424px;
 		flex-shrink: 0;
 		padding: 32px;
-		background: #fdfae7;
+		background: $warning-soft;
 		color: $fixed-gray-900;
-		border-radius: 4px;
+		border-radius: $radius-s;
 		scroll-margin-top: 120px;
 		h3 {
 			font-size: 18px;
@@ -411,7 +411,7 @@
 				font-family: inherit;
 				font-size: 14px;
 				border: 1px solid $fixed-gray-100;
-				border-radius: 2px;
+				border-radius: $radius-s;
 				outline: none;
 				&:focus {
 					border-color: $primary;
@@ -438,11 +438,11 @@
 			padding: 24px;
 			text-align: center;
 			background: $fixed-white;
-			border-radius: 4px;
+			border-radius: $radius-s;
 			animation: fadeUp 0.35s ease both;
 			svg {
 				font-size: 48px;
-				color: $success;
+				color: $positive;
 			}
 			span {
 				font-size: 14px;
@@ -488,7 +488,7 @@
 					font-size: 16px;
 					color: $gray-900;
 					svg {
-						color: $success;
+						color: $positive;
 					}
 				}
 			}
@@ -497,7 +497,7 @@
 			width: 648px;
 			height: 536px;
 			object-fit: cover;
-			border-radius: 4px;
+			border-radius: $radius-s;
 		}
 	}
 	.about-team {
@@ -520,7 +520,7 @@
 			gap: 16px;
 			padding: 24px;
 			border: 1px solid $gray-100;
-			border-radius: 4px;
+			border-radius: $radius-s;
 			box-shadow: 0px 8px 40px rgba(0, 0, 0, 0.04);
 			transition: transform 0.2s ease;
 			&:hover {
@@ -553,8 +553,8 @@
 		padding: 100px 0;
 		background:
 			url('/img/about/ps5.png') right 22% center / auto 300px no-repeat,
-			radial-gradient(circle at 74% 50%, rgba(250, 130, 50, 0.45) 0%, rgba(250, 130, 50, 0) 32%),
-			linear-gradient(90deg, $gray-900 0%, #1f2b3a 100%);
+			radial-gradient(circle at 74% 50%, rgba(31, 91, 255, 0.45) 0%, rgba(31, 91, 255, 0) 32%),
+			linear-gradient(90deg, $gray-900 0%, $graphite 100%);
 		color: $fixed-white;
 		.container {
 			gap: 24px;
@@ -593,7 +593,7 @@
 			font-family: $font;
 			font-size: 220px;
 			font-weight: 700;
-			fill: lighten($primary, 32%);
+			fill: $accent-soft;
 		}
 		.robot {
 			transform-origin: 250px 300px;

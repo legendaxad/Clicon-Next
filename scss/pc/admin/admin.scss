@@ -72,7 +72,7 @@
 				font-size: 10px;
 			}
 			&.active {
-				background: rgba(250, 130, 50, 0.12);
+				background: rgba(31, 91, 255, 0.12);
 				color: $primary;
 				.panel-menu-icon {
 					color: $primary;
@@ -163,7 +163,7 @@
 			color: $secondary-500;
 		}
 		&.orange .stat-icon {
-			background: rgba(250, 130, 50, 0.14);
+			background: rgba(31, 91, 255, 0.14);
 			color: $primary;
 		}
 		&.green .stat-icon {
@@ -204,7 +204,7 @@
 			flex-direction: row;
 			align-items: center;
 			justify-content: space-between;
-			border-color: rgba(250, 130, 50, 0.4);
+			border-color: rgba(31, 91, 255, 0.4);
 			div {
 				display: flex;
 				flex-direction: column;
@@ -280,7 +280,7 @@
 				z-index: 2;
 				width: 30%;
 				height: 3px;
-				border-radius: 3px;
+				border-radius: $radius-s;
 				background: $primary;
 				animation: panel-loading 1.1s ease-in-out infinite;
 			}
@@ -450,7 +450,7 @@
 			&.dragging,
 			&:hover {
 				border-color: $primary;
-				background: rgba(250, 130, 50, 0.06);
+				background: rgba(31, 91, 255, 0.06);
 			}
 		}
 		.image-list {
@@ -606,8 +606,8 @@
 		}
 		.note {
 			padding: 8px 12px;
-			border-radius: 4px;
-			background: rgba(250, 130, 50, 0.08);
+			border-radius: $radius-s;
+			background: rgba(31, 91, 255, 0.08);
 		}
 	}
 	.drawer-item {

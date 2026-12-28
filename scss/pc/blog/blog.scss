@@ -20,7 +20,7 @@
 			color: $gray-700;
 			svg {
 				font-size: 20px;
-				color: $primary;
+				color: $accent;
 			}
 		}
 	}
@@ -29,32 +29,28 @@
 		display: flex;
 		flex-direction: column;
 		height: 100%;
-		padding: 32px;
-		gap: 24px;
-		background: $white;
-		border: 1px solid $gray-100;
-		border-radius: 4px;
-		transition:
-			box-shadow 0.25s ease,
-			transform 0.25s ease;
-		&:hover {
-			box-shadow: 0px 12px 32px rgba(0, 0, 0, 0.08);
-			transform: translateY(-4px);
-			.article-image img {
-				transform: scale(1.05);
+		gap: 18px;
+		@media (hover: hover) {
+			&:hover {
+				.article-image img {
+					transform: scale(1.04);
+				}
+				h3 {
+					color: $accent;
+				}
 			}
 		}
 		.article-image {
 			position: relative;
 			display: block;
 			overflow: hidden;
-			border-radius: 2px;
+			border-radius: $radius-m;
 			aspect-ratio: 360 / 248;
 			img {
 				width: 100%;
 				height: 100%;
 				object-fit: cover;
-				transition: transform 0.4s ease;
+				transition: transform $slow $ease;
 			}
 			.article-badge {
 				position: absolute;
@@ -65,7 +61,7 @@
 				font-weight: 600;
 				color: $fixed-white;
 				background: $primary;
-				border-radius: 2px;
+				border-radius: $radius-s;
 			}
 		}
 		.article-body {
@@ -78,45 +74,28 @@
 			}
 			h3 {
 				margin-top: 8px;
-				font-size: 18px;
-				line-height: 24px;
-				font-weight: 500;
+				font-size: 19px;
+				line-height: 1.35;
+				font-weight: 600;
 				color: $gray-900;
-				&:hover {
-					color: $primary;
-				}
+				transition: color $fast ease;
 			}
 			p {
 				flex: 1;
-				font-size: 16px;
-				line-height: 24px;
-				color: $gray-500;
+				font-size: 15px;
+				line-height: 1.5;
+				color: $gray-600;
 				display: -webkit-box;
 				-webkit-line-clamp: 3;
 				-webkit-box-orient: vertical;
 				overflow: hidden;
-			}
-			.read-more {
-				margin-top: 16px;
-				height: 48px;
-				padding: 0 24px;
-				font-weight: 700;
-				border: 2px solid lighten($primary, 30%);
-				color: $primary;
-				border-radius: 2px;
-				&:hover {
-					border-width: 2px;
-					border-color: $primary;
-					background: $primary;
-					color: $fixed-white;
-				}
 			}
 		}
 		&.skeleton {
 			gap: 16px;
 			.skeleton-image,
 			.skeleton-line {
-				border-radius: 4px;
+				border-radius: $radius-s;
 				background: linear-gradient(90deg, $gray-50 25%, $gray-100 50%, $gray-50 75%);
 				background-size: 200% 100%;
 				animation: shimmer 1.2s infinite linear;
@@ -143,7 +122,7 @@
 		.side-box {
 			padding: 24px;
 			border: 1px solid $gray-100;
-			border-radius: 4px;
+			border-radius: $radius-s;
 			h4 {
 				margin-bottom: 16px;
 				font-size: 16px;
@@ -157,7 +136,7 @@
 			height: 44px;
 			padding: 0 8px 0 16px;
 			border: 1px solid $gray-100;
-			border-radius: 2px;
+			border-radius: $radius-s;
 			&:focus-within {
 				border-color: $primary;
 			}
@@ -178,7 +157,7 @@
 		.MuiFormControlLabel-root {
 			margin-right: 0;
 			.MuiRadio-root.Mui-checked {
-				color: $primary;
+				color: $accent;
 			}
 		}
 		.radio-label {
@@ -206,7 +185,7 @@
 					width: 112px;
 					height: 80px;
 					object-fit: cover;
-					border-radius: 2px;
+					border-radius: $radius-s;
 					flex-shrink: 0;
 				}
 				p {
@@ -226,7 +205,7 @@
 					color: $gray-400;
 				}
 				&:hover p {
-					color: $primary;
+					color: $accent;
 				}
 			}
 		}
@@ -237,7 +216,7 @@
 			a {
 				aspect-ratio: 1;
 				overflow: hidden;
-				border-radius: 2px;
+				border-radius: $radius-s;
 				img {
 					width: 100%;
 					height: 100%;
@@ -260,15 +239,15 @@
 				color: $gray-900;
 				background: $white;
 				border: 1px solid $gray-100;
-				border-radius: 2px;
+				border-radius: $radius-s;
 				cursor: pointer;
 				&:hover {
 					border-color: $primary;
-					color: $primary;
+					color: $accent;
 				}
 				&.active {
-					color: $primary;
-					background: lighten($primary, 38%);
+					color: $accent;
+					background: $accent-soft;
 					border-color: $primary;
 				}
 			}
@@ -300,7 +279,7 @@
 			height: 44px;
 			padding: 0 12px 0 16px;
 			border: 1px solid $gray-100;
-			border-radius: 2px;
+			border-radius: $radius-s;
 			&:focus-within {
 				border-color: $primary;
 			}
@@ -337,7 +316,7 @@
 		justify-content: space-between;
 		padding: 12px 24px;
 		background: $gray-50;
-		border-radius: 4px;
+		border-radius: $radius-s;
 		font-size: 14px;
 		color: $gray-600;
 		b {
@@ -347,7 +326,7 @@
 			border: none;
 			background: none;
 			font-family: inherit;
-			color: $secondary-500;
+			color: $accent;
 			cursor: pointer;
 		}
 	}
@@ -373,7 +352,7 @@
 		width: 100%;
 		height: 600px;
 		object-fit: cover;
-		border-radius: 4px;
+		border-radius: $radius-s;
 	}
 	.detail-body {
 		flex-direction: row;
@@ -430,7 +409,7 @@
 			.MuiIconButton-root {
 				color: $gray-600;
 				&:hover {
-					color: $primary;
+					color: $accent;
 				}
 			}
 			.like-button {
@@ -441,9 +420,9 @@
 				border-radius: 20px;
 				font-weight: 600;
 				&.liked {
-					color: $danger;
-					border-color: lighten($danger, 20%);
-					background: lighten($danger, 32%);
+					color: $negative;
+					border-color: $negative;
+					background: $negative-soft;
 					svg {
 						animation: heartPop 0.35s ease;
 					}
@@ -465,13 +444,13 @@
 			display: flex;
 			gap: 16px;
 			padding: 32px 40px;
-			background: lighten($primary, 40%);
+			background: $accent-soft;
 			border-left: 4px solid $primary;
-			border-radius: 4px;
+			border-radius: $radius-s;
 			svg {
 				flex-shrink: 0;
 				font-size: 40px;
-				color: $primary;
+				color: $accent;
 			}
 			span {
 				font-size: 18px;
@@ -496,10 +475,10 @@
 			padding: 6px 12px;
 			font-size: 14px;
 			border: 1px solid $gray-100;
-			border-radius: 2px;
+			border-radius: $radius-s;
 			&:hover {
 				border-color: $primary;
-				color: $primary;
+				color: $accent;
 			}
 		}
 	}
@@ -544,7 +523,7 @@
 			font-size: 14px;
 			font-family: inherit;
 			border: 1px solid $gray-100;
-			border-radius: 2px;
+			border-radius: $radius-s;
 			outline: none;
 			&:focus {
 				border-color: $primary;
@@ -571,7 +550,7 @@
 		justify-content: space-between;
 		padding: 24px;
 		background: $gray-50;
-		border-radius: 4px;
+		border-radius: $radius-s;
 		p {
 			color: $gray-600;
 		}
@@ -607,7 +586,7 @@
 				background: none;
 				font-family: inherit;
 				font-size: 13px;
-				color: $danger;
+				color: $negative;
 				cursor: pointer;
 			}
 		}
@@ -628,39 +607,12 @@
 	}
 }
 
-/** 01 Latest News **/
+/** home page: the newest stories **/
 #pc-wrap .home-page .latest-news,
 #mobile-wrap .home-page .latest-news {
-	padding: 72px 0;
-	background: $gray-50;
-	.news-head {
-		position: relative;
-		display: flex;
-		justify-content: center;
-		margin-bottom: 40px;
-		h2 {
-			font-size: 32px;
-			font-weight: 600;
-		}
-		.browse {
-			position: absolute;
-			right: 0;
-			top: 50%;
-			transform: translateY(-50%);
-			display: inline-flex;
-			align-items: center;
-			gap: 6px;
-			font-size: 14px;
-			font-weight: 600;
-			color: $secondary-500;
-			svg {
-				font-size: 18px;
-			}
-		}
-	}
 	.news-grid {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 24px;
+		gap: 32px;
 	}
 }

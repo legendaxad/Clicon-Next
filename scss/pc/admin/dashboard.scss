@@ -88,7 +88,7 @@
 			border-color: var(--panel-border);
 			&.Mui-selected {
 				color: $primary;
-				background: rgba(250, 130, 50, 0.12);
+				background: rgba(31, 91, 255, 0.12);
 			}
 		}
 		.stat-grid.small .stat-card {
@@ -270,7 +270,7 @@
 				height: 32px;
 				flex-shrink: 0;
 				object-fit: contain;
-				border-radius: 6px;
+				border-radius: $radius-s;
 				background: $white;
 				border: 1px solid var(--panel-border);
 			}
@@ -339,7 +339,7 @@
 				align-items: center;
 				gap: 10px;
 				padding: 4px 8px;
-				border-radius: 6px;
+				border-radius: $radius-s;
 				font-size: 13px;
 				&.active {
 					background: var(--panel-border);
@@ -347,7 +347,7 @@
 				i {
 					width: 12px;
 					height: 12px;
-					border-radius: 3px;
+					border-radius: $radius-s;
 				}
 				b {
 					font-weight: 600;
@@ -390,7 +390,7 @@
 				width: 36px;
 				height: 36px;
 				object-fit: contain;
-				border-radius: 6px;
+				border-radius: $radius-s;
 				background: $white;
 			}
 			span {
@@ -423,7 +423,7 @@
 				width: 36px;
 				height: 36px;
 				object-fit: contain;
-				border-radius: 6px;
+				border-radius: $radius-s;
 				background: $white;
 			}
 			span {

@@ -14,7 +14,7 @@
 			width: 424px;
 			max-width: 100%;
 			background: $white;
-			border-radius: 4px;
+			border-radius: $radius-s;
 			box-shadow: $dropdown-shadow;
 			.auth-tabs {
 				display: flex;
@@ -46,14 +46,14 @@
 				align-items: flex-start;
 				.MuiCheckbox-root {
 					padding-top: 0;
-					color: $primary;
+					color: $accent;
 				}
 				span {
 					font-size: 14px;
 					color: $gray-700;
 				}
 				a {
-					color: $secondary-500;
+					color: $accent;
 					cursor: pointer;
 				}
 			}
@@ -75,7 +75,7 @@
 				justify-content: center;
 				background: $white;
 				border: 1px solid $gray-100;
-				border-radius: 2px;
+				border-radius: $radius-s;
 				font-size: 14px;
 				color: $gray-700;
 				cursor: pointer;
@@ -122,7 +122,7 @@
 				.resend {
 					font-size: 14px;
 					font-weight: 500;
-					color: $secondary-500;
+					color: $accent;
 					cursor: pointer;
 					&.wait {
 						color: $gray-400;
@@ -150,7 +150,7 @@
 					color: $gray-600;
 				}
 				a {
-					color: $secondary-500;
+					color: $accent;
 					font-weight: 500;
 				}
 			}
@@ -161,7 +161,7 @@
 				line-height: 20px;
 				color: $gray-600;
 				a {
-					color: $secondary-500;
+					color: $accent;
 					font-weight: 500;
 				}
 			}
@@ -169,7 +169,7 @@
 				align-items: center;
 				.verified-icon {
 					font-size: 56px;
-					color: $success;
+					color: $positive;
 					animation: heartPop 0.5s ease;
 				}
 				.submit {
@@ -183,7 +183,7 @@
 /** HEADER SIGN IN POPUP (screen 03) **/
 .MuiPopover-paper.sign-in-popup {
 	margin-top: 12px;
-	border-radius: 4px;
+	border-radius: $radius-s;
 	box-shadow: $dropdown-shadow;
 	.join-page.popup {
 		padding: 0;
@@ -204,11 +204,11 @@
 		.create {
 			height: 48px;
 			font-weight: 700;
-			border: 2px solid lighten($primary, 30%);
-			color: $primary;
+			border: 2px solid $accent-soft;
+			color: $accent;
 			&:hover {
 				border-color: $primary;
-				background: rgba($primary, 0.06);
+				background: $accent-soft;
 			}
 		}
 	}
@@ -230,7 +230,7 @@
 	}
 }
 .MuiMenu-paper .verify-item {
-	color: $primary;
+	color: $accent;
 	font-weight: 600;
 	display: flex;
 	gap: 8px;
@@ -249,7 +249,7 @@
 	flex-direction: row;
 	width: 872px;
 	max-width: calc(100% - 48px);
-	border-radius: 4px;
+	border-radius: $radius-s;
 	overflow: hidden;
 	animation: fadeUp 0.45s ease;
 	.close {
@@ -282,7 +282,7 @@
 			color: $fixed-gray-900;
 			font-weight: 700;
 			font-size: 16px;
-			border-radius: 2px;
+			border-radius: $radius-s;
 			animation: float 3s ease-in-out infinite;
 		}
 	}
@@ -295,7 +295,7 @@
 		.eyebrow {
 			font-size: 14px;
 			font-weight: 600;
-			color: $secondary-500;
+			color: $accent;
 			text-transform: uppercase;
 			letter-spacing: 1px;
 		}
@@ -315,7 +315,7 @@
 			color: $gray-600;
 		}
 		.dont-show .MuiCheckbox-root {
-			color: $primary;
+			color: $accent;
 		}
 	}
 }
@@ -327,7 +327,7 @@
 	gap: 8px;
 	padding: 8px;
 	background: $white;
-	border-radius: 4px;
+	border-radius: $radius-s;
 	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 	input {
 		flex: 1;
@@ -359,12 +359,12 @@
 		color: $gray-700;
 		animation: fadeIn 0.4s ease;
 		svg {
-			color: $success;
+			color: $positive;
 			font-size: 28px;
 			animation: heartPop 0.5s ease;
 		}
 		strong {
-			color: $primary;
+			color: $accent;
 			font-weight: 700;
 		}
 	}
