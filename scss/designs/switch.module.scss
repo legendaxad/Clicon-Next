@@ -1,0 +1,44 @@
+@import '../variables.scss';
+
+.switch {
+	height: 48px;
+	padding: 0 12px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 2px;
+	background: $fixed-white;
+	color: $fixed-gray-900;
+	font-family: $font;
+	font-size: 14px;
+	font-weight: 600;
+	> span {
+		margin-right: 12px;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	a {
+		min-width: 40px;
+		height: 40px;
+		display: grid;
+		place-items: center;
+		border-radius: $radius-pill;
+		&:hover {
+			background: $fixed-gray-100;
+		}
+		&[aria-current] {
+			background: $fixed-gray-900;
+			color: $fixed-white;
+		}
+	}
+	.all {
+		padding: 0 14px;
+	}
+	@media (max-width: 599px) {
+		justify-content: space-between;
+		> span {
+			display: none;
+		}
+	}
+}
