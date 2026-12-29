@@ -50,11 +50,11 @@ $pink: #f6b8c8;
 		@include plain-button;
 	}
 }
-.page:global(#mobile-wrap) {
+.page.page:global(#mobile-wrap) {
 	--bar-height: 113px;
 }
-.page:global(#pc-wrap),
-.page:global(#mobile-wrap) {
+.page.page:global(#pc-wrap),
+.page.page:global(#mobile-wrap) {
 	:global(.top-bar),
 	:global(.top-note) {
 		background: $black;

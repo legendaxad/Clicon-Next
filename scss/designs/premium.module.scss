@@ -48,8 +48,8 @@ $glide: cubic-bezier(0.32, 0.08, 0.12, 1);
 	}
 }
 /** the shared header: quieter, with a line instead of a search box **/
-.page:global(#pc-wrap),
-.page:global(#mobile-wrap) {
+.page.page:global(#pc-wrap),
+.page.page:global(#mobile-wrap) {
 	:global(.top-bar),
 	:global(.top-note) {
 		background: $lacquer;

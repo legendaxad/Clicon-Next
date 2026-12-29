@@ -50,8 +50,8 @@ $move: cubic-bezier(0.3, 1.25, 0.4, 1);
 		@include plain-button;
 	}
 }
-.page:global(#pc-wrap),
-.page:global(#mobile-wrap) {
+.page.page:global(#pc-wrap),
+.page.page:global(#mobile-wrap) {
 	:global(.top-bar),
 	:global(.top-note) {
 		background: $ink;

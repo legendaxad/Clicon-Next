@@ -48,8 +48,8 @@ $big: clamp(29px, 3.45vw, 54px);
 		color: $soft;
 	}
 }
-.page:global(#pc-wrap),
-.page:global(#mobile-wrap) {
+.page.page:global(#pc-wrap),
+.page.page:global(#mobile-wrap) {
 	:global(.top-bar),
 	:global(.top-note) {
 		background: #ffffff;
