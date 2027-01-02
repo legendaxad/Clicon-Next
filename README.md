@@ -77,6 +77,12 @@ The admin and seller panels have a light and a dark theme (toggle in the panel h
 - Prices, discounts, shipping and points always come from `getCartSummary`, never from the browser.
 - The assistant drawer asks `getAssistantStatus` first and says so when the API has no key for it.
 
+## Live chat
+
+- The round button above "AI" (`ChatButton`) opens the public chat room (`ChatWindow`). Guests read, members write, the admin gets a button to remove a message.
+- `libs/hooks/useChat.ts` is the WebSocket: the browser's own `WebSocket` to `REACT_APP_API_WS` + `/chat`, no extra package. It opens with the first look into the chat, stays open to count new messages, and connects again by itself after a lost connection or a sign in.
+- On phones the button is hidden on the cart and checkout pages, so it does not sit on the pay button.
+
 ## Dark mode and store UI
 
 - The store has its own light and dark mode (sun and moon button in the top bar, kept in `localStorage` as `storeTheme`). The panels keep their own switch.

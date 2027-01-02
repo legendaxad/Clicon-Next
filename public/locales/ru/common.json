@@ -1254,5 +1254,17 @@
 	"Laptops": "Ноутбуки",
 	"Headphones": "Наушники",
 	"Ask AI": "Спросить ИИ",
-	"AI": "ИИ"
+	"AI": "ИИ",
+	"Live chat": "Живой чат",
+	"New messages": "Новые сообщения",
+	"{{total}} online": "{{total}} онлайн",
+	"Connecting...": "Подключение...",
+	"No messages yet. Say hello!": "Сообщений пока нет. Поздоровайтесь!",
+	"The chat is not answering right now. We keep trying.": "Чат сейчас не отвечает. Мы продолжаем пробовать.",
+	"Write a message": "Напишите сообщение",
+	"Sign in to write": "Войдите, чтобы написать",
+	"Delete message": "Удалить сообщение",
+	"Delete this message for everybody?": "Удалить это сообщение для всех?",
+	"You are writing too fast. Please wait a few seconds.": "Вы пишете слишком быстро. Подождите несколько секунд.",
+	"Admin": "Администратор"
 }

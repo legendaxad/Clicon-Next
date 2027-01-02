@@ -406,17 +406,17 @@
 #mobile-wrap .detail-page {
 	padding-bottom: 64px;
 }
-// the back to top button sits above the bottom tabs, and above the buy bar when it shows
+// the back to top button sits above the chat button, and both move up when the buy bar shows
 body:has(#mobile-wrap) .MuiIconButton-root.back-to-top {
 	right: 16px;
-	bottom: calc(76px + env(safe-area-inset-bottom));
+	bottom: calc(134px + env(safe-area-inset-bottom));
 	transition:
 		opacity 0.3s ease,
 		transform 0.3s ease,
 		bottom 0.25s ease;
 }
 body:has(#mobile-wrap):has(.sticky-buy-bar.shown) .MuiIconButton-root.back-to-top {
-	bottom: calc(140px + env(safe-area-inset-bottom));
+	bottom: calc(198px + env(safe-area-inset-bottom));
 }
 @media (prefers-reduced-motion: reduce) {
 	.sticky-buy-bar {

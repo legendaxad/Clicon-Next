@@ -12,13 +12,14 @@ import 'moment/locale/ru';
 import { koKR, ruRU, enUS } from '@mui/material/locale';
 import { light, dark } from '../scss/MaterialTheme';
 import { useApollo } from '../apollo/client';
-import { assistantVar, storeThemeVar, themeVar } from '../apollo/store';
+import { assistantVar, chatVar, storeThemeVar, themeVar } from '../apollo/store';
 import { prefetchPagesOnce } from '../libs/prefetch';
 import { restoreShopState } from '../libs/shop';
 import { fontDisplay, fontText } from '../libs/fonts';
 import nextI18NextConfig from '../next-i18next.config';
 import RouteProgress from '../libs/components/common/RouteProgress';
 import AskButton from '../libs/components/common/AskButton';
+import ChatButton from '../libs/components/chat/ChatButton';
 import BackToTop from '../libs/components/common/BackToTop';
 import LiveActivityToast from '../libs/components/common/LiveActivityToast';
 import '../scss/app.scss';
@@ -28,6 +29,9 @@ import '../scss/dark.scss';
 
 /** loads with the first question, not with the page **/
 const AssistantDrawer = dynamic(() => import('../libs/components/assistant/AssistantDrawer'), { ssr: false });
+
+/** the WebSocket opens with the first look into the chat **/
+const ChatWindow = dynamic(() => import('../libs/components/chat/ChatWindow'), { ssr: false });
 
 /** our locale codes follow nestar-client (kr), moment names Korean "ko" **/
 const momentLocales: { [key: string]: string } = { en: 'en', kr: 'ko', ru: 'ru' };
@@ -42,6 +46,8 @@ const App = ({ Component, pageProps }: AppProps) => {
 	const storeTheme = useReactiveVar(storeThemeVar);
 	const [assistantUsed, setAssistantUsed] = useState<boolean>(false);
 	const assistant = useReactiveVar(assistantVar);
+	const [chatUsed, setChatUsed] = useState<boolean>(false);
+	const chat = useReactiveVar(chatVar);
 	const isPanel = router.pathname.startsWith('/_admin') || router.pathname.startsWith('/_seller');
 
 	/** LIFECYCLES **/
@@ -69,6 +75,10 @@ const App = ({ Component, pageProps }: AppProps) => {
 		if (assistant.open) setAssistantUsed(true);
 	}, [assistant.open]);
 
+	useEffect(() => {
+		if (chat.open) setChatUsed(true);
+	}, [chat.open]);
+
 	const theme = useMemo(
 		// @ts-ignore
 		() => createTheme(mode === 'dark' ? dark : light, muiLocales[router.locale ?? 'en'] ?? enUS),
@@ -89,8 +99,10 @@ const App = ({ Component, pageProps }: AppProps) => {
 				<Component {...pageProps} />
 				{!isPanel && <BackToTop />}
 				{!isPanel && <AskButton />}
+				{!isPanel && <ChatButton />}
 				{!isPanel && <LiveActivityToast />}
 				{!isPanel && assistantUsed && <AssistantDrawer />}
+				{!isPanel && chatUsed && <ChatWindow />}
 			</ThemeProvider>
 		</ApolloProvider>
 	);

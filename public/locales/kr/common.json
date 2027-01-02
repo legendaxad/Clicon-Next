@@ -1254,5 +1254,17 @@
 	"Laptops": "노트북",
 	"Headphones": "헤드폰",
 	"Ask AI": "AI 질문",
-	"AI": "AI"
+	"AI": "AI",
+	"Live chat": "실시간 채팅",
+	"New messages": "새 메시지",
+	"{{total}} online": "{{total}}명 접속 중",
+	"Connecting...": "연결 중...",
+	"No messages yet. Say hello!": "아직 메시지가 없습니다. 인사해 보세요!",
+	"The chat is not answering right now. We keep trying.": "지금은 채팅에 연결할 수 없습니다. 계속 시도하고 있습니다.",
+	"Write a message": "메시지를 입력하세요",
+	"Sign in to write": "로그인하고 글쓰기",
+	"Delete message": "메시지 삭제",
+	"Delete this message for everybody?": "이 메시지를 모두에게서 삭제할까요?",
+	"You are writing too fast. Please wait a few seconds.": "메시지를 너무 빨리 보내고 있습니다. 몇 초만 기다려 주세요.",
+	"Admin": "관리자"
 }
