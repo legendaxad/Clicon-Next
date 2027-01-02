@@ -1,11 +1,8 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useQuery } from '@apollo/client';
 import { Box, Stack } from '@mui/material';
 import { useTranslation } from 'next-i18next/pages';
-import { GET_BRANDS } from '../../apollo/user/query';
 import { assistantVar } from '../../apollo/store';
-import { Brand } from '../types/brand/brand';
 import { collections } from '../content';
 import { supportEmail, supportPhone } from '../config';
 import Logo from './common/Logo';
@@ -46,9 +43,11 @@ const columns: { title: string; links: { label: string; href: string }[] }[] = [
 const Footer = () => {
 	const { t } = useTranslation('common');
 
-	/** APOLLO REQUESTS **/
-	const { data } = useQuery(GET_BRANDS, { fetchPolicy: 'cache-first' });
-	const brands: Brand[] = (data?.getBrands ?? []).slice(0, 12);
+	const [year, setYear] = useState<number | ''>('');
+
+	/** LIFECYCLES **/
+	// the page is built once and read later, so only the browser knows the year
+	useEffect(() => setYear(new Date().getFullYear()), []);
 
 	return (
 		<Stack className={'footer-container'}>
@@ -74,20 +73,10 @@ const Footer = () => {
 						))}
 					</nav>
 				))}
-				{brands.length > 0 && (
-					<nav className={'brands'} aria-label={t('Popular brands') as string}>
-						<h3>{t('Popular brands')}</h3>
-						{brands.map((brand) => (
-							<Link key={brand.brandName} href={`/shop?brand=${encodeURIComponent(brand.brandName)}`}>
-								{brand.brandName}
-							</Link>
-						))}
-					</nav>
-				)}
 			</Box>
 			<Box className={'container footer-end'}>
 				<Logo />
-				<span>© {new Date().getFullYear()} Clicon</span>
+				<span>© {year} Clicon</span>
 			</Box>
 		</Stack>
 	);

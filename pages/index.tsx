@@ -1,19 +1,18 @@
 import React, { useState } from 'react';
 import { NextPage } from 'next';
-import { Stack } from '@mui/material';
+import { Box, Stack } from '@mui/material';
 import { serverSideTranslations } from 'next-i18next/pages/serverSideTranslations';
 import withLayoutMain from '../libs/components/layout/LayoutHome';
 import Hero from '../libs/components/homepage/Hero';
+import SideTiles from '../libs/components/homepage/SideTiles';
+import Perks from '../libs/components/homepage/Perks';
 import Categories from '../libs/components/homepage/Categories';
 import TabbedProducts, { ProductTab } from '../libs/components/homepage/TabbedProducts';
 import BestDeals from '../libs/components/homepage/BestDeals';
-import GamingShowcase from '../libs/components/homepage/GamingShowcase';
-import AskSection from '../libs/components/homepage/AskSection';
-import BrandWall from '../libs/components/homepage/BrandWall';
-import LatestReviews from '../libs/components/homepage/LatestReviews';
+import Banners from '../libs/components/homepage/Banners';
 import Reveal from '../libs/components/common/Reveal';
-import RecommendedProducts from '../libs/components/product/RecommendedProducts';
 import NewsletterSection from '../libs/components/homepage/NewsletterSection';
+import LatestReviews from '../libs/components/homepage/LatestReviews';
 import LatestNews from '../libs/components/homepage/LatestNews';
 import NewsletterPopup from '../libs/components/common/NewsletterPopup';
 import QuickView from '../libs/components/product/QuickView';
@@ -27,20 +26,20 @@ export const getStaticProps = async ({ locale }: any) => ({
 	},
 });
 
-const discoverTabs: ProductTab[] = [
+const shelfTabs: ProductTab[] = [
 	{ label: 'Trending', link: '/shop', sort: 'productRank' },
 	{ label: 'Best sellers', link: '/shop?sort=bestselling', sort: 'productSold' },
 	{ label: 'New arrivals', link: '/shop?sort=newest', sort: 'createdAt' },
 	{ label: 'Top rated', link: '/shop?sort=rating', sort: 'productRating' },
 ];
 
-const phoneTabs: ProductTab[] = [
-	{ label: 'Phones', link: '/shop', categorySlug: 'smartphone' },
-	{ label: 'Audio', link: '/shop', categorySlug: 'headphone' },
-	{ label: 'Accessories', link: '/shop?tag=Charger', search: { tagList: ['Charger', 'Keyboard', 'Mouse', 'Earbuds'] } },
+const deskTabs: ProductTab[] = [
+	{ label: 'Accessories', link: '/shop', categorySlug: 'computer-accessories' },
+	{ label: 'Laptops', link: '/shop', categorySlug: 'computer-laptop' },
+	{ label: 'Headphones', link: '/shop', categorySlug: 'headphone' },
 ];
 
-/** home page: a dark opening, light shelves, one dark showcase in the middle **/
+/** home page: a first screen of three tiles, deals, categories, two shelves of products, reviews and stories **/
 const Home: NextPage = () => {
 	const { t } = useTranslation('common');
 	const [quickView, setQuickView] = useState<Product | null>(null);
@@ -48,41 +47,32 @@ const Home: NextPage = () => {
 
 	return (
 		<Stack className={'home-page'}>
-			<Hero />
+			<Box className={'home-stage'} component={'section'}>
+				<Box className={'container'}>
+					<Hero />
+					<SideTiles />
+				</Box>
+				<Perks />
+			</Box>
+			<Reveal hold={560}>
+				<BestDeals />
+			</Reveal>
 			<Reveal>
 				<Categories />
 			</Reveal>
 			<Reveal>
-				<TabbedProducts
-					id={'discover'}
-					title={t('Right now at Clicon')}
-					tabs={discoverTabs}
-					quickViewHandler={setQuickView}
-				/>
+				<TabbedProducts title={t('Right now at Clicon')} tabs={shelfTabs} quickViewHandler={setQuickView} />
 			</Reveal>
-			<Reveal hold={560}>
-				<BestDeals />
-			</Reveal>
-			<Reveal hold={760}>
-				<GamingShowcase />
+			<Reveal hold={440}>
+				<Banners />
 			</Reveal>
 			<Reveal hold={620}>
-				<TabbedProducts
-					title={t('Phones and what goes with them')}
-					tabs={phoneTabs}
-					count={4}
-					quickViewHandler={setQuickView}
-				/>
+				<TabbedProducts title={t('For your desk')} tabs={deskTabs} count={4} quickViewHandler={setQuickView} />
 			</Reveal>
-			<AskSection />
-			<RecommendedProducts title={t('Picked for you')} onlyPersonal quickViewHandler={setQuickView} />
-			<Reveal hold={420}>
-				<BrandWall />
-			</Reveal>
-			<Reveal hold={480}>
+			<Reveal hold={360}>
 				<LatestReviews />
 			</Reveal>
-			<Reveal hold={620}>
+			<Reveal hold={420}>
 				<LatestNews />
 			</Reveal>
 			<NewsletterSection />

@@ -123,8 +123,9 @@
 
 .MuiIconButton-root.back-to-top {
 	position: fixed;
-	right: 32px;
-	bottom: 32px;
+	// above the round "Ask AI" button, on the same middle line
+	right: 24px;
+	bottom: 96px;
 	z-index: 1200;
 	width: 48px;
 	height: 48px;
@@ -145,6 +146,44 @@
 	&:hover {
 		background: darken($primary, 6%);
 		transform: translateY(-3px);
+	}
+	// it covers the page, so it only shows for a moment while the buyer scrolls back up
+	&:not(.way-up):not(:hover):not(:focus-visible) {
+		opacity: 0;
+		pointer-events: none;
+	}
+}
+
+/** the assistant in the corner, mostly beside the content and not on it **/
+.ask-float {
+	@include plain-button;
+	position: fixed;
+	right: 16px;
+	bottom: 20px;
+	z-index: 1100;
+	width: 64px;
+	height: 64px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 1px;
+	border-radius: 50%;
+	background: $primary;
+	color: $fixed-white;
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 1;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+	transition: transform $base $ease;
+	svg {
+		font-size: 24px;
+	}
+	&:hover {
+		transform: translateY(-3px);
+	}
+	body:has(#mobile-wrap) & {
+		display: none;
 	}
 }
 

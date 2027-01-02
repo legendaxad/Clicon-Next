@@ -82,6 +82,8 @@ $slow: 640ms;
 
 /** sizes **/
 $container: 1320px;
+// what a row in the bottom right corner leaves free for the round "Ask AI" button. Wide screens have that space beside the page
+$ask-room: max(0px, calc(92px - max(24px, (100vw - #{$container}) / 2)));
 // widest window that still gets the mobile tree, same as MOBILE_MAX_WIDTH in libs/config.ts
 $mobile-max: 1199px;
 $tablet: 600px;

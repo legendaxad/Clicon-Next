@@ -37,7 +37,8 @@ const createShadow = () => {
 export const createStage = (
 	canvas: HTMLCanvasElement,
 	onFrame: (delta: number) => void,
-	{ night = false }: { night?: boolean } = {},
+	// room: the box the model has to fit in, when the canvas is wider than that
+	{ night = false, room: box = canvas }: { night?: boolean; room?: HTMLElement } = {},
 ): Stage => {
 	const renderer = new THREE.WebGLRenderer({
 		canvas,
@@ -85,7 +86,7 @@ export const createStage = (
 		renderer.setSize(width, height, false);
 		camera.aspect = width / height;
 		// a narrow canvas steps back, so the model always fits its width
-		camera.zoom = Math.min(1, camera.aspect);
+		camera.zoom = Math.min(1, (box.clientWidth || width) / height);
 		camera.updateProjectionMatrix();
 	};
 	const observer = new ResizeObserver(resize);

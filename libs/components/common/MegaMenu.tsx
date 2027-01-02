@@ -4,9 +4,10 @@ import { useRouter } from 'next/router';
 import { useQuery } from '@apollo/client';
 import { useTranslation } from 'next-i18next/pages';
 import { Box } from '@mui/material';
+import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
-import { GET_BRANDS, GET_PRODUCTS } from '../../../apollo/user/query';
-import { Brand } from '../../types/brand/brand';
+import { GET_PRODUCTS } from '../../../apollo/user/query';
+import { assistantVar } from '../../../apollo/store';
 import { Category } from '../../types/category/category';
 import { Product } from '../../types/product/product';
 import { Direction } from '../../enums/common.enum';
@@ -20,7 +21,14 @@ interface MegaMenuProps {
 	onClose: () => void;
 }
 
-/** "All products" panel: categories in groups, brands, collections and the best products of the category under the mouse **/
+const services: { label: string; href: string }[] = [
+	{ label: 'Track Order', href: '/track-order' },
+	{ label: 'Compare', href: '/compare' },
+	{ label: 'Stories', href: '/blog' },
+	{ label: 'Support', href: '/cs' },
+];
+
+/** "Shop" panel: categories in groups, collections, the best products of the category under the mouse, and the service pages **/
 const MegaMenu = ({ categories, onClose }: MegaMenuProps) => {
 	const { t } = useTranslation('common');
 	const router = useRouter();
@@ -28,14 +36,12 @@ const MegaMenu = ({ categories, onClose }: MegaMenuProps) => {
 	const [active, setActive] = useState<Category | null>(null);
 
 	/** APOLLO REQUESTS **/
-	const { data: brandsData } = useQuery(GET_BRANDS, { fetchPolicy: 'cache-first' });
-	const brands: Brand[] = (brandsData?.getBrands ?? []).slice(0, 10);
 	const { data, previousData } = useQuery(GET_PRODUCTS, {
 		fetchPolicy: 'cache-first',
 		variables: {
 			input: {
 				page: 1,
-				limit: 3,
+				limit: 2,
 				sort: 'productRank',
 				direction: Direction.DESC,
 				search: active ? { categoryId: active._id } : {},
@@ -109,18 +115,24 @@ const MegaMenu = ({ categories, onClose }: MegaMenuProps) => {
 				</Box>
 			</Box>
 
-			{brands.length > 0 && (
-				<Box className={'mega-brands'}>
-					<Box className={'container'}>
-						<h4>{t('Popular brands')}</h4>
-						{brands.map((brand) => (
-							<Link key={brand.brandName} href={`/shop?brand=${encodeURIComponent(brand.brandName)}`} onClick={onClose}>
-								{brand.brandName}
-							</Link>
-						))}
-					</Box>
+			<Box className={'mega-services'}>
+				<Box className={'container'}>
+					{services.map((ele) => (
+						<Link key={ele.href} href={ele.href} onClick={onClose}>
+							{t(ele.label)}
+						</Link>
+					))}
+					<button
+						type="button"
+						onClick={() => {
+							onClose();
+							assistantVar({ open: true });
+						}}
+					>
+						<AutoAwesomeOutlinedIcon /> {t('Ask Clicon')}
+					</button>
 				</Box>
-			)}
+			</Box>
 		</Box>
 	);
 };

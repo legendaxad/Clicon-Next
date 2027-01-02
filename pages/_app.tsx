@@ -18,6 +18,7 @@ import { restoreShopState } from '../libs/shop';
 import { fontDisplay, fontText } from '../libs/fonts';
 import nextI18NextConfig from '../next-i18next.config';
 import RouteProgress from '../libs/components/common/RouteProgress';
+import AskButton from '../libs/components/common/AskButton';
 import BackToTop from '../libs/components/common/BackToTop';
 import LiveActivityToast from '../libs/components/common/LiveActivityToast';
 import '../scss/app.scss';
@@ -87,6 +88,7 @@ const App = ({ Component, pageProps }: AppProps) => {
 				<RouteProgress />
 				<Component {...pageProps} />
 				{!isPanel && <BackToTop />}
+				{!isPanel && <AskButton />}
 				{!isPanel && <LiveActivityToast />}
 				{!isPanel && assistantUsed && <AssistantDrawer />}
 			</ThemeProvider>
