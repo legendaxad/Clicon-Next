@@ -1254,5 +1254,17 @@
 	"Laptops": "Laptops",
 	"Headphones": "Headphones",
 	"Ask AI": "Ask AI",
-	"AI": "AI"
+	"AI": "AI",
+	"Live chat": "Live chat",
+	"New messages": "New messages",
+	"{{total}} online": "{{total}} online",
+	"Connecting...": "Connecting...",
+	"No messages yet. Say hello!": "No messages yet. Say hello!",
+	"The chat is not answering right now. We keep trying.": "The chat is not answering right now. We keep trying.",
+	"Write a message": "Write a message",
+	"Sign in to write": "Sign in to write",
+	"Delete message": "Delete message",
+	"Delete this message for everybody?": "Delete this message for everybody?",
+	"You are writing too fast. Please wait a few seconds.": "You are writing too fast. Please wait a few seconds.",
+	"Admin": "Admin"
 }

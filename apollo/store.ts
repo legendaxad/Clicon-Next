@@ -60,3 +60,6 @@ export interface AssistantState {
 	productTitle?: string;
 }
 export const assistantVar = makeVar<AssistantState>({ open: false });
+
+/** the public chat room; unread counts only while the window is closed **/
+export const chatVar = makeVar<{ open: boolean; unread: number }>({ open: false, unread: 0 });
