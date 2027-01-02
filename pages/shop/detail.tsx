@@ -39,9 +39,11 @@ const ProductDetail: NextPage = () => {
 	const router = useRouter();
 	const productId = router.query.id as string;
 	const [loaded, setProduct] = useState<Product | null>(null);
+	const [addressRead, setAddressRead] = useState<boolean>(false);
 
 	/** APOLLO REQUESTS **/
 	const {
+		data: productData,
 		loading,
 		error,
 		refetch: getProductRefetch,
@@ -60,6 +62,11 @@ const ProductDetail: NextPage = () => {
 	const [quickView, setQuickView] = useState<Product | null>(null);
 
 	/** LIFECYCLES **/
+	// the page is built without an address, and a direct link must not say "not available" before the answer is here
+	useEffect(() => {
+		if (router.isReady) setAddressRead(true);
+	}, [router.isReady]);
+
 	useEffect(() => {
 		if (loaded?._id) rememberViewed(loaded._id);
 	}, [loaded?._id]);
@@ -87,7 +94,8 @@ const ProductDetail: NextPage = () => {
 		},
 	});
 
-	if (loading && !product) {
+	const waiting = !addressRead || loading || !!productData?.getProduct;
+	if (waiting && !product) {
 		return (
 			<Stack className={'detail-loading'}>
 				<CircularProgress />
