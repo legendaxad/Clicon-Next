@@ -57,15 +57,6 @@ The admin and seller panels have a light and a dark theme (toggle in the panel h
 - Section titles use `AnimatedTitle` (word by word, banner titles letter by letter).
 - `libs/motion.ts` has the card tilt, fly to cart and `openProduct`, which makes the card photo grow into the product page. Browsers without View Transitions just open the page.
 
-## Home page designs
-
-Five versions of the home page to compare, each with real products, cart, wishlist and search: `/design-1` to
-`/design-5`, all listed on `/design-showcase`. Search engines are told to skip them, and `/` is still the normal home page.
-
-- Pages `pages/design-*.tsx`, parts `libs/components/designs/<name>`, styles `scss/designs`, fonts `libs/fonts/designs`.
-- `libs/designs.ts` has the texts of the showcase, `libs/cutouts.ts` the product photos without a background.
-- To remove one: its page, its folder, its style and font file, and its entry in `libs/designs.ts`.
-
 ## Speed
 
 - `Reveal` draws the lower parts of the home page only when they come near. Give it `hold`, about the height of the section, so nothing jumps.
