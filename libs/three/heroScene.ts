@@ -23,13 +23,16 @@ interface Actor extends ProductModel {
 const BUILD_TIME = 1.5;
 const LEAVE_TIME = 0.75;
 const OPEN_AT = 0.52; // how far "taken apart" goes: every piece still in sight
+const STEP_BACK = 0.3; // the camera steps back while it is apart, so no piece is cut off
 const REST_AFTER = 4; // seconds without a new move until the picture stands still
 
-/** home page hero: one product at a time. It comes apart and the next one is built from the pieces **/
-export const createHeroScene = (canvas: HTMLCanvasElement): HeroSceneHandle => {
+/** home page hero: one product at a time. It comes apart and the next one is built from the pieces.
+    The product fits in `room`, its flying pieces may use the whole canvas **/
+export const createHeroScene = (canvas: HTMLCanvasElement, room: HTMLElement = canvas): HeroSceneHandle => {
 	const actors: { [name: string]: Actor } = {};
 	const target = { x: 0, y: 0, open: 0 };
 	const now = { x: 0, y: 0, open: 0 };
+	const home = new THREE.Vector3();
 	let current: ModelName | null = null;
 	let clock = 0;
 	let awake = REST_AFTER;
@@ -56,6 +59,7 @@ export const createHeroScene = (canvas: HTMLCanvasElement): HeroSceneHandle => {
 			now.x += (target.x - now.x) * follow;
 			now.y += (target.y - now.y) * follow;
 			now.open += (target.open - now.open) * (1 - Math.exp(-delta * 4));
+			stage.camera.position.copy(home).multiplyScalar(1 + now.open * STEP_BACK);
 
 			let busy = false;
 			Object.keys(actors).forEach((name) => {
@@ -83,15 +87,17 @@ export const createHeroScene = (canvas: HTMLCanvasElement): HeroSceneHandle => {
 				stage.stop();
 			}
 		},
-		{ night: true },
+		{ night: true, room },
 	);
+	home.copy(stage.camera.position);
 
 	return {
 		show: (name) => {
 			if (name === current) return;
 			if (!actors[name]) {
 				const model = createModel(name);
-				actors[name] = { ...model, assembly: createAssembly(model.group), whole: 0 };
+				// the first one takes the place of its picture, so it is already built
+				actors[name] = { ...model, assembly: createAssembly(model.group), whole: current ? 0 : 1 };
 				stage.scene.add(model.group);
 			}
 			current = name;

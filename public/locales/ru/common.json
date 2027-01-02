@@ -1237,5 +1237,22 @@
 	"New order #{{code}} for {{amount}}": "Новый заказ №{{code}} на {{amount}}",
 	"New order #{{code}}": "Новый заказ №{{code}}",
 	"Many product photos come from Amazon Berkeley Objects, (c) Amazon.com, cropped and resized.": "Многие фотографии товаров взяты из набора Amazon Berkeley Objects, (c) Amazon.com, обрезаны и уменьшены.",
-	"Amazon does not sponsor or endorse this store.": "Amazon не спонсирует и не поддерживает этот магазин."
+	"Amazon does not sponsor or endorse this store.": "Amazon не спонсирует и не поддерживает этот магазин.",
+	"Language and currency": "Язык и валюта",
+	"{{n}}% off": "Скидка {{n}}%",
+	"Just in": "Новинка",
+	"Turn the room up": "Сделайте погромче",
+	"Shop speakers": "Смотреть колонки",
+	"Free delivery from {{amount}}": "Бесплатная доставка от {{amount}}",
+	"With you in about 5 days": "Привезём примерно за 5 дней",
+	"Phones, laptops, headphones and games in one store.": "Телефоны, ноутбуки, наушники и игры в одном магазине.",
+	"For most items": "Для большинства товаров",
+	"Pay when it arrives": "Платите, когда получите",
+	"Help when you need it": "Поможем с выбором и заказом",
+	"Write to our support": "Напишите в поддержку",
+	"For your desk": "Для рабочего стола",
+	"Laptops": "Ноутбуки",
+	"Headphones": "Наушники",
+	"Ask AI": "Спросить ИИ",
+	"AI": "ИИ"
 }

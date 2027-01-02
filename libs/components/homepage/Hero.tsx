@@ -17,7 +17,7 @@ const HeroCanvas = dynamic(() => import('./HeroCanvas'), { ssr: false });
 
 const skuList = heroProducts.map((ele) => ele.sku);
 
-/** first screen: one line, two ways on, and a product you can take apart. The names and prices are catalog products **/
+/** the big tile of the first screen: one line, one button and a product you can take apart. Names and prices are catalog products **/
 const Hero = () => {
 	const { t } = useTranslation('common');
 	const [active, setActive] = useState<number>(0);
@@ -60,7 +60,7 @@ const Hero = () => {
 	};
 
 	return (
-		<Stack className={`hero ${sceneReady ? 'has-scene' : ''}`} component={'section'}>
+		<Stack className={`hero ${sceneReady ? 'has-scene' : ''}`}>
 			<Box className={'hero-light'} aria-hidden />
 			<Box className={'hero-stage'}>
 				{heroProducts.map((ele, index) => (
@@ -78,7 +78,7 @@ const Hero = () => {
 				{sceneOn && <HeroCanvas model={heroProducts[active].model} open={open} onReady={readyHandler} />}
 			</Box>
 
-			<Box className={'container hero-body'}>
+			<Box className={'hero-body'}>
 				<Box className={'hero-copy'}>
 					<h1>
 						{(t('Technology|that moves|you forward.') as string).split('|').map((line) => (
@@ -87,17 +87,12 @@ const Hero = () => {
 							</span>
 						))}
 					</h1>
-					<p>{t('Discover the next generation of electronics, innovation and everyday technology.')}</p>
-					<Box className={'hero-actions'}>
-						<Link href={'/shop'}>
-							<Button variant="contained" component={'span'}>
-								{t('Shop all products')}
-							</Button>
-						</Link>
-						<a href={'#discover'} className={'quiet'}>
-							{t('See what is new')}
-						</a>
-					</Box>
+					<p>{t('Phones, laptops, headphones and games in one store.')}</p>
+					<Link href={'/shop'}>
+						<Button variant="contained" component={'span'}>
+							{t('Shop all products')}
+						</Button>
+					</Link>
 				</Box>
 
 				<Box className={'hero-show'}>
@@ -107,11 +102,9 @@ const Hero = () => {
 								key={ele.sku}
 								type="button"
 								aria-pressed={index === active}
-								className={index === active ? 'active' : ''}
+								aria-label={t(ele.label) as string}
 								onClick={() => pickHandler(index)}
-							>
-								{t(ele.label)}
-							</button>
+							/>
 						))}
 					</Box>
 					<Box className={'hero-product'}>

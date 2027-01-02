@@ -1,50 +1,9 @@
-/** TOP: announcement, main bar with search, nav row. The bar sticks to the window **/
+/** TOP: one bar with the logo, three links, the search and the icons. It sticks to the window **/
 #pc-wrap {
 	#top {
 		// no box of its own, so the sticky bar can travel down the whole page
 		display: contents;
 	}
-	.top-bar {
-		height: 36px;
-		background: $obsidian;
-		color: $fixed-gray-300;
-		font-size: 12.5px;
-		.container {
-			height: 100%;
-			align-items: center;
-			justify-content: space-between;
-		}
-		.top-bar-right {
-			display: flex;
-			align-items: center;
-			gap: 20px;
-			a:hover,
-			.select:hover {
-				color: $fixed-white;
-			}
-			.select {
-				@include plain-button;
-				display: flex;
-				align-items: center;
-				gap: 2px;
-				svg {
-					font-size: 16px;
-				}
-			}
-			.theme-toggle {
-				margin: 0 -8px 0 -6px;
-				padding: 6px;
-				color: inherit;
-				svg {
-					font-size: 18px;
-				}
-				&:hover {
-					color: $fixed-white;
-				}
-			}
-		}
-	}
-
 	.main-bar {
 		--bar: var(--white);
 		--bar-text: var(--gray-900);
@@ -65,12 +24,12 @@
 			--bar-field: #{$graphite-2};
 		}
 		.bar-row {
-			height: 72px;
+			height: 76px;
 			align-items: center;
 			gap: 40px;
 		}
 		.icons {
-			margin-left: auto;
+			margin-right: -10px;
 			display: flex;
 			align-items: center;
 			gap: 4px;
@@ -100,9 +59,9 @@
 		.search-box {
 			position: relative;
 			flex: 1;
-			max-width: 640px;
-			height: 46px;
-			margin: 0 auto;
+			max-width: 440px;
+			height: 44px;
+			margin: 0 0 0 auto;
 			padding: 0 16px 0 20px;
 			display: flex;
 			align-items: center;
@@ -134,61 +93,27 @@
 				cursor: pointer;
 			}
 		}
-		.nav-row {
-			height: 48px;
-			align-items: center;
-			gap: 28px;
-			font-size: 14px;
-			font-weight: 500;
-		}
-		.category-btn {
-			@include plain-button;
-			height: 34px;
-			padding: 0 16px 0 13px;
-			display: flex;
-			align-items: center;
-			gap: 10px;
-			border-radius: $radius-pill;
-			background: var(--bar-text);
-			color: var(--bar);
-			font-size: 14px;
-			font-weight: 600;
-			.bars {
-				position: relative;
-				width: 14px;
-				height: 9px;
-				&::before,
-				&::after {
-					content: '';
-					position: absolute;
-					left: 0;
-					width: 100%;
-					height: 2px;
-					border-radius: 1px;
-					background: currentColor;
-					transition: transform $base $ease;
-				}
-				&::before {
-					top: 0;
-				}
-				&::after {
-					bottom: 0;
-				}
-			}
-			&.open .bars {
-				&::before {
-					transform: translateY(3.5px) rotate(45deg);
-				}
-				&::after {
-					transform: translateY(-3.5px) rotate(-45deg);
-				}
-			}
-		}
 		.nav-links {
 			display: flex;
 			align-items: center;
-			gap: 28px;
+			gap: 32px;
 			height: 100%;
+			font-size: 15px;
+			font-weight: 500;
+			.shop-btn {
+				@include plain-button;
+				gap: 2px;
+				svg {
+					font-size: 20px;
+					transition: transform $base $ease;
+				}
+				&.open {
+					color: var(--bar-text);
+					svg {
+						transform: rotate(180deg);
+					}
+				}
+			}
 			.nav-link {
 				position: relative;
 				height: 100%;
@@ -218,33 +143,9 @@
 				}
 			}
 		}
-		.ask-btn {
-			@include plain-button;
-			margin-left: auto;
-			display: flex;
-			align-items: center;
-			gap: 8px;
-			color: var(--bar-text);
-			font-weight: 600;
-			svg {
-				font-size: 18px;
-				color: $primary;
-			}
-			&:hover {
-				color: $accent;
-			}
-		}
-		&.on-dark .ask-btn {
-			svg {
-				color: $cyan;
-			}
-			&:hover {
-				color: $cyan;
-			}
-		}
 	}
 
-	/** category panel under the nav row **/
+	/** category panel under the bar **/
 	.mega-menu {
 		position: absolute;
 		top: 100%;
@@ -342,21 +243,30 @@
 				}
 			}
 		}
-		.mega-brands {
+		.mega-services {
 			background: $gray-50;
 			.container {
 				min-height: 56px;
 				align-items: center;
-				gap: 28px;
+				gap: 32px;
 				font-size: 14px;
 				font-weight: 600;
 			}
-			h4 {
-				margin: 0;
-			}
-			a {
+			a,
+			button {
 				color: $gray-700;
 				&:hover {
+					color: $accent;
+				}
+			}
+			button {
+				@include plain-button;
+				margin-left: auto;
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				svg {
+					font-size: 18px;
 					color: $accent;
 				}
 			}
@@ -443,7 +353,7 @@
 		.footer-columns {
 			padding: 40px 0 72px;
 			display: grid;
-			grid-template-columns: repeat(4, 1fr) 1.4fr;
+			grid-template-columns: repeat(4, 1fr);
 			gap: 32px;
 			border-top: 1px solid $graphite-2;
 			nav {
@@ -462,17 +372,9 @@
 				font-weight: 600;
 				color: $fixed-white;
 			}
-			.brands {
-				display: grid;
-				grid-template-columns: 1fr 1fr;
-				align-content: start;
-				h3 {
-					grid-column: 1 / -1;
-				}
-			}
 		}
 		.footer-end {
-			padding: 24px 0;
+			padding: 24px $ask-room 24px 0;
 			align-items: center;
 			justify-content: space-between;
 			border-top: 1px solid $graphite-2;
@@ -481,6 +383,29 @@
 				color: $fixed-white;
 			}
 		}
+	}
+}
+
+/** language, currency and light or dark, opens from the header **/
+.MuiPopover-paper.preferences-menu {
+	margin-top: 8px;
+	width: 320px;
+	padding: 20px;
+	display: grid;
+	gap: 18px;
+	border-radius: $radius-m;
+	box-shadow: $dropdown-shadow;
+	span {
+		font-size: 13px;
+	}
+	> div > span {
+		color: $gray-600;
+	}
+	.chips {
+		margin-top: 8px;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
 	}
 }
 

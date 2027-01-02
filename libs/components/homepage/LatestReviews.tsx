@@ -15,7 +15,7 @@ const LatestReviews = () => {
 	const { t } = useTranslation('common');
 
 	/** APOLLO REQUESTS **/
-	const { data } = useQuery(GET_LATEST_REVIEWS, { variables: { input: 6 } });
+	const { data } = useQuery(GET_LATEST_REVIEWS, { variables: { input: 3 } });
 	const reviews: Review[] = data?.getLatestReviews ?? [];
 	if (!reviews.length) return null;
 

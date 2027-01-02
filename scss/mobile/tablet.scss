@@ -20,6 +20,21 @@
 		.brand-grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
+		.story {
+			display: block;
+			.photo {
+				margin-bottom: 12px;
+			}
+		}
+		.home-banners .container {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.category-grid {
+			grid-template-columns: repeat(6, minmax(0, 1fr));
+		}
+		.tabbed-products .products-grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
 		.newsletter-section .container {
 			flex-direction: row;
 			align-items: center;
@@ -31,12 +46,31 @@
 	}
 }
 
+@media (min-width: 600px) {
+	#mobile-wrap .home-stage .container.perks {
+		grid-template-columns: repeat(4, auto);
+	}
+	#mobile-wrap .home-stage .hero-stage {
+		height: 56%;
+	}
+	#mobile-wrap .home-page .review-grid {
+		grid-auto-flow: row;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		overflow: visible;
+	}
+}
+
 @media (min-width: 900px) {
 	#mobile-wrap .products-grid {
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
-	#mobile-wrap .home-page .category-grid {
-		grid-auto-columns: 168px;
+	#mobile-wrap .home-stage > .container:first-child {
+		grid-template-columns: minmax(0, 1fr) 280px;
+		grid-template-rows: repeat(2, 268px);
+	}
+	#mobile-wrap .home-stage .hero {
+		grid-row: 1 / -1;
+		grid-column: 1;
 	}
 	#mobile-wrap .shop-page .shop-grid.grid,
 	#mobile-wrap .store-page .shop-grid {

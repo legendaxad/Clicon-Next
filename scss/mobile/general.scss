@@ -5,13 +5,6 @@
 	#top {
 		display: contents;
 	}
-	.top-note {
-		padding: 7px 16px;
-		background: $obsidian;
-		color: $fixed-gray-300;
-		font-size: 12px;
-		text-align: center;
-	}
 	.navbar-main {
 		position: sticky;
 		top: 0;
@@ -229,14 +222,6 @@
 				font-size: 14px;
 				font-weight: 600;
 				color: $fixed-white;
-			}
-			.brands {
-				grid-column: 1 / -1;
-				flex-flow: row wrap;
-				gap: 2px 18px;
-				h3 {
-					width: 100%;
-				}
 			}
 		}
 		.footer-end {

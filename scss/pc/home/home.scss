@@ -46,27 +46,153 @@
 	gap: 20px 32px;
 }
 
-/** HOME HERO: always dark, the product is the light in the room **/
+/** FIRST SCREEN: a dark room with three tiles, the big one holds the product you can take apart **/
+#pc-wrap .home-stage,
+#mobile-wrap .home-stage {
+	padding-top: 8px;
+	background: $obsidian;
+	color: $fixed-white;
+	> .container:first-child {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(300px, 27%);
+		grid-template-rows: repeat(2, minmax(0, 1fr));
+		gap: 16px;
+		height: clamp(540px, calc(100svh - 180px), 760px);
+	}
+	.container.perks {
+		min-height: 96px;
+		padding-right: $ask-room;
+		display: grid;
+		grid-template-columns: repeat(4, auto);
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px 24px;
+		list-style: none;
+		a {
+			display: flex;
+			align-items: center;
+			gap: 14px;
+			font-size: 14px;
+			line-height: 1.45;
+			white-space: normal;
+			color: $fixed-gray-300;
+			&:hover b {
+				text-decoration: underline;
+				text-underline-offset: 4px;
+			}
+		}
+		b {
+			display: block;
+			font-weight: 600;
+			color: $fixed-white;
+		}
+		svg {
+			flex-shrink: 0;
+			font-size: 26px;
+			color: $cyan;
+		}
+	}
+}
+#pc-wrap .side-tile,
+#mobile-wrap .side-tile {
+	position: relative;
+	border-radius: $radius-l;
+	// the same light plates in both color modes, the room around them is always dark
+	background: #e9ecf1;
+	color: $fixed-gray-900;
+	overflow: hidden;
+	isolation: isolate;
+	&.deal {
+		background: #d3dfff;
+	}
+	.about {
+		height: 100%;
+		padding: 24px;
+		display: grid;
+		grid-template-rows: auto minmax(0, 1fr) auto auto;
+		gap: 4px;
+		white-space: normal;
+	}
+	.label {
+		justify-self: start;
+		padding: 6px 12px;
+		border-radius: $radius-pill;
+		background: $fixed-gray-900;
+		color: $fixed-white;
+		font-size: 13px;
+		font-weight: 600;
+	}
+	&.deal .label {
+		background: $primary;
+	}
+	.photo {
+		grid-row: 2;
+		min-height: 0;
+		padding: 8px 0 12px;
+		img {
+			width: 100%;
+			height: 100%;
+			object-fit: contain;
+			mix-blend-mode: multiply;
+			transition: transform $slow $ease;
+		}
+	}
+	b {
+		font-size: 16px;
+		font-weight: 600;
+		line-height: 1.35;
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+	.price-tag {
+		.final {
+			color: inherit;
+		}
+		del {
+			color: $fixed-gray-600;
+		}
+	}
+	.all {
+		position: absolute;
+		top: 20px;
+		right: 20px;
+		padding: 8px 4px;
+		font-size: 14px;
+		font-weight: 600;
+		&:hover {
+			text-decoration: underline;
+			text-underline-offset: 4px;
+		}
+	}
+	@media (hover: hover) {
+		&:hover img {
+			transform: scale(1.05);
+		}
+	}
+}
+
 #pc-wrap .hero,
 #mobile-wrap .hero {
 	position: relative;
-	height: clamp(600px, calc(100svh - 150px), 860px);
-	background: $obsidian;
-	color: $fixed-white;
+	grid-row: 1 / -1;
+	height: 100%;
+	border-radius: $radius-l;
+	background: $graphite;
 	overflow: hidden;
 	.hero-light {
 		position: absolute;
 		inset: 0;
-		background:
-			radial-gradient(42% 56% at 71% 46%, rgba($primary, 0.34), transparent 72%),
-			linear-gradient(180deg, transparent 62%, $graphite 100%);
+		background: radial-gradient(46% 60% at 70% 48%, rgba($primary, 0.5), transparent 74%);
 	}
 	.hero-stage {
 		position: absolute;
 		top: 0;
-		right: -3%;
-		bottom: 40px;
-		width: 62%;
+		// as wide to the left as the tile, so no flying piece is cut off. The product stands at 74% of the tile
+		right: -48%;
+		bottom: 24px;
+		width: 148%;
 		.hero-photo,
 		.hero-canvas {
 			position: absolute;
@@ -76,6 +202,8 @@
 			object-fit: contain;
 		}
 		.hero-photo {
+			left: 26.5%;
+			width: 47%;
 			opacity: 0;
 			transition: opacity $base ease;
 			&.active {
@@ -91,8 +219,9 @@
 		height: 100%;
 		flex-direction: column;
 		justify-content: space-between;
-		padding-top: 72px;
-		padding-bottom: 40px;
+		position: relative;
+		display: flex;
+		padding: 44px 44px 28px;
 		pointer-events: none;
 		a,
 		button {
@@ -100,7 +229,7 @@
 		}
 	}
 	h1 {
-		@include display(clamp(52px, 6.6vw, 104px), 800);
+		@include display(clamp(38px, 3.35vw, 58px), 800);
 		line-height: 0.98;
 		text-transform: uppercase;
 		.line {
@@ -117,31 +246,18 @@
 		}
 	}
 	.hero-copy p {
-		max-width: 420px;
-		margin: 24px 0 32px;
+		max-width: 18em;
+		word-break: keep-all;
+		margin-top: 20px;
 		font-size: 18px;
-		line-height: 1.5;
-		color: $silver;
+		line-height: 1.45;
+		color: $fixed-gray-300;
 	}
-	.hero-actions {
-		display: flex;
-		align-items: center;
-		gap: 28px;
-		.MuiButton-root {
-			height: 54px;
-			padding: 0 28px;
-			font-size: 16px;
-		}
-		.quiet {
-			font-size: 16px;
-			font-weight: 600;
-			text-decoration: underline;
-			text-decoration-color: rgba($fixed-white, 0.35);
-			text-underline-offset: 6px;
-			&:hover {
-				text-decoration-color: $fixed-white;
-			}
-		}
+	.hero-copy .MuiButton-root {
+		margin-top: 24px;
+		height: 54px;
+		padding: 0 28px;
+		font-size: 16px;
 	}
 	.hero-show {
 		display: flex;
@@ -149,25 +265,27 @@
 		justify-content: space-between;
 		gap: 24px;
 	}
+	// one dash for each product, the lit one is on stage
 	.hero-tabs {
 		display: flex;
-		gap: 24px;
 		button {
 			@include plain-button;
-			padding: 10px 0;
-			font-size: 15px;
-			color: $fixed-gray-300;
-			border-bottom: 2px solid transparent;
-			transition:
-				color $fast ease,
-				border-color $fast ease;
-			&:hover {
-				color: $fixed-white;
+			position: relative;
+			width: 44px;
+			height: 44px;
+			&::after {
+				content: '';
+				position: absolute;
+				inset: 21px 4px 20px;
+				border-radius: 2px;
+				background: rgba($fixed-white, 0.3);
+				transition: background $fast ease;
 			}
-			&.active {
-				color: $fixed-white;
-				font-weight: 600;
-				border-color: $cyan;
+			&:hover::after {
+				background: rgba($fixed-white, 0.7);
+			}
+			&[aria-pressed='true']::after {
+				background: $fixed-white;
 			}
 		}
 	}
@@ -175,14 +293,21 @@
 		display: flex;
 		align-items: center;
 		gap: 20px;
+		min-width: 0;
 		min-height: 44px;
+		// in a narrow window the name gives way, never the price or the button
+		> :not(.name) {
+			flex-shrink: 0;
+		}
 		.name {
-			display: flex;
-			align-items: center;
-			gap: 6px;
+			min-width: 0;
+			overflow: hidden;
+			text-overflow: ellipsis;
 			font-size: 15px;
 			font-weight: 500;
 			svg {
+				margin-left: 2px;
+				vertical-align: -4px;
 				font-size: 18px;
 				transition: transform $base $ease;
 			}
@@ -246,20 +371,20 @@
 
 #pc-wrap .home-page,
 #mobile-wrap .home-page {
-	gap: $section;
+	gap: 96px;
 
 	.container {
 		flex-direction: column;
 	}
-	.hero {
-		margin-bottom: -32px;
+	.home-stage {
+		margin-bottom: -16px;
 	}
 
 	/** CATEGORIES **/
 	.category-grid {
 		display: grid;
 		grid-template-columns: repeat(6, minmax(0, 1fr));
-		gap: 36px 20px;
+		gap: 20px;
 	}
 	.category-item {
 		min-width: 0;
@@ -277,26 +402,10 @@
 				transition: transform $slow $ease;
 			}
 		}
-		&.all .photo {
-			background: $fixed-gray-900;
-			color: $fixed-white;
-			svg {
-				font-size: 44px;
-				transition: transform $base $ease;
-			}
-		}
-		&.all:hover svg {
-			transform: translateX(8px);
-		}
 		b {
 			font-size: 15px;
 			font-weight: 600;
 			line-height: 1.35;
-		}
-		> span:last-child {
-			margin-top: 2px;
-			font-size: 13px;
-			color: $gray-500;
 		}
 		@media (hover: hover) {
 			&:hover {
@@ -312,8 +421,11 @@
 
 	/** PRODUCT TABS **/
 	.tabbed-products {
-		// "See what is new" jumps here, below the sticky header
-		scroll-margin-top: 110px;
+		// only what helps to choose: the brand is in the name already, and stock speaks up when it is low
+		.card-top .brand,
+		.stock:not(.low, .out) {
+			display: none;
+		}
 		.tabs {
 			display: flex;
 			gap: 24px;
@@ -359,7 +471,9 @@
 		.photo {
 			@include photo-tile(0);
 			padding: 13%;
-			aspect-ratio: 5 / 6;
+			height: 100%;
+			min-height: 380px;
+			aspect-ratio: auto;
 			img {
 				width: 100%;
 				height: 100%;
@@ -532,6 +646,118 @@
 		}
 		&:hover img {
 			transform: scale(1.06);
+		}
+	}
+
+	/** BANNERS: one dark, one light **/
+	.home-banners .container {
+		display: grid;
+		grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		gap: 16px;
+	}
+	.banner {
+		position: relative;
+		min-height: 440px;
+		padding: 40px;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		border-radius: $radius-l;
+		overflow: hidden;
+		isolation: isolate;
+		white-space: normal;
+		h2 {
+			max-width: 6.5em;
+			@include display(clamp(32px, 3.4vw, 48px));
+		}
+		img {
+			position: absolute;
+			z-index: -1;
+			transition: transform $slow $ease;
+		}
+		.go {
+			margin-top: auto;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			font-size: 16px;
+			font-weight: 600;
+			svg {
+				font-size: 20px;
+				transition: transform $base $ease;
+			}
+		}
+		&.game {
+			background: radial-gradient(60% 80% at 74% 50%, rgba($primary, 0.34), transparent 76%) $graphite;
+			color: $fixed-white;
+			img {
+				right: -8%;
+				top: 50%;
+				width: 74%;
+				height: auto;
+				translate: 0 -50%;
+			}
+		}
+		&.sound {
+			background: $tile;
+			color: $fixed-gray-900;
+			img {
+				right: 8%;
+				bottom: 2%;
+				width: 78%;
+				height: 72%;
+				object-fit: contain;
+				mix-blend-mode: multiply;
+			}
+		}
+		@media (hover: hover) {
+			&:hover {
+				img {
+					transform: scale(1.04);
+				}
+				.go svg {
+					transform: translateX(6px);
+				}
+			}
+		}
+	}
+
+	/** STORIES: a picture and a title **/
+	.latest-news .news-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 24px;
+	}
+	.story {
+		min-width: 0;
+		white-space: normal;
+		.photo {
+			display: block;
+			aspect-ratio: 3 / 2;
+			margin-bottom: 16px;
+			border-radius: $radius-m;
+			overflow: hidden;
+			img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				transition: transform $slow $ease;
+			}
+		}
+		h3 {
+			font-size: 18px;
+			font-weight: 600;
+			line-height: 1.35;
+		}
+		@media (hover: hover) {
+			&:hover {
+				img {
+					transform: scale(1.04);
+				}
+				h3 {
+					color: $accent;
+				}
+			}
 		}
 	}
 

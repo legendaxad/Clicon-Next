@@ -48,6 +48,12 @@ The desktop container is 1320px like the Figma and shrinks on 1200px to 1367px l
 On tablets the mobile tree shows 3 or 4 product columns (`scss/mobile/tablet.scss`).
 The admin and seller panels have a light and a dark theme (toggle in the panel header). Under 1200px their menu shrinks to icons, grids use fewer columns and wide tables scroll inside their card.
 
+## Home page and header
+
+- One bar: logo, "Shop" (opens `MegaMenu` with every category, track order, compare, stories, support and the assistant), New, Deals, search and the icons. The assistant is the round "AI" button in the corner (`AskButton`), which stays while the page scrolls; on phones it is in the bottom bar. Language, currency and light or dark are behind the globe (`PreferencesMenu`). Compare shows up only while something is being compared.
+- `pages/index.tsx`: a first screen of three tiles (`Hero`, `SideTiles` with the biggest discount and the newest product), `Perks`, `BestDeals` with a countdown, six categories, a shelf of eight products with tabs, two banners, a second shelf for the desk, three reviews, three stories. `useDeals` feeds both the tile and the deals, so no product shows twice there. Every product, price and discount comes from the API.
+- `GamingShowcase`, `AskSection` and `BrandWall` are not on the page now. They still work, so a line in `pages/index.tsx` brings one back.
+
 ## 3D and motion
 
 - Home page: a console, a controller and a drone drawn in code (`libs/three/models.ts`) that come apart into their pieces and close again (`assembly.ts`, `heroScene.ts`). There are no model files. The picture shows first, and stays when the visitor asked for less motion or data, or the browser has no WebGL. On phones the 3D starts with the first touch, scroll or the "Take it apart" button.

@@ -1,12 +1,10 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import Link from 'next/link';
-import { useQuery } from '@apollo/client';
 import { useTranslation } from 'next-i18next/pages';
 import { Box, Button, Stack } from '@mui/material';
-import { GET_PRODUCTS } from '../../../apollo/user/query';
 import { Product } from '../../types/product/product';
-import { Direction } from '../../enums/common.enum';
 import { addToCart, getDiscountPercent, isDealOn } from '../../shop';
+import useDeals from '../../hooks/useDeals';
 import AppImage from '../common/AppImage';
 import CountdownTimer from '../common/CountdownTimer';
 import PriceTag, { useMoney } from '../common/PriceTag';
@@ -17,27 +15,11 @@ const BestDeals = () => {
 	const { t } = useTranslation('common');
 	const money = useMoney();
 
-	/** APOLLO REQUESTS **/
-	const { data } = useQuery(GET_PRODUCTS, {
-		fetchPolicy: 'cache-and-network',
-		variables: {
-			input: {
-				page: 1,
-				limit: 40,
-				sort: 'productRank',
-				direction: Direction.DESC,
-				search: { onSale: true, inStock: true },
-			},
-		},
-	});
-	const deals: Product[] = useMemo(
-		() =>
-			(data?.getProducts?.list ?? [])
-				.filter((ele: Product) => isDealOn(ele.productDealEndsAt))
-				.sort((a: Product, b: Product) => getDiscountPercent(b) - getDiscountPercent(a))
-				.slice(0, 5),
-		[data],
-	);
+	// the biggest discount is already on the first screen
+	const deals: Product[] = useDeals()
+		.slice(1)
+		.filter((ele) => isDealOn(ele.productDealEndsAt))
+		.slice(0, 5);
 	if (!deals.length) return null;
 	const [first, ...rest] = deals;
 

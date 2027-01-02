@@ -3,28 +3,37 @@ import Link from 'next/link';
 import { useQuery } from '@apollo/client';
 import { useTranslation } from 'next-i18next/pages';
 import { Box, Stack } from '@mui/material';
-import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import { GET_CATEGORIES } from '../../../apollo/user/query';
 import { Category } from '../../types/category/category';
 import AppImage from '../common/AppImage';
 import AnimatedTitle from '../common/AnimatedTitle';
-import { productCount } from '../../utils';
 
-/** every category with its photo and how many products it has now. Phones swipe through them **/
+// the rest is one click away in the menu and the shop
+const mainCategories = [
+	'smartphone',
+	'computer-laptop',
+	'headphone',
+	'gaming-console',
+	'camera-photo',
+	'tv-home-appliances',
+];
+
+/** six ways into the shop, a photo and a name each **/
 const Categories = () => {
 	const { t } = useTranslation('common');
 
 	/** APOLLO REQUESTS **/
 	const { data } = useQuery(GET_CATEGORIES, { fetchPolicy: 'cache-first' });
-	const categories: Category[] = (data?.getCategories ?? [])
-		.filter((ele: Category) => ele.categoryProducts > 0)
-		.slice(0, 11);
+	const categories: Category[] = mainCategories
+		.map((slug) => (data?.getCategories ?? []).find((ele: Category) => ele.categorySlug === slug))
+		.filter((ele: Category | undefined): ele is Category => !!ele?.categoryProducts);
 
 	return (
 		<Stack className={'home-categories'} component={'section'}>
 			<Box className={'container'}>
 				<Box className={'section-head'}>
 					<AnimatedTitle text={t('Find your thing')} />
+					<Link href={'/shop'}>{t('See all')}</Link>
 				</Box>
 				<Box className={'category-grid'}>
 					{categories.map((category) => (
@@ -33,16 +42,8 @@ const Categories = () => {
 								<AppImage src={category.categoryImage} alt={''} sizes={'(max-width: 1199px) 40vw, 210px'} />
 							</span>
 							<b>{t(category.categoryName)}</b>
-							<span>{productCount(t, category.categoryProducts)}</span>
 						</Link>
 					))}
-					<Link href={'/shop'} className={'category-item all'}>
-						<span className={'photo'}>
-							<ArrowForwardRoundedIcon />
-						</span>
-						<b>{t('Everything')}</b>
-						<span>{t('Browse the whole store')}</span>
-					</Link>
 				</Box>
 			</Box>
 		</Stack>

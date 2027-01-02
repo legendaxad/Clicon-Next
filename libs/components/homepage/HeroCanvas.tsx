@@ -23,7 +23,7 @@ const HeroCanvas = ({ model, open, onReady }: HeroCanvasProps) => {
 
 		let scene: HeroSceneHandle;
 		try {
-			scene = createHeroScene(canvas);
+			scene = createHeroScene(canvas, hero.querySelector<HTMLElement>('.hero-photo') ?? canvas);
 		} catch (err) {
 			onReady(false);
 			return;
@@ -54,9 +54,15 @@ const HeroCanvas = ({ model, open, onReady }: HeroCanvasProps) => {
 			else scene.stop();
 		});
 		observer.observe(canvas);
-		onReady(true);
+		// the picture leaves once the first frames are drawn, so the tile is never empty
+		let frame = requestAnimationFrame(() => {
+			frame = requestAnimationFrame(() => {
+				frame = requestAnimationFrame(() => onReady(true));
+			});
+		});
 
 		return () => {
+			cancelAnimationFrame(frame);
 			observer.disconnect();
 			hero.removeEventListener('pointermove', moveHandler);
 			hero.removeEventListener('pointerleave', leaveHandler);

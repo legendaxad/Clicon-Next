@@ -5,11 +5,11 @@ import { Box, Stack } from '@mui/material';
 import { GET_BOARD_ARTICLES } from '../../../apollo/user/query';
 import { BoardArticle } from '../../types/board-article/board-article';
 import { Direction } from '../../enums/common.enum';
-import ArticleCard from '../blog/ArticleCard';
+import AppImage from '../common/AppImage';
 import { useTranslation } from 'next-i18next/pages';
 import AnimatedTitle from '../common/AnimatedTitle';
 
-/** the three newest blog posts **/
+/** the three newest blog posts, a picture and a title each **/
 const LatestNews = () => {
 	const { t } = useTranslation('common');
 	/** APOLLO REQUESTS **/
@@ -30,7 +30,18 @@ const LatestNews = () => {
 				</Box>
 				<Box className={'news-grid'}>
 					{articles.map((article) => (
-						<ArticleCard key={article._id} article={article} />
+						<Link key={article._id} href={`/blog/detail?id=${article._id}`} className={'story'}>
+							<span className={'photo'}>
+								<AppImage
+									src={article.articleImage}
+									alt={''}
+									width={760}
+									height={520}
+									sizes={'(max-width: 599px) 40vw, 420px'}
+								/>
+							</span>
+							<h3>{article.articleTitle}</h3>
+						</Link>
 					))}
 				</Box>
 			</Box>

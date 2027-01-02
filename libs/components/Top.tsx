@@ -9,41 +9,35 @@ import ShoppingBagOutlinedIcon from '@mui/icons-material/ShoppingBagOutlined';
 import FavoriteBorderRoundedIcon from '@mui/icons-material/FavoriteBorderRounded';
 import PersonOutlineRoundedIcon from '@mui/icons-material/PersonOutlineRounded';
 import SyncAltRoundedIcon from '@mui/icons-material/SyncAltRounded';
+import LanguageRoundedIcon from '@mui/icons-material/LanguageRounded';
 import MenuRoundedIcon from '@mui/icons-material/MenuRounded';
 import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined';
 import GridViewRoundedIcon from '@mui/icons-material/GridViewRounded';
 import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined';
 import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined';
 import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined';
-import {
-	assistantVar,
-	cartDrawerVar,
-	cartVar,
-	compareVar,
-	currencyVar,
-	storeThemeVar,
-	userVar,
-} from '../../apollo/store';
+import { assistantVar, cartDrawerVar, cartVar, compareVar, storeThemeVar, userVar } from '../../apollo/store';
 import { GET_CATEGORIES, GET_CURRENCY_RATES } from '../../apollo/user/query';
 import { Category } from '../types/category/category';
 import { CurrencyRate } from '../types/product/product';
-import { saveCurrency } from '../shop';
 import SearchBox from './common/SearchBox';
 import SignInPopup from './account/SignInPopup';
 import CartDrawer from './cart/CartDrawer';
 import MobileMenu from './common/MobileMenu';
 import MegaMenu from './common/MegaMenu';
+import PreferencesMenu from './common/PreferencesMenu';
 import NotificationMenu from './common/NotificationMenu';
 import Logo from './common/Logo';
-import { useMoney } from './common/PriceTag';
 import { getJwtToken, logOut, updateUserInfo } from '../auth';
 import { MemberType } from '../enums/member.enum';
-import { FREE_SHIPPING_FROM, languages } from '../config';
-import { changeLanguage, changeStoreTheme, getImageUrl } from '../utils';
+import { changeStoreTheme, getImageUrl } from '../utils';
 import useDeviceDetect, { isDeviceKnown } from '../hooks/useDeviceDetect';
 
-/** categories that get their own place next to "All products" **/
-const mainCategories = ['smartphone', 'computer-laptop', 'headphone', 'gaming-console', 'camera-photo'];
+/** beside "Shop", which opens the panel with everything else **/
+const navLinks = [
+	{ label: 'New', href: '/shop?sort=newest', param: 'sort', value: 'newest' },
+	{ label: 'Deals', href: '/shop?onSale=true', param: 'onSale', value: 'true' },
+];
 const MENU_WAIT = 140; // the mouse may cross the bar without opening the panel
 
 const Top = () => {
@@ -51,16 +45,13 @@ const Top = () => {
 	const [deviceKnown, setDeviceKnown] = useState<boolean>(isDeviceKnown);
 	const router = useRouter();
 	const { t } = useTranslation('common');
-	const money = useMoney();
 	const user = useReactiveVar(userVar);
-	const currency = useReactiveVar(currencyVar);
 	const storeTheme = useReactiveVar(storeThemeVar);
 	const cart = useReactiveVar(cartVar);
 	const compareList = useReactiveVar(compareVar);
 	const cartCount = cart.reduce((sum, ele) => sum + ele.itemQuantity, 0);
 	const [megaOpen, setMegaOpen] = useState<boolean>(false);
-	const [langAnchor, setLangAnchor] = useState<null | HTMLElement>(null);
-	const [currencyAnchor, setCurrencyAnchor] = useState<null | HTMLElement>(null);
+	const [preferencesAnchor, setPreferencesAnchor] = useState<null | HTMLElement>(null);
 	const [userAnchor, setUserAnchor] = useState<null | HTMLElement>(null);
 	const [signInAnchor, setSignInAnchor] = useState<null | HTMLElement>(null);
 	const [menuOpen, setMenuOpen] = useState<boolean>(false);
@@ -74,9 +65,6 @@ const Top = () => {
 	const { data: getCategoriesData } = useQuery(GET_CATEGORIES, { fetchPolicy: 'cache-first' });
 	const rates: CurrencyRate[] = getCurrencyRatesData?.getCurrencyRates ?? [];
 	const categories: Category[] = getCategoriesData?.getCategories ?? [];
-	const navCategories = mainCategories
-		.map((slug) => categories.find((ele) => ele.categorySlug === slug))
-		.filter((ele): ele is Category => !!ele);
 
 	/** LIFECYCLES **/
 	useEffect(() => {
@@ -119,11 +107,6 @@ const Top = () => {
 		setMegaOpen(!megaOpen);
 	};
 
-	const changeCurrencyHandler = (value: CurrencyRate) => {
-		saveCurrency(value);
-		setCurrencyAnchor(null);
-	};
-
 	const userClickHandler = (event: React.MouseEvent<HTMLElement>) => {
 		if (user?._id) setUserAnchor(event.currentTarget);
 		else setSignInAnchor(event.currentTarget);
@@ -153,7 +136,20 @@ const Top = () => {
 			</IconButton>
 		</Tooltip>
 	);
-	const shippingNote = t('Free standard shipping on orders over {{amount}}', { amount: money(FREE_SHIPPING_FROM) });
+	// takes a place in the bar only while something is being compared
+	const compareButton = compareList.length > 0 && (
+		<Tooltip title={t('Compare')}>
+			<IconButton
+				className={'icon'}
+				aria-label={`${t('Compare')} ${compareList.length}`}
+				onClick={() => router.push('/compare')}
+			>
+				<Badge badgeContent={compareList.length} className={'count-badge'}>
+					<SyncAltRoundedIcon />
+				</Badge>
+			</IconButton>
+		</Tooltip>
+	);
 
 	const tabs = [
 		{ label: 'Home', href: '/', icon: <HomeOutlinedIcon /> },
@@ -164,7 +160,6 @@ const Top = () => {
 
 	const mobileTop = (
 		<div key={'mobile'} className={'top-tree for-mobile'}>
-			<Box className={'top-note'}>{shippingNote}</Box>
 			<Stack className={`navbar-main ${isHome ? 'on-dark' : ''}`}>
 				<Box className={'bar-row'}>
 					<IconButton onClick={() => setMenuOpen(true)} aria-label={t('Open menu') as string} className={'menu-btn'}>
@@ -174,14 +169,7 @@ const Top = () => {
 						<Logo />
 					</Link>
 					<Box className={'icons'}>
-						<IconButton
-							onClick={() => router.push('/compare')}
-							aria-label={`${t('Compare')} ${compareList.length || ''}`.trim()}
-						>
-							<Badge badgeContent={compareList.length || null} className={'count-badge'}>
-								<SyncAltRoundedIcon />
-							</Badge>
-						</IconButton>
+						{compareButton}
 						{user?._id && <NotificationMenu />}
 						<IconButton onClick={() => cartDrawerVar(true)} aria-label={`${t('Cart')} ${cartCount || ''}`.trim()}>
 							<Badge badgeContent={cartCount || null} className={'count-badge cart-target'}>
@@ -210,7 +198,7 @@ const Top = () => {
 							{index === 2 && (
 								<button type="button" className={'tab'} onClick={() => assistantVar({ open: true })}>
 									<AutoAwesomeOutlinedIcon />
-									<span>{t('Ask')}</span>
+									<span>{t('Ask AI')}</span>
 								</button>
 							)}
 							<Link
@@ -230,70 +218,48 @@ const Top = () => {
 
 	const desktopTop = (
 		<div key={'desktop'} className={'top-tree for-desktop'}>
-			{/* ANNOUNCEMENT */}
-			<Stack className={'top-bar'}>
-				<Stack className={'container'}>
-					<span className={'welcome'}>{shippingNote}</span>
-					<Box className={'top-bar-right'}>
-						<Link href={'/track-order'}>{t('Track Order')}</Link>
-						<Link href={'/cs'}>{t('Support')}</Link>
-						<button type="button" className={'select'} onClick={(e) => setLangAnchor(e.currentTarget)}>
-							{(languages.find((ele) => ele.code === router.locale) ?? languages[0]).name}
-							<KeyboardArrowDownRoundedIcon />
-						</button>
-						<Menu anchorEl={langAnchor} open={Boolean(langAnchor)} onClose={() => setLangAnchor(null)}>
-							{languages.map((lang) => (
-								<MenuItem
-									key={lang.code}
-									selected={lang.code === router.locale}
-									onClick={() => {
-										setLangAnchor(null);
-										changeLanguage(router, lang.code);
-									}}
-								>
-									{lang.name}
-								</MenuItem>
-							))}
-						</Menu>
-						<button type="button" className={'select'} onClick={(e) => setCurrencyAnchor(e.currentTarget)}>
-							{currency.currencyCode}
-							<KeyboardArrowDownRoundedIcon />
-						</button>
-						<Menu anchorEl={currencyAnchor} open={Boolean(currencyAnchor)} onClose={() => setCurrencyAnchor(null)}>
-							{rates.map((rate) => (
-								<MenuItem
-									key={rate.currencyCode}
-									selected={rate.currencyCode === currency.currencyCode}
-									onClick={() => changeCurrencyHandler(rate)}
-								>
-									{rate.currencyCode} ({rate.currencySymbol})
-								</MenuItem>
-							))}
-						</Menu>
-						{themeButton}
-					</Box>
-				</Stack>
-			</Stack>
-
-			{/* MAIN BAR AND NAV, stay at the top of the window */}
+			{/* ONE BAR, stays at the top of the window */}
 			<Stack className={`main-bar ${isHome ? 'on-dark' : ''}`} onMouseLeave={() => megaHoverHandler(false)}>
 				<Stack className={'container bar-row'}>
 					<Link href={'/'} className={'logo-box'}>
 						<Logo />
 					</Link>
+					<Box className={'nav-links'} component="nav" aria-label={t('Main menu') as string}>
+						<button
+							ref={megaButton}
+							type="button"
+							className={`nav-link shop-btn ${megaOpen ? 'open' : ''}`}
+							aria-expanded={megaOpen}
+							aria-controls={'mega-menu'}
+							onClick={megaClickHandler}
+							onMouseEnter={() => megaHoverHandler(true)}
+						>
+							{t('Shop')} <KeyboardArrowDownRoundedIcon />
+						</button>
+						{navLinks.map((ele) => (
+							<Link
+								key={ele.href}
+								href={ele.href}
+								className={`nav-link ${router.query[ele.param] === ele.value && !router.query.category ? 'active' : ''}`}
+								onMouseEnter={() => megaHoverHandler(false)}
+							>
+								{t(ele.label)}
+							</Link>
+						))}
+					</Box>
 					<SearchBox />
 					<Box className={'icons'}>
-						<Tooltip title={t('Compare')}>
+						<Tooltip title={t('Language and currency')}>
 							<IconButton
 								className={'icon'}
-								aria-label={`${t('Compare')} ${compareList.length || ''}`.trim()}
-								onClick={() => router.push('/compare')}
+								aria-label={t('Language and currency') as string}
+								onClick={(e) => setPreferencesAnchor(e.currentTarget)}
 							>
-								<Badge badgeContent={compareList.length || null} className={'count-badge'}>
-									<SyncAltRoundedIcon />
-								</Badge>
+								<LanguageRoundedIcon />
 							</IconButton>
 						</Tooltip>
+						<PreferencesMenu anchorEl={preferencesAnchor} rates={rates} onClose={() => setPreferencesAnchor(null)} />
+						{compareButton}
 						<Tooltip title={t('Wishlist')}>
 							<IconButton
 								className={'icon'}
@@ -354,49 +320,6 @@ const Top = () => {
 					</Box>
 				</Stack>
 
-				<Box className={'container nav-row'} component="nav" aria-label={t('Main menu') as string}>
-					<button
-						ref={megaButton}
-						type="button"
-						className={`category-btn ${megaOpen ? 'open' : ''}`}
-						aria-expanded={megaOpen}
-						aria-controls={'mega-menu'}
-						onClick={megaClickHandler}
-						onMouseEnter={() => megaHoverHandler(true)}
-					>
-						<span className={'bars'} aria-hidden />
-						{t('All products')}
-					</button>
-					<Box className={'nav-links'} onMouseEnter={() => megaHoverHandler(false)}>
-						{navCategories.map((category) => (
-							<Link
-								key={category._id}
-								href={`/shop?category=${category._id}`}
-								className={`nav-link ${router.query.category === category._id ? 'active' : ''}`}
-							>
-								{t(category.categoryName)}
-							</Link>
-						))}
-						<Link
-							href={'/shop?sort=newest'}
-							className={`nav-link ${router.query.sort === 'newest' && !router.query.category ? 'active' : ''}`}
-						>
-							{t('New')}
-						</Link>
-						<Link
-							href={'/shop?onSale=true'}
-							className={`nav-link ${router.query.onSale && !router.query.category ? 'active' : ''}`}
-						>
-							{t('Deals')}
-						</Link>
-						<Link href={'/blog'} className={`nav-link ${router.pathname.startsWith('/blog') ? 'active' : ''}`}>
-							{t('Stories')}
-						</Link>
-					</Box>
-					<button type="button" className={'ask-btn'} onClick={() => assistantVar({ open: true })}>
-						<AutoAwesomeOutlinedIcon /> {t('Ask Clicon')}
-					</button>
-				</Box>
 				{megaOpen && (
 					<Box onMouseEnter={() => megaHoverHandler(true)}>
 						<MegaMenu categories={categories} onClose={() => setMegaOpen(false)} />
